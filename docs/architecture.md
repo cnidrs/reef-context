@@ -42,6 +42,12 @@ The adapter may retain protocol state such as a mapping between a caller’s slo
 
 Compare each adapter against a named contract version. Preserve the original response transcript when requirements change. Keep a proposed amendment and its test results separate from frozen v1. See the [E3 engineering handoff](e3.md).
 
+## Indexing a run in progress
+
+Suppose a command has finished writing stdout and stderr is still open. Under v1 a successful rebuild publishes the sealed output. A query can return a hit from stdout and must mark the result partial with stderr skipped as open. A caller can still read the acknowledged stderr prefix and verify its digest. It cannot infer that a token is absent from the rest of stderr.
+
+The current E2.3 engine refuses this rebuild before publishing. E3.2 returns an error and leaves the initial index pending. An engine correction should publish eligible sources and the generation together, preserve the evidence, and keep earlier previews from surviving a successful replacement. A failed publication must leave the previous generation intact.
+
 ## Comparing implementations
 
 A conforming adapter should be replaceable without changing the external test runner or the meaning of an observation. Test the same required outcomes, restart sequences and negative controls before comparing speed. Keep placement of memory, permission checks and process supervision independent of the database layout.

@@ -14,14 +14,15 @@
 | E2.3 · Corrections | Can a restart, partial command or dense log mislead a caller? | Reproduction on the baseline, corrected behavior on a separate build |
 | E2.4 · Storage | What does repeated citation metadata cost? | Paired writes, reads and page counts with identical evidence |
 | E3.0 · Frozen | Can adapters be judged through one interface? | The v1 control passed 32 scenarios and the runner detected 13 deliberate faults. |
-| E3.1 · In progress | Which differences require a contract revision? | A separate versioned proposal with independent examples and fault controls |
-| E3.2 · In progress | Can a thin adapter use the real TypeScript engine? | A measured run against unchanged v1, with unsupported behavior and ownership documented |
+| E3.1 · Proposed | Which differences require a contract revision? | Separate v1 clarifications and optional version 2 density rules. Both control profiles passed 17 scenarios each. Ratification is pending. |
+| E3.2 · Acceptance on hold | Can a thin adapter use the real TypeScript engine? | 31/32 frozen scenarios and 15/17 extra v1 scenarios passed. Each first mismatch occurred on a rebuild with open evidence. |
+| E3.2a · Proposed correction | Can the engine publish sealed sources while another stream is open? | Preserve the original bytes, report each skipped source, test generation changes and rerun all previously interrupted cases. |
 | E3.3 · Pending | Can a separate reviewer reproduce and challenge the adapter? | A clean build, independently observed backend effects and fault cases |
 | E3.4 · Pending | Which contract and storage choices should become the shared baseline? | Ratified version, compatibility rules and explicit deferrals |
 | E4 · Rust comparison | Which implementation best fits a supervised local worker? | A Rust adapter, equivalent outcomes, controlled measurements |
 | Later · Polyp | Can the actual worker enforce the same guarantees? | Independently observed ownership, revocation, shutdown and recovery |
 
-See the [E3 engineering handoff](e3.md) for the two parallel tracks and their acceptance criteria.
+**Next decision.** Review the [E3 engineering handoff](e3.md) and scope the engine correction separately. Keep the frozen runner, E2.3 reference build and E2.4 storage variant available for comparison. Require a clean replay and a separate challenge of the corrected build before moving to contract selection.
 
 ## Baseline
 
@@ -37,9 +38,9 @@ At equal sizes of 1 MiB, the original profiling run produced closed stores of 4,
 - Put a word across a chunk boundary. Distinguish a missing ranked suggestion from a verified literal miss. Preserve offsets across CRLF and UTF-8.
 - Keep the storage variant separate. Check every mapped citation and exact token against original bytes before comparing latency or size.
 
-## Open contract decisions
+## From the E2.3 API to the E3.1 proposal
 
-The independent version 1 proposal fixes the comparison rules so that two runs are directly comparable. Preserve its fixtures and expectations when testing an alternative.
+These observations describe the direct E2.3 API. The E3.2 adapter translates several of them to v1 semantics. The [independent proposal](../proposals/e3.1/index.html) keeps frozen v1 intact and asks for a separate opt-in profile for full identifier coverage. Support for that profile is still undecided.
 
 | Topic | Version 1 proposal | TypeScript research behavior | Recommendation |
 | --- | --- | --- | --- |
@@ -49,7 +50,7 @@ The independent version 1 proposal fixes the comparison rules so that two runs a
 | Interrupted capture | Report the digest of the accepted prefix alongside its open state. | The prefix was readable after reopening, with a null digest. | Expose a verified prefix digest separately from the final seal. |
 | Lifetime and ownership | The wire contract observes permissions through handles, leases and preview tickets. | The local experiment limits each scope to a single active handle in a cooperating JavaScript environment. | A production adapter needs an external owner for process-level exclusion and revocation. |
 
-These are design decisions for review. A successful control run cannot establish that either real backend implements the protocol.
+The adapter demonstrated separate execution and capture outcomes, byte-accurate prefix digests, Unicode delimiters and v1 density exclusions in targeted tests. It explicitly declines the proposed `dense-all` profile. Process-level ownership and cross-store crash recovery remain open.
 
 ## Storage findings
 

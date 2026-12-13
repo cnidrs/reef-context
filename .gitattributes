@@ -2,6 +2,8 @@
 # Preserve byte-for-byte pinned inputs and conformance manifests.
 conformance/** -text
 proposals/e3.1/** -text
+# Preserve captured stdout, including CRLF from the Windows Python clients.
+verification/e3/observations/** -text whitespace=cr-at-eol
 typescript/** -text
 experiments/** -text
 *.png binary

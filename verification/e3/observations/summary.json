@@ -1,0 +1,158 @@
+{
+  "engine": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+  "adapter": {
+    "evidence.ts": "9823176b1036040e1e5ae616cf0043d9027cceccf72ae94529378047e8991ce9",
+    "main.ts": "7e9ec38a7e187d279bbe6b9405a642688eb014accfc422669bd2c8c6c1014fe4",
+    "search.ts": "c40afd3d253e35e0b1a9abc78282ece1a9f7af5a794c0323021b706e3c0c8ad4",
+    "service.ts": "45cf3475ff2742947d7df9f61241f70ad00db7e19f9554f8bb35985c07450fb7",
+    "store.ts": "5628a27b09dcba5837a48b26442a4337bd571a98763675dd0a2a8b9a920768a0",
+    "wire.ts": "608cb65e1e0436c6264018d361502af3b9b02481389cde6c1fb3d725297e391d"
+  },
+  "runs": {
+    "manifest": {
+      "exit": 0,
+      "sha256": "ae169ad7c89a259d9bac0a2236908bf4bb03ede5dcf5927a0bed6b7035437865"
+    },
+    "proposal-manifest": {
+      "exit": 0,
+      "sha256": "88f85ea6f76e135fefcde9309fccb9497a2f6b5fc2fc5676e0c4a226b7fc2f7b"
+    },
+    "v1-control": {
+      "exit": 0,
+      "sha256": "97b850a89582e53766d2bb0c8d28a63c3c5b1898acf2176d656b5f72ca3741fe",
+      "summary": {
+        "ok": true,
+        "scenarios": 32,
+        "failed": 0,
+        "requests": 761,
+        "restarts": 16,
+        "kills": 5,
+        "discarded": 1,
+        "peakReply": 11402,
+        "optionalUnsupported": 0,
+        "detected": 13
+      },
+      "mismatches": []
+    },
+    "proposal-control": {
+      "exit": 0,
+      "sha256": "03725b9d301fb52f5f4770627ed270ad4e78b9b594ec48790fb1103445630b69"
+    },
+    "engine-probe": {
+      "exit": 0,
+      "sha256": "2951f7168e71ab465816b858b445783e9084bb2e58f94e3c03a2650fab0e753e"
+    },
+    "v1-adapter": {
+      "exit": 1,
+      "sha256": "bc8fbb32bd9130019bd50c1ea35c6e8cb8f886fc1d90543b20f06f28d8e51c00",
+      "summary": {
+        "ok": false,
+        "scenarios": 32,
+        "failed": 1,
+        "requests": 748,
+        "restarts": 16,
+        "kills": 5,
+        "discarded": 1,
+        "peakReply": 11402,
+        "optionalUnsupported": 1,
+        "detected": 0
+      },
+      "mismatches": [
+        {
+          "name": "06-open",
+          "requests": 7,
+          "restarts": 1,
+          "kills": 1,
+          "discarded": 0,
+          "peakReply": 159,
+          "optional": "none",
+          "ok": false,
+          "id": "q7",
+          "op": "rebuild",
+          "kind": "mismatch",
+          "detail": "$.ok"
+        }
+      ]
+    },
+    "proposal-v1-adapter": {
+      "exit": 1,
+      "sha256": "5a297f322d2f075c836400564a8be8f9bc3aec658c334d067f63fd340dd1dc11",
+      "summary": {
+        "profile": "v1",
+        "result": "fail",
+        "scenarios": 17,
+        "failed": 2,
+        "requests": 275,
+        "restarts": 10,
+        "kills": 3,
+        "peakReply": 6843
+      },
+      "mismatches": [
+        {
+          "profile": "v1",
+          "name": "03-open",
+          "requests": 12,
+          "restarts": 1,
+          "kills": 1,
+          "peak": 580,
+          "result": "fail",
+          "id": "q10",
+          "op": "rebuild",
+          "issue": "$.ok"
+        },
+        {
+          "profile": "v1",
+          "name": "13-exclusions",
+          "requests": 11,
+          "restarts": 0,
+          "kills": 0,
+          "peak": 242,
+          "result": "fail",
+          "id": "q10",
+          "op": "rebuild",
+          "issue": "$.ok"
+        }
+      ]
+    },
+    "proposal-dense-adapter": {
+      "exit": 2,
+      "sha256": "574f720c552ef9d00f85e2e3dd40762df040783d68ba77cfe30f312f39c3117b",
+      "summary": {
+        "profile": "dense-all",
+        "result": "unsupported",
+        "scenarios": 1,
+        "failed": 0,
+        "requests": 1,
+        "restarts": 0,
+        "kills": 0,
+        "peakReply": 36
+      },
+      "mismatches": []
+    },
+    "spot-control": {
+      "exit": 0,
+      "sha256": "de18eccad5cb1e10ce816429f64a65e91e3e1a9eba9f6623c1b27121b004459a"
+    },
+    "open_stream-control": {
+      "exit": 0,
+      "sha256": "f4de4fedbb7cdeede2e2a9597266c6fa89068e434120147e0f1afa5544866851"
+    },
+    "spot-adapter": {
+      "exit": 0,
+      "sha256": "de18eccad5cb1e10ce816429f64a65e91e3e1a9eba9f6623c1b27121b004459a"
+    },
+    "open_stream-adapter": {
+      "exit": 1,
+      "sha256": "a37d7598f293a11b231aa0f09eed477fa53f701bee8c050cabc8da36d14661d8"
+    },
+    "stored-bytes": {
+      "exit": 0,
+      "sha256": "34f7de29e6faf082c2481c9bd280cfd5ec7a972873ffe4452a95d028283f0b2b"
+    }
+  },
+  "failures": [
+    "v1-adapter",
+    "proposal-v1-adapter",
+    "open_stream-adapter"
+  ]
+}
