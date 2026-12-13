@@ -2,7 +2,7 @@
 
 [Project guide](../README.md) · [Dark reading copy](index.html#publication) · [Previous E3 results](e3.md)
 
-**Ready for independent E3.3 review.** OmO delivered the E3.2a candidate. A separate Codex session froze its challenges using only the original requirements and historical export. The orchestrator reproduced the candidate results below. The independent session has yet to evaluate the candidate.
+**Accepted within the local v1 scope.** This page preserves the original candidate handoff. The [formal E3.3 review](e33-review.html) independently verified the results below and accepted the historical test changes. The [E3.4 decision brief](decision.md) covers recovery limitations.
 
 ## The decision under review
 
@@ -82,4 +82,4 @@ Use the [reproduction commands](../README.md) and [sealed review kit](../verific
 | Independent kit manifest | `0d792fc3337d103b421d654b942d0dd3d14f207dcdffc0327d32e58b399fe142` |
 | Independent historical evidence manifest | `9c94cd927646bb17f6e99ddde3d085c7fb6195a650276572344fd3247f0bd7e0` |
 
-The reviewer should independently reconstruct the candidate, assess the two native expectation changes, challenge publication and ticket behavior, and state which recovery claims the evidence supports. Keep formal acceptance, contract ratification and future implementation choices separate.
+The reviewer reconstructed the candidate, assessed both expectation changes, challenged publication and ticket behavior and documented the supported recovery claims. Contract ratification and the next implementation remain separate decisions.

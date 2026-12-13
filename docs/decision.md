@@ -2,17 +2,34 @@
 
 [Project guide](../README.md) · [Dark reading copy](index.html#decision) · [Roadmap](roadmap.md)
 
-## Decisions under review
+## Decision record · 13 December 2026
 
-The frozen candidate is `6f8fbb692b70dd31758f560f14cf1c41d9af20f8`. On 13 December 2026 the E3.3 reviewer and OmO received separate exports of that revision. The implementation, original tests and recorded results stay frozen while the documentation evolves.
+**Accept E3.2a as the behavioral reference for serialized, local, synthetic v1. Proceed to the E3.4 architecture decision.** The [independent reviewer](e33-review.html) and [OmO](e34a-research.html) worked from separate exports of `6f8fbb692b70dd31758f560f14cf1c41d9af20f8`. The orchestrator verified all 295 candidate files against the Git export. The review leaves automatic recovery and competing writers unproved.
 
-| Question | Decision owner | Evidence needed |
+| Question | Owner | Disposition |
 | --- | --- | --- |
-| Does E3.2a conform within the serialized, synthetic v1 scope? | Independent E3.3 reviewer | Fresh build, sealed challenges, controls and review of the two revised native expectations |
-| What can a new reader establish after an interrupted request? | E3.4a design investigation | Actual transaction order, saved observations and limits of reconstruction |
-| Which change, if any, should be made next? | Project owner following review | Smallest discriminating experiment, measurable criteria and rollback |
+| Does E3.2a conform within the agreed v1 scope? | Independent E3.3 reviewer | Accepted. Both revised native tests are justified. |
+| What can a new reader establish after an interruption? | OmO and independent reviewer | The SQLite state of one run can be consistent while the entire adapter directory remains unavailable. |
+| Which change should come next? | Project owner | Proposed E3.4b experiment. Keep storage, retry semantics and the Rust design open until the required guarantee is clear. |
 
-The [publication handoff](publication.md) records what the orchestrator reproduced. Independent review is in progress. Contract ratification, production recovery, a storage migration, the Rust comparison and memory integration are outside this decision.
+## Independent evidence
+
+| Check | Historical build | Frozen E3.2a | Faulty controls caught |
+| --- | ---: | ---: | ---: |
+| Frozen v1 | 31/32 | 32/32 | 13/13 |
+| E3.1 supplemental v1 | 15/17 | 17/17 | 21/21 |
+| Independent E3.3 | 7/14 | 14/14 | 25/25 |
+| Required requests reached | 1,190 | 1,304 | 59/59 across the checkers |
+
+The independent build reproduced the pinned engine, 15 byte-identical replay reports and all 46 previously passing v1 scenario records. Thirty-five acknowledged restarts included 15 forced stops. The two revised assertions were challenged in both directions against the old and new engine. The checker controls measure the tests’ ability to reject incorrect replies.
+
+Outside that count, 48 additional wire requests matched both control and candidate. Six SQLite failures restored the selected rows across nine tables, including a deferred constraint failure at commit. A held reader saw its earlier snapshot until the read transaction ended. The same process refused a second connection for the same scope. These results cover a serialized writer and an overlapping reader. Separate writing processes remain untested.
+
+The review also demonstrated the difference between a native prepared key and a wire preview. Pending search blocked native delivery. An authorized wire preview could still release a previously sealed range once. Successful publication invalidated outstanding peer previews. After restart a fresh grant could validate a citation, while the old ticket remained invalid.
+
+**Recovery finding.** A failed insertion in the north scope left the selected rows and saved metadata unchanged. Both the north scope and the healthy south scope then refused to reopen. The historical and candidate builds behaved the same. This occurs outside v1’s acknowledged restart model. It is a prerequisite for a wider availability claim.
+
+The [publication handoff](publication.md) contains the build and test pins. The separate review packet includes the independent scripts and data. Its 36-file inventory has SHA-256 `0f14d40402961c88c94714fe1b0f3039ab0969943d1908b38c2739d80623a3c4`. The read-only OmO response has SHA-256 `50892ed31954d63a1d03de20646f402083609fa7464373f4cf3b52859c34b716`.
 
 ## What can a fresh reader know?
 
@@ -88,7 +105,15 @@ These labels describe evidence for a specific operation. They do not change the 
 
 An operation result would answer a historical question only. Colony would still own assignment authority, Polyp would still enforce the current release decision and Calyx would still supply identity. A stable citation never carries a reusable grant.
 
-## Proposed decision test
+## Recommendation for E3.4
+
+**Keep the frozen build as the comparison. First decide whether an unrelated, healthy run must continue after a failed exchange.** If the goal is limited to acknowledged v1 behavior, the current conservative refusal is a viable baseline. If healthy runs must remain available, require evidence that neither the shared clock nor an incomplete expiry sweep can invalidate the apparently healthy run. Moving or deleting the marker alone cannot supply that proof.
+
+I recommend a test-only E3.4b investigation before choosing a schema. Start with the north/south failure and the three-scope expiry schedule. They distinguish a local failure from a directory-wide obligation. Compare command cancellation with unknown execution to expose information lost by deriving metadata. If recovery must also answer what happened to a specific retry, require a stable operation identity and a result committed with its effect. Avoid adding an operation ledger solely to answer current-state queries.
+
+Before an implementation decision, record four explicit choices. Define the unit of exclusive writer ownership, the authoritative commit and caller acknowledgement points, the smallest scope that must refuse service after uncertainty, and whether callers require historical operation answers. Keep v1, optional full-density coverage, E2.4 storage, Rust and memory decisions separate.
+
+## E3.4b · Proposed decision test
 
 **Proposal only.** Retain the current refusal behavior as the comparison. Use disposable synthetic copies, an external observer and the existing protocol. Record the exact stop point, the independently visible state, the adapter snapshot and marker, any complete reply and two cold starts. Preserve the untouched control. A missed stop point fails the experiment.
 

@@ -4,7 +4,7 @@ A local evidence engine for [Reef](https://github.com/cnidrs/reef). Recover the 
 
 [Dark reading copy](docs/index.html) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [Evidence contract](conformance/contract.html)
 
-**Research stage.** E3.2a makes completed streams searchable while capture continues. The clean replay passed 32 frozen v1 scenarios and 17 supplemental scenarios. The orchestrator also reproduced 14/14 challenges from the independent E3.3 kit. [Independent acceptance is pending](docs/publication.md). All trials use synthetic data. Live assignment remains disabled.
+**E3.2a passed independent review for serialized, local v1 use.** The TypeScript reference passed 63 scenarios across 1,304 requests. Completed streams are searchable while other streams remain open. A failed exchange can still block unrelated runs in the same directory. The [E3.4 decision brief](docs/decision.md) explains the options. The results cover synthetic inputs. Live assignment remains disabled.
 
 ## Why it exists
 
@@ -29,6 +29,9 @@ Three questions need different answers.
 | [E3.2 baseline](docs/e3.md) | The original rebuild failure, earlier pins and E3.1 contract decisions |
 | [E3.2a review handoff](docs/publication.md) | Search during capture, interruption results and the next decision |
 | [E3.3 review kit](verification/e3.3/index.html) | Independent scenarios, verification procedure, fault controls and scope |
+| [Independent review](docs/e33-review.html) | Formal E3.3 verdict, historical comparison and recovery limits |
+| [OmO research](docs/e34a-research.html) | E3.4a read-only investigation of storage ownership, metadata and recovery |
+| [Interrupted rebuilds](docs/interruptions.html) | Interactive comparison of the six recorded publication interruptions |
 | [Review and design decision](docs/decision.md) | Independent verdict, ownership of stored evidence and options for recovering an interrupted operation |
 | [Contract proposal](proposals/e3.1/index.html) | E3.1 examples, v1 clarifications and an optional profile for dense identifiers |
 | [TypeScript adapter](adapters/typescript/) | E3.2a entry point and mapping between stdio and the pinned engine |

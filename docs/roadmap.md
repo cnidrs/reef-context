@@ -16,14 +16,15 @@
 | E3.0 · Frozen | Can adapters be judged through one interface? | The v1 control passed 32 scenarios and the runner detected 13 deliberate faults. |
 | E3.1 · Proposed | Which differences require a contract revision? | Separate v1 clarifications and optional version 2 density rules. Both control profiles passed 17 scenarios each. Ratification is pending. |
 | E3.2 · Historical baseline | Can a thin adapter use the real TypeScript engine? | 31/32 frozen scenarios and 15/17 extra v1 scenarios passed. Each first mismatch occurred on a rebuild with open evidence. |
-| E3.2a · Candidate ready | Can the engine publish sealed sources while another stream is open? | 32/32 frozen and 17/17 supplemental scenarios passed, including all 23 previously unreached requests. Six process interruptions confirmed the observed SQLite boundary. |
-| E3.3 · Under review | Can a separate reviewer reproduce and challenge the adapter? | The independent reviewer has the frozen E3.2a export and the sealed kit. Judge protocol behavior and interruption limits separately. |
+| E3.2a · Accepted within v1 | Can the engine publish sealed sources while another stream is open? | 32/32 frozen and 17/17 supplemental scenarios passed, including all 23 previously unreached requests. Six process interruptions confirmed the observed SQLite boundary. |
+| E3.3 · Review complete | Can a separate reviewer reproduce and challenge the adapter? | 14/14 additional scenarios passed. The reviewer accepted the two historical test revisions and reproduced the directory-wide recovery limitation on both builds. |
 | E3.4a · Investigation complete | Which facts need to survive writer loss, and who should own them? | OmO identified duplicated metadata, facts the engine cannot reconstruct, and expiry effects that cross run databases. The next experiment is proposed. |
-| E3.4 · Pending | Which contract and storage choices should become the shared baseline? | Ratified version, compatibility rules and explicit deferrals |
+| E3.4 · Ready for decision | What must survive an interruption and who may resume work? | Choose the scope of writer ownership, acknowledgement, recovery and failure isolation. Contract and storage choices remain open. |
+| E3.4b · Proposed only | Which facts can be recovered from committed evidence alone? | Compare derived metadata, inject interrupted operations and test isolation between scopes in a disposable observer experiment. Require a separate implementation decision. |
 | E4 · Rust comparison | Which implementation best fits a supervised local worker? | A Rust adapter, equivalent outcomes, controlled measurements |
 | Later · Polyp | Can the actual worker enforce the same guarantees? | Independently observed ownership, revocation, shutdown and recovery |
 
-**Current work.** The independent review and the architecture investigation use separate exports of `6f8fbb6`. The [review handoff](publication.md) and [sealed kit](../verification/e3.3/index.html) define the candidate. The [decision brief](decision.md) separates the acceptance question from future architecture choices.
+**Next decision.** The [E3.3 verdict](e33-review.html) accepts `6f8fbb6` as a local behavioral reference. [OmO’s investigation](e34a-research.html) explains why a per-run transaction cannot settle the shared clock or a multi-run expiry sweep. The [decision brief](decision.md) recommends a small experiment before a schema change. Keep the v1 runner, E3.1 proposal and E2.4 variant separate.
 
 ## Baseline
 
