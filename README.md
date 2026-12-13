@@ -26,6 +26,9 @@ Three questions need different answers.
 | [Runner guide](conformance/handoff.html) | Reproduction steps, fault controls and the original TypeScript diagnostic |
 | [Profile](conformance/profile.json) | Wire version, operation fields, limits and error names |
 | [Cases](conformance/cases/) | Requests and literal expected replies for reproduction across languages |
+| [TypeScript research candidate](typescript/) | E2.3 source, upstream notices, fixtures and original replay |
+| [Storage experiment](experiments/e2.4/) | E2.4 disposable layout comparison with paired measurements |
+| [Recorded observations](experiments/observations/) | Pinned results and independent checks for both stages |
 | [Architecture](docs/architecture.md) | Capture, custody, exact citations, lifecycle and responsibilities |
 | [Roadmap](docs/roadmap.md) | Corrective tests, storage comparison and future Rust work |
 
@@ -48,6 +51,23 @@ node conformance/run.mjs -- ./path/to/compiled-adapter
 ```
 
 The adapter paths above are examples. The runner sends newline-delimited JSON over standard input and checks each response on standard output. Keep diagnostics on standard error.
+
+## Reproduce this research branch
+
+The TypeScript candidate exposes a local JavaScript API. It does not yet implement the complete wire contract. The optional suite diagnostic pins the historical E2 bundle. Never substitute a different bundle for its historical pin.
+
+Use PowerShell 7, Node 24 with SQLite FTS5 and dbstat, Git Bash on Windows and a populated npm cache. Run these commands at the repository root. Each verification needs a fresh result directory.
+
+```powershell
+pwsh -NoProfile -File experiments/checks/verify-candidate.ps1 -Engine ./typescript -Destination ./results/e23-check
+pwsh -NoProfile -File experiments/replay.ps1
+```
+
+The first command rebuilds the candidate offline and checks the original 12 research scenarios, six corrective tests, 19 targeted behaviors and six density cases. The second stages a clean copy, generates synthetic inputs and compares the two layouts over 16 fresh stores. Inspect the reported result directory for the exact observations. Large temporary databases are left there for inspection. Use a short checkout path on Windows. The deeply nested replay path used in one trial produced a SQLite file-open error. The default project path succeeded.
+
+The [two interface observations](experiments/observations/interface.json) cover a Unicode-adjacent identifier and a readable prefix without a seal. The [command-only example](experiments/observations/receipt-first.json) demonstrates a closed successful command whose streams are missing. The roadmap records these differences from the independent proposal.
+
+The research files include the [source pin](typescript/source-pin.json), [upstream license](typescript/upstream/LICENSE) and [modification notice](typescript/NOTICE.txt). Preserve the original upstream bytes and attribution.
 
 ## Integration boundaries
 

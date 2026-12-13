@@ -72,6 +72,18 @@ pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px sol
 <td data-label="Purpose">Requests and literal expected replies for reproduction across languages</td>
 </tr>
 <tr>
+<td data-label="Component"><a href="../typescript/">TypeScript research candidate</a></td>
+<td data-label="Purpose">E2.3 source, upstream notices, fixtures and original replay</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../experiments/e2.4/">Storage experiment</a></td>
+<td data-label="Purpose">E2.4 disposable layout comparison with paired measurements</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../experiments/observations/">Recorded observations</a></td>
+<td data-label="Purpose">Pinned results and independent checks for both stages</td>
+</tr>
+<tr>
 <td data-label="Component"><a href="#architecture">Architecture</a></td>
 <td data-label="Purpose">Capture, custody, exact citations, lifecycle and responsibilities</td>
 </tr>
@@ -91,6 +103,15 @@ node conformance/run.mjs --self-test
 node conformance/run.mjs -- ./path/to/compiled-adapter
 </code></pre>
 <p>The adapter paths above are examples. The runner sends newline-delimited JSON over standard input and checks each response on standard output. Keep diagnostics on standard error.</p>
+<h2>Reproduce this research branch</h2>
+<p>The TypeScript candidate exposes a local JavaScript API. It does not yet implement the complete wire contract. The optional suite diagnostic pins the historical E2 bundle. Never substitute a different bundle for its historical pin.</p>
+<p>Use PowerShell 7, Node 24 with SQLite FTS5 and dbstat, Git Bash on Windows and a populated npm cache. Run these commands at the repository root. Each verification needs a fresh result directory.</p>
+<pre><code class="language-powershell">pwsh -NoProfile -File experiments/checks/verify-candidate.ps1 -Engine ./typescript -Destination ./results/e23-check
+pwsh -NoProfile -File experiments/replay.ps1
+</code></pre>
+<p>The first command rebuilds the candidate offline and checks the original 12 research scenarios, six corrective tests, 19 targeted behaviors and six density cases. The second stages a clean copy, generates synthetic inputs and compares the two layouts over 16 fresh stores. Inspect the reported result directory for the exact observations. Large temporary databases are left there for inspection. Use a short checkout path on Windows. The deeply nested replay path used in one trial produced a SQLite file-open error. The default project path succeeded.</p>
+<p>The <a href="../experiments/observations/interface.json">two interface observations</a> cover a Unicode-adjacent identifier and a readable prefix without a seal. The <a href="../experiments/observations/receipt-first.json">command-only example</a> demonstrates a closed successful command whose streams are missing. The roadmap records these differences from the independent proposal.</p>
+<p>The research files include the <a href="../typescript/source-pin.json">source pin</a>, <a href="../typescript/upstream/LICENSE">upstream license</a> and <a href="../typescript/NOTICE.txt">modification notice</a>. Preserve the original upstream bytes and attribution.</p>
 <h2>Integration boundaries</h2>
 <p><a href="https://github.com/cnidrs/reef-polyp">Reef Polyp</a> owns the intended session, access checks and context assembly. <a href="https://github.com/cnidrs/reef-colony">Reef Colony</a> owns assignments and their authoritative outcomes. Calyx supplies identity and approved profile information. A search hit can locate a source. A current authorization decision is still required before releasing its bytes.</p>
 <p>The name <strong>reef-memory</strong> is reserved for future work. Its implementation is deferred.</p>

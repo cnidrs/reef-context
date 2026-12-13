@@ -1,0 +1,6617 @@
+{
+  "env": {
+    "node": "v24.19.0",
+    "sqlite": "3.53.3",
+    "platform": "win32",
+    "arch": "x64",
+    "hashes": {
+      "baseline": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+      "mapped": "84168c7c42d84133e358597e1c6d377987e41d9617f8d071ca27e7031b5cc989"
+    },
+    "scope": {
+      "principal": "ember",
+      "project": "project",
+      "visit": "review",
+      "revision": 1,
+      "run": "fixture"
+    },
+    "clock": 1000,
+    "ttl": 30000,
+    "pollRequestedMs": 2,
+    "worktreeChars": 109,
+    "scripts": {
+      "run": "b8170aefd075fca3690d629023124f528fd0b3cc0f40c7d46dd25e4c48d26ceb",
+      "build": "a7b6f92bdcc3d2aea64ca7fe2a972a41c3eb51a869db9aba1bd924e52c6fa3c4",
+      "trial": "905764417f01568cba7d8060d6ce50a82f60ab3ec9d12a7969ef7c2a0b77f043",
+      "workloads": "3aaefe7f1b3de739dc720ce8de54adfe3e5b7d1655705dd4e4c05a2228cef47d"
+    }
+  },
+  "trials": [
+    {
+      "pair": 1,
+      "name": "original",
+      "layout": "baseline",
+      "pin": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+      "ms": {
+        "ingest": 113.6302,
+        "index": 694.1139000000001,
+        "first": 4.221900000000005,
+        "firstFetch": 1.017400000000066,
+        "close": 3.7940999999999576
+      },
+      "disk": {
+        "open": {
+          "db": 118784,
+          "wal": 57712,
+          "shm": 32768,
+          "total": 209264
+        },
+        "ingested": {
+          "db": 3276800,
+          "wal": 4124152,
+          "shm": 32768,
+          "total": 7433720
+        },
+        "indexed": {
+          "db": 18051072,
+          "wal": 15565392,
+          "shm": 32768,
+          "total": 33649232
+        },
+        "queried": {
+          "db": 18051072,
+          "wal": 15565392,
+          "shm": 32768,
+          "total": 33649232
+        },
+        "closed": {
+          "db": 18051072,
+          "wal": 0,
+          "shm": 0,
+          "total": 18051072
+        }
+      },
+      "storage": {
+        "pointBatches": [
+          11.731600000000071,
+          8.271600000000035,
+          7.327299999999923
+        ],
+        "repeatedBytes": 92424,
+        "page": 4096,
+        "free": 174,
+        "trees": [
+          {
+            "name": "capture_parts",
+            "pages": 1140,
+            "payload": 4625920,
+            "unused": 38188
+          },
+          {
+            "name": "capture_streams",
+            "pages": 1,
+            "payload": 1703,
+            "unused": 2305
+          },
+          {
+            "name": "chunks_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_content",
+            "pages": 1273,
+            "payload": 4791816,
+            "unused": 404370
+          },
+          {
+            "name": "chunks_data",
+            "pages": 574,
+            "payload": 2299258,
+            "unused": 34568
+          },
+          {
+            "name": "chunks_docsize",
+            "pages": 6,
+            "payload": 12464,
+            "unused": 6475
+          },
+          {
+            "name": "chunks_idx",
+            "pages": 4,
+            "payload": 12153,
+            "unused": 4073
+          },
+          {
+            "name": "chunks_tri_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_tri_data",
+            "pages": 1165,
+            "payload": 4671851,
+            "unused": 64914
+          },
+          {
+            "name": "chunks_tri_docsize",
+            "pages": 5,
+            "payload": 6810,
+            "unused": 8049
+          },
+          {
+            "name": "chunks_tri_idx",
+            "pages": 1,
+            "payload": 472,
+            "unused": 3442
+          },
+          {
+            "name": "codes_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "commands_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "events",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_call_id",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_cost_session_turn",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_key_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_seq_state",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_sources_accessed",
+            "pages": 1,
+            "payload": 107,
+            "unused": 3927
+          },
+          {
+            "name": "idx_sources_session",
+            "pages": 1,
+            "payload": 232,
+            "unused": 3802
+          },
+          {
+            "name": "line_units_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "line_units_content",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_data",
+            "pages": 1,
+            "payload": 13,
+            "unused": 4067
+          },
+          {
+            "name": "line_units_docsize",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_idx",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "meta",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "refs_b",
+            "pages": 31,
+            "payload": 112301,
+            "unused": 8641
+          },
+          {
+            "name": "sources",
+            "pages": 1,
+            "payload": 3397,
+            "unused": 601
+          },
+          {
+            "name": "sqlite_autoindex_capture_streams_1",
+            "pages": 1,
+            "payload": 360,
+            "unused": 3668
+          },
+          {
+            "name": "sqlite_autoindex_codes_b_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_meta_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_refs_b_1",
+            "pages": 5,
+            "payload": 9455,
+            "unused": 7561
+          },
+          {
+            "name": "sqlite_autoindex_state_b_1",
+            "pages": 1,
+            "payload": 68,
+            "unused": 4017
+          },
+          {
+            "name": "sqlite_schema",
+            "pages": 3,
+            "payload": 5764,
+            "unused": 6214
+          },
+          {
+            "name": "sqlite_sequence",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4073
+          },
+          {
+            "name": "state_b",
+            "pages": 1,
+            "payload": 82,
+            "unused": 4002
+          }
+        ],
+        "refAllocated": 147456,
+        "refPayload": 121756,
+        "journal": "wal"
+      },
+      "warmSearch": [
+        1.6146999999999707,
+        1.137899999999945,
+        1.1065000000000964,
+        1.156099999999924,
+        0.9750999999999976,
+        1.1347000000000662,
+        1.196299999999951,
+        1.2151999999999816,
+        1.3009000000000697,
+        1.1066999999999325,
+        0.9975000000000591,
+        1.25,
+        0.962099999999964,
+        0.8287000000000262,
+        0.9732999999999947,
+        0.9241000000000668,
+        0.9141999999999371,
+        1.0567999999999529,
+        1.0359999999999445,
+        0.8674000000000888,
+        0.9886000000000195,
+        0.8410000000000082,
+        1.0955000000000155,
+        1.3718999999999824,
+        1.5862999999999374,
+        1.6849999999999454,
+        1.2901000000000522,
+        1.018699999999967,
+        0.8472000000000435,
+        0.8146000000000413
+      ],
+      "warmFetch": [
+        0.8102999999999838,
+        0.5498000000000047,
+        0.48699999999996635,
+        0.4133999999999105,
+        0.4515999999999849,
+        0.556699999999978,
+        0.5446999999999207,
+        0.4215000000000373,
+        0.5166999999999007,
+        0.4560999999999922,
+        0.7586000000000013,
+        0.6450999999999567,
+        0.8389999999999418,
+        0.9394000000000915,
+        0.7877999999999474,
+        0.7281999999999016,
+        0.5008000000000266,
+        0.48460000000000036,
+        0.4229000000000269,
+        0.4656000000001086,
+        0.45640000000003056,
+        0.5384000000000242,
+        0.4358999999999469,
+        0.5284000000000333,
+        0.4856999999999516,
+        0.5217999999999847,
+        0.5102999999999156,
+        0.488399999999956,
+        0.4214000000000624,
+        0.4438000000000102
+      ],
+      "controlMs": [
+        1.3162999999999556,
+        1.2059999999999036,
+        8.264400000000023,
+        5.670199999999795,
+        6.701900000000023,
+        10.35369999999989,
+        5.947700000000168,
+        0.1687000000001717,
+        0.08440000000018699,
+        0.08109999999987849,
+        0.0726999999999407,
+        0.07770000000004984,
+        0.0681000000001859
+      ],
+      "polls": 122,
+      "peak": {
+        "db": 18051072,
+        "wal": 15565392,
+        "shm": 32768,
+        "total": 33649232
+      },
+      "refCount": 1136,
+      "paritySHA": "ed6e9ca0aa9d07a4a4dd7eae70d35a6fb3010c4114ef5924c036da834e6d584a"
+    },
+    {
+      "pair": 1,
+      "name": "original",
+      "layout": "mapped",
+      "pin": "84168c7c42d84133e358597e1c6d377987e41d9617f8d071ca27e7031b5cc989",
+      "ms": {
+        "ingest": 117.1285,
+        "index": 721.0189,
+        "first": 4.511899999999969,
+        "firstFetch": 0.8974000000000615,
+        "close": 3.982499999999959
+      },
+      "disk": {
+        "open": {
+          "db": 118784,
+          "wal": 61832,
+          "shm": 32768,
+          "total": 213384
+        },
+        "ingested": {
+          "db": 3280896,
+          "wal": 4128272,
+          "shm": 32768,
+          "total": 7441936
+        },
+        "indexed": {
+          "db": 17956864,
+          "wal": 15470632,
+          "shm": 32768,
+          "total": 33460264
+        },
+        "queried": {
+          "db": 17956864,
+          "wal": 15470632,
+          "shm": 32768,
+          "total": 33460264
+        },
+        "closed": {
+          "db": 17956864,
+          "wal": 0,
+          "shm": 0,
+          "total": 17956864
+        }
+      },
+      "storage": {
+        "pointBatches": [
+          9.18489999999997,
+          13.074399999999969,
+          10.468700000000126
+        ],
+        "repeatedBytes": 92424,
+        "page": 4096,
+        "free": 174,
+        "trees": [
+          {
+            "name": "capture_parts",
+            "pages": 1140,
+            "payload": 4625920,
+            "unused": 38188
+          },
+          {
+            "name": "capture_streams",
+            "pages": 1,
+            "payload": 1703,
+            "unused": 2305
+          },
+          {
+            "name": "chunks_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_content",
+            "pages": 1273,
+            "payload": 4791816,
+            "unused": 404370
+          },
+          {
+            "name": "chunks_data",
+            "pages": 574,
+            "payload": 2299258,
+            "unused": 34568
+          },
+          {
+            "name": "chunks_docsize",
+            "pages": 6,
+            "payload": 12464,
+            "unused": 6475
+          },
+          {
+            "name": "chunks_idx",
+            "pages": 4,
+            "payload": 12153,
+            "unused": 4073
+          },
+          {
+            "name": "chunks_tri_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_tri_data",
+            "pages": 1165,
+            "payload": 4671851,
+            "unused": 64914
+          },
+          {
+            "name": "chunks_tri_docsize",
+            "pages": 5,
+            "payload": 6810,
+            "unused": 8049
+          },
+          {
+            "name": "chunks_tri_idx",
+            "pages": 1,
+            "payload": 472,
+            "unused": 3442
+          },
+          {
+            "name": "codes_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "commands_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "events",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_call_id",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_cost_session_turn",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_key_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_seq_state",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_sources_accessed",
+            "pages": 1,
+            "payload": 107,
+            "unused": 3927
+          },
+          {
+            "name": "idx_sources_session",
+            "pages": 1,
+            "payload": 232,
+            "unused": 3802
+          },
+          {
+            "name": "line_units_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "line_units_content",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_data",
+            "pages": 1,
+            "payload": 13,
+            "unused": 4067
+          },
+          {
+            "name": "line_units_docsize",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_idx",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "meta",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "refs_b",
+            "pages": 7,
+            "payload": 15054,
+            "unused": 7965
+          },
+          {
+            "name": "source_refs_b",
+            "pages": 1,
+            "payload": 1505,
+            "unused": 2511
+          },
+          {
+            "name": "sources",
+            "pages": 1,
+            "payload": 3397,
+            "unused": 601
+          },
+          {
+            "name": "sqlite_autoindex_capture_streams_1",
+            "pages": 1,
+            "payload": 360,
+            "unused": 3668
+          },
+          {
+            "name": "sqlite_autoindex_codes_b_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_meta_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_refs_b_1",
+            "pages": 5,
+            "payload": 9455,
+            "unused": 7561
+          },
+          {
+            "name": "sqlite_autoindex_state_b_1",
+            "pages": 1,
+            "payload": 68,
+            "unused": 4017
+          },
+          {
+            "name": "sqlite_schema",
+            "pages": 3,
+            "payload": 5864,
+            "unused": 6110
+          },
+          {
+            "name": "sqlite_sequence",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4073
+          },
+          {
+            "name": "state_b",
+            "pages": 1,
+            "payload": 82,
+            "unused": 4002
+          }
+        ],
+        "refAllocated": 53248,
+        "refPayload": 26014,
+        "journal": "wal"
+      },
+      "warmSearch": [
+        1.6128999999999678,
+        1.6706000000000358,
+        1.546699999999987,
+        1.455000000000041,
+        1.534400000000005,
+        1.510499999999979,
+        1.8634000000000697,
+        1.8652999999999338,
+        1.6890999999999394,
+        1.5510999999999058,
+        1.2006999999999834,
+        1.0451999999999089,
+        1.3333000000000084,
+        1.373299999999972,
+        0.8887999999999465,
+        1.2209000000000287,
+        1.175200000000018,
+        1.2483999999999469,
+        3.5610000000000355,
+        1.0955000000000155,
+        1.0954999999999018,
+        0.9388000000000147,
+        0.9339999999999691,
+        1.302599999999984,
+        1.2606000000000677,
+        0.9017000000000053,
+        0.8209999999999127,
+        0.7894000000000005,
+        0.7870999999998958,
+        1.0792999999999893
+      ],
+      "warmFetch": [
+        0.8816000000000486,
+        0.6436999999999671,
+        0.5953000000000657,
+        0.5316000000000258,
+        0.5592000000000326,
+        0.7549999999999955,
+        0.6632999999999356,
+        0.6413000000000011,
+        0.6941000000000486,
+        0.6155999999999722,
+        1.4026000000000067,
+        0.6169000000001006,
+        0.6344000000000278,
+        0.4733999999999696,
+        0.4814000000000078,
+        0.4551000000000158,
+        0.49529999999992924,
+        0.41469999999992524,
+        0.4158999999999651,
+        0.5389999999999873,
+        0.5896000000000186,
+        0.4478000000000293,
+        0.5623000000000502,
+        0.5828000000000202,
+        0.6494999999999891,
+        0.72199999999998,
+        0.5758999999999332,
+        0.6445999999999685,
+        0.682399999999916,
+        0.5544999999999618
+      ],
+      "controlMs": [
+        2.1406999999999243,
+        1.2556999999999334,
+        6.863600000000133,
+        5.713200000000143,
+        6.100999999999885,
+        12.96770000000015,
+        5.70659999999998,
+        0.12750000000005457,
+        0.10539999999991778,
+        0.07500000000004547,
+        0.11779999999998836,
+        0.0910999999998694,
+        0.08799999999996544
+      ],
+      "polls": 120,
+      "peak": {
+        "db": 17956864,
+        "wal": 15470632,
+        "shm": 32768,
+        "total": 33460264
+      },
+      "refCount": 1136,
+      "paritySHA": "ed6e9ca0aa9d07a4a4dd7eae70d35a6fb3010c4114ef5924c036da834e6d584a"
+    },
+    {
+      "pair": 2,
+      "name": "original",
+      "layout": "mapped",
+      "pin": "84168c7c42d84133e358597e1c6d377987e41d9617f8d071ca27e7031b5cc989",
+      "ms": {
+        "ingest": 104.69440000000002,
+        "index": 679.6783,
+        "first": 3.3670000000000755,
+        "firstFetch": 0.8482999999999947,
+        "close": 4.004500000000007
+      },
+      "disk": {
+        "open": {
+          "db": 118784,
+          "wal": 61832,
+          "shm": 32768,
+          "total": 213384
+        },
+        "ingested": {
+          "db": 3280896,
+          "wal": 4128272,
+          "shm": 32768,
+          "total": 7441936
+        },
+        "indexed": {
+          "db": 17956864,
+          "wal": 15470632,
+          "shm": 32768,
+          "total": 33460264
+        },
+        "queried": {
+          "db": 17956864,
+          "wal": 15470632,
+          "shm": 32768,
+          "total": 33460264
+        },
+        "closed": {
+          "db": 17956864,
+          "wal": 0,
+          "shm": 0,
+          "total": 17956864
+        }
+      },
+      "storage": {
+        "pointBatches": [
+          8.75279999999998,
+          10.218600000000151,
+          10.653499999999894
+        ],
+        "repeatedBytes": 92424,
+        "page": 4096,
+        "free": 174,
+        "trees": [
+          {
+            "name": "capture_parts",
+            "pages": 1140,
+            "payload": 4625920,
+            "unused": 38188
+          },
+          {
+            "name": "capture_streams",
+            "pages": 1,
+            "payload": 1703,
+            "unused": 2305
+          },
+          {
+            "name": "chunks_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_content",
+            "pages": 1273,
+            "payload": 4791816,
+            "unused": 404370
+          },
+          {
+            "name": "chunks_data",
+            "pages": 574,
+            "payload": 2299258,
+            "unused": 34568
+          },
+          {
+            "name": "chunks_docsize",
+            "pages": 6,
+            "payload": 12464,
+            "unused": 6475
+          },
+          {
+            "name": "chunks_idx",
+            "pages": 4,
+            "payload": 12153,
+            "unused": 4073
+          },
+          {
+            "name": "chunks_tri_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_tri_data",
+            "pages": 1165,
+            "payload": 4671851,
+            "unused": 64914
+          },
+          {
+            "name": "chunks_tri_docsize",
+            "pages": 5,
+            "payload": 6810,
+            "unused": 8049
+          },
+          {
+            "name": "chunks_tri_idx",
+            "pages": 1,
+            "payload": 472,
+            "unused": 3442
+          },
+          {
+            "name": "codes_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "commands_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "events",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_call_id",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_cost_session_turn",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_key_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_seq_state",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_sources_accessed",
+            "pages": 1,
+            "payload": 107,
+            "unused": 3927
+          },
+          {
+            "name": "idx_sources_session",
+            "pages": 1,
+            "payload": 232,
+            "unused": 3802
+          },
+          {
+            "name": "line_units_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "line_units_content",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_data",
+            "pages": 1,
+            "payload": 13,
+            "unused": 4067
+          },
+          {
+            "name": "line_units_docsize",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_idx",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "meta",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "refs_b",
+            "pages": 7,
+            "payload": 15054,
+            "unused": 7965
+          },
+          {
+            "name": "source_refs_b",
+            "pages": 1,
+            "payload": 1505,
+            "unused": 2511
+          },
+          {
+            "name": "sources",
+            "pages": 1,
+            "payload": 3397,
+            "unused": 601
+          },
+          {
+            "name": "sqlite_autoindex_capture_streams_1",
+            "pages": 1,
+            "payload": 360,
+            "unused": 3668
+          },
+          {
+            "name": "sqlite_autoindex_codes_b_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_meta_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_refs_b_1",
+            "pages": 5,
+            "payload": 9455,
+            "unused": 7561
+          },
+          {
+            "name": "sqlite_autoindex_state_b_1",
+            "pages": 1,
+            "payload": 68,
+            "unused": 4017
+          },
+          {
+            "name": "sqlite_schema",
+            "pages": 3,
+            "payload": 5864,
+            "unused": 6110
+          },
+          {
+            "name": "sqlite_sequence",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4073
+          },
+          {
+            "name": "state_b",
+            "pages": 1,
+            "payload": 82,
+            "unused": 4002
+          }
+        ],
+        "refAllocated": 53248,
+        "refPayload": 26014,
+        "journal": "wal"
+      },
+      "warmSearch": [
+        1.4752000000000862,
+        1.2712000000000216,
+        1.4179000000000315,
+        2.08280000000002,
+        1.3491999999999962,
+        1.0254999999999654,
+        1.2429999999999382,
+        1.0085000000000264,
+        1.3234999999999673,
+        1.1878000000000384,
+        0.9274000000000342,
+        1.2794999999999845,
+        0.9296999999999116,
+        0.8416999999999462,
+        1.4154999999999518,
+        1.1452000000000453,
+        1.4335000000000946,
+        1.312400000000025,
+        1.2315999999999576,
+        1.2180999999999358,
+        1.7182000000000244,
+        0.9114000000000715,
+        1.1014999999999873,
+        0.9906000000000859,
+        0.9900000000000091,
+        1.2169000000000096,
+        1.018100000000004,
+        1.0866000000000895,
+        0.8736000000000104,
+        1.105199999999968
+      ],
+      "warmFetch": [
+        0.758199999999988,
+        0.6067000000000462,
+        0.6479000000000497,
+        0.6739000000000033,
+        0.5223999999999478,
+        0.5149999999999864,
+        0.4762000000000626,
+        0.5081000000000131,
+        0.75,
+        0.5460000000000491,
+        0.40879999999992833,
+        0.46479999999996835,
+        0.6680999999999813,
+        0.46500000000003183,
+        0.4075000000000273,
+        0.5932999999999993,
+        0.5247000000000526,
+        0.5813000000000557,
+        0.6435000000000173,
+        0.39610000000004675,
+        0.393100000000004,
+        0.4934000000000651,
+        0.39239999999995234,
+        0.44060000000001764,
+        0.7586000000000013,
+        0.5443000000000211,
+        0.7038000000000011,
+        0.7977999999999383,
+        0.647199999999998,
+        0.5217000000000098
+      ],
+      "controlMs": [
+        1.1785999999999603,
+        0.8575000000000728,
+        7.541600000000017,
+        5.698599999999942,
+        4.951499999999896,
+        11.110599999999977,
+        4.309500000000071,
+        0.1433999999999287,
+        0.1248000000000502,
+        0.07990000000017972,
+        0.11959999999999127,
+        0.09370000000012624,
+        0.09030000000007021
+      ],
+      "polls": 119,
+      "peak": {
+        "db": 17956864,
+        "wal": 15470632,
+        "shm": 32768,
+        "total": 33460264
+      },
+      "refCount": 1136,
+      "paritySHA": "ed6e9ca0aa9d07a4a4dd7eae70d35a6fb3010c4114ef5924c036da834e6d584a"
+    },
+    {
+      "pair": 2,
+      "name": "original",
+      "layout": "baseline",
+      "pin": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+      "ms": {
+        "ingest": 111.11349999999999,
+        "index": 681.6778999999999,
+        "first": 5.205900000000042,
+        "firstFetch": 1.2495000000000118,
+        "close": 3.8618999999999915
+      },
+      "disk": {
+        "open": {
+          "db": 118784,
+          "wal": 57712,
+          "shm": 32768,
+          "total": 209264
+        },
+        "ingested": {
+          "db": 3276800,
+          "wal": 4124152,
+          "shm": 32768,
+          "total": 7433720
+        },
+        "indexed": {
+          "db": 18051072,
+          "wal": 15565392,
+          "shm": 32768,
+          "total": 33649232
+        },
+        "queried": {
+          "db": 18051072,
+          "wal": 15565392,
+          "shm": 32768,
+          "total": 33649232
+        },
+        "closed": {
+          "db": 18051072,
+          "wal": 0,
+          "shm": 0,
+          "total": 18051072
+        }
+      },
+      "storage": {
+        "pointBatches": [
+          11.278800000000047,
+          9.203300000000127,
+          8.1558
+        ],
+        "repeatedBytes": 92424,
+        "page": 4096,
+        "free": 174,
+        "trees": [
+          {
+            "name": "capture_parts",
+            "pages": 1140,
+            "payload": 4625920,
+            "unused": 38188
+          },
+          {
+            "name": "capture_streams",
+            "pages": 1,
+            "payload": 1703,
+            "unused": 2305
+          },
+          {
+            "name": "chunks_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_content",
+            "pages": 1273,
+            "payload": 4791816,
+            "unused": 404370
+          },
+          {
+            "name": "chunks_data",
+            "pages": 574,
+            "payload": 2299258,
+            "unused": 34568
+          },
+          {
+            "name": "chunks_docsize",
+            "pages": 6,
+            "payload": 12464,
+            "unused": 6475
+          },
+          {
+            "name": "chunks_idx",
+            "pages": 4,
+            "payload": 12153,
+            "unused": 4073
+          },
+          {
+            "name": "chunks_tri_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_tri_data",
+            "pages": 1165,
+            "payload": 4671851,
+            "unused": 64914
+          },
+          {
+            "name": "chunks_tri_docsize",
+            "pages": 5,
+            "payload": 6810,
+            "unused": 8049
+          },
+          {
+            "name": "chunks_tri_idx",
+            "pages": 1,
+            "payload": 472,
+            "unused": 3442
+          },
+          {
+            "name": "codes_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "commands_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "events",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_call_id",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_cost_session_turn",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_key_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_seq_state",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_sources_accessed",
+            "pages": 1,
+            "payload": 107,
+            "unused": 3927
+          },
+          {
+            "name": "idx_sources_session",
+            "pages": 1,
+            "payload": 232,
+            "unused": 3802
+          },
+          {
+            "name": "line_units_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "line_units_content",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_data",
+            "pages": 1,
+            "payload": 13,
+            "unused": 4067
+          },
+          {
+            "name": "line_units_docsize",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_idx",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "meta",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "refs_b",
+            "pages": 31,
+            "payload": 112301,
+            "unused": 8641
+          },
+          {
+            "name": "sources",
+            "pages": 1,
+            "payload": 3397,
+            "unused": 601
+          },
+          {
+            "name": "sqlite_autoindex_capture_streams_1",
+            "pages": 1,
+            "payload": 360,
+            "unused": 3668
+          },
+          {
+            "name": "sqlite_autoindex_codes_b_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_meta_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_refs_b_1",
+            "pages": 5,
+            "payload": 9455,
+            "unused": 7561
+          },
+          {
+            "name": "sqlite_autoindex_state_b_1",
+            "pages": 1,
+            "payload": 68,
+            "unused": 4017
+          },
+          {
+            "name": "sqlite_schema",
+            "pages": 3,
+            "payload": 5764,
+            "unused": 6214
+          },
+          {
+            "name": "sqlite_sequence",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4073
+          },
+          {
+            "name": "state_b",
+            "pages": 1,
+            "payload": 82,
+            "unused": 4002
+          }
+        ],
+        "refAllocated": 147456,
+        "refPayload": 121756,
+        "journal": "wal"
+      },
+      "warmSearch": [
+        1.7644000000000233,
+        1.725999999999999,
+        1.1200000000000045,
+        1.229600000000005,
+        1.3198999999999614,
+        0.9508999999999332,
+        1.0376999999999725,
+        1.1965999999999894,
+        1.2941000000000713,
+        1.929899999999975,
+        1.0574000000000296,
+        1.2431000000000267,
+        0.9054999999999609,
+        0.8292000000000144,
+        1.1721999999999753,
+        1.2030999999999494,
+        1.114500000000021,
+        0.9032999999999447,
+        0.7656000000000631,
+        1.1674999999999045,
+        0.7871000000000095,
+        1.2427000000000135,
+        1.3903999999999996,
+        1.223799999999983,
+        1.9405000000000427,
+        0.9230000000000018,
+        0.8424999999999727,
+        1.4312999999999647,
+        0.9148999999999887,
+        0.7721000000000231
+      ],
+      "warmFetch": [
+        0.9465999999999894,
+        0.5869999999999891,
+        0.4238000000000284,
+        0.45029999999997017,
+        0.4898999999999205,
+        0.7410999999999603,
+        0.6356999999999289,
+        1.1567999999999756,
+        0.4455000000000382,
+        0.8826999999999998,
+        0.6213999999999942,
+        0.5006000000000768,
+        0.6675999999999931,
+        0.5880000000000791,
+        0.5629000000000133,
+        1.0672000000000708,
+        0.8807999999999083,
+        0.9075000000000273,
+        0.5705000000000382,
+        0.425200000000018,
+        0.447400000000016,
+        0.8802000000000589,
+        0.6194000000000415,
+        0.5125000000000455,
+        0.4339999999999691,
+        0.48079999999993106,
+        0.8785000000000309,
+        0.6672999999999547,
+        0.4802999999999429,
+        0.41269999999997253
+      ],
+      "controlMs": [
+        2.480099999999993,
+        1.2916999999999916,
+        9.210900000000038,
+        8.501300000000128,
+        7.649899999999889,
+        10.505699999999933,
+        7.72440000000006,
+        0.19699999999988904,
+        0.1550999999999476,
+        0.14840000000003783,
+        0.10199999999986176,
+        0.09809999999993124,
+        0.09490000000005239
+      ],
+      "polls": 121,
+      "peak": {
+        "db": 18051072,
+        "wal": 15565392,
+        "shm": 32768,
+        "total": 33649232
+      },
+      "refCount": 1136,
+      "paritySHA": "ed6e9ca0aa9d07a4a4dd7eae70d35a6fb3010c4114ef5924c036da834e6d584a"
+    },
+    {
+      "pair": 3,
+      "name": "original",
+      "layout": "baseline",
+      "pin": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+      "ms": {
+        "ingest": 151.8917,
+        "index": 627.2619,
+        "first": 3.593099999999936,
+        "firstFetch": 0.8471999999999298,
+        "close": 4.089200000000005
+      },
+      "disk": {
+        "open": {
+          "db": 118784,
+          "wal": 57712,
+          "shm": 32768,
+          "total": 209264
+        },
+        "ingested": {
+          "db": 3276800,
+          "wal": 4124152,
+          "shm": 32768,
+          "total": 7433720
+        },
+        "indexed": {
+          "db": 18051072,
+          "wal": 15565392,
+          "shm": 32768,
+          "total": 33649232
+        },
+        "queried": {
+          "db": 18051072,
+          "wal": 15565392,
+          "shm": 32768,
+          "total": 33649232
+        },
+        "closed": {
+          "db": 18051072,
+          "wal": 0,
+          "shm": 0,
+          "total": 18051072
+        }
+      },
+      "storage": {
+        "pointBatches": [
+          10.019199999999955,
+          10.109500000000025,
+          9.767699999999877
+        ],
+        "repeatedBytes": 92424,
+        "page": 4096,
+        "free": 174,
+        "trees": [
+          {
+            "name": "capture_parts",
+            "pages": 1140,
+            "payload": 4625920,
+            "unused": 38188
+          },
+          {
+            "name": "capture_streams",
+            "pages": 1,
+            "payload": 1703,
+            "unused": 2305
+          },
+          {
+            "name": "chunks_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_content",
+            "pages": 1273,
+            "payload": 4791816,
+            "unused": 404370
+          },
+          {
+            "name": "chunks_data",
+            "pages": 574,
+            "payload": 2299258,
+            "unused": 34568
+          },
+          {
+            "name": "chunks_docsize",
+            "pages": 6,
+            "payload": 12464,
+            "unused": 6475
+          },
+          {
+            "name": "chunks_idx",
+            "pages": 4,
+            "payload": 12153,
+            "unused": 4073
+          },
+          {
+            "name": "chunks_tri_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_tri_data",
+            "pages": 1165,
+            "payload": 4671851,
+            "unused": 64914
+          },
+          {
+            "name": "chunks_tri_docsize",
+            "pages": 5,
+            "payload": 6810,
+            "unused": 8049
+          },
+          {
+            "name": "chunks_tri_idx",
+            "pages": 1,
+            "payload": 472,
+            "unused": 3442
+          },
+          {
+            "name": "codes_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "commands_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "events",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_call_id",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_cost_session_turn",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_key_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_seq_state",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_sources_accessed",
+            "pages": 1,
+            "payload": 107,
+            "unused": 3927
+          },
+          {
+            "name": "idx_sources_session",
+            "pages": 1,
+            "payload": 232,
+            "unused": 3802
+          },
+          {
+            "name": "line_units_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "line_units_content",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_data",
+            "pages": 1,
+            "payload": 13,
+            "unused": 4067
+          },
+          {
+            "name": "line_units_docsize",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_idx",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "meta",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "refs_b",
+            "pages": 31,
+            "payload": 112301,
+            "unused": 8641
+          },
+          {
+            "name": "sources",
+            "pages": 1,
+            "payload": 3397,
+            "unused": 601
+          },
+          {
+            "name": "sqlite_autoindex_capture_streams_1",
+            "pages": 1,
+            "payload": 360,
+            "unused": 3668
+          },
+          {
+            "name": "sqlite_autoindex_codes_b_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_meta_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_refs_b_1",
+            "pages": 5,
+            "payload": 9455,
+            "unused": 7561
+          },
+          {
+            "name": "sqlite_autoindex_state_b_1",
+            "pages": 1,
+            "payload": 68,
+            "unused": 4017
+          },
+          {
+            "name": "sqlite_schema",
+            "pages": 3,
+            "payload": 5764,
+            "unused": 6214
+          },
+          {
+            "name": "sqlite_sequence",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4073
+          },
+          {
+            "name": "state_b",
+            "pages": 1,
+            "payload": 82,
+            "unused": 4002
+          }
+        ],
+        "refAllocated": 147456,
+        "refPayload": 121756,
+        "journal": "wal"
+      },
+      "warmSearch": [
+        1.4618999999999005,
+        1.0284000000000333,
+        1.1903999999999542,
+        0.9710999999999785,
+        0.8587999999999738,
+        1.322999999999979,
+        0.9361999999999853,
+        1.2506000000000768,
+        1.5330999999999904,
+        1.5055000000000973,
+        1.1245000000000118,
+        1.200800000000072,
+        0.789000000000101,
+        0.8570000000000846,
+        1.0429999999998927,
+        0.8804999999999836,
+        0.8152000000000044,
+        1.245900000000006,
+        0.8927999999999656,
+        0.79200000000003,
+        1.0351000000000568,
+        0.8315999999999804,
+        1.174600000000055,
+        1.4945999999999913,
+        1.493600000000015,
+        1.0701999999999998,
+        1.095700000000079,
+        2.7346000000000004,
+        0.9081999999999653,
+        0.9188000000000329
+      ],
+      "warmFetch": [
+        0.6416000000000395,
+        0.48109999999996944,
+        0.4133000000000493,
+        0.46839999999997417,
+        0.49509999999997945,
+        0.4794999999999163,
+        0.425200000000018,
+        0.4341999999999189,
+        0.4295000000000755,
+        0.5335000000000036,
+        0.421799999999962,
+        0.5714000000000397,
+        0.6277999999999793,
+        0.6041000000000167,
+        0.654700000000048,
+        1.0045999999999822,
+        0.61749999999995,
+        0.5912000000000717,
+        0.5794999999999391,
+        0.6059000000000196,
+        0.6214999999999691,
+        0.6403999999999996,
+        0.6120999999999412,
+        0.6095000000000255,
+        0.6210999999999558,
+        0.6526000000000067,
+        0.6240999999999985,
+        0.6296999999999571,
+        0.5971000000000686,
+        0.639699999999948
+      ],
+      "controlMs": [
+        1.4584999999999582,
+        1.2613999999998668,
+        8.480099999999993,
+        5.283400000000029,
+        5.842300000000023,
+        10.870499999999993,
+        5.542399999999816,
+        0.18479999999999563,
+        0.12120000000004438,
+        0.12990000000013424,
+        0.08030000000007931,
+        0.09210000000007312,
+        0.07739999999989777
+      ],
+      "polls": 109,
+      "peak": {
+        "db": 18051072,
+        "wal": 15565392,
+        "shm": 32768,
+        "total": 33649232
+      },
+      "refCount": 1136,
+      "paritySHA": "ed6e9ca0aa9d07a4a4dd7eae70d35a6fb3010c4114ef5924c036da834e6d584a"
+    },
+    {
+      "pair": 3,
+      "name": "original",
+      "layout": "mapped",
+      "pin": "84168c7c42d84133e358597e1c6d377987e41d9617f8d071ca27e7031b5cc989",
+      "ms": {
+        "ingest": 105.0947,
+        "index": 643.3694,
+        "first": 3.509900000000016,
+        "firstFetch": 0.7818999999999505,
+        "close": 3.9050999999999476
+      },
+      "disk": {
+        "open": {
+          "db": 118784,
+          "wal": 61832,
+          "shm": 32768,
+          "total": 213384
+        },
+        "ingested": {
+          "db": 3280896,
+          "wal": 4128272,
+          "shm": 32768,
+          "total": 7441936
+        },
+        "indexed": {
+          "db": 17956864,
+          "wal": 15470632,
+          "shm": 32768,
+          "total": 33460264
+        },
+        "queried": {
+          "db": 17956864,
+          "wal": 15470632,
+          "shm": 32768,
+          "total": 33460264
+        },
+        "closed": {
+          "db": 17956864,
+          "wal": 0,
+          "shm": 0,
+          "total": 17956864
+        }
+      },
+      "storage": {
+        "pointBatches": [
+          8.3733000000002,
+          7.679599999999937,
+          9.076600000000099
+        ],
+        "repeatedBytes": 92424,
+        "page": 4096,
+        "free": 174,
+        "trees": [
+          {
+            "name": "capture_parts",
+            "pages": 1140,
+            "payload": 4625920,
+            "unused": 38188
+          },
+          {
+            "name": "capture_streams",
+            "pages": 1,
+            "payload": 1703,
+            "unused": 2305
+          },
+          {
+            "name": "chunks_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_content",
+            "pages": 1273,
+            "payload": 4791816,
+            "unused": 404370
+          },
+          {
+            "name": "chunks_data",
+            "pages": 574,
+            "payload": 2299258,
+            "unused": 34568
+          },
+          {
+            "name": "chunks_docsize",
+            "pages": 6,
+            "payload": 12464,
+            "unused": 6475
+          },
+          {
+            "name": "chunks_idx",
+            "pages": 4,
+            "payload": 12153,
+            "unused": 4073
+          },
+          {
+            "name": "chunks_tri_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_tri_data",
+            "pages": 1165,
+            "payload": 4671851,
+            "unused": 64914
+          },
+          {
+            "name": "chunks_tri_docsize",
+            "pages": 5,
+            "payload": 6810,
+            "unused": 8049
+          },
+          {
+            "name": "chunks_tri_idx",
+            "pages": 1,
+            "payload": 472,
+            "unused": 3442
+          },
+          {
+            "name": "codes_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "commands_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "events",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_call_id",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_cost_session_turn",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_key_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_seq_state",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_sources_accessed",
+            "pages": 1,
+            "payload": 107,
+            "unused": 3927
+          },
+          {
+            "name": "idx_sources_session",
+            "pages": 1,
+            "payload": 232,
+            "unused": 3802
+          },
+          {
+            "name": "line_units_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "line_units_content",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_data",
+            "pages": 1,
+            "payload": 13,
+            "unused": 4067
+          },
+          {
+            "name": "line_units_docsize",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_idx",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "meta",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "refs_b",
+            "pages": 7,
+            "payload": 15054,
+            "unused": 7965
+          },
+          {
+            "name": "source_refs_b",
+            "pages": 1,
+            "payload": 1505,
+            "unused": 2511
+          },
+          {
+            "name": "sources",
+            "pages": 1,
+            "payload": 3397,
+            "unused": 601
+          },
+          {
+            "name": "sqlite_autoindex_capture_streams_1",
+            "pages": 1,
+            "payload": 360,
+            "unused": 3668
+          },
+          {
+            "name": "sqlite_autoindex_codes_b_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_meta_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_refs_b_1",
+            "pages": 5,
+            "payload": 9455,
+            "unused": 7561
+          },
+          {
+            "name": "sqlite_autoindex_state_b_1",
+            "pages": 1,
+            "payload": 68,
+            "unused": 4017
+          },
+          {
+            "name": "sqlite_schema",
+            "pages": 3,
+            "payload": 5864,
+            "unused": 6110
+          },
+          {
+            "name": "sqlite_sequence",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4073
+          },
+          {
+            "name": "state_b",
+            "pages": 1,
+            "payload": 82,
+            "unused": 4002
+          }
+        ],
+        "refAllocated": 53248,
+        "refPayload": 26014,
+        "journal": "wal"
+      },
+      "warmSearch": [
+        1.5077999999999747,
+        1.1526000000000067,
+        1.1825000000000045,
+        1.322400000000016,
+        0.9660999999999831,
+        1.2218000000000302,
+        1.7186000000000377,
+        1.8201999999999998,
+        1.3466999999999416,
+        1.271600000000035,
+        1.3530000000000655,
+        1.3000999999999294,
+        1.1363000000000056,
+        1.211500000000001,
+        1.191000000000031,
+        1.1542000000000598,
+        1.21550000000002,
+        1.2766000000000304,
+        1.297399999999925,
+        1.5652999999999793,
+        1.2595999999999776,
+        1.3133000000000266,
+        1.119799999999941,
+        1.0769000000000233,
+        0.9715999999999667,
+        1.0109999999999673,
+        0.8169000000000324,
+        0.7848000000000184,
+        0.9365000000000236,
+        0.7571000000000367
+      ],
+      "warmFetch": [
+        0.6838000000000193,
+        0.6420000000000528,
+        0.640299999999911,
+        0.6783999999998969,
+        0.6156999999999471,
+        0.723700000000008,
+        0.6041999999999916,
+        0.6639999999999873,
+        0.5390999999999622,
+        0.7462999999999056,
+        0.7281000000000404,
+        0.6653999999999769,
+        0.6955000000000382,
+        0.5249000000000024,
+        0.4390000000000782,
+        0.5373999999999342,
+        0.4114000000000715,
+        0.4510999999999967,
+        0.5489999999999782,
+        0.5044000000000324,
+        0.42040000000008604,
+        0.5340999999999667,
+        0.42410000000006676,
+        0.5747000000000071,
+        0.4902000000000726,
+        0.4956000000000813,
+        0.4027999999999565,
+        0.5266000000000304,
+        0.5447000000000344,
+        0.48669999999992797
+      ],
+      "controlMs": [
+        1.7644000000000233,
+        0.981499999999869,
+        8.676200000000108,
+        5.336599999999862,
+        6.086300000000165,
+        12.499099999999999,
+        6.423599999999851,
+        0.16089999999985594,
+        0.1190999999998894,
+        0.14599999999995816,
+        0.10979999999995016,
+        0.10869999999999891,
+        0.10429999999996653
+      ],
+      "polls": 107,
+      "peak": {
+        "db": 17956864,
+        "wal": 15470632,
+        "shm": 32768,
+        "total": 33460264
+      },
+      "refCount": 1136,
+      "paritySHA": "ed6e9ca0aa9d07a4a4dd7eae70d35a6fb3010c4114ef5924c036da834e6d584a"
+    },
+    {
+      "pair": 4,
+      "name": "original",
+      "layout": "mapped",
+      "pin": "84168c7c42d84133e358597e1c6d377987e41d9617f8d071ca27e7031b5cc989",
+      "ms": {
+        "ingest": 136.9053,
+        "index": 642.9387,
+        "first": 4.0049999999999955,
+        "firstFetch": 0.7364000000000033,
+        "close": 3.317099999999982
+      },
+      "disk": {
+        "open": {
+          "db": 118784,
+          "wal": 61832,
+          "shm": 32768,
+          "total": 213384
+        },
+        "ingested": {
+          "db": 3280896,
+          "wal": 4128272,
+          "shm": 32768,
+          "total": 7441936
+        },
+        "indexed": {
+          "db": 17956864,
+          "wal": 15470632,
+          "shm": 32768,
+          "total": 33460264
+        },
+        "queried": {
+          "db": 17956864,
+          "wal": 15470632,
+          "shm": 32768,
+          "total": 33460264
+        },
+        "closed": {
+          "db": 17956864,
+          "wal": 0,
+          "shm": 0,
+          "total": 17956864
+        }
+      },
+      "storage": {
+        "pointBatches": [
+          8.174299999999903,
+          7.00019999999995,
+          11.323000000000093
+        ],
+        "repeatedBytes": 92424,
+        "page": 4096,
+        "free": 174,
+        "trees": [
+          {
+            "name": "capture_parts",
+            "pages": 1140,
+            "payload": 4625920,
+            "unused": 38188
+          },
+          {
+            "name": "capture_streams",
+            "pages": 1,
+            "payload": 1703,
+            "unused": 2305
+          },
+          {
+            "name": "chunks_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_content",
+            "pages": 1273,
+            "payload": 4791816,
+            "unused": 404370
+          },
+          {
+            "name": "chunks_data",
+            "pages": 574,
+            "payload": 2299258,
+            "unused": 34568
+          },
+          {
+            "name": "chunks_docsize",
+            "pages": 6,
+            "payload": 12464,
+            "unused": 6475
+          },
+          {
+            "name": "chunks_idx",
+            "pages": 4,
+            "payload": 12153,
+            "unused": 4073
+          },
+          {
+            "name": "chunks_tri_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_tri_data",
+            "pages": 1165,
+            "payload": 4671851,
+            "unused": 64914
+          },
+          {
+            "name": "chunks_tri_docsize",
+            "pages": 5,
+            "payload": 6810,
+            "unused": 8049
+          },
+          {
+            "name": "chunks_tri_idx",
+            "pages": 1,
+            "payload": 472,
+            "unused": 3442
+          },
+          {
+            "name": "codes_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "commands_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "events",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_call_id",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_cost_session_turn",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_key_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_seq_state",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_sources_accessed",
+            "pages": 1,
+            "payload": 107,
+            "unused": 3927
+          },
+          {
+            "name": "idx_sources_session",
+            "pages": 1,
+            "payload": 232,
+            "unused": 3802
+          },
+          {
+            "name": "line_units_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "line_units_content",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_data",
+            "pages": 1,
+            "payload": 13,
+            "unused": 4067
+          },
+          {
+            "name": "line_units_docsize",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_idx",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "meta",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "refs_b",
+            "pages": 7,
+            "payload": 15054,
+            "unused": 7965
+          },
+          {
+            "name": "source_refs_b",
+            "pages": 1,
+            "payload": 1505,
+            "unused": 2511
+          },
+          {
+            "name": "sources",
+            "pages": 1,
+            "payload": 3397,
+            "unused": 601
+          },
+          {
+            "name": "sqlite_autoindex_capture_streams_1",
+            "pages": 1,
+            "payload": 360,
+            "unused": 3668
+          },
+          {
+            "name": "sqlite_autoindex_codes_b_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_meta_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_refs_b_1",
+            "pages": 5,
+            "payload": 9455,
+            "unused": 7561
+          },
+          {
+            "name": "sqlite_autoindex_state_b_1",
+            "pages": 1,
+            "payload": 68,
+            "unused": 4017
+          },
+          {
+            "name": "sqlite_schema",
+            "pages": 3,
+            "payload": 5864,
+            "unused": 6110
+          },
+          {
+            "name": "sqlite_sequence",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4073
+          },
+          {
+            "name": "state_b",
+            "pages": 1,
+            "payload": 82,
+            "unused": 4002
+          }
+        ],
+        "refAllocated": 53248,
+        "refPayload": 26014,
+        "journal": "wal"
+      },
+      "warmSearch": [
+        1.1284999999999172,
+        1.2350000000000136,
+        1.2948000000000093,
+        0.9921999999999116,
+        0.8704000000000178,
+        1.1087999999999738,
+        0.9849000000000387,
+        1.2384000000000697,
+        1.1743000000000166,
+        1.119199999999978,
+        1.2453999999999041,
+        1.0049000000000206,
+        1.3338999999999714,
+        1.0520999999999958,
+        0.8974000000000615,
+        1.079499999999939,
+        0.8226999999999407,
+        1.0240999999999758,
+        0.8038999999999987,
+        0.8378000000000156,
+        1.2707000000000335,
+        0.8325999999999567,
+        0.8825999999999112,
+        0.9391000000000531,
+        1.3574000000000979,
+        1.1187999999999647,
+        1.473700000000008,
+        1.2699999999999818,
+        2.302699999999959,
+        1.2619999999999436
+      ],
+      "warmFetch": [
+        0.5674999999999955,
+        0.5357999999999947,
+        0.4864000000000033,
+        0.49260000000003856,
+        0.510599999999954,
+        0.5313999999999623,
+        0.43840000000000146,
+        0.46519999999998163,
+        0.4703999999999269,
+        0.49909999999999854,
+        0.449799999999982,
+        0.4255000000000564,
+        0.43040000000007694,
+        0.427599999999984,
+        0.38799999999991996,
+        0.4775000000000773,
+        0.4936000000000149,
+        0.5641999999999143,
+        0.5820999999999685,
+        0.560100000000034,
+        0.527300000000082,
+        0.5434999999999945,
+        0.8879000000000588,
+        0.6831000000000813,
+        0.6271000000000413,
+        0.4977999999999838,
+        0.4094000000000051,
+        0.45299999999997453,
+        0.49869999999998527,
+        0.457300000000032
+      ],
+      "controlMs": [
+        1.740099999999984,
+        1.0223000000000866,
+        6.090400000000045,
+        6.354199999999992,
+        6.9365999999999985,
+        11.763699999999972,
+        4.619599999999991,
+        0.1410000000000764,
+        0.09199999999987085,
+        0.07500000000004547,
+        0.06950000000006185,
+        0.098700000000008,
+        0.0887000000000171
+      ],
+      "polls": 105,
+      "peak": {
+        "db": 17956864,
+        "wal": 15470632,
+        "shm": 32768,
+        "total": 33460264
+      },
+      "refCount": 1136,
+      "paritySHA": "ed6e9ca0aa9d07a4a4dd7eae70d35a6fb3010c4114ef5924c036da834e6d584a"
+    },
+    {
+      "pair": 4,
+      "name": "original",
+      "layout": "baseline",
+      "pin": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+      "ms": {
+        "ingest": 137.2027,
+        "index": 704.7175,
+        "first": 4.3174999999999955,
+        "firstFetch": 1.084799999999973,
+        "close": 4.602199999999925
+      },
+      "disk": {
+        "open": {
+          "db": 118784,
+          "wal": 57712,
+          "shm": 32768,
+          "total": 209264
+        },
+        "ingested": {
+          "db": 3276800,
+          "wal": 4124152,
+          "shm": 32768,
+          "total": 7433720
+        },
+        "indexed": {
+          "db": 18051072,
+          "wal": 15565392,
+          "shm": 32768,
+          "total": 33649232
+        },
+        "queried": {
+          "db": 18051072,
+          "wal": 15565392,
+          "shm": 32768,
+          "total": 33649232
+        },
+        "closed": {
+          "db": 18051072,
+          "wal": 0,
+          "shm": 0,
+          "total": 18051072
+        }
+      },
+      "storage": {
+        "pointBatches": [
+          10.162599999999884,
+          9.225500000000011,
+          9.615400000000136
+        ],
+        "repeatedBytes": 92424,
+        "page": 4096,
+        "free": 174,
+        "trees": [
+          {
+            "name": "capture_parts",
+            "pages": 1140,
+            "payload": 4625920,
+            "unused": 38188
+          },
+          {
+            "name": "capture_streams",
+            "pages": 1,
+            "payload": 1703,
+            "unused": 2305
+          },
+          {
+            "name": "chunks_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_content",
+            "pages": 1273,
+            "payload": 4791816,
+            "unused": 404370
+          },
+          {
+            "name": "chunks_data",
+            "pages": 574,
+            "payload": 2299258,
+            "unused": 34568
+          },
+          {
+            "name": "chunks_docsize",
+            "pages": 6,
+            "payload": 12464,
+            "unused": 6475
+          },
+          {
+            "name": "chunks_idx",
+            "pages": 4,
+            "payload": 12153,
+            "unused": 4073
+          },
+          {
+            "name": "chunks_tri_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_tri_data",
+            "pages": 1165,
+            "payload": 4671851,
+            "unused": 64914
+          },
+          {
+            "name": "chunks_tri_docsize",
+            "pages": 5,
+            "payload": 6810,
+            "unused": 8049
+          },
+          {
+            "name": "chunks_tri_idx",
+            "pages": 1,
+            "payload": 472,
+            "unused": 3442
+          },
+          {
+            "name": "codes_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "commands_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "events",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_call_id",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_cost_session_turn",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_key_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_seq_state",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_sources_accessed",
+            "pages": 1,
+            "payload": 107,
+            "unused": 3927
+          },
+          {
+            "name": "idx_sources_session",
+            "pages": 1,
+            "payload": 232,
+            "unused": 3802
+          },
+          {
+            "name": "line_units_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "line_units_content",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_data",
+            "pages": 1,
+            "payload": 13,
+            "unused": 4067
+          },
+          {
+            "name": "line_units_docsize",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_idx",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "meta",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "refs_b",
+            "pages": 31,
+            "payload": 112301,
+            "unused": 8641
+          },
+          {
+            "name": "sources",
+            "pages": 1,
+            "payload": 3397,
+            "unused": 601
+          },
+          {
+            "name": "sqlite_autoindex_capture_streams_1",
+            "pages": 1,
+            "payload": 360,
+            "unused": 3668
+          },
+          {
+            "name": "sqlite_autoindex_codes_b_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_meta_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_refs_b_1",
+            "pages": 5,
+            "payload": 9455,
+            "unused": 7561
+          },
+          {
+            "name": "sqlite_autoindex_state_b_1",
+            "pages": 1,
+            "payload": 68,
+            "unused": 4017
+          },
+          {
+            "name": "sqlite_schema",
+            "pages": 3,
+            "payload": 5764,
+            "unused": 6214
+          },
+          {
+            "name": "sqlite_sequence",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4073
+          },
+          {
+            "name": "state_b",
+            "pages": 1,
+            "payload": 82,
+            "unused": 4002
+          }
+        ],
+        "refAllocated": 147456,
+        "refPayload": 121756,
+        "journal": "wal"
+      },
+      "warmSearch": [
+        1.2455999999999676,
+        1.3014000000000578,
+        1.0481999999999516,
+        1.1085000000000491,
+        1.2159000000000333,
+        1.2971999999999753,
+        1.5312000000000126,
+        1.0652000000000044,
+        0.9063999999999623,
+        0.9247000000000298,
+        0.8778999999999542,
+        0.967899999999986,
+        0.9759000000000242,
+        0.8088999999999942,
+        0.8263000000000602,
+        0.8050999999999249,
+        0.9660999999999831,
+        0.8311999999999671,
+        0.7801000000000613,
+        1.1779999999999973,
+        1.0144999999999982,
+        1.2586000000000013,
+        1.2121000000000777,
+        1.1364999999999554,
+        1.0606000000000222,
+        1.7265999999999622,
+        0.9236000000000786,
+        0.8393999999999551,
+        1.0714000000000397,
+        0.8720000000000709
+      ],
+      "warmFetch": [
+        0.6521000000000186,
+        0.4941000000000031,
+        0.9514000000000351,
+        0.5192999999999302,
+        0.5471999999999753,
+        0.7891999999999371,
+        0.6940000000000737,
+        0.6402000000000498,
+        0.63900000000001,
+        0.6188999999999396,
+        0.4757999999999356,
+        0.5828000000000202,
+        0.9664999999999964,
+        0.7259999999999991,
+        0.61200000000008,
+        0.635599999999954,
+        0.5928000000000111,
+        0.6143000000000711,
+        0.6452000000000453,
+        0.6205000000001064,
+        0.5862999999999374,
+        0.5906999999999698,
+        0.6767000000000962,
+        0.6385000000000218,
+        0.6398000000000366,
+        0.5914000000000215,
+        0.5921999999999343,
+        0.5839999999999463,
+        0.5901000000000067,
+        0.6077000000000226
+      ],
+      "controlMs": [
+        1.304700000000139,
+        1.0907999999999447,
+        8.427800000000161,
+        5.416200000000117,
+        10.528200000000197,
+        33.78529999999978,
+        6.282699999999977,
+        0.16409999999996217,
+        0.13440000000014152,
+        0.10729999999989559,
+        0.08940000000006876,
+        0.08150000000000546,
+        0.08189999999990505
+      ],
+      "polls": 116,
+      "peak": {
+        "db": 18051072,
+        "wal": 15565392,
+        "shm": 32768,
+        "total": 33649232
+      },
+      "refCount": 1136,
+      "paritySHA": "ed6e9ca0aa9d07a4a4dd7eae70d35a6fb3010c4114ef5924c036da834e6d584a"
+    },
+    {
+      "pair": 1,
+      "name": "varied256",
+      "layout": "baseline",
+      "pin": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+      "ms": {
+        "ingest": 25.141900000000007,
+        "index": 413.8574,
+        "first": 3.8409000000000333,
+        "firstFetch": 0.9448999999999614,
+        "close": 3.2267000000000507
+      },
+      "disk": {
+        "open": {
+          "db": 118784,
+          "wal": 57712,
+          "shm": 32768,
+          "total": 209264
+        },
+        "ingested": {
+          "db": 118784,
+          "wal": 1376112,
+          "shm": 32768,
+          "total": 1527664
+        },
+        "indexed": {
+          "db": 12017664,
+          "wal": 12314712,
+          "shm": 32768,
+          "total": 24365144
+        },
+        "queried": {
+          "db": 12017664,
+          "wal": 12314712,
+          "shm": 32768,
+          "total": 24365144
+        },
+        "closed": {
+          "db": 12017664,
+          "wal": 0,
+          "shm": 0,
+          "total": 12017664
+        }
+      },
+      "storage": {
+        "pointBatches": [
+          329.8611000000001,
+          344.47350000000006,
+          365.02600000000007
+        ],
+        "repeatedBytes": 2774160,
+        "page": 4096,
+        "free": 97,
+        "trees": [
+          {
+            "name": "capture_parts",
+            "pages": 259,
+            "payload": 1048836,
+            "unused": 10828
+          },
+          {
+            "name": "capture_streams",
+            "pages": 1,
+            "payload": 320,
+            "unused": 3752
+          },
+          {
+            "name": "chunks_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_content",
+            "pages": 289,
+            "payload": 1086460,
+            "unused": 93326
+          },
+          {
+            "name": "chunks_data",
+            "pages": 165,
+            "payload": 652362,
+            "unused": 18531
+          },
+          {
+            "name": "chunks_docsize",
+            "pages": 1,
+            "payload": 2816,
+            "unused": 119
+          },
+          {
+            "name": "chunks_idx",
+            "pages": 1,
+            "payload": 2409,
+            "unused": 980
+          },
+          {
+            "name": "chunks_tri_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_tri_data",
+            "pages": 530,
+            "payload": 2126547,
+            "unused": 28462
+          },
+          {
+            "name": "chunks_tri_docsize",
+            "pages": 1,
+            "payload": 1536,
+            "unused": 1399
+          },
+          {
+            "name": "chunks_tri_idx",
+            "pages": 4,
+            "payload": 6303,
+            "unused": 8132
+          },
+          {
+            "name": "codes_b",
+            "pages": 189,
+            "payload": 552653,
+            "unused": 5210
+          },
+          {
+            "name": "commands_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "events",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_call_id",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_cost_session_turn",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_key_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_seq_state",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_sources_accessed",
+            "pages": 1,
+            "payload": 23,
+            "unused": 4053
+          },
+          {
+            "name": "idx_sources_session",
+            "pages": 1,
+            "payload": 50,
+            "unused": 4026
+          },
+          {
+            "name": "line_units_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "line_units_content",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_data",
+            "pages": 1,
+            "payload": 13,
+            "unused": 4067
+          },
+          {
+            "name": "line_units_docsize",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_idx",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "meta",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "refs_b",
+            "pages": 898,
+            "payload": 3409441,
+            "unused": 39212
+          },
+          {
+            "name": "sources",
+            "pages": 1,
+            "payload": 732,
+            "unused": 3336
+          },
+          {
+            "name": "sqlite_autoindex_capture_streams_1",
+            "pages": 1,
+            "payload": 47,
+            "unused": 4029
+          },
+          {
+            "name": "sqlite_autoindex_codes_b_1",
+            "pages": 258,
+            "payload": 672870,
+            "unused": 265972
+          },
+          {
+            "name": "sqlite_autoindex_meta_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_refs_b_1",
+            "pages": 215,
+            "payload": 342038,
+            "unused": 420424
+          },
+          {
+            "name": "sqlite_autoindex_state_b_1",
+            "pages": 1,
+            "payload": 68,
+            "unused": 4017
+          },
+          {
+            "name": "sqlite_schema",
+            "pages": 3,
+            "payload": 5764,
+            "unused": 6214
+          },
+          {
+            "name": "sqlite_sequence",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4073
+          },
+          {
+            "name": "state_b",
+            "pages": 1,
+            "payload": 82,
+            "unused": 4002
+          }
+        ],
+        "refAllocated": 4558848,
+        "refPayload": 3751479,
+        "journal": "wal"
+      },
+      "warmSearch": [
+        0.9021999999999935,
+        0.772199999999998,
+        1.013900000000035,
+        0.6322000000000116,
+        0.5773000000000366,
+        0.5138999999999214,
+        0.8436000000000377,
+        0.6181000000000267,
+        0.5903000000000702,
+        0.5575999999999794,
+        0.7993999999999915,
+        0.4718000000000302,
+        1.0158999999999878,
+        0.7558999999999969,
+        0.6984999999999673,
+        1.0392000000000507,
+        0.5095999999999776,
+        0.5267999999999802,
+        0.5226999999999862,
+        0.5045000000000073,
+        0.44659999999998945,
+        0.7688999999999169,
+        0.7754999999999654,
+        0.46069999999997435,
+        0.5277999999999565,
+        0.7939000000000078,
+        0.45280000000002474,
+        0.48080000000004475,
+        0.8514999999999873,
+        0.5066000000000486
+      ],
+      "warmFetch": [
+        0.7955999999999221,
+        0.4233000000000402,
+        0.44499999999993634,
+        0.37770000000000437,
+        0.6903999999999542,
+        0.40809999999999036,
+        0.5135999999999967,
+        0.606899999999996,
+        0.5860000000000127,
+        0.5606999999999971,
+        0.6463999999999714,
+        0.5973999999999933,
+        0.6131000000000313,
+        0.5401000000000522,
+        0.5470000000000255,
+        0.5707999999999629,
+        0.5448999999999842,
+        0.5708000000000766,
+        0.4370000000000118,
+        0.46550000000002,
+        0.42999999999995,
+        0.43450000000007094,
+        0.6200000000000045,
+        0.4086000000000922,
+        0.4231000000000904,
+        0.3809999999999718,
+        0.40589999999997417,
+        0.6356999999999289,
+        0.48460000000000036,
+        0.5000999999999749
+      ],
+      "controlMs": [
+        1.059099999999944,
+        0.8227999999999156,
+        52.63119999999981,
+        66.9342999999999,
+        44.01229999999987,
+        53.13499999999976,
+        8.032100000000355,
+        0.31979999999975917,
+        0.16069999999990614,
+        0.09180000000014843,
+        0.07510000000002037,
+        0.1325000000001637,
+        0.27109999999993306
+      ],
+      "polls": 194,
+      "peak": {
+        "db": 12017664,
+        "wal": 12314712,
+        "shm": 32768,
+        "total": 24365144
+      },
+      "refCount": 38534,
+      "paritySHA": "ff2a3b6667af973897f126c67573748a7b911285688cec0f8e8476a3f05b47a6"
+    },
+    {
+      "pair": 1,
+      "name": "varied256",
+      "layout": "mapped",
+      "pin": "84168c7c42d84133e358597e1c6d377987e41d9617f8d071ca27e7031b5cc989",
+      "ms": {
+        "ingest": 22.484099999999998,
+        "index": 414.7142,
+        "first": 3.354400000000055,
+        "firstFetch": 0.7057000000000926,
+        "close": 3.542699999999968
+      },
+      "disk": {
+        "open": {
+          "db": 118784,
+          "wal": 61832,
+          "shm": 32768,
+          "total": 213384
+        },
+        "ingested": {
+          "db": 118784,
+          "wal": 1380232,
+          "shm": 32768,
+          "total": 1531784
+        },
+        "indexed": {
+          "db": 9084928,
+          "wal": 9368912,
+          "shm": 32768,
+          "total": 18486608
+        },
+        "queried": {
+          "db": 9084928,
+          "wal": 9368912,
+          "shm": 32768,
+          "total": 18486608
+        },
+        "closed": {
+          "db": 9084928,
+          "wal": 0,
+          "shm": 0,
+          "total": 9084928
+        }
+      },
+      "storage": {
+        "pointBatches": [
+          345.3677,
+          306.6086,
+          337.6063999999999
+        ],
+        "repeatedBytes": 2774160,
+        "page": 4096,
+        "free": 97,
+        "trees": [
+          {
+            "name": "capture_parts",
+            "pages": 259,
+            "payload": 1048836,
+            "unused": 10828
+          },
+          {
+            "name": "capture_streams",
+            "pages": 1,
+            "payload": 320,
+            "unused": 3752
+          },
+          {
+            "name": "chunks_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_content",
+            "pages": 289,
+            "payload": 1086460,
+            "unused": 93326
+          },
+          {
+            "name": "chunks_data",
+            "pages": 165,
+            "payload": 652362,
+            "unused": 18531
+          },
+          {
+            "name": "chunks_docsize",
+            "pages": 1,
+            "payload": 2816,
+            "unused": 119
+          },
+          {
+            "name": "chunks_idx",
+            "pages": 1,
+            "payload": 2409,
+            "unused": 980
+          },
+          {
+            "name": "chunks_tri_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_tri_data",
+            "pages": 530,
+            "payload": 2126547,
+            "unused": 28462
+          },
+          {
+            "name": "chunks_tri_docsize",
+            "pages": 1,
+            "payload": 1536,
+            "unused": 1399
+          },
+          {
+            "name": "chunks_tri_idx",
+            "pages": 4,
+            "payload": 6303,
+            "unused": 8132
+          },
+          {
+            "name": "codes_b",
+            "pages": 189,
+            "payload": 552653,
+            "unused": 5210
+          },
+          {
+            "name": "commands_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "events",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_call_id",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_cost_session_turn",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_key_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_seq_state",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_sources_accessed",
+            "pages": 1,
+            "payload": 23,
+            "unused": 4053
+          },
+          {
+            "name": "idx_sources_session",
+            "pages": 1,
+            "payload": 50,
+            "unused": 4026
+          },
+          {
+            "name": "line_units_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "line_units_content",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_data",
+            "pages": 1,
+            "payload": 13,
+            "unused": 4067
+          },
+          {
+            "name": "line_units_docsize",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_idx",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "meta",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "refs_b",
+            "pages": 181,
+            "payload": 519391,
+            "unused": 4300
+          },
+          {
+            "name": "source_refs_b",
+            "pages": 1,
+            "payload": 308,
+            "unused": 3764
+          },
+          {
+            "name": "sources",
+            "pages": 1,
+            "payload": 732,
+            "unused": 3336
+          },
+          {
+            "name": "sqlite_autoindex_capture_streams_1",
+            "pages": 1,
+            "payload": 47,
+            "unused": 4029
+          },
+          {
+            "name": "sqlite_autoindex_codes_b_1",
+            "pages": 258,
+            "payload": 672870,
+            "unused": 265972
+          },
+          {
+            "name": "sqlite_autoindex_meta_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_refs_b_1",
+            "pages": 215,
+            "payload": 342038,
+            "unused": 420424
+          },
+          {
+            "name": "sqlite_autoindex_state_b_1",
+            "pages": 1,
+            "payload": 68,
+            "unused": 4017
+          },
+          {
+            "name": "sqlite_schema",
+            "pages": 3,
+            "payload": 5864,
+            "unused": 6110
+          },
+          {
+            "name": "sqlite_sequence",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4073
+          },
+          {
+            "name": "state_b",
+            "pages": 1,
+            "payload": 82,
+            "unused": 4002
+          }
+        ],
+        "refAllocated": 1626112,
+        "refPayload": 861737,
+        "journal": "wal"
+      },
+      "warmSearch": [
+        0.7506000000000768,
+        0.6457000000000335,
+        0.8251999999999953,
+        0.5851000000000113,
+        0.6806000000000267,
+        0.7830000000000155,
+        0.8180999999999585,
+        0.5597999999999956,
+        0.6476000000000113,
+        0.5100999999999658,
+        0.5903000000000702,
+        0.7406999999999471,
+        0.6114000000000033,
+        0.7501999999999498,
+        0.8865000000000691,
+        1.2385000000000446,
+        0.5867000000000644,
+        0.6117999999999029,
+        0.6317000000000235,
+        0.6288000000000693,
+        0.5982999999999947,
+        1.000599999999963,
+        0.6118000000000166,
+        0.651299999999992,
+        0.6499999999999773,
+        1.2119000000000142,
+        0.49469999999996617,
+        0.5797000000000025,
+        0.47479999999995925,
+        0.5131999999999834
+      ],
+      "warmFetch": [
+        0.8677999999999884,
+        0.47700000000008913,
+        0.47680000000002565,
+        0.3967999999999847,
+        0.5668000000000575,
+        0.8727999999999838,
+        0.5564999999999145,
+        0.6055999999999813,
+        0.6961999999999762,
+        0.4916000000000622,
+        0.5342999999999165,
+        0.8723999999999705,
+        0.4540000000000646,
+        0.3769999999999527,
+        0.4148000000000138,
+        0.4095999999999549,
+        0.4694999999999254,
+        0.45080000000007203,
+        0.4739000000000715,
+        0.47929999999996653,
+        0.4230999999999767,
+        0.3928999999999405,
+        0.3932000000000926,
+        0.40819999999996526,
+        0.37999999999999545,
+        0.47950000000003,
+        0.44299999999998363,
+        0.45709999999996853,
+        0.393799999999942,
+        0.380800000000022
+      ],
+      "controlMs": [
+        0.7023000000003776,
+        0.5452000000000226,
+        54.75620000000026,
+        53.354699999999866,
+        34.740499999999884,
+        47.9688000000001,
+        10.345200000000204,
+        0.47139999999990323,
+        0.1356999999998152,
+        0.13649999999961437,
+        0.12750000000005457,
+        0.21669999999994616,
+        0.14329999999972642
+      ],
+      "polls": 181,
+      "peak": {
+        "db": 9084928,
+        "wal": 9368912,
+        "shm": 32768,
+        "total": 18486608
+      },
+      "refCount": 38534,
+      "paritySHA": "ff2a3b6667af973897f126c67573748a7b911285688cec0f8e8476a3f05b47a6"
+    },
+    {
+      "pair": 2,
+      "name": "varied256",
+      "layout": "mapped",
+      "pin": "84168c7c42d84133e358597e1c6d377987e41d9617f8d071ca27e7031b5cc989",
+      "ms": {
+        "ingest": 19.995099999999994,
+        "index": 423.3408,
+        "first": 2.8531000000000404,
+        "firstFetch": 0.6598999999999933,
+        "close": 2.4381000000000768
+      },
+      "disk": {
+        "open": {
+          "db": 118784,
+          "wal": 61832,
+          "shm": 32768,
+          "total": 213384
+        },
+        "ingested": {
+          "db": 118784,
+          "wal": 1380232,
+          "shm": 32768,
+          "total": 1531784
+        },
+        "indexed": {
+          "db": 9084928,
+          "wal": 9368912,
+          "shm": 32768,
+          "total": 18486608
+        },
+        "queried": {
+          "db": 9084928,
+          "wal": 9368912,
+          "shm": 32768,
+          "total": 18486608
+        },
+        "closed": {
+          "db": 9084928,
+          "wal": 0,
+          "shm": 0,
+          "total": 9084928
+        }
+      },
+      "storage": {
+        "pointBatches": [
+          320.1854000000001,
+          394.40319999999997,
+          309.88519999999994
+        ],
+        "repeatedBytes": 2774160,
+        "page": 4096,
+        "free": 97,
+        "trees": [
+          {
+            "name": "capture_parts",
+            "pages": 259,
+            "payload": 1048836,
+            "unused": 10828
+          },
+          {
+            "name": "capture_streams",
+            "pages": 1,
+            "payload": 320,
+            "unused": 3752
+          },
+          {
+            "name": "chunks_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_content",
+            "pages": 289,
+            "payload": 1086460,
+            "unused": 93326
+          },
+          {
+            "name": "chunks_data",
+            "pages": 165,
+            "payload": 652362,
+            "unused": 18531
+          },
+          {
+            "name": "chunks_docsize",
+            "pages": 1,
+            "payload": 2816,
+            "unused": 119
+          },
+          {
+            "name": "chunks_idx",
+            "pages": 1,
+            "payload": 2409,
+            "unused": 980
+          },
+          {
+            "name": "chunks_tri_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_tri_data",
+            "pages": 530,
+            "payload": 2126547,
+            "unused": 28462
+          },
+          {
+            "name": "chunks_tri_docsize",
+            "pages": 1,
+            "payload": 1536,
+            "unused": 1399
+          },
+          {
+            "name": "chunks_tri_idx",
+            "pages": 4,
+            "payload": 6303,
+            "unused": 8132
+          },
+          {
+            "name": "codes_b",
+            "pages": 189,
+            "payload": 552653,
+            "unused": 5210
+          },
+          {
+            "name": "commands_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "events",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_call_id",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_cost_session_turn",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_key_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_seq_state",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_sources_accessed",
+            "pages": 1,
+            "payload": 23,
+            "unused": 4053
+          },
+          {
+            "name": "idx_sources_session",
+            "pages": 1,
+            "payload": 50,
+            "unused": 4026
+          },
+          {
+            "name": "line_units_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "line_units_content",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_data",
+            "pages": 1,
+            "payload": 13,
+            "unused": 4067
+          },
+          {
+            "name": "line_units_docsize",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_idx",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "meta",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "refs_b",
+            "pages": 181,
+            "payload": 519391,
+            "unused": 4300
+          },
+          {
+            "name": "source_refs_b",
+            "pages": 1,
+            "payload": 308,
+            "unused": 3764
+          },
+          {
+            "name": "sources",
+            "pages": 1,
+            "payload": 732,
+            "unused": 3336
+          },
+          {
+            "name": "sqlite_autoindex_capture_streams_1",
+            "pages": 1,
+            "payload": 47,
+            "unused": 4029
+          },
+          {
+            "name": "sqlite_autoindex_codes_b_1",
+            "pages": 258,
+            "payload": 672870,
+            "unused": 265972
+          },
+          {
+            "name": "sqlite_autoindex_meta_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_refs_b_1",
+            "pages": 215,
+            "payload": 342038,
+            "unused": 420424
+          },
+          {
+            "name": "sqlite_autoindex_state_b_1",
+            "pages": 1,
+            "payload": 68,
+            "unused": 4017
+          },
+          {
+            "name": "sqlite_schema",
+            "pages": 3,
+            "payload": 5864,
+            "unused": 6110
+          },
+          {
+            "name": "sqlite_sequence",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4073
+          },
+          {
+            "name": "state_b",
+            "pages": 1,
+            "payload": 82,
+            "unused": 4002
+          }
+        ],
+        "refAllocated": 1626112,
+        "refPayload": 861737,
+        "journal": "wal"
+      },
+      "warmSearch": [
+        0.7246000000000095,
+        0.5973999999999933,
+        0.5628000000000384,
+        0.5335000000000036,
+        0.5265999999999167,
+        0.5217999999999847,
+        0.5417999999999665,
+        0.5369000000000597,
+        0.6966000000001031,
+        0.6266999999999143,
+        0.5887000000000171,
+        0.6149000000000342,
+        0.6937000000000353,
+        0.5937000000000126,
+        0.5140999999999849,
+        0.4858000000000402,
+        0.45240000000001146,
+        0.4513999999999214,
+        0.4474999999999909,
+        0.4719000000000051,
+        0.4474999999999909,
+        0.7603000000000293,
+        0.4633000000000038,
+        0.4436000000000604,
+        0.4721000000000686,
+        0.46479999999996835,
+        0.4755000000000109,
+        0.44449999999994816,
+        0.43889999999998963,
+        0.43840000000000146
+      ],
+      "warmFetch": [
+        0.48090000000001965,
+        0.4007000000000289,
+        0.3845999999999776,
+        0.36810000000002674,
+        0.3483999999999696,
+        0.3469000000000051,
+        0.37390000000004875,
+        0.3711999999999307,
+        0.40249999999991815,
+        0.574799999999982,
+        0.5682999999999083,
+        0.5013999999999896,
+        0.5057000000000471,
+        0.48059999999998126,
+        0.47690000000000055,
+        0.6173000000000002,
+        0.4733999999999696,
+        0.4460000000000264,
+        0.5186999999999671,
+        0.4533999999999878,
+        0.45039999999994507,
+        0.4759000000000242,
+        1.2758999999999787,
+        0.3973999999999478,
+        0.3893000000000484,
+        0.35550000000000637,
+        0.3488999999999578,
+        0.40800000000001546,
+        0.3728999999999587,
+        0.35160000000007585
+      ],
+      "controlMs": [
+        0.6927000000000589,
+        0.5765000000001237,
+        56.446100000000115,
+        58.598399999999856,
+        54.2180000000003,
+        60.83329999999978,
+        9.702300000000378,
+        0.28929999999991196,
+        0.09019999999964057,
+        0.09369999999989886,
+        0.07380000000011933,
+        0.1251999999999498,
+        0.165599999999813
+      ],
+      "polls": 178,
+      "peak": {
+        "db": 9084928,
+        "wal": 9368912,
+        "shm": 32768,
+        "total": 18486608
+      },
+      "refCount": 38534,
+      "paritySHA": "ff2a3b6667af973897f126c67573748a7b911285688cec0f8e8476a3f05b47a6"
+    },
+    {
+      "pair": 2,
+      "name": "varied256",
+      "layout": "baseline",
+      "pin": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+      "ms": {
+        "ingest": 21.71549999999999,
+        "index": 473.2213,
+        "first": 2.787400000000048,
+        "firstFetch": 0.6760999999999058,
+        "close": 4.8204999999999245
+      },
+      "disk": {
+        "open": {
+          "db": 118784,
+          "wal": 57712,
+          "shm": 32768,
+          "total": 209264
+        },
+        "ingested": {
+          "db": 118784,
+          "wal": 1376112,
+          "shm": 32768,
+          "total": 1527664
+        },
+        "indexed": {
+          "db": 12017664,
+          "wal": 12314712,
+          "shm": 32768,
+          "total": 24365144
+        },
+        "queried": {
+          "db": 12017664,
+          "wal": 12314712,
+          "shm": 32768,
+          "total": 24365144
+        },
+        "closed": {
+          "db": 12017664,
+          "wal": 0,
+          "shm": 0,
+          "total": 12017664
+        }
+      },
+      "storage": {
+        "pointBatches": [
+          321.4347,
+          305.9896000000001,
+          374.7613000000001
+        ],
+        "repeatedBytes": 2774160,
+        "page": 4096,
+        "free": 97,
+        "trees": [
+          {
+            "name": "capture_parts",
+            "pages": 259,
+            "payload": 1048836,
+            "unused": 10828
+          },
+          {
+            "name": "capture_streams",
+            "pages": 1,
+            "payload": 320,
+            "unused": 3752
+          },
+          {
+            "name": "chunks_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_content",
+            "pages": 289,
+            "payload": 1086460,
+            "unused": 93326
+          },
+          {
+            "name": "chunks_data",
+            "pages": 165,
+            "payload": 652362,
+            "unused": 18531
+          },
+          {
+            "name": "chunks_docsize",
+            "pages": 1,
+            "payload": 2816,
+            "unused": 119
+          },
+          {
+            "name": "chunks_idx",
+            "pages": 1,
+            "payload": 2409,
+            "unused": 980
+          },
+          {
+            "name": "chunks_tri_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_tri_data",
+            "pages": 530,
+            "payload": 2126547,
+            "unused": 28462
+          },
+          {
+            "name": "chunks_tri_docsize",
+            "pages": 1,
+            "payload": 1536,
+            "unused": 1399
+          },
+          {
+            "name": "chunks_tri_idx",
+            "pages": 4,
+            "payload": 6303,
+            "unused": 8132
+          },
+          {
+            "name": "codes_b",
+            "pages": 189,
+            "payload": 552653,
+            "unused": 5210
+          },
+          {
+            "name": "commands_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "events",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_call_id",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_cost_session_turn",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_key_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_seq_state",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_sources_accessed",
+            "pages": 1,
+            "payload": 23,
+            "unused": 4053
+          },
+          {
+            "name": "idx_sources_session",
+            "pages": 1,
+            "payload": 50,
+            "unused": 4026
+          },
+          {
+            "name": "line_units_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "line_units_content",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_data",
+            "pages": 1,
+            "payload": 13,
+            "unused": 4067
+          },
+          {
+            "name": "line_units_docsize",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_idx",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "meta",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "refs_b",
+            "pages": 898,
+            "payload": 3409441,
+            "unused": 39212
+          },
+          {
+            "name": "sources",
+            "pages": 1,
+            "payload": 732,
+            "unused": 3336
+          },
+          {
+            "name": "sqlite_autoindex_capture_streams_1",
+            "pages": 1,
+            "payload": 47,
+            "unused": 4029
+          },
+          {
+            "name": "sqlite_autoindex_codes_b_1",
+            "pages": 258,
+            "payload": 672870,
+            "unused": 265972
+          },
+          {
+            "name": "sqlite_autoindex_meta_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_refs_b_1",
+            "pages": 215,
+            "payload": 342038,
+            "unused": 420424
+          },
+          {
+            "name": "sqlite_autoindex_state_b_1",
+            "pages": 1,
+            "payload": 68,
+            "unused": 4017
+          },
+          {
+            "name": "sqlite_schema",
+            "pages": 3,
+            "payload": 5764,
+            "unused": 6214
+          },
+          {
+            "name": "sqlite_sequence",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4073
+          },
+          {
+            "name": "state_b",
+            "pages": 1,
+            "payload": 82,
+            "unused": 4002
+          }
+        ],
+        "refAllocated": 4558848,
+        "refPayload": 3751479,
+        "journal": "wal"
+      },
+      "warmSearch": [
+        0.6315999999999349,
+        0.5916999999999462,
+        0.8754999999999882,
+        0.5166999999999007,
+        0.5436999999999443,
+        0.4942999999999529,
+        0.5339999999999918,
+        0.5425000000000182,
+        0.5356000000000449,
+        0.4921000000000504,
+        0.4632000000000289,
+        0.5158999999999878,
+        0.8307000000000926,
+        0.6038999999999533,
+        0.5523999999999205,
+        0.4663999999999078,
+        0.43830000000002656,
+        0.7428999999999633,
+        0.5062000000000353,
+        0.4377000000000635,
+        0.52699999999993,
+        0.4379999999999882,
+        0.8328999999999951,
+        0.8134000000000015,
+        0.6861000000000104,
+        0.5250999999999522,
+        0.615099999999984,
+        0.5040000000000191,
+        0.4862999999999147,
+        0.5015999999999394
+      ],
+      "warmFetch": [
+        0.7258000000000493,
+        0.48700000000008004,
+        0.39430000000004384,
+        0.5070000000000618,
+        0.6497000000000526,
+        0.6326999999999998,
+        0.3908999999999878,
+        0.46069999999997435,
+        0.4012000000000171,
+        0.40830000000005384,
+        0.35839999999996053,
+        0.45699999999999363,
+        0.6622999999999593,
+        0.3950999999999567,
+        0.40810000000010405,
+        0.3691000000000031,
+        0.394800000000032,
+        0.3614000000000033,
+        0.8371999999999389,
+        0.3953000000000202,
+        0.41180000000008476,
+        0.4420999999999822,
+        0.5921000000000731,
+        0.4453999999999496,
+        0.5693999999999733,
+        0.7379999999999427,
+        0.4513000000000602,
+        0.5898999999999432,
+        0.4540000000000646,
+        0.5694999999999482
+      ],
+      "controlMs": [
+        0.8324000000002343,
+        0.5631999999995969,
+        67.2485999999999,
+        51.19390000000021,
+        42.13670000000002,
+        52.00700000000006,
+        10.576500000000124,
+        0.3137000000001535,
+        0.1586000000002059,
+        0.1002000000003136,
+        0.07389999999986685,
+        0.14289999999982683,
+        0.23799999999982901
+      ],
+      "polls": 184,
+      "peak": {
+        "db": 12017664,
+        "wal": 12314712,
+        "shm": 32768,
+        "total": 24365144
+      },
+      "refCount": 38534,
+      "paritySHA": "ff2a3b6667af973897f126c67573748a7b911285688cec0f8e8476a3f05b47a6"
+    },
+    {
+      "pair": 3,
+      "name": "varied256",
+      "layout": "baseline",
+      "pin": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+      "ms": {
+        "ingest": 26.353099999999998,
+        "index": 534.0312,
+        "first": 3.6295000000000073,
+        "firstFetch": 1.0670999999999822,
+        "close": 2.892600000000016
+      },
+      "disk": {
+        "open": {
+          "db": 118784,
+          "wal": 57712,
+          "shm": 32768,
+          "total": 209264
+        },
+        "ingested": {
+          "db": 118784,
+          "wal": 1376112,
+          "shm": 32768,
+          "total": 1527664
+        },
+        "indexed": {
+          "db": 12017664,
+          "wal": 12314712,
+          "shm": 32768,
+          "total": 24365144
+        },
+        "queried": {
+          "db": 12017664,
+          "wal": 12314712,
+          "shm": 32768,
+          "total": 24365144
+        },
+        "closed": {
+          "db": 12017664,
+          "wal": 0,
+          "shm": 0,
+          "total": 12017664
+        }
+      },
+      "storage": {
+        "pointBatches": [
+          395.2216000000001,
+          340.43309999999997,
+          368.2019
+        ],
+        "repeatedBytes": 2774160,
+        "page": 4096,
+        "free": 97,
+        "trees": [
+          {
+            "name": "capture_parts",
+            "pages": 259,
+            "payload": 1048836,
+            "unused": 10828
+          },
+          {
+            "name": "capture_streams",
+            "pages": 1,
+            "payload": 320,
+            "unused": 3752
+          },
+          {
+            "name": "chunks_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_content",
+            "pages": 289,
+            "payload": 1086460,
+            "unused": 93326
+          },
+          {
+            "name": "chunks_data",
+            "pages": 165,
+            "payload": 652362,
+            "unused": 18531
+          },
+          {
+            "name": "chunks_docsize",
+            "pages": 1,
+            "payload": 2816,
+            "unused": 119
+          },
+          {
+            "name": "chunks_idx",
+            "pages": 1,
+            "payload": 2409,
+            "unused": 980
+          },
+          {
+            "name": "chunks_tri_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_tri_data",
+            "pages": 530,
+            "payload": 2126547,
+            "unused": 28462
+          },
+          {
+            "name": "chunks_tri_docsize",
+            "pages": 1,
+            "payload": 1536,
+            "unused": 1399
+          },
+          {
+            "name": "chunks_tri_idx",
+            "pages": 4,
+            "payload": 6303,
+            "unused": 8132
+          },
+          {
+            "name": "codes_b",
+            "pages": 189,
+            "payload": 552653,
+            "unused": 5210
+          },
+          {
+            "name": "commands_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "events",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_call_id",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_cost_session_turn",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_key_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_seq_state",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_sources_accessed",
+            "pages": 1,
+            "payload": 23,
+            "unused": 4053
+          },
+          {
+            "name": "idx_sources_session",
+            "pages": 1,
+            "payload": 50,
+            "unused": 4026
+          },
+          {
+            "name": "line_units_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "line_units_content",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_data",
+            "pages": 1,
+            "payload": 13,
+            "unused": 4067
+          },
+          {
+            "name": "line_units_docsize",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_idx",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "meta",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "refs_b",
+            "pages": 898,
+            "payload": 3409441,
+            "unused": 39212
+          },
+          {
+            "name": "sources",
+            "pages": 1,
+            "payload": 732,
+            "unused": 3336
+          },
+          {
+            "name": "sqlite_autoindex_capture_streams_1",
+            "pages": 1,
+            "payload": 47,
+            "unused": 4029
+          },
+          {
+            "name": "sqlite_autoindex_codes_b_1",
+            "pages": 258,
+            "payload": 672870,
+            "unused": 265972
+          },
+          {
+            "name": "sqlite_autoindex_meta_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_refs_b_1",
+            "pages": 215,
+            "payload": 342038,
+            "unused": 420424
+          },
+          {
+            "name": "sqlite_autoindex_state_b_1",
+            "pages": 1,
+            "payload": 68,
+            "unused": 4017
+          },
+          {
+            "name": "sqlite_schema",
+            "pages": 3,
+            "payload": 5764,
+            "unused": 6214
+          },
+          {
+            "name": "sqlite_sequence",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4073
+          },
+          {
+            "name": "state_b",
+            "pages": 1,
+            "payload": 82,
+            "unused": 4002
+          }
+        ],
+        "refAllocated": 4558848,
+        "refPayload": 3751479,
+        "journal": "wal"
+      },
+      "warmSearch": [
+        1.231800000000021,
+        0.830600000000004,
+        0.7343999999999369,
+        0.6044999999999163,
+        0.5349999999999682,
+        0.5386000000000877,
+        0.5943000000000893,
+        0.5979999999999563,
+        0.8465999999999667,
+        0.8301999999999907,
+        0.5344000000000051,
+        0.5126999999999953,
+        0.5659999999999172,
+        0.6086999999999989,
+        0.5935000000000628,
+        0.5186999999999671,
+        0.5249000000000024,
+        0.5936000000000377,
+        0.6404999999999745,
+        0.6022000000000389,
+        0.56899999999996,
+        0.6159000000000106,
+        0.6295999999999822,
+        0.8031999999999471,
+        0.7692000000000689,
+        0.6597000000000435,
+        0.636600000000044,
+        0.6182999999999765,
+        0.6673000000000684,
+        0.6352999999999156
+      ],
+      "warmFetch": [
+        0.792699999999968,
+        0.4918999999999869,
+        0.5428999999999178,
+        0.5878999999999905,
+        0.4500000000000455,
+        0.4017000000000053,
+        0.4298999999999751,
+        0.4642999999999802,
+        0.4453999999999496,
+        0.42410000000006676,
+        0.422800000000052,
+        1.2596999999999525,
+        0.42629999999996926,
+        0.3509999999999991,
+        0.3768000000000029,
+        0.40020000000004075,
+        0.5802999999999656,
+        0.5124999999999318,
+        0.5021000000000413,
+        0.51400000000001,
+        0.5427999999999429,
+        0.6374999999999318,
+        0.63900000000001,
+        0.5427000000000817,
+        0.6223999999999705,
+        0.6199000000000296,
+        0.6358000000000175,
+        0.45859999999993306,
+        0.3946000000000822,
+        0.38370000000008986
+      ],
+      "controlMs": [
+        0.6730999999999767,
+        1.0653000000002066,
+        46.666099999999915,
+        46.153699999999844,
+        32.51920000000018,
+        42.308300000000145,
+        6.032400000000052,
+        0.3283000000001266,
+        0.1956000000000131,
+        0.22620000000006257,
+        0.08150000000023283,
+        0.1368999999999687,
+        0.18460000000004584
+      ],
+      "polls": 185,
+      "peak": {
+        "db": 12017664,
+        "wal": 12314712,
+        "shm": 32768,
+        "total": 24365144
+      },
+      "refCount": 38534,
+      "paritySHA": "ff2a3b6667af973897f126c67573748a7b911285688cec0f8e8476a3f05b47a6"
+    },
+    {
+      "pair": 3,
+      "name": "varied256",
+      "layout": "mapped",
+      "pin": "84168c7c42d84133e358597e1c6d377987e41d9617f8d071ca27e7031b5cc989",
+      "ms": {
+        "ingest": 24.983099999999993,
+        "index": 383.3001,
+        "first": 2.985900000000015,
+        "firstFetch": 0.682899999999961,
+        "close": 2.356700000000046
+      },
+      "disk": {
+        "open": {
+          "db": 118784,
+          "wal": 61832,
+          "shm": 32768,
+          "total": 213384
+        },
+        "ingested": {
+          "db": 118784,
+          "wal": 1380232,
+          "shm": 32768,
+          "total": 1531784
+        },
+        "indexed": {
+          "db": 9084928,
+          "wal": 9368912,
+          "shm": 32768,
+          "total": 18486608
+        },
+        "queried": {
+          "db": 9084928,
+          "wal": 9368912,
+          "shm": 32768,
+          "total": 18486608
+        },
+        "closed": {
+          "db": 9084928,
+          "wal": 0,
+          "shm": 0,
+          "total": 9084928
+        }
+      },
+      "storage": {
+        "pointBatches": [
+          337.01340000000005,
+          340.432,
+          290.3932000000002
+        ],
+        "repeatedBytes": 2774160,
+        "page": 4096,
+        "free": 97,
+        "trees": [
+          {
+            "name": "capture_parts",
+            "pages": 259,
+            "payload": 1048836,
+            "unused": 10828
+          },
+          {
+            "name": "capture_streams",
+            "pages": 1,
+            "payload": 320,
+            "unused": 3752
+          },
+          {
+            "name": "chunks_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_content",
+            "pages": 289,
+            "payload": 1086460,
+            "unused": 93326
+          },
+          {
+            "name": "chunks_data",
+            "pages": 165,
+            "payload": 652362,
+            "unused": 18531
+          },
+          {
+            "name": "chunks_docsize",
+            "pages": 1,
+            "payload": 2816,
+            "unused": 119
+          },
+          {
+            "name": "chunks_idx",
+            "pages": 1,
+            "payload": 2409,
+            "unused": 980
+          },
+          {
+            "name": "chunks_tri_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_tri_data",
+            "pages": 530,
+            "payload": 2126547,
+            "unused": 28462
+          },
+          {
+            "name": "chunks_tri_docsize",
+            "pages": 1,
+            "payload": 1536,
+            "unused": 1399
+          },
+          {
+            "name": "chunks_tri_idx",
+            "pages": 4,
+            "payload": 6303,
+            "unused": 8132
+          },
+          {
+            "name": "codes_b",
+            "pages": 189,
+            "payload": 552653,
+            "unused": 5210
+          },
+          {
+            "name": "commands_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "events",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_call_id",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_cost_session_turn",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_key_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_seq_state",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_sources_accessed",
+            "pages": 1,
+            "payload": 23,
+            "unused": 4053
+          },
+          {
+            "name": "idx_sources_session",
+            "pages": 1,
+            "payload": 50,
+            "unused": 4026
+          },
+          {
+            "name": "line_units_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "line_units_content",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_data",
+            "pages": 1,
+            "payload": 13,
+            "unused": 4067
+          },
+          {
+            "name": "line_units_docsize",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_idx",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "meta",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "refs_b",
+            "pages": 181,
+            "payload": 519391,
+            "unused": 4300
+          },
+          {
+            "name": "source_refs_b",
+            "pages": 1,
+            "payload": 308,
+            "unused": 3764
+          },
+          {
+            "name": "sources",
+            "pages": 1,
+            "payload": 732,
+            "unused": 3336
+          },
+          {
+            "name": "sqlite_autoindex_capture_streams_1",
+            "pages": 1,
+            "payload": 47,
+            "unused": 4029
+          },
+          {
+            "name": "sqlite_autoindex_codes_b_1",
+            "pages": 258,
+            "payload": 672870,
+            "unused": 265972
+          },
+          {
+            "name": "sqlite_autoindex_meta_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_refs_b_1",
+            "pages": 215,
+            "payload": 342038,
+            "unused": 420424
+          },
+          {
+            "name": "sqlite_autoindex_state_b_1",
+            "pages": 1,
+            "payload": 68,
+            "unused": 4017
+          },
+          {
+            "name": "sqlite_schema",
+            "pages": 3,
+            "payload": 5864,
+            "unused": 6110
+          },
+          {
+            "name": "sqlite_sequence",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4073
+          },
+          {
+            "name": "state_b",
+            "pages": 1,
+            "payload": 82,
+            "unused": 4002
+          }
+        ],
+        "refAllocated": 1626112,
+        "refPayload": 861737,
+        "journal": "wal"
+      },
+      "warmSearch": [
+        0.6874000000000251,
+        0.6179000000000201,
+        0.5679000000000087,
+        0.5769000000000233,
+        0.6508999999999787,
+        0.7082000000000335,
+        0.7157999999999447,
+        0.748700000000099,
+        3.9621000000000777,
+        0.6586000000000922,
+        1.0267999999999802,
+        2.0493000000000166,
+        0.8046999999999116,
+        0.9289999999999736,
+        0.8072999999999411,
+        0.6449999999999818,
+        0.6727999999999383,
+        0.557700000000068,
+        0.6620000000000346,
+        0.5937999999999874,
+        0.8027999999999338,
+        0.6091000000000122,
+        0.9873000000000047,
+        0.7197999999999638,
+        0.8063999999999396,
+        0.9246999999999161,
+        0.5615000000000236,
+        0.5456000000000358,
+        0.5625,
+        0.5475000000000136
+      ],
+      "warmFetch": [
+        0.591199999999958,
+        0.47900000000004184,
+        0.48329999999998563,
+        0.4498000000000957,
+        0.44810000000006767,
+        0.4551999999999907,
+        0.5389000000000124,
+        0.5337000000000671,
+        0.5544999999999618,
+        0.5506999999998925,
+        0.5230000000000246,
+        0.522199999999998,
+        0.5684999999999718,
+        21.087400000000002,
+        0.7816000000000258,
+        0.6501000000000658,
+        0.5921999999999343,
+        63.59870000000001,
+        7.883600000000001,
+        0.5029000000000678,
+        0.38610000000005584,
+        0.4068000000000893,
+        0.3752000000000635,
+        0.3935000000000173,
+        0.37199999999995725,
+        0.36369999999999436,
+        0.3549000000000433,
+        0.39649999999994634,
+        0.37810000000001764,
+        0.352800000000002
+      ],
+      "controlMs": [
+        0.7960999999995693,
+        0.9324000000001433,
+        47.926600000000235,
+        47.74530000000004,
+        32.6872000000003,
+        48.15110000000004,
+        5.3530000000000655,
+        0.32769999999982247,
+        0.11589999999978318,
+        0.10979999999972279,
+        0.0874999999996362,
+        0.15870000000040818,
+        0.13360000000011496
+      ],
+      "polls": 168,
+      "peak": {
+        "db": 9084928,
+        "wal": 9368912,
+        "shm": 32768,
+        "total": 18486608
+      },
+      "refCount": 38534,
+      "paritySHA": "ff2a3b6667af973897f126c67573748a7b911285688cec0f8e8476a3f05b47a6"
+    },
+    {
+      "pair": 4,
+      "name": "varied256",
+      "layout": "mapped",
+      "pin": "84168c7c42d84133e358597e1c6d377987e41d9617f8d071ca27e7031b5cc989",
+      "ms": {
+        "ingest": 24.068000000000012,
+        "index": 402.0917,
+        "first": 2.9295000000000755,
+        "firstFetch": 0.6664999999999281,
+        "close": 3.109399999999937
+      },
+      "disk": {
+        "open": {
+          "db": 118784,
+          "wal": 61832,
+          "shm": 32768,
+          "total": 213384
+        },
+        "ingested": {
+          "db": 118784,
+          "wal": 1380232,
+          "shm": 32768,
+          "total": 1531784
+        },
+        "indexed": {
+          "db": 9084928,
+          "wal": 9368912,
+          "shm": 32768,
+          "total": 18486608
+        },
+        "queried": {
+          "db": 9084928,
+          "wal": 9368912,
+          "shm": 32768,
+          "total": 18486608
+        },
+        "closed": {
+          "db": 9084928,
+          "wal": 0,
+          "shm": 0,
+          "total": 9084928
+        }
+      },
+      "storage": {
+        "pointBatches": [
+          371.0563000000001,
+          443.07050000000004,
+          369.9787000000001
+        ],
+        "repeatedBytes": 2774160,
+        "page": 4096,
+        "free": 97,
+        "trees": [
+          {
+            "name": "capture_parts",
+            "pages": 259,
+            "payload": 1048836,
+            "unused": 10828
+          },
+          {
+            "name": "capture_streams",
+            "pages": 1,
+            "payload": 320,
+            "unused": 3752
+          },
+          {
+            "name": "chunks_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_content",
+            "pages": 289,
+            "payload": 1086460,
+            "unused": 93326
+          },
+          {
+            "name": "chunks_data",
+            "pages": 165,
+            "payload": 652362,
+            "unused": 18531
+          },
+          {
+            "name": "chunks_docsize",
+            "pages": 1,
+            "payload": 2816,
+            "unused": 119
+          },
+          {
+            "name": "chunks_idx",
+            "pages": 1,
+            "payload": 2409,
+            "unused": 980
+          },
+          {
+            "name": "chunks_tri_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_tri_data",
+            "pages": 530,
+            "payload": 2126547,
+            "unused": 28462
+          },
+          {
+            "name": "chunks_tri_docsize",
+            "pages": 1,
+            "payload": 1536,
+            "unused": 1399
+          },
+          {
+            "name": "chunks_tri_idx",
+            "pages": 4,
+            "payload": 6303,
+            "unused": 8132
+          },
+          {
+            "name": "codes_b",
+            "pages": 189,
+            "payload": 552653,
+            "unused": 5210
+          },
+          {
+            "name": "commands_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "events",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_call_id",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_cost_session_turn",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_key_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_seq_state",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_sources_accessed",
+            "pages": 1,
+            "payload": 23,
+            "unused": 4053
+          },
+          {
+            "name": "idx_sources_session",
+            "pages": 1,
+            "payload": 50,
+            "unused": 4026
+          },
+          {
+            "name": "line_units_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "line_units_content",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_data",
+            "pages": 1,
+            "payload": 13,
+            "unused": 4067
+          },
+          {
+            "name": "line_units_docsize",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_idx",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "meta",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "refs_b",
+            "pages": 181,
+            "payload": 519391,
+            "unused": 4300
+          },
+          {
+            "name": "source_refs_b",
+            "pages": 1,
+            "payload": 308,
+            "unused": 3764
+          },
+          {
+            "name": "sources",
+            "pages": 1,
+            "payload": 732,
+            "unused": 3336
+          },
+          {
+            "name": "sqlite_autoindex_capture_streams_1",
+            "pages": 1,
+            "payload": 47,
+            "unused": 4029
+          },
+          {
+            "name": "sqlite_autoindex_codes_b_1",
+            "pages": 258,
+            "payload": 672870,
+            "unused": 265972
+          },
+          {
+            "name": "sqlite_autoindex_meta_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_refs_b_1",
+            "pages": 215,
+            "payload": 342038,
+            "unused": 420424
+          },
+          {
+            "name": "sqlite_autoindex_state_b_1",
+            "pages": 1,
+            "payload": 68,
+            "unused": 4017
+          },
+          {
+            "name": "sqlite_schema",
+            "pages": 3,
+            "payload": 5864,
+            "unused": 6110
+          },
+          {
+            "name": "sqlite_sequence",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4073
+          },
+          {
+            "name": "state_b",
+            "pages": 1,
+            "payload": 82,
+            "unused": 4002
+          }
+        ],
+        "refAllocated": 1626112,
+        "refPayload": 861737,
+        "journal": "wal"
+      },
+      "warmSearch": [
+        0.8292999999999893,
+        0.764699999999948,
+        0.6300000000001091,
+        0.6630999999999858,
+        0.6135000000000446,
+        0.9406000000000176,
+        0.8485999999999194,
+        1.1398999999998978,
+        0.8830000000000382,
+        0.8922999999999774,
+        0.7368000000000166,
+        1.2063000000000557,
+        0.7725000000000364,
+        0.8668999999999869,
+        0.7938000000000329,
+        0.7341999999999871,
+        0.9321999999999662,
+        0.6621000000000095,
+        0.6825000000000045,
+        0.8851999999999407,
+        0.8857000000000426,
+        1.0892000000000053,
+        1.1326999999999998,
+        0.6875999999999749,
+        0.6566000000000258,
+        1.273200000000088,
+        0.6206000000000813,
+        0.47109999999997854,
+        0.45799999999997,
+        0.45900000000006
+      ],
+      "warmFetch": [
+        0.5094000000000278,
+        0.39179999999998927,
+        0.4091000000000804,
+        0.39030000000002474,
+        0.38610000000005584,
+        0.37390000000004875,
+        0.39459999999996853,
+        0.4027000000000953,
+        0.40629999999998745,
+        0.3996999999999389,
+        0.36210000000005493,
+        0.37970000000007076,
+        0.37990000000002055,
+        0.3571000000000595,
+        0.3974000000000615,
+        0.4134999999999991,
+        0.3792999999999438,
+        0.35779999999999745,
+        0.36609999999996035,
+        0.3649000000000342,
+        0.348700000000008,
+        0.39639999999997144,
+        0.3543000000000802,
+        0.34770000000003165,
+        0.3755999999999631,
+        0.5144000000000233,
+        0.49939999999992324,
+        0.5175000000000409,
+        0.47289999999998145,
+        0.4734999999999445
+      ],
+      "controlMs": [
+        0.9320999999999913,
+        0.6305999999999585,
+        72.5945999999999,
+        54.100200000000314,
+        36.45089999999982,
+        43.0308,
+        9.29130000000032,
+        0.2980999999999767,
+        0.1489000000001397,
+        0.13699999999971624,
+        0.14550000000008367,
+        0.20229999999992287,
+        0.25529999999980646
+      ],
+      "polls": 200,
+      "peak": {
+        "db": 9084928,
+        "wal": 9368912,
+        "shm": 32768,
+        "total": 18486608
+      },
+      "refCount": 38534,
+      "paritySHA": "ff2a3b6667af973897f126c67573748a7b911285688cec0f8e8476a3f05b47a6"
+    },
+    {
+      "pair": 4,
+      "name": "varied256",
+      "layout": "baseline",
+      "pin": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+      "ms": {
+        "ingest": 44.18849999999999,
+        "index": 513.4531,
+        "first": 3.3251999999999953,
+        "firstFetch": 0.8618999999999915,
+        "close": 3.4763000000000375
+      },
+      "disk": {
+        "open": {
+          "db": 118784,
+          "wal": 57712,
+          "shm": 32768,
+          "total": 209264
+        },
+        "ingested": {
+          "db": 118784,
+          "wal": 1376112,
+          "shm": 32768,
+          "total": 1527664
+        },
+        "indexed": {
+          "db": 12017664,
+          "wal": 12314712,
+          "shm": 32768,
+          "total": 24365144
+        },
+        "queried": {
+          "db": 12017664,
+          "wal": 12314712,
+          "shm": 32768,
+          "total": 24365144
+        },
+        "closed": {
+          "db": 12017664,
+          "wal": 0,
+          "shm": 0,
+          "total": 12017664
+        }
+      },
+      "storage": {
+        "pointBatches": [
+          363.5852,
+          331.5961,
+          334.9584000000002
+        ],
+        "repeatedBytes": 2774160,
+        "page": 4096,
+        "free": 97,
+        "trees": [
+          {
+            "name": "capture_parts",
+            "pages": 259,
+            "payload": 1048836,
+            "unused": 10828
+          },
+          {
+            "name": "capture_streams",
+            "pages": 1,
+            "payload": 320,
+            "unused": 3752
+          },
+          {
+            "name": "chunks_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_content",
+            "pages": 289,
+            "payload": 1086460,
+            "unused": 93326
+          },
+          {
+            "name": "chunks_data",
+            "pages": 165,
+            "payload": 652362,
+            "unused": 18531
+          },
+          {
+            "name": "chunks_docsize",
+            "pages": 1,
+            "payload": 2816,
+            "unused": 119
+          },
+          {
+            "name": "chunks_idx",
+            "pages": 1,
+            "payload": 2409,
+            "unused": 980
+          },
+          {
+            "name": "chunks_tri_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "chunks_tri_data",
+            "pages": 530,
+            "payload": 2126547,
+            "unused": 28462
+          },
+          {
+            "name": "chunks_tri_docsize",
+            "pages": 1,
+            "payload": 1536,
+            "unused": 1399
+          },
+          {
+            "name": "chunks_tri_idx",
+            "pages": 4,
+            "payload": 6303,
+            "unused": 8132
+          },
+          {
+            "name": "codes_b",
+            "pages": 189,
+            "payload": 552653,
+            "unused": 5210
+          },
+          {
+            "name": "commands_b",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "events",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_call_id",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_cost_session_turn",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_key_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_kind_seq",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_events_session_seq_state",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "idx_sources_accessed",
+            "pages": 1,
+            "payload": 23,
+            "unused": 4053
+          },
+          {
+            "name": "idx_sources_session",
+            "pages": 1,
+            "payload": 50,
+            "unused": 4026
+          },
+          {
+            "name": "line_units_config",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4074
+          },
+          {
+            "name": "line_units_content",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_data",
+            "pages": 1,
+            "payload": 13,
+            "unused": 4067
+          },
+          {
+            "name": "line_units_docsize",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "line_units_idx",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "meta",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "refs_b",
+            "pages": 898,
+            "payload": 3409441,
+            "unused": 39212
+          },
+          {
+            "name": "sources",
+            "pages": 1,
+            "payload": 732,
+            "unused": 3336
+          },
+          {
+            "name": "sqlite_autoindex_capture_streams_1",
+            "pages": 1,
+            "payload": 47,
+            "unused": 4029
+          },
+          {
+            "name": "sqlite_autoindex_codes_b_1",
+            "pages": 258,
+            "payload": 672870,
+            "unused": 265972
+          },
+          {
+            "name": "sqlite_autoindex_meta_1",
+            "pages": 1,
+            "payload": 0,
+            "unused": 4088
+          },
+          {
+            "name": "sqlite_autoindex_refs_b_1",
+            "pages": 215,
+            "payload": 342038,
+            "unused": 420424
+          },
+          {
+            "name": "sqlite_autoindex_state_b_1",
+            "pages": 1,
+            "payload": 68,
+            "unused": 4017
+          },
+          {
+            "name": "sqlite_schema",
+            "pages": 3,
+            "payload": 5764,
+            "unused": 6214
+          },
+          {
+            "name": "sqlite_sequence",
+            "pages": 1,
+            "payload": 11,
+            "unused": 4073
+          },
+          {
+            "name": "state_b",
+            "pages": 1,
+            "payload": 82,
+            "unused": 4002
+          }
+        ],
+        "refAllocated": 4558848,
+        "refPayload": 3751479,
+        "journal": "wal"
+      },
+      "warmSearch": [
+        0.963100000000054,
+        0.8484999999999445,
+        0.6696999999999207,
+        0.5873000000000275,
+        0.5465000000000373,
+        0.5558999999999514,
+        0.5729999999999791,
+        0.5919000000000096,
+        0.5858000000000629,
+        0.5241000000000895,
+        0.4772000000000389,
+        0.47880000000009204,
+        0.5685999999999467,
+        0.5540999999999485,
+        0.5009000000000015,
+        0.4641000000000304,
+        0.4662999999999329,
+        0.46059999999999945,
+        0.45470000000000255,
+        0.44500000000005,
+        0.45429999999998927,
+        0.47919999999999163,
+        0.5552000000000135,
+        0.5271999999999935,
+        0.781099999999924,
+        0.660199999999918,
+        0.8328999999999951,
+        0.9990000000000236,
+        0.48500000000001364,
+        0.4595000000000482
+      ],
+      "warmFetch": [
+        0.5541000000000622,
+        0.407799999999952,
+        0.3867999999999938,
+        0.39160000000003947,
+        0.36790000000007694,
+        0.37229999999999563,
+        0.4013999999999669,
+        0.9408000000000811,
+        0.4033000000000584,
+        0.3446999999999889,
+        0.3730000000000473,
+        0.355199999999968,
+        0.35829999999998563,
+        0.34400000000005093,
+        0.3774999999999409,
+        0.36770000000001346,
+        0.3532999999999902,
+        0.3410000000000082,
+        0.3305000000000291,
+        0.3587999999999738,
+        0.3511999999999489,
+        0.36199999999996635,
+        0.3523000000000138,
+        0.3533999999999651,
+        0.3432000000000244,
+        0.3404000000000451,
+        0.4495000000000573,
+        0.48699999999996635,
+        0.4516000000000986,
+        0.4379000000000133
+      ],
+      "controlMs": [
+        0.5988999999999578,
+        0.375999999999749,
+        59.99170000000004,
+        55.10039999999981,
+        36.11140000000023,
+        51.57270000000017,
+        11.458700000000135,
+        0.38659999999981665,
+        0.17869999999993524,
+        0.10190000000011423,
+        0.08019999999987704,
+        0.2594000000003689,
+        0.307100000000446
+      ],
+      "polls": 185,
+      "peak": {
+        "db": 12017664,
+        "wal": 12314712,
+        "shm": 32768,
+        "total": 24365144
+      },
+      "refCount": 38534,
+      "paritySHA": "ff2a3b6667af973897f126c67573748a7b911285688cec0f8e8476a3f05b47a6"
+    }
+  ],
+  "parity": {
+    "original": {
+      "sources": 18,
+      "chunks": 1136,
+      "codes": 0,
+      "refs": 1136,
+      "orderedReferencesSHA": "9c0b4d519c3a688dbe2806978ed4e220303bdb48893ac855cce1b726bbe1df37",
+      "queries": [
+        {
+          "q": "MISMATCH",
+          "kind": "word",
+          "expected": "worker.log",
+          "top": "worker.log",
+          "bytes": 1180,
+          "replySHA": "543ef636e43cea196f2bee0d564274dbc8209acc2337b6c4286c64d3d50bdff6",
+          "hits": [
+            {
+              "stream": "worker.log",
+              "start": 45056,
+              "end": 49152,
+              "sha256": "4837ed29140a0f51774067dfb60c109bc6a57d568830ab53b7e98d3f19658e01",
+              "scope": {
+                "principal": "ember",
+                "project": "project",
+                "visit": "review",
+                "revision": 1,
+                "run": "fixture"
+              },
+              "deliveredSHA": "e2aa09d4cd6a95b394ee9be8db39c5ef85c639056e09cd04b664f051803ba9f7",
+              "snippetSHA": "cee0bbb41fba4b12eac7492365f999e8791eafc28026ed91b52a11b711d77e5b"
+            }
+          ]
+        },
+        {
+          "q": "mismat",
+          "kind": "prefix",
+          "expected": "worker.log",
+          "top": "worker.log",
+          "bytes": 1180,
+          "replySHA": "543ef636e43cea196f2bee0d564274dbc8209acc2337b6c4286c64d3d50bdff6",
+          "hits": [
+            {
+              "stream": "worker.log",
+              "start": 45056,
+              "end": 49152,
+              "sha256": "4837ed29140a0f51774067dfb60c109bc6a57d568830ab53b7e98d3f19658e01",
+              "scope": {
+                "principal": "ember",
+                "project": "project",
+                "visit": "review",
+                "revision": 1,
+                "run": "fixture"
+              },
+              "deliveredSHA": "e2aa09d4cd6a95b394ee9be8db39c5ef85c639056e09cd04b664f051803ba9f7",
+              "snippetSHA": "cee0bbb41fba4b12eac7492365f999e8791eafc28026ed91b52a11b711d77e5b"
+            }
+          ]
+        },
+        {
+          "q": "ismatch",
+          "kind": "infix",
+          "expected": "worker.log",
+          "top": "worker.log",
+          "bytes": 1183,
+          "replySHA": "7b8839b2148625151337846cfe76886d9b5e8118eabbae0442168550b5226ae3",
+          "hits": [
+            {
+              "stream": "worker.log",
+              "start": 45056,
+              "end": 49152,
+              "sha256": "4837ed29140a0f51774067dfb60c109bc6a57d568830ab53b7e98d3f19658e01",
+              "scope": {
+                "principal": "ember",
+                "project": "project",
+                "visit": "review",
+                "revision": 1,
+                "run": "fixture"
+              },
+              "deliveredSHA": "e2aa09d4cd6a95b394ee9be8db39c5ef85c639056e09cd04b664f051803ba9f7",
+              "snippetSHA": "bd91af34ae198afe0529337fe300cd61b31b75a000697af0d141424d88d5108b"
+            }
+          ]
+        },
+        {
+          "q": "oletmea",
+          "kind": "infix",
+          "expected": "violet.log",
+          "top": "violet.log",
+          "bytes": 379,
+          "replySHA": "8e02f8db9f0f542af196bc4db39834b00a1dac2a3efb71438eaf4fbff22d846c",
+          "hits": [
+            {
+              "stream": "violet.log",
+              "start": 0,
+              "end": 19,
+              "sha256": "198a90a99c59f0d333ec6a5b24958876b42ef111e8f27900821a98d313b4153d",
+              "scope": {
+                "principal": "ember",
+                "project": "project",
+                "visit": "review",
+                "revision": 1,
+                "run": "fixture"
+              },
+              "deliveredSHA": "ed7d218e8eb5dad23f1602d0f618ea64206b060ef3c27b91776c4fce9604b7ca",
+              "snippetSHA": "ed7d218e8eb5dad23f1602d0f618ea64206b060ef3c27b91776c4fce9604b7ca"
+            }
+          ]
+        },
+        {
+          "q": "mismotch",
+          "kind": "typo",
+          "expected": "worker.log",
+          "top": "worker.log",
+          "bytes": 1183,
+          "replySHA": "7b8839b2148625151337846cfe76886d9b5e8118eabbae0442168550b5226ae3",
+          "hits": [
+            {
+              "stream": "worker.log",
+              "start": 45056,
+              "end": 49152,
+              "sha256": "4837ed29140a0f51774067dfb60c109bc6a57d568830ab53b7e98d3f19658e01",
+              "scope": {
+                "principal": "ember",
+                "project": "project",
+                "visit": "review",
+                "revision": 1,
+                "run": "fixture"
+              },
+              "deliveredSHA": "e2aa09d4cd6a95b394ee9be8db39c5ef85c639056e09cd04b664f051803ba9f7",
+              "snippetSHA": "bd91af34ae198afe0529337fe300cd61b31b75a000697af0d141424d88d5108b"
+            }
+          ]
+        },
+        {
+          "q": "quasor",
+          "kind": "typo",
+          "expected": "prior.log",
+          "top": "prior.log",
+          "bytes": 399,
+          "replySHA": "1bb5b1329218fe33015234e4e757547ae21960f2a2d1ede3255b4c6de2a1d8b9",
+          "hits": [
+            {
+              "stream": "prior.log",
+              "start": 0,
+              "end": 40,
+              "sha256": "dab6e3a495cfa415b827a64019d49a116a4f2a0793f6b47b482a84445cbdf06d",
+              "scope": {
+                "principal": "ember",
+                "project": "project",
+                "visit": "review",
+                "revision": 1,
+                "run": "fixture"
+              },
+              "deliveredSHA": "48a4db667017ef8507692aa3fb3518d4dc61e28d3c6e9acbeab93894321b68e2",
+              "snippetSHA": "48a4db667017ef8507692aa3fb3518d4dc61e28d3c6e9acbeab93894321b68e2"
+            }
+          ]
+        },
+        {
+          "q": "nonexistentzzzzz",
+          "kind": "miss",
+          "expected": null,
+          "top": null,
+          "bytes": 133,
+          "replySHA": "62a5dc0c0c853162e8bf3faccd33013e79e291b4b1683c59087fd5b2e38b97d0",
+          "hits": []
+        },
+        {
+          "q": "E0425",
+          "kind": "code",
+          "expected": null,
+          "top": null,
+          "bytes": 136,
+          "replySHA": "b31b5eec93d7a5f6a1d8cb05462ea6161c822cccc50176f2bcbb85aa241b2170",
+          "hits": []
+        },
+        {
+          "q": "E0426",
+          "kind": "code",
+          "expected": null,
+          "top": null,
+          "bytes": 136,
+          "replySHA": "b31b5eec93d7a5f6a1d8cb05462ea6161c822cccc50176f2bcbb85aa241b2170",
+          "hits": []
+        },
+        {
+          "q": "e0425",
+          "kind": "code",
+          "expected": null,
+          "top": null,
+          "bytes": 136,
+          "replySHA": "b31b5eec93d7a5f6a1d8cb05462ea6161c822cccc50176f2bcbb85aa241b2170",
+          "hits": []
+        },
+        {
+          "q": "E042",
+          "kind": "code",
+          "expected": null,
+          "top": null,
+          "bytes": 136,
+          "replySHA": "b31b5eec93d7a5f6a1d8cb05462ea6161c822cccc50176f2bcbb85aa241b2170",
+          "hits": []
+        },
+        {
+          "q": "E04250",
+          "kind": "code",
+          "expected": null,
+          "top": null,
+          "bytes": 136,
+          "replySHA": "b31b5eec93d7a5f6a1d8cb05462ea6161c822cccc50176f2bcbb85aa241b2170",
+          "hits": []
+        },
+        {
+          "q": "XE0425",
+          "kind": "code",
+          "expected": null,
+          "top": null,
+          "bytes": 136,
+          "replySHA": "b31b5eec93d7a5f6a1d8cb05462ea6161c822cccc50176f2bcbb85aa241b2170",
+          "hits": []
+        }
+      ],
+      "files": [
+        {
+          "name": "markers-4095.log",
+          "bytes": 4095,
+          "sha256": "da09dcca9aba132a4e3ed4cbee24ee65ab98d68c832e179336fea83d72836cb7"
+        },
+        {
+          "name": "markers-4096.log",
+          "bytes": 4096,
+          "sha256": "21ae73a04e500decd4ef98dc15a502bd9a3740f9d4d9579b7437fcbf024a605d"
+        },
+        {
+          "name": "markers-4097.log",
+          "bytes": 4097,
+          "sha256": "5b0eb8bd057d3fba5a316bb9ae4e92ba6e3e992a36fa71585d36b7d8e1d544eb"
+        },
+        {
+          "name": "markers-65535.log",
+          "bytes": 65535,
+          "sha256": "d5bd8e455a2d54faf89fc49d7b350c85a201782e49ec6cf09e4d670e82c80927"
+        },
+        {
+          "name": "markers-65536.log",
+          "bytes": 65536,
+          "sha256": "9d14d046328481299c18609618a441aaf12b5590357693cd32c11673ef852b27"
+        },
+        {
+          "name": "markers-65537.log",
+          "bytes": 65537,
+          "sha256": "4f46a0ce1e84948263b7588c057a87f61ef89a9ba5f57137576ed62ac343c52f"
+        },
+        {
+          "name": "markers-1048575.log",
+          "bytes": 1048575,
+          "sha256": "c04bd5a090e52e0cf13c27a2ede3dd27d7dba4926fa6d07c386e83baf3b31a42"
+        },
+        {
+          "name": "markers-1048576.log",
+          "bytes": 1048576,
+          "sha256": "ea061002ffe01aac0c8b3720270a8ab16ad8fc6699fed502393c352e05a6a6ce"
+        },
+        {
+          "name": "markers-1048577.log",
+          "bytes": 1048577,
+          "sha256": "763bf892ea0b0eb94fb7e3a23f5c99ecb0d5e2fea82de2987ccc6a7045f9f277"
+        },
+        {
+          "name": "markers-1100023.log",
+          "bytes": 1100023,
+          "sha256": "9e2c2f94a6947b5710929a796e87a9afd88521fab6e68c1810fb2bfec82c371b"
+        },
+        {
+          "name": "empty.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "mixed.bin",
+          "bytes": 43,
+          "sha256": "43ca4e4e47ee598937878c26dd395da95ea2bc914b1a76d69ab97161b927cf1c"
+        },
+        {
+          "name": "split-utf8.txt",
+          "bytes": 65556,
+          "sha256": "811d229e68aeefd0dbd6aa981edd732402b0dca5d7e886337f294c775587e292"
+        },
+        {
+          "name": "prior.log",
+          "bytes": 41,
+          "sha256": "dab6e3a495cfa415b827a64019d49a116a4f2a0793f6b47b482a84445cbdf06d"
+        },
+        {
+          "name": "current.log",
+          "bytes": 8,
+          "sha256": "63745aef95742025c6d7a1b4fc0e7107e6f3c3eb2e0cb290f33c46f176e6740d"
+        },
+        {
+          "name": "warning.log",
+          "bytes": 20,
+          "sha256": "571ec41db1c26f8e0a84ff7859bb9647c8c8b6f7900b04ac712409e93dc35f4e"
+        },
+        {
+          "name": "violet.log",
+          "bytes": 20,
+          "sha256": "198a90a99c59f0d333ec6a5b24958876b42ef111e8f27900821a98d313b4153d"
+        },
+        {
+          "name": "worker.log",
+          "bytes": 64922,
+          "sha256": "4837ed29140a0f51774067dfb60c109bc6a57d568830ab53b7e98d3f19658e01"
+        },
+        {
+          "name": "rows.json",
+          "bytes": 18456,
+          "sha256": "a2d9be852aea58bd324f338f7a4c82611046e630213701406610ad7436f80531"
+        },
+        {
+          "name": "oversized.json",
+          "bytes": 20055,
+          "sha256": "360feb3b926a23aa0dd290053e9af31a8853447fcf4111ec559ad1149b7b7dd6"
+        }
+      ]
+    },
+    "varied256": {
+      "sources": 4,
+      "chunks": 256,
+      "codes": 38278,
+      "refs": 38534,
+      "orderedReferencesSHA": "cda564973564287fed22e9ec01763875eddbd3dd0564b3c5cfb0976a5ce44a99",
+      "queries": [
+        {
+          "q": "MISMATCH",
+          "kind": "word",
+          "expected": "svc0.log",
+          "top": "svc0.log",
+          "bytes": 1076,
+          "replySHA": "48d7ceac4e8f54b6a396a809fd6234a7627e1d8aec45a12cf4fd2f2919da2e71",
+          "hits": [
+            {
+              "stream": "svc0.log",
+              "start": 0,
+              "end": 4097,
+              "sha256": "be1807353afde1a0f474763f2b9ed0fe33e689d45c52f30a2a224e015a3d4f1c",
+              "scope": {
+                "principal": "ember",
+                "project": "project",
+                "visit": "review",
+                "revision": 1,
+                "run": "fixture"
+              },
+              "deliveredSHA": "9878e23812b0a413dbee849c036050d97251aeaaf8a29ee315d245c597e3ba29",
+              "snippetSHA": "10fd34bb9db7c03441f073dc44e98d82cb687a20db5b6463be31996f890ab9e8"
+            }
+          ]
+        },
+        {
+          "q": "mismat",
+          "kind": "prefix",
+          "expected": "svc0.log",
+          "top": "svc0.log",
+          "bytes": 1076,
+          "replySHA": "48d7ceac4e8f54b6a396a809fd6234a7627e1d8aec45a12cf4fd2f2919da2e71",
+          "hits": [
+            {
+              "stream": "svc0.log",
+              "start": 0,
+              "end": 4097,
+              "sha256": "be1807353afde1a0f474763f2b9ed0fe33e689d45c52f30a2a224e015a3d4f1c",
+              "scope": {
+                "principal": "ember",
+                "project": "project",
+                "visit": "review",
+                "revision": 1,
+                "run": "fixture"
+              },
+              "deliveredSHA": "9878e23812b0a413dbee849c036050d97251aeaaf8a29ee315d245c597e3ba29",
+              "snippetSHA": "10fd34bb9db7c03441f073dc44e98d82cb687a20db5b6463be31996f890ab9e8"
+            }
+          ]
+        },
+        {
+          "q": "ismatch",
+          "kind": "infix",
+          "expected": "svc0.log",
+          "top": "svc0.log",
+          "bytes": 1076,
+          "replySHA": "48d7ceac4e8f54b6a396a809fd6234a7627e1d8aec45a12cf4fd2f2919da2e71",
+          "hits": [
+            {
+              "stream": "svc0.log",
+              "start": 0,
+              "end": 4097,
+              "sha256": "be1807353afde1a0f474763f2b9ed0fe33e689d45c52f30a2a224e015a3d4f1c",
+              "scope": {
+                "principal": "ember",
+                "project": "project",
+                "visit": "review",
+                "revision": 1,
+                "run": "fixture"
+              },
+              "deliveredSHA": "9878e23812b0a413dbee849c036050d97251aeaaf8a29ee315d245c597e3ba29",
+              "snippetSHA": "10fd34bb9db7c03441f073dc44e98d82cb687a20db5b6463be31996f890ab9e8"
+            }
+          ]
+        },
+        {
+          "q": "oletmea",
+          "kind": "infix",
+          "expected": "svc1.log",
+          "top": "svc1.log",
+          "bytes": 1144,
+          "replySHA": "a555a4a9351fe31670d0faa0954ed1972be086d3903135018adf74a5255bd2ca",
+          "hits": [
+            {
+              "stream": "svc1.log",
+              "start": 0,
+              "end": 4097,
+              "sha256": "8d39097df23eb32a672b62954f9ca3810e91dec5924e9453e2b0286a5bc434a3",
+              "scope": {
+                "principal": "ember",
+                "project": "project",
+                "visit": "review",
+                "revision": 1,
+                "run": "fixture"
+              },
+              "deliveredSHA": "3e79a7fbbce7cb7346d22b00ff1218e34202bbbe5ba1e3d8ac49c412316be78a",
+              "snippetSHA": "6336a5957b23acc994d8f03fe19e6d67f4050039d83dfcc5bcbd51a83a8a81a1"
+            }
+          ]
+        },
+        {
+          "q": "mismotch",
+          "kind": "typo",
+          "expected": "svc0.log",
+          "top": "svc0.log",
+          "bytes": 1076,
+          "replySHA": "48d7ceac4e8f54b6a396a809fd6234a7627e1d8aec45a12cf4fd2f2919da2e71",
+          "hits": [
+            {
+              "stream": "svc0.log",
+              "start": 0,
+              "end": 4097,
+              "sha256": "be1807353afde1a0f474763f2b9ed0fe33e689d45c52f30a2a224e015a3d4f1c",
+              "scope": {
+                "principal": "ember",
+                "project": "project",
+                "visit": "review",
+                "revision": 1,
+                "run": "fixture"
+              },
+              "deliveredSHA": "9878e23812b0a413dbee849c036050d97251aeaaf8a29ee315d245c597e3ba29",
+              "snippetSHA": "10fd34bb9db7c03441f073dc44e98d82cb687a20db5b6463be31996f890ab9e8"
+            }
+          ]
+        },
+        {
+          "q": "quasor",
+          "kind": "typo",
+          "expected": "svc2.log",
+          "top": "svc2.log",
+          "bytes": 1155,
+          "replySHA": "24cdc3e832b09edc19919a27247b12eb0a3a8d12368f024c8c638e146a30f537",
+          "hits": [
+            {
+              "stream": "svc2.log",
+              "start": 0,
+              "end": 4097,
+              "sha256": "d4b1624d477c91ebafd64c35cb1a58a4b2b1ec987dbcf3f8f6f0f90876ef8976",
+              "scope": {
+                "principal": "ember",
+                "project": "project",
+                "visit": "review",
+                "revision": 1,
+                "run": "fixture"
+              },
+              "deliveredSHA": "70ea9627188ededafcf93edcf50770104fa59756cfe82069407423edba16c241",
+              "snippetSHA": "371201e4d370331ba2d4e84fe0fbb50f01f096aca30ce8754acabc007b1aa530"
+            }
+          ]
+        },
+        {
+          "q": "nonexistentzzzzz",
+          "kind": "miss",
+          "expected": null,
+          "top": null,
+          "bytes": 129,
+          "replySHA": "1cbf9dfa31900d77dad3f2f42bd766c7c0240f0f7c92be4a39626a1c979bf2de",
+          "hits": []
+        },
+        {
+          "q": "E0425",
+          "kind": "code",
+          "expected": "svc3.log",
+          "top": "svc3.log",
+          "bytes": 362,
+          "replySHA": "41f731c85d3becae98886343d39c4674cf08356297730582260ee41a821568bb",
+          "hits": [
+            {
+              "stream": "svc3.log",
+              "start": 15,
+              "end": 20,
+              "sha256": "3525ae1731ab3ae5166e6f5faab1c098a422326a86f3e60f377508649e472450",
+              "scope": {
+                "principal": "ember",
+                "project": "project",
+                "visit": "review",
+                "revision": 1,
+                "run": "fixture"
+              },
+              "deliveredSHA": "9177928034e0cd605316cc3a525ab5227ec81d8d512a63eb789325a033712e31",
+              "snippetSHA": "9177928034e0cd605316cc3a525ab5227ec81d8d512a63eb789325a033712e31"
+            }
+          ]
+        },
+        {
+          "q": "E0426",
+          "kind": "code",
+          "expected": null,
+          "top": null,
+          "bytes": 131,
+          "replySHA": "bf28751acecff933112df9dddee90ccb91e2f7d4528fc6eb75fbd78c435b400e",
+          "hits": []
+        },
+        {
+          "q": "e0425",
+          "kind": "code",
+          "expected": null,
+          "top": null,
+          "bytes": 131,
+          "replySHA": "bf28751acecff933112df9dddee90ccb91e2f7d4528fc6eb75fbd78c435b400e",
+          "hits": []
+        },
+        {
+          "q": "E042",
+          "kind": "code",
+          "expected": null,
+          "top": null,
+          "bytes": 131,
+          "replySHA": "bf28751acecff933112df9dddee90ccb91e2f7d4528fc6eb75fbd78c435b400e",
+          "hits": []
+        },
+        {
+          "q": "E04250",
+          "kind": "code",
+          "expected": "svc3.log",
+          "top": "svc3.log",
+          "bytes": 363,
+          "replySHA": "1daeea35d76dacacff3cf205fabe6b0cf13854c2f43a9e45c57810cae58972d2",
+          "hits": [
+            {
+              "stream": "svc3.log",
+              "start": 45,
+              "end": 51,
+              "sha256": "3525ae1731ab3ae5166e6f5faab1c098a422326a86f3e60f377508649e472450",
+              "scope": {
+                "principal": "ember",
+                "project": "project",
+                "visit": "review",
+                "revision": 1,
+                "run": "fixture"
+              },
+              "deliveredSHA": "27abc59dec6d03687d58d5faaf0b54a1b82b33824302da6baa3d0ba53b42f5fc",
+              "snippetSHA": "27abc59dec6d03687d58d5faaf0b54a1b82b33824302da6baa3d0ba53b42f5fc"
+            }
+          ]
+        },
+        {
+          "q": "XE0425",
+          "kind": "code",
+          "expected": "svc3.log",
+          "top": "svc3.log",
+          "bytes": 363,
+          "replySHA": "f1489ab447aca3b31e4e110b5aeddd1a3090366256424e235071da4ec8312fdb",
+          "hits": [
+            {
+              "stream": "svc3.log",
+              "start": 56,
+              "end": 62,
+              "sha256": "3525ae1731ab3ae5166e6f5faab1c098a422326a86f3e60f377508649e472450",
+              "scope": {
+                "principal": "ember",
+                "project": "project",
+                "visit": "review",
+                "revision": 1,
+                "run": "fixture"
+              },
+              "deliveredSHA": "2bea904fd95c4a24271f600e5befbb4f69e603f5e1c5eacb81ec724642f1514c",
+              "snippetSHA": "2bea904fd95c4a24271f600e5befbb4f69e603f5e1c5eacb81ec724642f1514c"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "svc0.log",
+          "bytes": 262144,
+          "sha256": "be1807353afde1a0f474763f2b9ed0fe33e689d45c52f30a2a224e015a3d4f1c"
+        },
+        {
+          "name": "svc1.log",
+          "bytes": 262144,
+          "sha256": "8d39097df23eb32a672b62954f9ca3810e91dec5924e9453e2b0286a5bc434a3"
+        },
+        {
+          "name": "svc2.log",
+          "bytes": 262144,
+          "sha256": "d4b1624d477c91ebafd64c35cb1a58a4b2b1ec987dbcf3f8f6f0f90876ef8976"
+        },
+        {
+          "name": "svc3.log",
+          "bytes": 262144,
+          "sha256": "3525ae1731ab3ae5166e6f5faab1c098a422326a86f3e60f377508649e472450"
+        }
+      ]
+    }
+  }
+}

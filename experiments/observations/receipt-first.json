@@ -1,0 +1,30 @@
+{
+  "pin": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+  "sequence": [
+    "plan required 0",
+    "attach verified exit 0 without captured streams",
+    "close",
+    "reopen"
+  ],
+  "receipt": {
+    "workload": "unknown",
+    "commands": [
+      {
+        "slot": 0,
+        "exit": 0,
+        "required": 1
+      }
+    ],
+    "plan": {
+      "required": [
+        0
+      ],
+      "optional": [],
+      "closed": true
+    },
+    "incomplete": [
+      0
+    ],
+    "index": "pending"
+  }
+}

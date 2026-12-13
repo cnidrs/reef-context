@@ -1,0 +1,25 @@
+{
+  "bundle": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+  "passed": 19,
+  "rows": [
+    "earlier success with missing planned command",
+    "unfinished stream through restart",
+    "known required failure takes precedence",
+    "failure persists after closing and reopening",
+    "closed plan rejects late outcomes",
+    "optional slot cannot silently become required",
+    "cannot pass before explicit close",
+    "complete required outcomes survive restart",
+    "unplanned committed subset cannot pass",
+    "second active handle refused",
+    "literal across chunk cut in exact byte coordinates",
+    "partial window miss is inconclusive",
+    "sealed whole-stream miss is explicit",
+    "exploratory search does not assert exhaustive coverage",
+    "same bytes, different run cannot redeem foreign hit",
+    "regrant does not revive old preview",
+    "reindex invalidates outstanding preview",
+    "exact token delivered once",
+    "retired run cannot reopen"
+  ]
+}
