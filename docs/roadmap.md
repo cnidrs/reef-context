@@ -16,13 +16,13 @@
 | E3.0 · Frozen | Can adapters be judged through one interface? | The v1 control passed 32 scenarios and the runner detected 13 deliberate faults. |
 | E3.1 · Proposed | Which differences require a contract revision? | Separate v1 clarifications and optional version 2 density rules. Both control profiles passed 17 scenarios each. Ratification is pending. |
 | E3.2 · Acceptance on hold | Can a thin adapter use the real TypeScript engine? | 31/32 frozen scenarios and 15/17 extra v1 scenarios passed. Each first mismatch occurred on a rebuild with open evidence. |
-| E3.2a · Proposed correction | Can the engine publish sealed sources while another stream is open? | Preserve the original bytes, report each skipped source, test generation changes and rerun all previously interrupted cases. |
-| E3.3 · Pending | Can a separate reviewer reproduce and challenge the adapter? | A clean build, independently observed backend effects and fault cases |
+| E3.2a · In progress | Can the engine publish sealed sources while another stream is open? | OmO is working in an isolated export. Require original bytes, explicit coverage, transactional publication and all previously interrupted cases. |
+| E3.3 · Independent preparation | Can a separate reviewer reproduce and challenge the adapter? | Freeze independent scenarios, expectations and controls before the reviewer sees the new source. A formal verdict follows separately. |
 | E3.4 · Pending | Which contract and storage choices should become the shared baseline? | Ratified version, compatibility rules and explicit deferrals |
 | E4 · Rust comparison | Which implementation best fits a supervised local worker? | A Rust adapter, equivalent outcomes, controlled measurements |
 | Later · Polyp | Can the actual worker enforce the same guarantees? | Independently observed ownership, revocation, shutdown and recovery |
 
-**Next decision.** Review the [E3 engineering handoff](e3.md) and scope the engine correction separately. Keep the frozen runner, E2.3 reference build and E2.4 storage variant available for comparison. Require a clean replay and a separate challenge of the corrected build before moving to contract selection.
+**Current work.** Both tracks start at `d162ef4`. Preserve the [previous engineering handoff](e3.md), frozen runner, E2.3 reference build and E2.4 storage variant. Require a clean replay and a separate challenge of the corrected build before moving to contract selection.
 
 ## Baseline
 

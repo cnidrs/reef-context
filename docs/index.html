@@ -266,14 +266,14 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required">31/32 frozen scenarios and 15/17 extra v1 scenarios passed. Each first mismatch occurred on a rebuild with open evidence.</td>
 </tr>
 <tr>
-<td data-label="Stage">E3.2a · Proposed correction</td>
+<td data-label="Stage">E3.2a · In progress</td>
 <td data-label="Question">Can the engine publish sealed sources while another stream is open?</td>
-<td data-label="Evidence required">Preserve the original bytes, report each skipped source, test generation changes and rerun all previously interrupted cases.</td>
+<td data-label="Evidence required">OmO is working in an isolated export. Require original bytes, explicit coverage, transactional publication and all previously interrupted cases.</td>
 </tr>
 <tr>
-<td data-label="Stage">E3.3 · Pending</td>
+<td data-label="Stage">E3.3 · Independent preparation</td>
 <td data-label="Question">Can a separate reviewer reproduce and challenge the adapter?</td>
-<td data-label="Evidence required">A clean build, independently observed backend effects and fault cases</td>
+<td data-label="Evidence required">Freeze independent scenarios, expectations and controls before the reviewer sees the new source. A formal verdict follows separately.</td>
 </tr>
 <tr>
 <td data-label="Stage">E3.4 · Pending</td>
@@ -291,7 +291,7 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required">Independently observed ownership, revocation, shutdown and recovery</td>
 </tr>
 </tbody></table>
-<p><strong>Next decision.</strong> Review the <a href="#e3">E3 engineering handoff</a> and scope the engine correction separately. Keep the frozen runner, E2.3 reference build and E2.4 storage variant available for comparison. Require a clean replay and a separate challenge of the corrected build before moving to contract selection.</p>
+<p><strong>Current work.</strong> Both tracks start at <code>d162ef4</code>. Preserve the <a href="#e3">previous engineering handoff</a>, frozen runner, E2.3 reference build and E2.4 storage variant. Require a clean replay and a separate challenge of the corrected build before moving to contract selection.</p>
 <h2>Baseline</h2>
 <p>The initial Windows research package used 20 synthetic captures totaling 4,623,768 bytes. Its first closed store occupied 18,051,072 bytes. The independent reviewer reproduced all 12 supplied research scenarios. All 22 returned citations were byte-exact on an independent sample, while 7 of 8 search expectations were satisfied. A skipped mixed-binary source accounted for the remaining expectation.</p>
 <p>At equal sizes of 1 MiB, the original profiling run produced closed stores of 4,571,136 bytes on repetitive text and 12,017,664 bytes on varied logs. Identifiers and citations accounted for 53.2% of the varied store. Those numbers describe synthetic workloads on one host. They motivate the storage experiment, and do not promise production costs.</p>
@@ -555,14 +555,15 @@ pwsh -NoProfile -File experiments/replay.ps1
 </tr>
 </tbody></table>
 <p>All three scenario failures occurred at this operation. E2.3 refuses to rebuild if any stream remains open. V1 lacks a dedicated error for this gap. The adapter returns <code>invalid</code> and writes the reason on stderr. Artificially sealing stderr would misrepresent the evidence.</p>
-<h2>Proposed E3.2a correction</h2>
+<h2>E3.2a correction and E3.3 test preparation</h2>
+<p>On 13 December 2026 the implementation and review tracks began in separate exports of <code>d162ef4b0e89962f361451dfd81e4a434b02aadc</code>. The original branch <code>research/e3-contract-adapter</code> retains the failing baseline. The reviewer will freeze its expectations before receiving the corrected source. The orchestrator can run those tests after both deliveries. An independent acceptance verdict remains a separate step.</p>
 <ol>
 <li>Keep the existing reference bundle and failing results. Build a separate engine revision with an explicit digest and a matching adapter pin.</li>
 <li>In the engine’s publication transaction, index eligible sealed streams and record the generation. Preserve every original byte and report open sources as skipped. Exercise both an all-open run and a mixed run.</li>
 <li>Check failed and interrupted publication, reopen, append, seal and rebuild. Require old previews to expire on successful replacement. Verify that a failed replacement cannot advance the generation or expose an incomplete index.</li>
 <li>Rerun all frozen and additional v1 cases, including every previously unreached request. Keep the optional profile separate. Hand the exact candidate to a fresh reviewer for E3.3.</li>
 </ol>
-<p>The correction, ratification, Rust comparison and live integration remain separate decisions.</p>
+<p>Ratification, the Rust comparison and live integration remain separate decisions.</p>
 <h2>Independent Python client</h2>
 <p>The <a href="../verification/e3/spot.py">spot checks</a> use Python 3.10 or newer and the standard library. Run from the repository root. Pass an absolute adapter path because each scenario has a fresh working directory.</p>
 <pre><code class="language-powershell">python verification/e3/spot.py node (Resolve-Path conformance/control.mjs).Path
