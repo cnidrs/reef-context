@@ -67,7 +67,7 @@ class Session:
         self.start()
         self.ask("attach", until=70)
 
-    def ask(self, op, *, handle=None, error=None, **fields):
+    def ask(self, op, *, handle=None, error=None, observe=False, **fields):
         self.calls += 1
         ident = "spot_" + str(self.calls)
         req = dict(v=1, id=ident, at=self.at, op=op, scope=SCOPE,
@@ -83,6 +83,8 @@ class Session:
         self.largest = max(self.largest, len(line))
         r = json.loads(line.decode("utf8"))
         equal((r.get("v"), r.get("id")), (1, ident), op + " correlation")
+        if observe:
+            return {k: v for k, v in r.items() if k not in ("id", "v")}
         if error is not None:
             equal(r, dict(v=1, id=ident, error=error), op + " expected " + error)
             return
