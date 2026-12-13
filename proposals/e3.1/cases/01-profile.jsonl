@@ -1,0 +1,8 @@
+[{"$profile":{"v1":{"op":"hello","v":2},"dense-all":{"op":"hello","v":1}}},{"error":"version"}]
+[{"op":"hello","profile":"unrecognized"},{"error":{"$profile":{"v1":"invalid","dense-all":"profile"}}}]
+[{"op":"hello"},{"$profile":{"v1":{"ok":{"contract":"reef-context/evidence/1","limits":{"request":98304,"reply":16384,"part":65536,"read":8192,"source":2097152,"run":3145728,"partsPerSource":128,"slots":16,"name":32,"query":96,"occurrences":65536,"hits":32}}},"dense-all":{"error":"profile"}}}]
+[{"$profile":{"v1":{"op":"hello"},"dense-all":{"op":"hello","profile":"dense-all"}}},{"ok":{"$profile":{"v1":{"contract":"reef-context/evidence/1","limits":{"request":98304,"reply":16384,"part":65536,"read":8192,"source":2097152,"run":3145728,"partsPerSource":128,"slots":16,"name":32,"query":96,"occurrences":65536,"hits":32}},"dense-all":{"contract":"reef-context/evidence/2","profile":"dense-all","limits":{"request":98304,"reply":16384,"part":65536,"read":8192,"source":2097152,"run":3145728,"partsPerSource":128,"slots":16,"name":32,"query":96,"occurrences":699051,"hits":32}}}}}]
+[{"op":"begin","plan":[{"name":"compile","required":true,"pipes":["out"]}],"until":90,"expires":100},{"ok":{}}]
+[{"op":"outcome","slot":0,"value":0},{"ok":{}}]
+[{"op":"close"},{"ok":{}}]
+[{"op":"receipt"},{"ok":{"plan":[{"name":"compile","required":true,"pipes":["out"]}],"values":[0],"closed":true,"workload":"passed","sources":[{"slot":0,"pipe":"out","state":"absent","length":null,"sha256":null}],"evidence":"missing","generation":0,"index":"pending"}}]

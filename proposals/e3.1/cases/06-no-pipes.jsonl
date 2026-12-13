@@ -1,0 +1,4 @@
+[{"op":"begin","plan":[{"name":"inspect","required":true,"pipes":[]}],"until":90,"expires":100},{"ok":{}}]
+[{"op":"outcome","slot":0,"value":0},{"ok":{}}]
+[{"op":"close"},{"ok":{}}]
+[{"op":"receipt"},{"ok":{"plan":[{"name":"inspect","required":true,"pipes":[]}],"values":[0],"closed":true,"workload":"passed","sources":[],"evidence":"none","generation":0,"index":"pending"}}]

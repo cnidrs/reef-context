@@ -1,0 +1,23 @@
+[
+  ["unknown-on-gap",  "v1",        "02-absent",         "q6",  "$.ok.workload"],
+  ["unknown-on-open", "dense-all", "03-open",           "q7",  "$.ok.workload"],
+  ["premature",       "v1",        "02-absent",         "q3",  "$.ok.workload"],
+  ["erase-failure",   "dense-all", "04-outcomes",       "q3",  "$.ok.workload"],
+  ["missing-as-empty","v1",        "02-absent",         "q3",  "$.ok.evidence"],
+  ["null-prefix",     "dense-all", "07-prefix",         "q4",  "$.ok.sha256"],
+  ["slice-digest",    "v1",        "07-prefix",         "q4",  "$.ok.sha256"],
+  ["stale-prefix",    "v1",        "07-prefix",         "q12", "$.ok.sha256"],
+  ["stale-receipt",   "dense-all", "07-prefix",         "q3",  "$.ok.sources.0.sha256"],
+  ["unicode-word",    "v1",        "08-unicode",        "q5",  "$.ok.hits.0.start"],
+  ["utf16",           "dense-all", "08-unicode",        "q5",  "$.ok.hits.0.start"],
+  ["early-cut",       "v1",        "10-repeated-65536", "q11", "$.ok.limited"],
+  ["always-index",    "v1",        "10-repeated-65537", "q12", "$.ok.limited"],
+  ["always-skip",     "dense-all", "10-repeated-65537", "q12", "$.ok.limited"],
+  ["hide-skip",       "v1",        "10-repeated-65537", "q12", "$.ok.status"],
+  ["truncate",        "dense-all", "11-distinct",       "q16", "$.ok.hits.0"],
+  ["hide-limit",      "dense-all", "12-max",            "q38", "$.ok.status"],
+  ["false-profile",   "dense-all", "01-profile",        "h0",  "$.ok.profile"],
+  ["drop-on-reopen",  "dense-all", "03-open",           "h1",  "$.ok"],
+  ["cap-16",          "dense-all", "10-repeated-65537", "q20", "$.ok.hits.16"],
+  ["exact-limited",   "v1",        "15-exact-take",     "q5",  "$.ok.status"]
+]

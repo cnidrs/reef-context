@@ -1,0 +1,13 @@
+[{"op":"begin","plan":[{"name":"parse","required":true,"pipes":["out","err"]}],"until":90,"expires":100},{"ok":{}}]
+[{"op":"put","slot":0,"pipe":"out","start":0,"bytes":{"$bytes":["cut",0,65536]}},{"ok":{}}]
+[{"op":"put","slot":0,"pipe":"out","start":65536,"bytes":{"$bytes":["cut",65536,65540]}},{"ok":{}}]
+[{"op":"seal","slot":0,"pipe":"out","length":65540,"sha256":"420c0d3a0f6e0f7d645fd65a9d7547a8f738ba0bef616963ccb219baa67e1374"},{"ok":{}}]
+[{"op":"put","slot":0,"pipe":"err","start":0,"bytes":{"$bytes":["near",0,197]}},{"ok":{}}]
+[{"op":"seal","slot":0,"pipe":"err","length":197,"sha256":"5698518d003d3da3155ded1bea0dfa8f3f0b25a2b0f8608b881ef698743e8f7f"},{"ok":{}}]
+[{"op":"rebuild"},{"ok":{"generation":1}}]
+{"restart":"clean"}
+[{"op":"attach","until":90},{"ok":{}}]
+[{"op":"search","mode":"code","query":"A1","take":8},{"ok":{"status":"complete","generation":1,"limited":false,"skipped":[],"hits":[{"scope":{"principal":"tester","project":"reef","run":"sample","visit":"v","revision":"r1"},"slot":0,"pipe":"out","start":65533,"end":65535,"sha256":"420c0d3a0f6e0f7d645fd65a9d7547a8f738ba0bef616963ccb219baa67e1374"},{"scope":{"principal":"tester","project":"reef","run":"sample","visit":"v","revision":"r1"},"slot":0,"pipe":"out","start":65538,"end":65540,"sha256":"420c0d3a0f6e0f7d645fd65a9d7547a8f738ba0bef616963ccb219baa67e1374"}]}}]
+[{"op":"search","mode":"code","query":"ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ8","take":8},{"ok":{"status":"complete","generation":1,"limited":false,"skipped":[],"hits":[{"scope":{"principal":"tester","project":"reef","run":"sample","visit":"v","revision":"r1"},"slot":0,"pipe":"err","start":98,"end":194,"sha256":"5698518d003d3da3155ded1bea0dfa8f3f0b25a2b0f8608b881ef698743e8f7f"}]}}]
+[{"op":"search","mode":"code","query":"ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ8Q","take":8},{"ok":{"status":"unsupported","generation":1,"limited":false,"skipped":[],"hits":[]}}]
+[{"op":"read","slot":0,"pipe":"out","start":65532,"end":65540},{"ok":{"state":"sealed","length":65540,"sha256":"420c0d3a0f6e0f7d645fd65a9d7547a8f738ba0bef616963ccb219baa67e1374","bytes":{"$bytes":["cut",65532,65540]}}}]

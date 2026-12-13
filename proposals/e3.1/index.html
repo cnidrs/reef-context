@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" style="background:#0a111a;color:#dce8f3;color-scheme:only dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="dark only">
+<meta name="theme-color" content="#0a111a">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reef Context · E3.1 proposed evidence amendments</title>
+<style>
+@page{margin:0;background:#0a111a}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0a111a;color:#dce8f3;color-scheme:only dark}
+body{font:17px/1.58 "Segoe UI",system-ui,sans-serif;word-wrap:break-word;overflow-wrap:anywhere}
+main,header,nav,section,aside,footer{display:block}
+main{max-width:988px;margin:0 auto;padding:44px 48px 72px}
+header{border-top:4px solid #5cdcc1;padding-top:20px}
+h1,h2,h3{font-weight:650;line-height:1.17;color:#f1f6ff;letter-spacing:-.025em}
+h1{font-size:2.65em;margin:16px 0}
+h2{margin:38px 0 12px;font-size:1.65em}
+h3{margin:24px 0 8px;font-size:1.13em;color:#a8d2ff}
+p{margin:8px 0 15px;max-width:79ch}
+small{font-size:.82em;letter-spacing:.1em;color:#8ce2cf;font-weight:600}
+strong{color:#9ee9d5}
+nav{margin:20px 0;border-top:1px solid #334559;border-bottom:1px solid #334559;padding:12px 0}
+nav a{display:inline-block;color:#a1d6ff;margin-right:18px;text-underline-offset:4px}
+a:focus{outline:2px solid #ffd083;outline-offset:2px}
+aside{background:#122735;border-left:3px solid #61d2b8;padding:14px 18px;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:.94em;table-layout:fixed;background:#101e2b}
+th,td{padding:11px 14px;border-bottom:1px solid #2b4258;vertical-align:top;text-align:left}
+th{background:#1a3146;color:#d6eaff}
+tr:nth-child(even){background:#142433}
+td:first-child,th:first-child{width:24%;font-weight:600;color:#a5d2ff}
+code,pre{background:#172a3d;color:#d3e8ff;font: .92em/1.54 Consolas,"Courier New",monospace}
+code{padding:1px 4px;border-radius:3px}
+pre{border:1px solid #39516c;padding:14px 16px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+li{margin:8px 0}
+footer{border-top:1px solid #334559;margin-top:30px;padding-top:16px;color:#b4c9dc}
+@media(max-width:650px){main{padding:22px 14px}body{font-size:16px}h1{font-size:2.05em}td,th{padding:9px 7px}td:first-child,th:first-child{width:26%}code,pre,footer{word-break:break-all}th,td{word-wrap:break-word}table{font-size:.87em}}
+@media print{html,body{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:1cm}tr,pre,aside{break-inside:avoid}h2,h3{break-after:avoid}}
+</style></head>
+<body style="margin:0;background:#0a111a;color:#dce8f3"><main>
+<header>
+<small>REEF CONTEXT &nbsp; / &nbsp; E3.1 &nbsp; / &nbsp; PROPOSAL 01</small>
+<h1>What a successful receipt proves</h1>
+<p>A closed plan with verified zero exits for all required commands establishes successful execution. Missing output still limits what someone can verify. Report both facts, and tell the caller which sources the search covered.</p>
+</header>
+<nav><a href="#decisions">Four decisions</a><a href="#profiles">Profiles</a><a href="#roles">Responsibilities</a><a href="#additional">Other findings</a><a href="#run">Replay</a><a href="#gates">Ratification</a></nav>
+<aside><strong>Proposed disposition</strong><br>Preserve all v1 replies. Clarify execution, token boundaries and prefix integrity. Offer full identifier coverage as a separately selected <code>dense-all</code> endpoint on wire version 2. Approval and real adapter verification remain open.</aside>
+
+<section id="decisions">
+<h2>01 &nbsp; Candidate amendments</h2>
+<p>Apply A, C and D as clarifications of frozen v1 and carry them into the candidate. B defines the only new coverage behavior. The original v1 contract, fixtures and version rules remain authoritative for v1.</p>
+<h3>A &nbsp; Execution and capture</h3>
+<p>Compute workload from the immutable plan, recorded outcomes and explicit close. Any known nonzero required exit yields <code>failed</code> immediately. Otherwise return <code>passed</code> only after close with an observed zero in every required slot. Return <code>unknown</code> for every other combination. A verified outcome must come from a trusted execution observation. Imported bytes by themselves supply no exit.</p>
+<table><tr><th>Plan and exits</th><th>Declared capture</th><th>Workload / evidence</th></tr>
+<tr><td>Closed, all zero</td><td>No pipes planned</td><td>passed / none</td></tr>
+<tr><td>Closed, all zero</td><td>All absent</td><td>passed / missing</td></tr>
+<tr><td>Closed, all zero</td><td>Open or mixed</td><td>passed / partial</td></tr>
+<tr><td>Closed, all zero</td><td>All sealed, even if empty</td><td>passed / sealed</td></tr>
+<tr><td>Closed, one required exit missing, no failure</td><td>All sealed</td><td>unknown / sealed</td></tr>
+<tr><td>Open, one required exit nonzero</td><td>All absent</td><td>failed / missing</td></tr></table>
+<p>Evidence covers every declared pipe, including optional slots. A missing optional pipe can make coverage partial even after successful required work. Closing freezes outcomes. Late capture and sealing can change evidence and search readiness without rewriting execution. Missing, unknown and cancelled observations remain distinct. An empty sealed pipe requires a verified zero length and the empty digest.</p>
+<p><strong>Basis.</strong> In <code>receipt-first.json</code> E2.3 reports unknown after reopening a closed single-slot plan with exit zero and missing pipes. The proposal preserves the verified exit and describes the missing evidence separately. The unsealed variant is a new test, without a claim about the historical engine.</p>
+
+<h3>B &nbsp; Dense identifiers</h3>
+<p>Count all grammatically valid occurrences in each sealed, eligible source. Include repetitions and nonmatching identifiers. Classify sources by absence, open state and invalid format before applying density. Skip invalid UTF-8 or any NUL as <code>format</code>. Keep source order and ascending offsets. Never hide another source, discard the tail, or leave an accepted run indefinitely pending because one source is dense.</p>
+<table><tr><th>Code occurrences</th><th>v1</th><th>Candidate dense-all</th></tr>
+<tr><td>65,535 / 65,536</td><td>Search the whole eligible source.</td><td>Same.</td></tr>
+<tr><td>65,537 and above</td><td>Skip the entire source for code queries. Include its slot, pipe and reason <code>density</code>. Status is partial.</td><td>Search every eligible occurrence. A density skip or an unreported cutoff is a failure.</td></tr>
+<tr><td>Literal mode</td><td>Density has no effect.</td><td>Same.</td></tr></table>
+<p>For either version, return at most <code>take</code> complete references. Set <code>limited</code> exactly when additional eligible matches exist. Report all skipped sources even when an earlier match filled the budget. A ready result is partial if either limited or skipped. A complete miss requires zero hits, zero skips and no limiting. Pending and unsupported queries establish no absence.</p>
+<p>At the 2,097,152-byte source limit, the shortest code occupies two bytes, with one separator between consecutive codes. The largest possible count is ⌊(2,097,152 + 1) / 3⌋ = <strong>699,051</strong>. The candidate advertises that derived bound. Its last-position test puts the only Z9 at [2097150,2097152). Implementations may use an index or another exact bounded method.</p>
+<p><strong>Basis.</strong> In <code>baseline-density.json</code> the older bundle remained pending at 65,537. In <code>density.json</code> E2.3 rebuilt both repeated and distinct inputs at that count. The recorded pages alone cannot establish complete tail coverage. The new vectors probe specific tail-only matches, complete misses, surviving siblings and exact page limits.</p>
+
+<h3>C &nbsp; Unicode-adjacent codes</h3>
+<p>On valid text, tokenize maximal byte runs in <code>[A-Za-z0-9_-]</code>. Accept lengths 2–96 with an ASCII letter and digit. Compare an entire candidate exactly, without case folding or normalization. Every non-ASCII byte delimits a candidate. Do not extract substrings of longer candidates. Validate UTF-8 over the source, including sequences split across parts.</p>
+<p>In <code>⚓A1界</code>, A1 occupies original bytes [3,5). Both adjacent characters are delimiters. A10 and A1_X are separate whole codes. The query <code>A1界</code> is unsupported in code mode and valid in literal mode. The new vector also covers combining marks, full-width forms and a multibyte character split at offset 65,536.</p>
+<p><strong>Basis.</strong> In <code>interface.json</code> the historical result claimed exhaustive coverage but returned only [30,32), omitting [3,5). Such an answer fails both proposed profiles. A Unicode word index needs a separate explicit grammar if retained.</p>
+
+<h3>D &nbsp; Open-prefix integrity</h3>
+<p>Every open source in a receipt and every successful read must include SHA-256 of the complete acknowledged prefix [0,length) from the same snapshot as state, length and returned bytes. Apply this even to zero-length reads and binary ranges. A missing source has null metadata. Open means provisional. A digest alone cannot authorize a sealed citation.</p>
+<p>Identical replay, overlap rejection and failed seal leave the prefix unchanged. An append updates the digest. Restart must recover it. If a stable observation cannot be produced, fail the operation without a fabricated success. Never return a stale, null or slice-only digest for an open source. No new v1 error code is introduced for a backend failure.</p>
+<p><strong>Basis.</strong> In <code>interface.json</code> the bytes compared equal while the API returned a null digest. An adapter may compute the digest from bounded reads of a guaranteed stable snapshot. If it cannot establish stability, that adapter cannot claim compliance.</p>
+</section>
+
+<section id="profiles">
+<h2>02 &nbsp; Version and capability boundary</h2>
+<p>Pin one endpoint version before launch. Each scenario uses a private store. A restart uses that same store and version with fresh process-local authority. Keep stores separate across versions. v1 continues to accept its existing requests without a required greeting. The supplemental driver sends a greeting first in both modes.</p>
+<pre>{"v":1,"id":"h0","at":1,"op":"hello"}
+{"v":2,"id":"h0","at":1,"op":"hello","profile":"dense-all"}</pre>
+<p>These are alternative greetings on separate processes. The candidate requires a successful matching hello before scoped operations in each process. It replies with version 2 and the exact <code>ok</code> object in <code>contract.json</code>, including contract <code>reef-context/evidence/2</code>, profile and limits. All later scoped requests and replies use version 2 with the v1 fields. The only new request field is profile on hello. All other v1 rules apply except the explicit changes in B and this section.</p>
+<p>A wrong version returns <code>version</code> in the endpoint’s own version. Missing or unknown profile on a v2 hello, or use before a successful greeting, returns the new v2 error <code>profile</code>. A rejected greeting cannot switch profiles or cancel an accepted binding. An extra profile field on a v1 hello remains invalid. No automatic retries in another mode.</p>
+<p>The first requested dense greeting can be declined with exactly <code>{"v":1,"id":"h0","error":"version"}</code> or <code>{"v":2,"id":"h0","error":"profile"}</code>. The driver stops with exit 2 and reports unsupported. A later decline, wrong success envelope or silently changed profile fails with exit 1. A query-level unsupported result is a separate v1 search status.</p>
+</section>
+
+<section id="roles">
+<h2>03 &nbsp; Who must do what</h2>
+<table><tr><th>Owner</th><th>Acceptance obligation</th></tr>
+<tr><td>Protocol</td><td>Define profile selection, observable coverage, byte coordinates, digest scope, errors and required refusal behavior. Never infer a profile from the hits.</td></tr>
+<tr><td>Adapter</td><td>Map scope, names, slots and bytes losslessly. Derive execution only from a verified plan and observed exits. Preserve the engine’s native verdict separately for diagnosis. For v1 project exact per-source exclusions even over a richer engine. Require complete evidence of counts, hits and skips before reporting coverage.</td></tr>
+<tr><td>Engine</td><td>Preserve raw bytes, accepted offsets, receipt inputs and seal state through restart. Provide stable snapshots or equivalent consistent reads. Support accurate token counts and coverage, or expose sufficient raw data for an exact fallback.</td></tr>
+<tr><td>Supervisor</td><td>Own command intent, verified outcomes, cancellation, finalization and current authorization. Select the profile explicitly. If a decision needs evidence, check the specific required sealed pipes, allowed scope, digest and coverage. Withhold that decision on missing support even when workload passed.</td></tr></table>
+</section>
+
+<section id="additional">
+<h2>04 &nbsp; Additional decision record</h2>
+<p><strong>Handle ownership.</strong> <code>gates.json</code> records refusal of a second active handle. The frozen wire supports competing handles. Keep that distinction visible. A private single-owner engine still needs independent proof of equivalent observable multi-handle behavior before any full v1 claim. E3.1 does not waive the original tests.</p>
+<p><strong>Absence.</strong> <code>e23.json</code> distinguishes exploratory search and a bounded literal window. A window miss cannot be promoted to a complete run-wide miss without verifying all eligible bytes and coverage. The candidate retains exact literal semantics.</p>
+<p><strong>Page capacity.</strong> A reported page of 16 hits does not prove a hard limit. Require the requested first 32 when eligible and distinguish exactly 32 from more than 32. No capacity or performance claim follows from the historical samples.</p>
+</section>
+
+<section id="run">
+<h2>05 &nbsp; Reproduce and extend</h2>
+<p>Use Node 24 with built-ins only, from the proposed <code>proposals/e3.1/</code> directory. The first three commands work independently. The second group assumes the pinned repository layout. Store reports outside either package.</p>
+<pre>node verify.mjs
+node run.mjs --self-test
+node run.mjs dense-all --case 11-distinct --emit</pre>
+<pre>node verify.mjs --snapshot ../..
+node ../../conformance/verify.mjs
+node ../../conformance/run.mjs --self-test
+node run.mjs v1 --node ../../conformance/control.mjs
+node run.mjs dense-all --node ../../conformance/control.mjs</pre>
+<p>The last command should exit 2 on the v1 control. To reproduce a deliberate truncation and exercise the external executable path, use the following forms. The first command should exit 1 at q16 on a missing tail hit. The remaining executable names are placeholders.</p>
+<pre>node run.mjs dense-all --case 11-distinct --node control.mjs dense-all truncate
+node run.mjs v1 -- ../../bin/evidence-v1
+node run.mjs dense-all -- ../../bin/evidence-dense</pre>
+<p>Use <code>--node FILE</code> for a JavaScript entry point and <code>-- EXECUTABLE</code> for another language. Arguments after the entry point pass through unchanged. The driver resolves the entry file from the caller’s directory and starts a trusted child directly, without a shell. It uses a fresh temporary working directory per case, a restricted environment and a ten-second per-reply guard. Keep durable synthetic state there. It deletes the fixture after the case. No network isolation or untrusted-code sandbox is provided.</p>
+<h3>Golden data</h3>
+<p>Each case line is a pair of request and reply fragments or a restart directive. Select <code>$profile</code> by exact key. In <code>blobs.json</code>, concatenate each recipe’s parts. Strings are UTF-8, hex is decoded, text repeats count times, and series N emits D plus exactly five zero-padded decimal digits plus a space for integers 0 through N−1. Check byte length and SHA-256. Replace <code>$bytes</code> with the canonical base64 of [start,end).</p>
+<p>Insert the profile hello at startup and after each restart, with IDs h0, h1 and so on. Number pair rows q1 onward across the case. Add v and id to both fragments, at to requests and scope and handle from defaults to non-hello requests. Explicit fields override defaults. The expanded transcript from <code>--emit</code> contains requests, expected replies and clean or kill restart directives. Send only requests over stdio. Compare parsed replies with exact members and ordered arrays. Framing includes LF. The limits are 98,304 request bytes and 16,384 reply bytes.</p>
+<p><code>golden.json</code> pins the supplied UTF-8 expansion with LF after every record. Its hashes check the expander. An external implementation may serialize equivalent JSON objects in another member order. <code>manifest.sha256</code> covers every other file in this directory. Compare its digest with the separately delivered pin. Snapshot verification additionally checks both v1 lists and the six selected observation digests. Preserve exact file bytes and line endings.</p>
+<h3>Verification scope</h3>
+<table><tr><th>Target</th><th>Observed in the synthetic checks</th></tr>
+<tr><td>Original v1</td><td>32 scenarios, 761 requests, 13 deliberate faults caught. Frozen control and original oracle unchanged.</td></tr>
+<tr><td>New cases</td><td>17 scenarios per profile. Each has 285 requests, 58 searches, 10 restarts and 3 forced kills. Both passed on the independent model. The frozen v1 control also passed the 17 v1 additions.</td></tr>
+<tr><td>Calibration</td><td>21 deliberate variants rejected at their specified request and member path. Initial v1 refusal of dense-all classified as unsupported.</td></tr></table>
+<p>These are focused amendment tests. The independent model implements the needed operations for one synthetic run per case. It supplies no product, engine adapter, supervisor, concurrency, production policy, performance, ranking or language implementation verdict. Passing selected vectors cannot prove every possible tail occurrence.</p>
+</section>
+
+<section id="gates">
+<h2>06 &nbsp; Migration and approval gates</h2>
+<ol>
+<li><strong>Ratify semantics.</strong> Approve A, C and D separately. Decide whether to reserve v2 for dense-all, require the full byte-derived bound and adopt the explicit refusal rules. Until then, keep v1 authoritative and the candidate opt-in.</li>
+<li><strong>Verify a real adapter independently.</strong> Pin its build and configuration. Run the unchanged v1 suite and supplemental v1 cases on fresh stores. Confirm the adapter derives missing outcomes, captures, token coordinates and prefix digests from independent raw observations. Record failures and unsupported features separately.</li>
+<li><strong>Qualify the optional endpoint.</strong> If offered, replay all dense-all cases in a separate store. Independently count repeated and distinct codes, verify tail matches and source digests after restart, test explicit refusal and recheck the inherited lifecycle and authorization behavior on the new endpoint. A supplement pass alone cannot certify full v2 compatibility.</li>
+<li><strong>Keep the rollback boundary.</strong> Leave existing stores and v1 pins unchanged. Never reinterpret saved search coverage or reuse a preview as a grant. Return to the v1 endpoint only by explicit supervisor choice and rerun affected queries under its rules.</li>
+</ol>
+</section>
+<footer>Proposal only · Synthetic offline fixtures · Snapshot 9ba1c88873f350eceb22a7ac9c6cfdf2f03aa0ba</footer>
+</main></body></html>
