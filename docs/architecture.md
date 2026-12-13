@@ -21,6 +21,12 @@ If the engine later receives verified command outcomes of `0, 7, 0`, the require
 
 The boundary above is the intended integration. The local fixtures use synthetic principals and disposable stores. They cannot establish the identity of a running process or prove that an external service accepted an action.
 
+## One run and the shared clock
+
+The TypeScript fixture keeps one SQLite database per run. The adapter also stores the full directory of active and retired scopes, a shared clock and the parts of a command plan the engine cannot reconstruct. A single request can retire several runs before it acts on its target. This matters even on a domain rejection, because advancing fixture time can still have effects.
+
+Within one database, a publication can commit its search rows and generation together. The [six interrupted rebuilds](interruptions.html) show that a process can exit after that commit and before the adapter records or returns its result. A fresh attachment requires new authority. Consult the [decision brief](decision.md) for the current ownership map and unapproved recovery options.
+
 ## Evidence lifecycle
 
 1. **Declare intent.** Establish the run identity and expected commands before work starts. Preserve the distinction between required and optional work.

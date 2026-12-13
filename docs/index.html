@@ -208,6 +208,9 @@ pwsh -NoProfile -File experiments/replay.ps1
 </tr>
 </tbody></table>
 <p>The boundary above is the intended integration. The local fixtures use synthetic principals and disposable stores. They cannot establish the identity of a running process or prove that an external service accepted an action.</p>
+<h2>One run and the shared clock</h2>
+<p>The TypeScript fixture keeps one SQLite database per run. The adapter also stores the full directory of active and retired scopes, a shared clock and the parts of a command plan the engine cannot reconstruct. A single request can retire several runs before it acts on its target. This matters even on a domain rejection, because advancing fixture time can still have effects.</p>
+<p>Within one database, a publication can commit its search rows and generation together. The <a href="interruptions.html">six interrupted rebuilds</a> show that a process can exit after that commit and before the adapter records or returns its result. A fresh attachment requires new authority. Consult the <a href="#decision">decision brief</a> for the current ownership map and unapproved recovery options.</p>
 <h2>Evidence lifecycle</h2>
 <ol>
 <li><strong>Declare intent.</strong> Establish the run identity and expected commands before work starts. Preserve the distinction between required and optional work.</li>
@@ -292,9 +295,9 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required">The independent reviewer has the frozen E3.2a export and the sealed kit. Judge protocol behavior and interruption limits separately.</td>
 </tr>
 <tr>
-<td data-label="Stage">E3.4a · Research in progress</td>
+<td data-label="Stage">E3.4a · Investigation complete</td>
 <td data-label="Question">Which facts need to survive writer loss, and who should own them?</td>
-<td data-label="Evidence required">OmO is tracing durable metadata, transaction boundaries and recovery options in a separate read-only export.</td>
+<td data-label="Evidence required">OmO identified duplicated metadata, facts the engine cannot reconstruct, and expiry effects that cross run databases. The next experiment is proposed.</td>
 </tr>
 <tr>
 <td data-label="Stage">E3.4 · Pending</td>
@@ -863,4 +866,107 @@ pwsh -NoProfile -File experiments/replay.ps1
 </tbody></table>
 <p>Each request past those checks enters the marker and snapshot path. The counts exclude initialization and SQLite operations. For v1 the analysis followed each fixture’s tick and envelope against the passing case lengths. For E3.3 every saved request and reply was matched to the 14 transcript hashes. These are source-based counts of expected calls, with no direct measurement of filesystem writes.</p>
 <p>Two cases show why an optimization must consider time. In <a href="../conformance/cases/18-lease.jsonl">18-lease</a>, the denied receipt at q16 still advanced the clock from 8 to 10. In <a href="../conformance/cases/20-expiry.jsonl">20-expiry</a>, search q5 advanced it from 1 to 9. A same-tick read can still open a previously detached database. Verify actual effects at every owner before considering a way to skip metadata writes.</p>
+<h2>E3.4a · Options under consideration</h2>
+<p>OmO traced the frozen source and saved evidence. I verified that all 295 files in its export were unchanged. Its recommendation was to measure the missing interruption cases before choosing a new store. The alternatives solve different problems.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it could establish</th>
+<th>Remaining risk and cost</th>
+<th>When it is worth testing</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Option">Keep the existing marker and snapshot</td>
+<td data-label="What it could establish">Preserves the measured refusal on an ambiguous restart. No migration.</td>
+<td data-label="Remaining risk and cost">One unfinished exchange can block unrelated scopes. Every admitted request rewrites the registry.</td>
+<td data-label="When it is worth testing">Keep as a control while the goal is comparison of acknowledged v1 behavior.</td>
+</tr>
+<tr>
+<td data-label="Option">Derive duplicate metadata</td>
+<td data-label="What it could establish">A consistent engine read could supply generation, accepted part count, readiness and expiry, including while the index is pending.</td>
+<td data-label="Remaining risk and cost">More native reads, possible rehashing and a downgrade problem if old fields disappear. It cannot reconstruct missing names, cancelled outcomes or global time.</td>
+<td data-label="When it is worth testing">Compare both representations before removing any field.</td>
+</tr>
+<tr>
+<td data-label="Option">Commit run-specific metadata with the native change</td>
+<td data-label="What it could establish">A single run could preserve plan details with creation, cancellation with an exit or the first part with stream creation.</td>
+<td data-label="Remaining risk and cost">Requires an explicit transaction for each complete transition. Multi-run expiry and the shared registry remain separate. Rolling back a schema change may lose information.</td>
+<td data-label="When it is worth testing">Prototype one irreducible transition when its split causes a demonstrated recovery problem.</td>
+</tr>
+<tr>
+<td data-label="Option">Record durable operation results</td>
+<td data-label="What it could establish">A caller could look up the historical decision for an exact operation after losing a reply.</td>
+<td data-label="Remaining risk and cost">Needs a stable identity, binding, retention policy and a terminal record committed with the effect it certifies. A result in a separate file recreates the same gap.</td>
+<td data-label="When it is worth testing">Use when a caller must recover a specific historical outcome across retries.</td>
+</tr>
+</tbody></table>
+<p>Combining these approaches remains possible. Moving everything into one database would only ensure a shared commit for writes actually enclosed in one transaction. It would still leave caller receipt, live authority, process-local tickets and external execution outside that commit. The implementation language does not resolve those boundaries.</p>
+<h3>Three examples that distinguish the options</h3>
+<ol>
+<li><strong>Cancellation.</strong> A recorded null exit can represent either unknown execution evidence or a cancelled command. The current adapter stores the distinction separately. An interrupted write can leave the same native row for both histories. A recovery tool must preserve the ambiguity if the distinction is unavailable.</li>
+<li><strong>Expiry across scopes.</strong> Consider A and B expiring at tick 10 while C remains active. An exchange at tick 10 can retire A, retire B, advance the clock and only then attempt C. Stopping after A can leave a partly completed sweep. C’s database alone cannot answer whether B retired. Even a greeting or a rejected request can trigger expiry. This is a source-derived schedule to test.</li>
+<li><strong>Lost reply.</strong> In <a href="../conformance/cases/07-replay.jsonl">07-replay</a>, the fixture discards the reply to q2, restarts and retries the same part as q4. In contrast, two identical rebuilds intentionally produce two generations. A request ID identifies one exchange. A payload hash cannot distinguish a retry from a legitimate repeat.</li>
+</ol>
+<h3>Language for a future recovery report</h3>
+<p>These labels describe evidence for a specific operation. They do not change the v1 response format.</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Minimum evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Outcome">Committed</td>
+<td data-label="Minimum evidence">Positive evidence links the exact operation to its saved effect and result. State the scope of that commit.</td>
+</tr>
+<tr>
+<td data-label="Outcome">Rejected</td>
+<td data-label="Minimum evidence">A correlated terminal rejection establishes that the requested change did not happen. Report any clock or expiry effects separately.</td>
+</tr>
+<tr>
+<td data-label="Outcome">Unknown</td>
+<td data-label="Minimum evidence">The evidence cannot resolve the operation. An unchanged-looking record, a marker, silence or a lost reply is insufficient.</td>
+</tr>
+<tr>
+<td data-label="Outcome">Unavailable</td>
+<td data-label="Minimum evidence">The store cannot be consulted or served safely. Preserve it and refuse service. The historical operation may still be unknown.</td>
+</tr>
+</tbody></table>
+<p>An operation result would answer a historical question only. Colony would still own assignment authority, Polyp would still enforce the current release decision and Calyx would still supply identity. A stable citation never carries a reusable grant.</p>
+<h2>Proposed decision test</h2>
+<p><strong>Proposal only.</strong> Retain the current refusal behavior as the comparison. Use disposable synthetic copies, an external observer and the existing protocol. Record the exact stop point, the independently visible state, the adapter snapshot and marker, any complete reply and two cold starts. Preserve the untouched control. A missed stop point fails the experiment.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Experiment</th>
+<th>Evidence needed before proceeding</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Stage">1 · Stored facts</td>
+<td data-label="Experiment">Compare the native and adapter view after each applicable barrier in the 761 frozen and 285 supplemental requests. Add pairs differing only in command names, absent pipes, pipe order, cancellation and clock movement without a run change.</td>
+<td data-label="Evidence needed before proceeding">Zero unexplained differences in derivable facts. Identify the pairs that native observations alone cannot distinguish. Check original part boundaries, lengths, digests, readiness, generation, expiry and closure.</td>
+</tr>
+<tr>
+<td data-label="Stage">2 · Single-run interruptions</td>
+<td data-label="Experiment">Stop after native state creation before plan, stream creation before first append or empty seal, outcome insertion before cancellation metadata, and append before part count publication. Retain the six existing rebuild cuts.</td>
+<td data-label="Evidence needed before proceeding">No invented outcome or seal. Every acknowledged observation must survive. Preserve prior state on rollback and refuse uncertain service.</td>
+</tr>
+<tr>
+<td data-label="Stage">3 · Directory and delivery</td>
+<td data-label="Experiment">Stop at initial snapshot, flush before rename, rename before reply, ticket consumption and retirement. Run the A/B/C schedule above with rebuild, greeting and domain rejection variants.</td>
+<td data-label="Evidence needed before proceeding">Detect every incomplete sweep. Distinguish state committed, reply observed and fresh authority. No retired scope, old ticket or ambiguous exchange can resume work.</td>
+</tr>
+<tr>
+<td data-label="Stage">4 · Cost</td>
+<td data-label="Experiment">Across increasing scope counts measure snapshot bytes, flush and rename calls, native reads, per-operation latency and cold reopen latency.</td>
+<td data-label="Evidence needed before proceeding">Report measurements by operation and scope count. Compare with the untouched control on the same machine. Keep these results separate from E2.4 citation storage.</td>
+</tr>
+</tbody></table>
+<p>Calibrate with stale generation, incorrect part counts, omitted cancellation, swapped scopes, reordered pipes, incorrect global time, a false recovery, an incomplete sweep reported as complete and a second rebuild mistaken for a retry. Require detection for the intended reason in each case. Stop if instrumentation changes the transition, a control escapes detection, acknowledged history changes, an unavailable store serves data or the experiment requires a protocol change.</p>
+<p>Rollback means setting the disposable experiment aside and retaining its results. Preserve the baseline and every unresolved marker. No migration, automatic repair, new wire operation or deployment is authorized by this brief.</p>
 </section><footer><span>reef-context · Research documentation</span><a href="#guide">Back to top</a></footer></main></body></html>

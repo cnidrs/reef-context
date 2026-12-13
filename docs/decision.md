@@ -55,3 +55,50 @@ The orchestrator counted requests using the frozen schedules and original [candi
 Each request past those checks enters the marker and snapshot path. The counts exclude initialization and SQLite operations. For v1 the analysis followed each fixture’s tick and envelope against the passing case lengths. For E3.3 every saved request and reply was matched to the 14 transcript hashes. These are source-based counts of expected calls, with no direct measurement of filesystem writes.
 
 Two cases show why an optimization must consider time. In [18-lease](../conformance/cases/18-lease.jsonl), the denied receipt at q16 still advanced the clock from 8 to 10. In [20-expiry](../conformance/cases/20-expiry.jsonl), search q5 advanced it from 1 to 9. A same-tick read can still open a previously detached database. Verify actual effects at every owner before considering a way to skip metadata writes.
+
+## E3.4a · Options under consideration
+
+OmO traced the frozen source and saved evidence. I verified that all 295 files in its export were unchanged. Its recommendation was to measure the missing interruption cases before choosing a new store. The alternatives solve different problems.
+
+| Option | What it could establish | Remaining risk and cost | When it is worth testing |
+| --- | --- | --- | --- |
+| Keep the existing marker and snapshot | Preserves the measured refusal on an ambiguous restart. No migration. | One unfinished exchange can block unrelated scopes. Every admitted request rewrites the registry. | Keep as a control while the goal is comparison of acknowledged v1 behavior. |
+| Derive duplicate metadata | A consistent engine read could supply generation, accepted part count, readiness and expiry, including while the index is pending. | More native reads, possible rehashing and a downgrade problem if old fields disappear. It cannot reconstruct missing names, cancelled outcomes or global time. | Compare both representations before removing any field. |
+| Commit run-specific metadata with the native change | A single run could preserve plan details with creation, cancellation with an exit or the first part with stream creation. | Requires an explicit transaction for each complete transition. Multi-run expiry and the shared registry remain separate. Rolling back a schema change may lose information. | Prototype one irreducible transition when its split causes a demonstrated recovery problem. |
+| Record durable operation results | A caller could look up the historical decision for an exact operation after losing a reply. | Needs a stable identity, binding, retention policy and a terminal record committed with the effect it certifies. A result in a separate file recreates the same gap. | Use when a caller must recover a specific historical outcome across retries. |
+
+Combining these approaches remains possible. Moving everything into one database would only ensure a shared commit for writes actually enclosed in one transaction. It would still leave caller receipt, live authority, process-local tickets and external execution outside that commit. The implementation language does not resolve those boundaries.
+
+### Three examples that distinguish the options
+
+1. **Cancellation.** A recorded null exit can represent either unknown execution evidence or a cancelled command. The current adapter stores the distinction separately. An interrupted write can leave the same native row for both histories. A recovery tool must preserve the ambiguity if the distinction is unavailable.
+2. **Expiry across scopes.** Consider A and B expiring at tick 10 while C remains active. An exchange at tick 10 can retire A, retire B, advance the clock and only then attempt C. Stopping after A can leave a partly completed sweep. C’s database alone cannot answer whether B retired. Even a greeting or a rejected request can trigger expiry. This is a source-derived schedule to test.
+3. **Lost reply.** In [07-replay](../conformance/cases/07-replay.jsonl), the fixture discards the reply to q2, restarts and retries the same part as q4. In contrast, two identical rebuilds intentionally produce two generations. A request ID identifies one exchange. A payload hash cannot distinguish a retry from a legitimate repeat.
+
+### Language for a future recovery report
+
+These labels describe evidence for a specific operation. They do not change the v1 response format.
+
+| Outcome | Minimum evidence |
+| --- | --- |
+| Committed | Positive evidence links the exact operation to its saved effect and result. State the scope of that commit. |
+| Rejected | A correlated terminal rejection establishes that the requested change did not happen. Report any clock or expiry effects separately. |
+| Unknown | The evidence cannot resolve the operation. An unchanged-looking record, a marker, silence or a lost reply is insufficient. |
+| Unavailable | The store cannot be consulted or served safely. Preserve it and refuse service. The historical operation may still be unknown. |
+
+An operation result would answer a historical question only. Colony would still own assignment authority, Polyp would still enforce the current release decision and Calyx would still supply identity. A stable citation never carries a reusable grant.
+
+## Proposed decision test
+
+**Proposal only.** Retain the current refusal behavior as the comparison. Use disposable synthetic copies, an external observer and the existing protocol. Record the exact stop point, the independently visible state, the adapter snapshot and marker, any complete reply and two cold starts. Preserve the untouched control. A missed stop point fails the experiment.
+
+| Stage | Experiment | Evidence needed before proceeding |
+| --- | --- | --- |
+| 1 · Stored facts | Compare the native and adapter view after each applicable barrier in the 761 frozen and 285 supplemental requests. Add pairs differing only in command names, absent pipes, pipe order, cancellation and clock movement without a run change. | Zero unexplained differences in derivable facts. Identify the pairs that native observations alone cannot distinguish. Check original part boundaries, lengths, digests, readiness, generation, expiry and closure. |
+| 2 · Single-run interruptions | Stop after native state creation before plan, stream creation before first append or empty seal, outcome insertion before cancellation metadata, and append before part count publication. Retain the six existing rebuild cuts. | No invented outcome or seal. Every acknowledged observation must survive. Preserve prior state on rollback and refuse uncertain service. |
+| 3 · Directory and delivery | Stop at initial snapshot, flush before rename, rename before reply, ticket consumption and retirement. Run the A/B/C schedule above with rebuild, greeting and domain rejection variants. | Detect every incomplete sweep. Distinguish state committed, reply observed and fresh authority. No retired scope, old ticket or ambiguous exchange can resume work. |
+| 4 · Cost | Across increasing scope counts measure snapshot bytes, flush and rename calls, native reads, per-operation latency and cold reopen latency. | Report measurements by operation and scope count. Compare with the untouched control on the same machine. Keep these results separate from E2.4 citation storage. |
+
+Calibrate with stale generation, incorrect part counts, omitted cancellation, swapped scopes, reordered pipes, incorrect global time, a false recovery, an incomplete sweep reported as complete and a second rebuild mistaken for a retry. Require detection for the intended reason in each case. Stop if instrumentation changes the transition, a control escapes detection, acknowledged history changes, an unavailable store serves data or the experiment requires a protocol change.
+
+Rollback means setting the disposable experiment aside and retaining its results. Preserve the baseline and every unresolved marker. No migration, automatic repair, new wire operation or deployment is authorized by this brief.

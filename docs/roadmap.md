@@ -18,7 +18,7 @@
 | E3.2 · Historical baseline | Can a thin adapter use the real TypeScript engine? | 31/32 frozen scenarios and 15/17 extra v1 scenarios passed. Each first mismatch occurred on a rebuild with open evidence. |
 | E3.2a · Candidate ready | Can the engine publish sealed sources while another stream is open? | 32/32 frozen and 17/17 supplemental scenarios passed, including all 23 previously unreached requests. Six process interruptions confirmed the observed SQLite boundary. |
 | E3.3 · Under review | Can a separate reviewer reproduce and challenge the adapter? | The independent reviewer has the frozen E3.2a export and the sealed kit. Judge protocol behavior and interruption limits separately. |
-| E3.4a · Research in progress | Which facts need to survive writer loss, and who should own them? | OmO is tracing durable metadata, transaction boundaries and recovery options in a separate read-only export. |
+| E3.4a · Investigation complete | Which facts need to survive writer loss, and who should own them? | OmO identified duplicated metadata, facts the engine cannot reconstruct, and expiry effects that cross run databases. The next experiment is proposed. |
 | E3.4 · Pending | Which contract and storage choices should become the shared baseline? | Ratified version, compatibility rules and explicit deferrals |
 | E4 · Rust comparison | Which implementation best fits a supervised local worker? | A Rust adapter, equivalent outcomes, controlled measurements |
 | Later · Polyp | Can the actual worker enforce the same guarantees? | Independently observed ownership, revocation, shutdown and recovery |
