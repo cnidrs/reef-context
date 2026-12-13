@@ -22,7 +22,7 @@
 | E4 · Rust comparison | Which implementation best fits a supervised local worker? | A Rust adapter, equivalent outcomes, controlled measurements |
 | Later · Polyp | Can the actual worker enforce the same guarantees? | Independently observed ownership, revocation, shutdown and recovery |
 
-**Current work.** Both tracks start at `d162ef4`. Preserve the [previous engineering handoff](e3.md), frozen runner, E2.3 reference build and E2.4 storage variant. Require a clean replay and a separate challenge of the corrected build before moving to contract selection.
+**Current work.** Both tracks start at `d162ef4`. Preserve the [previous engineering handoff](e3.md), frozen runner, E2.3 reference build and E2.4 storage variant. The [publication experiment](publication.md) records the interruption checks. Require a clean replay and a separate challenge of the corrected build before moving to contract selection.
 
 ## Baseline
 

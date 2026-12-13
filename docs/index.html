@@ -21,9 +21,9 @@ pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px sol
 @media(max-width:680px){main{width:calc(100% - 32px)}section{padding:22px 0}table,tbody,tr,td{display:block}thead{display:none}tr{margin:14px 0}td{padding:8px 12px}td:first-child{background:#102b36;color:var(--teal)}td:not(:first-child):before{content:attr(data-label);display:block;font-size:.82rem;color:#9fbfd4;font-weight:650}}
 @media print{html,body,main{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#07151c!important}tr{break-inside:avoid}@page{margin:0}main{padding:24px}}
 </style></head><body><main>
-<header><span class="tag">Reef / Local evidence</span><nav><a href="#guide">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#e3">E3 handoff</a></nav></header><section id="guide"><div class="tag">01 / Project guide</div><h1>reef-context</h1>
+<header><span class="tag">Reef / Local evidence</span><nav><a href="#guide">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#e3">Baseline</a><a href="#publication">Publication</a></nav></header><section id="guide"><div class="tag">01 / Project guide</div><h1>reef-context</h1>
 <p>A local evidence engine for <a href="https://github.com/cnidrs/reef">Reef</a>. Recover the original output of an engineering run, follow a search result back to exact bytes and tell which results are incomplete.</p>
-<p class="callout"><strong>Research stage.</strong> The E3.1 proposal is ready for review. The E3.2 TypeScript adapter passes 31 of 32 frozen v1 scenarios. One required behavior blocks acceptance. While one stream is still open, the engine refuses to rebuild the search index for the sealed streams. The <a href="#e3">E3 handoff</a> records the failure and the proposed correction. All trials use synthetic data. Live assignment remains disabled.</p>
+<p class="callout"><strong>Research stage.</strong> E3.2a addresses the <a href="#e3">original rebuild failure</a> while a separate reviewer prepares E3.3. The <a href="#publication">publication experiment</a> checks what a reader can see during capture and after writer loss. All trials use synthetic data. Live assignment remains disabled.</p>
 <h2>Why it exists</h2>
 <p>An agent runs formatting, tests and a final inventory. The commands exit <code>0, 7, 0</code>. A useful handoff identifies the failed test, gives a reviewer a bounded citation to its error stream and keeps the previous failure out of a search scoped to a later healthy run.</p>
 <p>Three questions need different answers.</p>
@@ -74,6 +74,10 @@ pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px sol
 <tr>
 <td data-label="Component"><a href="#e3">E3 engineering handoff</a></td>
 <td data-label="Purpose">Scope, version pins, independent verification and unresolved decisions</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="#publication">Partial publication</a></td>
+<td data-label="Purpose">Search during capture, interruption checks and independent test preparation</td>
 </tr>
 <tr>
 <td data-label="Component"><a href="../proposals/e3.1/index.html">Contract proposal</a></td>
@@ -291,7 +295,7 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required">Independently observed ownership, revocation, shutdown and recovery</td>
 </tr>
 </tbody></table>
-<p><strong>Current work.</strong> Both tracks start at <code>d162ef4</code>. Preserve the <a href="#e3">previous engineering handoff</a>, frozen runner, E2.3 reference build and E2.4 storage variant. Require a clean replay and a separate challenge of the corrected build before moving to contract selection.</p>
+<p><strong>Current work.</strong> Both tracks start at <code>d162ef4</code>. Preserve the <a href="#e3">previous engineering handoff</a>, frozen runner, E2.3 reference build and E2.4 storage variant. The <a href="#publication">publication experiment</a> records the interruption checks. Require a clean replay and a separate challenge of the corrected build before moving to contract selection.</p>
 <h2>Baseline</h2>
 <p>The initial Windows research package used 20 synthetic captures totaling 4,623,768 bytes. Its first closed store occupied 18,051,072 bytes. The independent reviewer reproduced all 12 supplied research scenarios. All 22 returned citations were byte-exact on an independent sample, while 7 of 8 search expectations were satisfied. A skipped mixed-binary source accounted for the remaining expectation.</p>
 <p>At equal sizes of 1 MiB, the original profiling run produced closed stores of 4,571,136 bytes on repetitive text and 12,017,664 bytes on varied logs. Identifiers and citations accounted for 53.2% of the varied store. Those numbers describe synthetic workloads on one host. They motivate the storage experiment, and do not promise production costs.</p>
@@ -379,7 +383,7 @@ pwsh -NoProfile -File experiments/replay.ps1
 <li>Alternate fresh processes and record cold start, ingestion, indexing, lookup, exact reads, reindexing and shutdown. Measure peak process memory, journal size, peak disk use and file sizes after closing and retiring a run.</li>
 <li>Keep raw trials and failed runs visible. Choose a default only after comparing correctness, operational cost and the maintenance burden.</li>
 </ol>
-</section><section id="e3"><div class="tag">04 / Parallel engineering</div><h1>E3 engineering handoff</h1>
+</section><section id="e3"><div class="tag">04 / E3 baseline</div><h1>E3 engineering handoff</h1>
 <p><strong>Decision.</strong> Review E3.1 as a proposal. Hold E3.2 acceptance until the TypeScript engine can publish a search view with open streams. Both sets of requirements remain unchanged. The <a href="../verification/e3/observations/summary.json">verification summary</a> preserves each first mismatch.</p>
 <h2>Scope and baseline</h2>
 <p>On 13 December 2026, two independent tracks started from commit <code>9ba1c88873f350eceb22a7ac9c6cfdf2f03aa0ba</code>. The TypeScript baseline is E2.3. The E2.4 storage variant stays separate. Both tracks use synthetic local evidence.</p>
@@ -570,4 +574,44 @@ pwsh -NoProfile -File experiments/replay.ps1
 </code></pre>
 <p>The client sends 59 requests across six scenarios when all steps complete. It checks capture after command closure, a lost acknowledgement and split UTF-8, Unicode neighbors, overlapping matches across a part boundary, an unaffected pipe beside dense code and two leases. The same inputs are sent to the implementation and to the independent control. A failing scenario stops at its first mismatch, and the remaining scenarios still run.</p>
 <p>Calibration on the control detected deliberate changes to original bytes, coverage information and response IDs. The 32-scenario Node suite remains the versioned comparison. These extra examples are targeted checks for this handoff.</p>
+</section><section id="publication"><div class="tag">05 / Partial publication</div><h1>Publishing search results during capture</h1>
+<h2>The decision under review</h2>
+<p>Can a reviewer trust the results for finished streams while another stream is still being captured? The E3.2a candidate must make a sealed source searchable, preserve the other stream’s original bytes, and state which sources are missing from the search. The E3.3 reviewer prepares additional tests on a separate export of <code>d162ef4</code> before seeing the candidate.</p>
+<h2>Reading a result</h2>
+<p>Consider a log with completed stdout and an unfinished stderr. A command may already have exited. A successful search does not settle the command outcome. A successful exit does not guarantee that stderr has finished arriving.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>What a v1 reader may conclude</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Event">Rebuild while stdout is sealed and stderr is open</td>
+<td data-label="What a v1 reader may conclude">The new generation is ready. It can cite stdout. A search is partial and must identify open stderr.</td>
+</tr>
+<tr>
+<td data-label="Event">Rebuild with every source open</td>
+<td data-label="What a v1 reader may conclude">The generation advances. A valid search reports partial coverage even if it returns zero hits.</td>
+</tr>
+<tr>
+<td data-label="Event">Retry an identical part or reject a conflicting write</td>
+<td data-label="What a v1 reader may conclude">The existing generation and readiness remain valid.</td>
+</tr>
+<tr>
+<td data-label="Event">Accept a new part or a new seal</td>
+<td data-label="What a v1 reader may conclude">The index is pending. The generation number stays unchanged until the next successful rebuild.</td>
+</tr>
+<tr>
+<td data-label="Event">Rebuild after the last seal</td>
+<td data-label="What a v1 reader may conclude">Eligible streams are searchable together. Earlier preview tickets cannot release bytes. A stable reference may be validated again.</td>
+</tr>
+</tbody></table>
+<h2>Interruption experiment</h2>
+<p>The <a href="../verification/publication/cuts.py">outside observer</a> starts a real adapter in a disposable directory. A <a href="../verification/publication/pause.mjs">test-only Node preload</a> pauses the writer just before or just after the SQLite commit of generation 2. It records the proposed generation, transaction state and indexed codes. The production source has no pause switch.</p>
+<p>An independent SQLite connection checks the visible generation, code references, original parts and seals before and after forced writer exit. The observer checks that no reply was returned, then starts two fresh adapter processes without instrumentation. It verifies the exact refusal reason and rechecks both stores. Only the designated barrier counts as an interruption. A startup error or a missed pause fails the test.</p>
+<p>The original E3.2 build supports the sealed-only calibration. The outside reader saw generation 1 before commit and generation 2 after commit. In both cases the last acknowledged adapter metadata still showed generation 1 and the in-flight marker remained. Both fresh adapter processes refused service on each trial.</p>
+<h2>What the result means</h2>
+<p>SQLite can retain a consistent prior or new generation after process loss. The adapter records metadata separately in <code>wire.json</code> and tracks an unfinished exchange in <code>wire.next</code>. A surviving marker can block the entire directory. Keep the evidence and investigate the interrupted operation. Deleting the marker would discard the warning without establishing which operation completed.</p>
+<p>The fixture uses an isolated, cooperating writer, explicit time, local SQLite and synthetic inputs. A forced process stop does not establish power-loss durability. Reader observations do not establish safe competing writers. Recovery across the two stores, live task admission and external permissions remain separate design questions.</p>
 </section><footer><span>reef-context · Research documentation</span><a href="#guide">Back to top</a></footer></main></body></html>

@@ -4,7 +4,7 @@ A local evidence engine for [Reef](https://github.com/cnidrs/reef). Recover the 
 
 [Dark reading copy](docs/index.html) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [Evidence contract](conformance/contract.html)
 
-**Research stage.** The E3.1 proposal is ready for review. The E3.2 TypeScript adapter passes 31 of 32 frozen v1 scenarios. One required behavior blocks acceptance. While one stream is still open, the engine refuses to rebuild the search index for the sealed streams. The [E3 handoff](docs/e3.md) records the failure and the proposed correction. All trials use synthetic data. Live assignment remains disabled.
+**Research stage.** E3.2a addresses the [original rebuild failure](docs/e3.md) while a separate reviewer prepares E3.3. The [publication experiment](docs/publication.md) checks what a reader can see during capture and after writer loss. All trials use synthetic data. Live assignment remains disabled.
 
 ## Why it exists
 
@@ -27,6 +27,7 @@ Three questions need different answers.
 | [Profile](conformance/profile.json) | Wire version, operation fields, limits and error names |
 | [Cases](conformance/cases/) | Requests and literal expected replies for reproduction across languages |
 | [E3 engineering handoff](docs/e3.md) | Scope, version pins, independent verification and unresolved decisions |
+| [Partial publication](docs/publication.md) | Search during capture, interruption checks and independent test preparation |
 | [Contract proposal](proposals/e3.1/index.html) | E3.1 examples, v1 clarifications and an optional profile for dense identifiers |
 | [TypeScript adapter](adapters/typescript/) | E3.2 entry point and mapping between stdio and the pinned engine |
 | [Verification records](verification/e3/observations/) | Clean export results for the adapter, controls and direct store observations |
