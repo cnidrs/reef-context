@@ -309,10 +309,10 @@ pwsh -NoProfile -File experiments/replay.ps1
 </tr>
 </tbody></table>
 <p>For the current adapter, maintain one cooperating writer per directory. Treat an unresolved directory as unavailable. Keep original evidence, including any marker. A new process needs fresh authority. Historical retry lookup, recovery policy and a future schema require an explicit decision.</p>
-<h2>Storage alternatives under review</h2>
+<h2>Availability when one run fails</h2>
 <p>The directory clock is shared. A caller with a valid envelope can trigger expiration even if its target operation is denied. A later process must establish every retirement due at that clock before returning evidence.</p>
-<p>The <a href="#storage">storage comparison</a> examines three possible designs. In the catalog proposal, the directory commits the clock, full scope identities and logical retirements. Each run commits its plan, command outcomes, captured bytes and publication state. A new run remains unavailable until its initialized database matches the reserved scope. A missing or uncertain catalog blocks access across runs. A missing run file cannot silently turn into an empty run.</p>
-<p>This split would let the system track cleanup independently of access denial. It requires every reader, including an already attached one, to respect catalog eligibility. The current adapter still uses the shared snapshot and conservative refusal. No catalog or operation history has been installed.</p>
+<p>The <a href="#storage">storage comparison</a> examines three designs. In the <a href="#catalog">E3.6 catalog experiment</a>, the directory commits the clock, full scope identities and logical retirements. Each run commits its plan, command outcomes, captured bytes and publication state. A new run remains unavailable until its initialized database matches the reserved scope. A missing or uncertain catalog blocks access across runs. A missing run file cannot silently turn into an empty run.</p>
+<p>For example, if north loses its database, a new worker may attach to south after validating the catalog and south’s own binding. If the shared clock is uncertain, both stay unavailable. Every reader, including an already attached one, must respect catalog eligibility. Retirement permanently denies access even when physical cleanup is pending. The reference adapter retains the shared snapshot and conservative refusal. Neither design can reconstruct the historical result of every interrupted request.</p>
 <h2>Comparing implementations</h2>
 <p>A conforming adapter should be replaceable without changing the external test runner or the meaning of an observation. Test the same required outcomes, restart sequences and negative controls before comparing speed. Keep placement of memory, permission checks and process supervision independent of the database layout.</p>
 <p>The first comparison should hold the database, tokenizer, transactions, chunking, framing and query order constant. In a separate experiment, optimize storage or ranking. That separation allows a runtime effect and a schema effect to be measured independently.</p>
@@ -1361,7 +1361,7 @@ Get-FileHash cuts/cuts.jsonl
 </code></pre>
 <p>To inspect the checked-in records without running workers, pass <code>verification/recovery</code> to both <code>check.py</code> and <code>audit.mjs</code>. Regenerate the <a href="recovery.html">interactive view</a> from those checked records with <code>node experiments/e3.4b-observer/report.mjs</code>. The <a href="#decision">earlier decision brief</a> stays byte-identical because the experiment verifies its digest.</p>
 </section><section id="storage"><div class="tag">08 / Storage</div><h1>What has to commit together?</h1>
-<p><strong><a href="e34c-review.html">Independent Codex accepted E3.4b</a> within its tested scope.</strong> <a href="e35a-comparison.html">OmO compared three alternatives</a> against the <a href="#recovery">recorded interruptions</a>. The evidence is ready for an architecture decision. Only the current implementation has been measured. Keep that reference unchanged until the owner chooses the required guarantees.</p>
+<p><strong><a href="e34c-review.html">Independent Codex accepted E3.4b</a> within its tested scope.</strong> <a href="e35a-comparison.html">OmO compared three alternatives</a> against the <a href="#recovery">recorded interruptions</a>. The <a href="#catalog">owner chose a catalog experiment</a> to test whether an unaffected run can keep serving evidence. Keep the current implementation as the control.</p>
 <h2>What was independently verified</h2>
 <table>
 <thead>
@@ -1470,33 +1470,33 @@ Get-FileHash cuts/cuts.jsonl
 <thead>
 <tr>
 <th>Choice</th>
-<th>Proposed limit</th>
+<th>Adopted limit</th>
 <th>Reason to revisit it</th>
 </tr>
 </thead>
 <tbody><tr>
 <td data-label="Choice">Availability</td>
-<td data-label="Proposed limit">Permit an unaffected run only after establishing that the fault is local and the shared directory state is sound.</td>
+<td data-label="Adopted limit">Permit an unaffected run only after establishing that the fault is local and the shared directory state is sound.</td>
 <td data-label="Reason to revisit it">If every run may wait for operator reconciliation, the existing control may suffice.</td>
 </tr>
 <tr>
 <td data-label="Choice">Retirement</td>
-<td data-label="Proposed limit">Commit permanent denial for the full scope before serving other runs. Track cleanup separately. Close or invalidate outstanding handles and previews, including in any already open worker.</td>
+<td data-label="Adopted limit">Commit permanent denial for the full scope before serving other runs. Track cleanup separately. Close or invalidate outstanding handles and previews, including in any already open worker.</td>
 <td data-label="Reason to revisit it">If cleanup must finish first, compare a single database before adding a catalog.</td>
 </tr>
 <tr>
 <td data-label="Choice">History</td>
-<td data-label="Proposed limit">Test current-state recovery first. Leave a lost reply unresolved. Preserve fresh grants and single-use tickets.</td>
+<td data-label="Adopted limit">Test current-state recovery first. Leave a lost reply unresolved. Preserve fresh grants and single-use tickets.</td>
 <td data-label="Reason to revisit it">If a caller must identify a particular rebuild or retry safely, define stable operation identity, binding and retention first.</td>
 </tr>
 <tr>
 <td data-label="Choice">Ownership</td>
-<td data-label="Proposed limit">Keep one cooperating writer per directory under an external supervisor. Verify exclusive ownership before reopening.</td>
+<td data-label="Adopted limit">Keep one cooperating writer per directory under an external supervisor. Verify exclusive ownership before reopening.</td>
 <td data-label="Reason to revisit it">A second writer or failed supervisor needs separate lifecycle tests. The in-process active set cannot prove exclusion across processes.</td>
 </tr>
 <tr>
 <td data-label="Choice">Failure model</td>
-<td data-label="Proposed limit">Interrupt a local worker on a synthetic Windows store.</td>
+<td data-label="Adopted limit">Interrupt a local worker on a synthetic Windows store.</td>
 <td data-label="Reason to revisit it">Power loss, deployment and physical erasure require different evidence.</td>
 </tr>
 </tbody></table>
@@ -1516,7 +1516,7 @@ Get-FileHash cuts/cuts.jsonl
 <li>The original OmO response has SHA-256 <code>9f349455ff4f6617103a4f1c15c2ff4aff47aa600c2007c21175f437efe81adb</code>. The <a href="e35a-comparison.html">reading copy</a> includes linked references with three end-of-file ranges shortened.</li>
 </ul>
 <p>OmO exited successfully. Its Windows CLI reported that memory reflection ran without sandbox support under the automatic policy, the shutdown wait reached its time limit, Senpi closed one timer and the Bun child reaper was unavailable. The file comparison checks the final export contents. It makes no claim of process isolation.</p>
-<p>No new storage schema, automatic repair or writer recovery is enabled. Preserve the current reference and all unresolved stores.</p>
+<p>The original reference keeps its schema and refusal policy. The new schema belongs to the isolated experiment. Preserve all unresolved stores.</p>
 </section><section id="catalog"><div class="tag">09 / Catalog</div><h1>E3.5b · Catalog availability decision</h1>
 <p><strong>Accepted by the owner on 13 December 2026 for the E3.6 experiment.</strong> Test a transactional SQLite catalog alongside separate run databases. Keep the accepted TypeScript v1 adapter as the unchanged control. This decision authorizes a disposable prototype and independent test preparation. A production layout remains undecided.</p>
 <h2>Five decisions</h2>
@@ -1557,7 +1557,8 @@ Get-FileHash cuts/cuts.jsonl
 <p>Compare local rollback and unreadable north, missing or damaged catalog, interrupted creation, mixed expiry at tick 10, publication and ticket consumption. Require fresh authority and a real south read. Check shared failure by observing the actual refusal reason. A timeout, missed boundary or unrelated startup error is inconclusive. Preserve the frozen conformance and recovery evidence. Measure comparable work at 1, 8 and 32 scopes separately from the correctness checks.</p>
 <h2>Coordinator measurements</h2>
 <p>The unchanged control rebuilt from its offline lockfile. Its engine SHA-256 matched the accepted build. The <a href="../verification/catalog/control/v1.json">32 frozen scenarios</a>, <a href="../verification/catalog/control/supplement.json">17 supplemental v1 scenarios</a> and <a href="../verification/catalog/control/review.json">14 strict review scenarios</a> passed all 1,304 requests. The prototype must earn its own result against the same inputs.</p>
-<p>The <a href="../experiments/e3.6-cost/run.mjs">paired measurement client</a> uses separate private stores for ordinary and metered workers. It changes launch order each round, compares every parsed reply and requires a matching exact read after fresh attachment. Each size uses a fixed two-pipe plan per scope and one 17-byte target stream. A same-tick greeting and an advancing greeting are measured separately.</p>
+<p>The <a href="../experiments/e3.6-cost/run.mjs">paired measurement client</a> uses separate private stores for ordinary and metered workers. It alternates launch order each round, compares every parsed reply and requires a matching exact read after fresh attachment. Each size uses a fixed two-pipe plan per scope and one 17-byte target stream. A same-tick greeting and an advancing greeting are measured separately. After the timed work, a fresh worker advances to tick 100, tries every expired scope and closes. The client measures retained file lengths and checks the catalog’s pending cleanup count.</p>
+<p>The <a href="../experiments/e3.6-cost/meter.mjs">observer</a> records successful synchronous Node file writes, requested flushes, renames, explicit SQLite transaction completions and statement reads. SQLite’s own writes and flushes occur below this interface. File lengths, including write-ahead logs, describe space at observation time. They cannot establish physical write traffic or crash durability. The startup measurement runs from launch through the first exact read and includes the attachment response and one file size sample.</p>
 <p>The first control calibration stopped because the client expected a generation from a deliberately denied rebuild. The corrected check validates the denial separately. <a href="../verification/catalog/control/calibration.json">Control calibration</a> reproduced 470, 2,808 and 10,824 bytes written through the file API for same-tick greetings at 1, 8 and 32 scopes. This calibration carries no prototype credit.</p>
 <p><strong>Rollback.</strong> Set the disposable experiment aside. Keep unresolved stores and original evidence. No live import, deletion of pending markers, automatic replay, Rust port or memory integration is authorized.</p>
 </section><footer><span>reef-context · Research documentation</span><a href="#guide">Back to top</a></footer></main></body></html>

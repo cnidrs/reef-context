@@ -2,7 +2,7 @@
 
 [Dark reading copy](index.html#storage)
 
-**[Independent Codex accepted E3.4b](e34c-review.html) within its tested scope.** [OmO compared three alternatives](e35a-comparison.html) against the [recorded interruptions](recovery.md). The evidence is ready for an architecture decision. Only the current implementation has been measured. Keep that reference unchanged until the owner chooses the required guarantees.
+**[Independent Codex accepted E3.4b](e34c-review.html) within its tested scope.** [OmO compared three alternatives](e35a-comparison.html) against the [recorded interruptions](recovery.md). The [owner chose a catalog experiment](catalog.md) to test whether an unaffected run can keep serving evidence. Keep the current implementation as the control.
 
 ## What was independently verified
 
@@ -62,7 +62,7 @@ Use the current directory and snapshot as the control. Compare one SQLite databa
 
 The owner adopted all five limits for a disposable availability experiment. Keep the current implementation as the serialized v1 reference. The experiment preserves the current contract.
 
-| Choice | Proposed limit | Reason to revisit it |
+| Choice | Adopted limit | Reason to revisit it |
 | --- | --- | --- |
 | Availability | Permit an unaffected run only after establishing that the fault is local and the shared directory state is sound. | If every run may wait for operator reconciliation, the existing control may suffice. |
 | Retirement | Commit permanent denial for the full scope before serving other runs. Track cleanup separately. Close or invalidate outstanding handles and previews, including in any already open worker. | If cleanup must finish first, compare a single database before adding a catalog. |
@@ -90,4 +90,4 @@ The review covers the 399 files supplied at `e26034d522b8574338f49c8f6ad734d01db
 
 OmO exited successfully. Its Windows CLI reported that memory reflection ran without sandbox support under the automatic policy, the shutdown wait reached its time limit, Senpi closed one timer and the Bun child reaper was unavailable. The file comparison checks the final export contents. It makes no claim of process isolation.
 
-No new storage schema, automatic repair or writer recovery is enabled. Preserve the current reference and all unresolved stores.
+The original reference keeps its schema and refusal policy. The new schema belongs to the isolated experiment. Preserve all unresolved stores.

@@ -9,6 +9,7 @@ import {appendFileSync,existsSync,mkdirSync,readFileSync,readdirSync,statSync,wr
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
+import {DatabaseSync} from 'node:sqlite';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -33,7 +34,8 @@ function sizes(cwd,kind){
     runBytes+=n(db);
     runWal+=n(db+'-wal');
   }
-  return {metadata:n(file),catalogWal:n(file+'-wal'),runBytes,runWal};
+  const identity=kind==='catalog'?n(join(cwd,'.reef-e36-id')):0;
+  return {metadata:n(file),catalogWal:n(file+'-wal'),identity,runBytes,runWal};
 }
 function childFor(dir,kind,witness){
   const launch=clock();
@@ -73,6 +75,35 @@ function childFor(dir,kind,witness){
       clearTimeout(timer);
     }
   };
+}
+// Separate, unmetered tail after the timed pair. Check every retired scope and
+// measure closed files before opening a read-only catalog connection.
+async function retire(dir,kind,n){
+  const child=childFor(dir,kind,false);
+  const answers=[];
+  try{
+    const first=await child.send({v:1,id:'expire',op:'hello',at:100});
+    assert(first.ok && first.id==='expire');
+    answers.push(first);
+    for(let i=0;i<n;i++){
+      const id='retired'+i;
+      const answer=await child.send({v:1,id,op:'attach',at:100,...addr(i),until:101});
+      assert.equal(answer.id,id);
+      assert.equal(answer.error,'retired');
+      answers.push(answer);
+    }
+    await child.stop();
+    const closed=sizes(dir,kind);
+    let pending=null;
+    if(kind==='catalog'){
+      const db=new DatabaseSync(join(dir,'reef-e36','catalog.db'),{readOnly:true});
+      try{
+        pending=db.prepare("SELECT count(*) AS n FROM scopes WHERE status='retired' AND cleanup=1").get().n;
+        assert.equal(pending,n);
+      }finally{db.close()}
+    }
+    return {denials:n,pending,closed,replyHash:sha(JSON.stringify(answers))};
+  }finally{await child.abort()}
 }
 async function trial(dir,kind,n,witness){
   mkdirSync(dir);
@@ -135,7 +166,7 @@ for(const kind of kinds)assert(existsSync(join(root,entries[kind])));
 mkdirSync(out);
 for(const n of [1,8,32]){
   for(let round=1;round<=(calibration?1:5);round++){
-    let reference;
+    let reference,tailReference;
     for(const kind of (round%2?kinds:[...kinds].reverse())){
       console.log(n,round,kind);
       const pair={};
@@ -153,6 +184,11 @@ for(const n of [1,8,32]){
         return {...r,meterUs,...metered.meters[i],witnessSize};
       });
       const record={n,round,kind,calls,closed:plain.closed,replyHash:sha(JSON.stringify(plain.replies))};
+      if(!calibration){
+        record.expiry=await retire(join(out,[n,round,kind,'plain'].join('-')),kind,n);
+        tailReference??=record.expiry.replyHash;
+        assert.equal(record.expiry.replyHash,tailReference);
+      }
       samples.push(record);
       appendFileSync(join(out,'samples.jsonl'),JSON.stringify(record)+'\n');
     }
@@ -169,7 +205,7 @@ for(const kind of kinds)for(const n of [1,8,32]){
       assert(v.every(x=>Number.isSafeInteger(x)&&x>=0));
       return v[Math.floor(v.length/2)];
     };
-    const fields=['us','meterUs','metadata','catalogWal','runBytes','runWal','fileBytes','flush','rename','commit','query'];
+    const fields=['us','meterUs','metadata','catalogWal','identity','runBytes','runWal','fileBytes','flush','rename','commit','query'];
     summary.push({kind,n,label,...Object.fromEntries(fields.map(k=>[k,median(k)]))});
   }
 }
