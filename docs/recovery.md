@@ -2,7 +2,7 @@
 
 [Dark reading copy](index.html#recovery)
 
-**Experiment reproduced. Formal independent review is pending.** A run can reach generation 2 while the adapter still records generation 1. The directory can even reopen before a caller gets a reply. Preserve the original evidence and keep automatic recovery disabled.
+**[E3.4c accepted this experiment](e34c-review.html) for serialized synthetic worker loss.** A run can reach generation 2 while the adapter still records generation 1. The directory can even reopen before a caller gets a reply. Preserve the original evidence and keep automatic recovery disabled.
 
 The [interactive explorer](recovery.html) follows 20 forced stops. Start with the rebuild just before and just after commit. Then compare the flush and rename. Only the final step allowed the directory to open.
 
@@ -41,7 +41,7 @@ Five pairs had the same observed native rows and different adapter facts. They v
 
 Native rows can supply current generation, part boundaries, byte counts and seals after a known transition. Preserve the expected plan, scope mapping, cancellation distinction and directory clock as authoritative facts. The evidence does not establish a safe way to reconstruct a missing snapshot or remove an unresolved marker.
 
-## Implementation decision pending review
+## [Implementation decision pending owner direction](storage.md)
 
 Keep a single cooperating writer and preserve directory-wide refusal for v1. If independent review confirms these observations, decide whether unrelated runs must stay available after interruption. If so, require one authority for advancing the clock and tracking every expiration due before serving a run. A change confined to one run database cannot provide that evidence.
 
@@ -53,13 +53,13 @@ This experiment covers forced worker loss on Windows with synthetic data. It lea
 
 OmO ran the experiment twice. The coordinator replayed the frozen source from a separate Git export. All three runs returned the same 20 records byte for byte. Of the 49 files in each run manifest, five were identical and the other 44 differed only in process IDs. The [builder handoff](../verification/recovery/handoff.json) describes the two OmO runs. The [comparison](../verification/recovery/replay.json) binds the builder and coordinator manifests. The shared SHA-256 of `cuts.jsonl` is `36681a74737c2bcbeeb403f0dafe0d4fd03e43835b25583ff0c262e931243f9e`.
 
-Each run matched 12 pairs of uninterrupted workers with and without the observer. The [14 altered observations](../verification/recovery/negative.json) and separate missed and wrong stop controls were rejected. The coordinator cross-checked 94 setup replies and 40 cold starts per matrix against the [raw observations](../verification/recovery/observations/) and [controls](../verification/recovery/controls/). Seven additional alterations tested worker identity, commit phase, the committing run, ticket state, snapshot digest, refusal cause and post-restart state.
+Each run matched 12 pairs of uninterrupted workers with and without the observer. All [14 negative checks](../verification/recovery/negative.json) caught the intended errors. Some checks tested false interpretations of unchanged evidence. Separate controls rejected a missed stop and a stop in the wrong scope. The coordinator cross-checked 94 setup replies and 40 cold starts per matrix against the [raw observations](../verification/recovery/observations/) and [controls](../verification/recovery/controls/). Seven additional alterations tested worker identity, commit phase, the committing run, ticket state, snapshot digest, refusal cause and post-restart state.
 
 The 40 cold starts tested startup only. No request was sent in those processes. The two successful opens establish neither attachment to a run nor permission to retry. A separate stop during an unknown outcome served as a comparison with cancellation. It is outside the 20 scored cases.
 
 **Builder environment.** The OmO CLI exited successfully. It reported an unavailable Bun child reaper on Windows, an exhausted memory shutdown budget, one timer closed by Senpi and memory reflection running without its optional sandbox under the configured automatic policy. These warnings concern the builder session. The test workers had separate exit observations. This experiment makes no claim about harness isolation or general process-tree accounting.
 
-For independent review, start from the [frozen guide](../verification/e3.4b/index.html). Verify the original manifest and run a new export. Check the actual worker and the SQL or ticket boundary before crediting a forced stop. In particular, compare cancellation with unknown, both sides of ticket consumption and the three paths that stop after A expires. The same saved state arose through different histories in each group. Issue separate conclusions on the experiment and the architecture decision.
+The [independent review](e34c-review.html) used the [frozen kit](../verification/e3.4b/index.html) and a second process controller. It confirmed distinct histories can leave identical observations. This includes cancellation versus unknown, both sides of ticket consumption and the three paths that stop after A expires. The second controller reused the original pause hook and fixture inputs. The [storage guide](storage.md) explains the decision that remains.
 
 | Evidence | Owner | Method |
 | --- | --- | --- |

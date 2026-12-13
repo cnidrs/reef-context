@@ -2,7 +2,18 @@
 
 [Dark reading copy](index.html#storage)
 
-**E3.5a is complete. E3.4c is in review.** [OmO compared three alternatives](e35a-comparison.html) against the [recorded interruptions](recovery.md). Independent Codex is testing the evidence separately. Both received the same 399 source and evidence files from `e26034d522b8574338f49c8f6ad734d01dbc1c2a`. The reviewer also has the sealed packet with both repeat runs.
+**[Independent Codex accepted E3.4b](e34c-review.html) within its tested scope.** [OmO compared three alternatives](e35a-comparison.html) against the [recorded interruptions](recovery.md). The evidence is ready for an architecture decision. Only the current implementation has been measured. Keep that reference unchanged until the owner chooses the required guarantees.
+
+## What was independently verified
+
+| Check | Outcome | Limit |
+| --- | --- | --- |
+| Rebuild and replay | All 14 formal replay steps passed. All 20 interruption records were identical to the original. | The forced stops involved a serialized synthetic worker on Windows. |
+| Separate controller | A Python parent and WAL reader reached all 20 stops in fresh workers and verified the held, terminated and twice-reopened state. Eight additional altered traces were rejected. | The pause hook and synthetic requests were shared. Startup with no request cannot establish successful attachment. |
+| Acknowledged state | The Python client matched all 1,046 reply and state hashes across 49 scenarios, including 92 expected rejections. | Selected native facts were checked. The ledger excludes the full search index and the separately bounded native clock. |
+| Cost | All non-timing fields matched for 355 paired exchanges. Each extra idle scope added 334 bytes to the measured snapshot. | Five pairs per size do not establish a latency trend. JavaScript call counts cannot establish physical disk traffic. |
+
+The reviewer found one wording issue. The [14 negative checks](../verification/recovery/negative.json) include incorrect interpretations of unchanged evidence. The [recovery report](recovery.md) now says so. No implementation change was required.
 
 ## The choice turns on retirement
 
@@ -46,5 +57,37 @@ Use the current directory and snapshot as the control. Compare one SQLite databa
 **Reusing an old commit probe without checking its position.** Captures use a savepoint. Its [release commits only when it closes the outermost transaction](https://www.sqlite.org/lang_savepoint.html). If a future prototype wraps the exchange in a larger transaction, pause at both the inner release and the outer commit. Verify visibility using another connection.
 
 **Rolling back all time on rejection.** Under the [v1 contract](../conformance/contract.html), a well-shaped request can expire other runs even when its own handle is denied. Preserve the time transition in that case. A backward tick or malformed envelope does not advance the clock. The contract tests logical retirement. Physical deletion and proof of receipt are separate questions.
+
+## Recommended decision for E3.5b
+
+Keep the current implementation as the serialized v1 reference. For a **disposable availability experiment**, I recommend the following assumptions for owner review. They describe a proposed test and do not change the current contract.
+
+| Choice | Proposed limit | Reason to revisit it |
+| --- | --- | --- |
+| Availability | Permit an unaffected run only after establishing that the fault is local and the shared directory state is sound. | If every run may wait for operator reconciliation, the existing control may suffice. |
+| Retirement | Commit permanent denial for the full scope before serving other runs. Track cleanup separately. Close or invalidate outstanding handles and previews, including in any already open worker. | If cleanup must finish first, compare a single database before adding a catalog. |
+| History | Test current-state recovery first. Leave a lost reply unresolved. Preserve fresh grants and single-use tickets. | If a caller must identify a particular rebuild or retry safely, define stable operation identity, binding and retention first. |
+| Ownership | Keep one cooperating writer per directory under an external supervisor. Verify exclusive ownership before reopening. | A second writer or failed supervisor needs separate lifecycle tests. The in-process active set cannot prove exclusion across processes. |
+| Failure model | Interrupt a local worker on a synthetic Windows store. | Power loss, deployment and physical erasure require different evidence. |
+
+### Smallest comparison that would change the decision
+
+Pair the unchanged reference with one catalog prototype. Use the same inputs, scope count and explicit clock. Keep a single database as the alternative if the team needs synchronous cleanup. Require the following before treating the catalog as an improvement.
+
+1. **Prove useful availability.** Roll back north and separately make its run file unreadable. Attach to south with fresh authority, read exact known bytes and verify a citation. A successful process start alone earns no credit.
+2. **Refuse unsafe access.** Interrupt before and after advancing the catalog clock and retiring A and B. Exercise a greeting, a denied rebuild and a valid rebuild. Include an unreadable catalog, a missing run binding and an incomplete creation. No scope may reopen on an unproven identity or an incomplete global decision.
+3. **Keep evidence distinct from delivery.** Preserve command plans, pipe order, cancellations, part boundaries and seals. Refuse a stale preview after restart. An ambiguous rebuild must never trigger an automatic second publication.
+4. **Measure the same work.** At 1, 8 and 32 scopes compare metadata bytes, commit and flush counts, WAL size and latency through a successful attach and read. Retain all timings and compare the same v1 cases and negative controls. Include the cost of incomplete cleanup.
+
+Stop if a required boundary cannot be witnessed, another scope changes unexpectedly, or availability depends on deleting an unresolved marker. Keep experimental data separate. No import of live stores or production migration is proposed.
+
+## Provenance and limits
+
+The review covers the 399 files supplied at `e26034d522b8574338f49c8f6ad734d01dbc1c2a`. The reviewer verified all 531 sealed packet entries. The coordinator separately confirmed Git ancestry and regenerated the source ZIP with the same SHA-256 as the pinned archive. All 399 files in OmO’s read-only export matched after the comparison.
+
+- The E3.4c review manifest covers 22 files. Its SHA-256 is `8826e9f34d709c793abf3846b615ccafe8db5cc2595c65a2cd5403ad45ea6137`.
+- The original OmO response has SHA-256 `9f349455ff4f6617103a4f1c15c2ff4aff47aa600c2007c21175f437efe81adb`. The [reading copy](e35a-comparison.html) includes linked references with three end-of-file ranges shortened.
+
+OmO exited successfully. Its Windows CLI reported that memory reflection ran without sandbox support under the automatic policy, the shutdown wait reached its time limit, Senpi closed one timer and the Bun child reaper was unavailable. The file comparison checks the final export contents. It makes no claim of process isolation.
 
 No new storage schema, automatic repair or writer recovery is enabled. Preserve the current reference and all unresolved stores.

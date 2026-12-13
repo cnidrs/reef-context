@@ -70,6 +70,14 @@ Three events matter when a worker stops. SQLite makes a run change visible. The 
 
 For the current adapter, maintain one cooperating writer per directory. Treat an unresolved directory as unavailable. Keep original evidence, including any marker. A new process needs fresh authority. Historical retry lookup, recovery policy and a future schema require an explicit decision.
 
+## Storage alternatives under review
+
+The directory clock is shared. A caller with a valid envelope can trigger expiration even if its target operation is denied. A later process must establish every retirement due at that clock before returning evidence.
+
+The [storage comparison](storage.md) examines three possible designs. In the catalog proposal, the directory commits the clock, full scope identities and logical retirements. Each run commits its plan, command outcomes, captured bytes and publication state. A new run remains unavailable until its initialized database matches the reserved scope. A missing or uncertain catalog blocks access across runs. A missing run file cannot silently turn into an empty run.
+
+This split would let the system track cleanup independently of access denial. It requires every reader, including an already attached one, to respect catalog eligibility. The current adapter still uses the shared snapshot and conservative refusal. No catalog or operation history has been installed.
+
 ## Comparing implementations
 
 A conforming adapter should be replaceable without changing the external test runner or the meaning of an observation. Test the same required outcomes, restart sequences and negative controls before comparing speed. Keep placement of memory, permission checks and process supervision independent of the database layout.

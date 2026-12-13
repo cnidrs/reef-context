@@ -20,13 +20,14 @@
 | E3.3 · Review complete | Can a separate reviewer reproduce and challenge the adapter? | 14/14 additional scenarios passed. The reviewer accepted the two historical test revisions and reproduced the directory-wide recovery limitation on both builds. |
 | E3.4a · Investigation complete | Which facts need to survive writer loss, and who should own them? | OmO identified duplicated metadata, facts the engine cannot reconstruct and expiry effects that cross run databases. |
 | E3.4b · Reproduced | Which facts can be recovered from committed evidence alone? | The builder and coordinator reproduced the same 20 forced stops. The [recovery report](recovery.md) also covers 1,046 stored-state comparisons and 15 paired cost trials. |
-| E3.4c · In review | Do the observations support the stated recovery limits? | Independent Codex is reconstructing the experiment and checking the raw evidence against the [frozen kit](../verification/e3.4b/index.html). |
+| E3.4c · Accepted within scope | Do the observations support the stated recovery limits? | The [independent review](e34c-review.html) reproduced 20 interruptions and 1,046 acknowledged exchanges. The report supports an architecture decision under the tested conditions. |
 | E3.5a · Comparison complete | Where should state changes commit together? | [OmO’s comparison](e35a-comparison.html) identifies when a catalog is worth testing. No new layout has been implemented or measured. |
-| E3.5b · Proposed | Which guarantee justifies a prototype? | Record the required availability, retry semantics and ownership rules after reconciling the review and comparison. |
+| E3.5b · Next decision | Which guarantee justifies a prototype? | Decide when healthy runs may resume, what retirement means and whether historical lookup is required. See the [proposed decision criteria](storage.md). |
+| E3.6 · Conditional prototype | Will the selected layout improve availability without changing v1 behavior? | If authorized, compare fresh stores against the unchanged control. Require a successful attach and read from an unaffected run, plus refusal when shared state is uncertain. |
 | E4 · Rust comparison | Which implementation best fits a supervised local worker? | A Rust adapter, equivalent outcomes, controlled measurements |
 | Later · Polyp | Can the actual worker enforce the same guarantees? | Independently observed ownership, revocation, shutdown and recovery |
 
-**Next step.** Reconcile both reports before selecting a prototype. The [E3.3 verdict](e33-review.html) still applies to serialized local v1. Keep one cooperating writer per directory and preserve refusal on uncertainty. Automatic recovery, a schema change, Polyp integration and live assignment remain outside the experiment.
+**Next step.** Record the owner’s decision before implementing a new layout. The [E3.3 verdict](e33-review.html) still applies to serialized local v1. Keep one cooperating writer per directory and preserve refusal on uncertainty. Automatic recovery, a schema change, Polyp integration and live assignment remain outside the experiment.
 
 ## Baseline
 

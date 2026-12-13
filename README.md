@@ -6,7 +6,7 @@ A local evidence engine for [Reef](https://github.com/cnidrs/reef). Recover the 
 
 **E3.2a passed independent review for serialized, local v1 use.** The TypeScript reference passed 63 scenarios across 1,304 requests. Completed streams are searchable while other streams remain open. A failed exchange can still block unrelated runs in the same directory. The [E3.4 decision brief](docs/decision.md) explains the options. The results cover synthetic inputs. Live assignment remains disabled.
 
-The [E3.4b recovery experiment](docs/recovery.md) reproduced 20 forced stops. In 19 cases both fresh processes refused to open the directory. In the remaining case the snapshot had been renamed but the caller received no reply. Explore [the 20 stop points](docs/recovery.html) and the [storage comparison](docs/storage.md). Independent review is underway. Automatic recovery remains disabled.
+The [independent E3.4c review](docs/e34c-review.html) accepted the [E3.4b recovery experiment](docs/recovery.md) within its serialized synthetic scope. In 19 cases both fresh processes refused to open the directory. In the remaining case the snapshot had been renamed but the caller received no reply. Explore [the 20 stop points](docs/recovery.html) and [the storage decision](docs/storage.md). Automatic recovery remains disabled.
 
 ## Why it exists
 
@@ -36,6 +36,9 @@ Three questions need different answers.
 | [Interrupted rebuilds](docs/interruptions.html) | Interactive comparison of the six recorded publication interruptions |
 | [Recovery explorer](docs/recovery.html) | Inspect the before and after state of 20 interruptions across capture, publication, delivery and expiry |
 | [Recovery tests](verification/e3.4b/index.html) | Independent checks, negative controls and the raw evidence needed for a formal review |
+| [E3.4c review](docs/e34c-review.html) | Independent reproduction, decisions and measurement limits |
+| [E3.5a storage comparison](docs/e35a-comparison.html) | One database, a transactional catalog or explicit recovery records |
+| [Storage decision guide](docs/storage.md) | Availability, expiry and historical lookup choices for the next experiment |
 | [Recovery experiment](experiments/e3.4b/) | OmO’s isolated worker and interruption schedules |
 | [Stored-state observer](experiments/e3.4b-observer/) | Coordinator checks for acknowledged requests, raw observations and metadata cost |
 | [Review and design decision](docs/decision.md) | Independent verdict, ownership of stored evidence and options for recovering an interrupted operation |
