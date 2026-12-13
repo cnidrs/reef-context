@@ -20,11 +20,13 @@
 | E3.3 · Review complete | Can a separate reviewer reproduce and challenge the adapter? | 14/14 additional scenarios passed. The reviewer accepted the two historical test revisions and reproduced the directory-wide recovery limitation on both builds. |
 | E3.4a · Investigation complete | Which facts need to survive writer loss, and who should own them? | OmO identified duplicated metadata, facts the engine cannot reconstruct and expiry effects that cross run databases. |
 | E3.4b · Reproduced | Which facts can be recovered from committed evidence alone? | The builder and coordinator reproduced the same 20 forced stops. The [recovery report](recovery.md) also covers 1,046 stored-state comparisons and 15 paired cost trials. |
-| E3.4 · Review pending | What must survive an interruption and who may resume work? | Independently review the raw observations using the [frozen kit](../verification/e3.4b/index.html). Decide whether healthy scopes must remain available and whether callers need historical operation lookup. |
+| E3.4c · In review | Do the observations support the stated recovery limits? | Independent Codex is reconstructing the experiment and checking the raw evidence against the [frozen kit](../verification/e3.4b/index.html). |
+| E3.5a · In analysis | Where should state changes commit together? | OmO is comparing three storage designs against the same [decision criteria](storage.md) on a separate read-only export. |
+| E3.5b · Proposed | Which guarantee justifies a prototype? | Record the required availability, retry semantics and ownership rules after reconciling the review and comparison. |
 | E4 · Rust comparison | Which implementation best fits a supervised local worker? | A Rust adapter, equivalent outcomes, controlled measurements |
 | Later · Polyp | Can the actual worker enforce the same guarantees? | Independently observed ownership, revocation, shutdown and recovery |
 
-**Next step.** Review the [interruption evidence](recovery.html) against the [original decision brief](decision.md). The [E3.3 verdict](e33-review.html) still applies to serialized local v1. Keep one cooperating writer per directory and preserve refusal on uncertainty. Automatic recovery, a schema change, Polyp integration and live assignment remain outside the experiment.
+**Next step.** Reconcile both reports before selecting a prototype. The [E3.3 verdict](e33-review.html) still applies to serialized local v1. Keep one cooperating writer per directory and preserve refusal on uncertainty. Automatic recovery, a schema change, Polyp integration and live assignment remain outside the experiment.
 
 ## Baseline
 

@@ -21,10 +21,10 @@ pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px sol
 @media(max-width:680px){main{width:calc(100% - 32px)}section{padding:22px 0}table,tbody,tr,td{display:block}thead{display:none}tr{margin:14px 0}td{padding:8px 12px}td:first-child{background:#102b36;color:var(--teal)}td:not(:first-child):before{content:attr(data-label);display:block;font-size:.82rem;color:#9fbfd4;font-weight:650}}
 @media print{html,body,main{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#07151c!important}tr{break-inside:avoid}@page{margin:0}main{padding:24px}}
 </style></head><body><main>
-<header><span class="tag">Reef / Local evidence</span><nav><a href="#guide">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#e3">Baseline</a><a href="#publication">Publication</a><a href="#decision">Decision</a><a href="#recovery">Recovery</a></nav></header><section id="guide"><div class="tag">01 / Project guide</div><h1>reef-context</h1>
+<header><span class="tag">Reef / Local evidence</span><nav><a href="#guide">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#e3">Baseline</a><a href="#publication">Publication</a><a href="#decision">Decision</a><a href="#recovery">Recovery</a><a href="#storage">Storage</a></nav></header><section id="guide"><div class="tag">01 / Project guide</div><h1>reef-context</h1>
 <p>A local evidence engine for <a href="https://github.com/cnidrs/reef">Reef</a>. Recover the original output of an engineering run, follow a search result back to exact bytes and tell which results are incomplete.</p>
 <p><strong>E3.2a passed independent review for serialized, local v1 use.</strong> The TypeScript reference passed 63 scenarios across 1,304 requests. Completed streams are searchable while other streams remain open. A failed exchange can still block unrelated runs in the same directory. The <a href="#decision">E3.4 decision brief</a> explains the options. The results cover synthetic inputs. Live assignment remains disabled.</p>
-<p>The <a href="#recovery">E3.4b recovery experiment</a> reproduced 20 forced stops. In 19 cases both fresh processes refused to open the directory. In the remaining case the snapshot had been renamed but the caller received no reply. Explore <a href="recovery.html">the 20 stop points</a>. Formal review is pending and automatic recovery remains disabled.</p>
+<p>The <a href="#recovery">E3.4b recovery experiment</a> reproduced 20 forced stops. In 19 cases both fresh processes refused to open the directory. In the remaining case the snapshot had been renamed but the caller received no reply. Explore <a href="recovery.html">the 20 stop points</a>. The <a href="#storage">independent review and storage comparison</a> are in progress. Automatic recovery remains disabled.</p>
 <h2>Why it exists</h2>
 <p>An agent runs formatting, tests and a final inventory. The commands exit <code>0, 7, 0</code>. A useful handoff identifies the failed test, gives a reviewer a bounded citation to its error stream and keeps the previous failure out of a search scoped to a later healthy run.</p>
 <p>Three questions need different answers.</p>
@@ -371,9 +371,19 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required">The builder and coordinator reproduced the same 20 forced stops. The <a href="#recovery">recovery report</a> also covers 1,046 stored-state comparisons and 15 paired cost trials.</td>
 </tr>
 <tr>
-<td data-label="Stage">E3.4 · Review pending</td>
-<td data-label="Question">What must survive an interruption and who may resume work?</td>
-<td data-label="Evidence required">Independently review the raw observations using the <a href="../verification/e3.4b/index.html">frozen kit</a>. Decide whether healthy scopes must remain available and whether callers need historical operation lookup.</td>
+<td data-label="Stage">E3.4c · In review</td>
+<td data-label="Question">Do the observations support the stated recovery limits?</td>
+<td data-label="Evidence required">Independent Codex is reconstructing the experiment and checking the raw evidence against the <a href="../verification/e3.4b/index.html">frozen kit</a>.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.5a · In analysis</td>
+<td data-label="Question">Where should state changes commit together?</td>
+<td data-label="Evidence required">OmO is comparing three storage designs against the same <a href="#storage">decision criteria</a> on a separate read-only export.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.5b · Proposed</td>
+<td data-label="Question">Which guarantee justifies a prototype?</td>
+<td data-label="Evidence required">Record the required availability, retry semantics and ownership rules after reconciling the review and comparison.</td>
 </tr>
 <tr>
 <td data-label="Stage">E4 · Rust comparison</td>
@@ -386,7 +396,7 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required">Independently observed ownership, revocation, shutdown and recovery</td>
 </tr>
 </tbody></table>
-<p><strong>Next step.</strong> Review the <a href="recovery.html">interruption evidence</a> against the <a href="#decision">original decision brief</a>. The <a href="e33-review.html">E3.3 verdict</a> still applies to serialized local v1. Keep one cooperating writer per directory and preserve refusal on uncertainty. Automatic recovery, a schema change, Polyp integration and live assignment remain outside the experiment.</p>
+<p><strong>Next step.</strong> Reconcile both reports before selecting a prototype. The <a href="e33-review.html">E3.3 verdict</a> still applies to serialized local v1. Keep one cooperating writer per directory and preserve refusal on uncertainty. Automatic recovery, a schema change, Polyp integration and live assignment remain outside the experiment.</p>
 <h2>Baseline</h2>
 <p>The initial Windows research package used 20 synthetic captures totaling 4,623,768 bytes. Its first closed store occupied 18,051,072 bytes. The independent reviewer reproduced all 12 supplied research scenarios. All 22 returned citations were byte-exact on an independent sample, while 7 of 8 search expectations were satisfied. A skipped mixed-binary source accounted for the remaining expectation.</p>
 <p>At equal sizes of 1 MiB, the original profiling run produced closed stores of 4,571,136 bytes on repetitive text and 12,017,664 bytes on varied logs. Identifiers and citations accounted for 53.2% of the varied store. Those numbers describe synthetic workloads on one host. They motivate the storage experiment, and do not promise production costs.</p>
@@ -1318,4 +1328,40 @@ python -B experiments/e3.4b-observer/compare.py cuts
 Get-FileHash cuts/cuts.jsonl
 </code></pre>
 <p>To inspect the checked-in records without running workers, pass <code>verification/recovery</code> to both <code>check.py</code> and <code>audit.mjs</code>. Regenerate the <a href="recovery.html">interactive view</a> from those checked records with <code>node experiments/e3.4b-observer/report.mjs</code>. The <a href="#decision">earlier decision brief</a> stays byte-identical because the experiment verifies its digest.</p>
+</section><section id="storage"><div class="tag">08 / Storage</div><h1>What has to commit together?</h1>
+<p><strong>E3.4c and E3.5a are running in parallel.</strong> Independent Codex is reviewing the <a href="#recovery">interrupted exchanges</a>. OmO is comparing storage options without changing code. Both received the same 399 source and evidence files from <code>e26034d522b8574338f49c8f6ad734d01dbc1c2a</code>. The reviewer also has the sealed packet with both repeat runs.</p>
+<h2>Decisions to keep separate</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Evidence needed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Question">Can we rely on the experiment?</td>
+<td data-label="Evidence needed">Independently reproduce the baseline, validate the stop points and challenge the observer against deliberately wrong histories.</td>
+</tr>
+<tr>
+<td data-label="Question">Should a healthy run remain available after another run fails?</td>
+<td data-label="Evidence needed">Show how to exclude an uncertain run while enforcing every expiration due at the directory clock.</td>
+</tr>
+<tr>
+<td data-label="Question">Must a caller learn the historical outcome of a lost request?</td>
+<td data-label="Evidence needed">State which operations need a durable identity and how their result is committed with their effect.</td>
+</tr>
+<tr>
+<td data-label="Question">Which storage design deserves a prototype?</td>
+<td data-label="Evidence needed">Compare correctness first, then writer contention, bytes written, restart cost, implementation effort and reversibility.</td>
+</tr>
+</tbody></table>
+<h2>Shared comparison cases</h2>
+<p>Use the current directory and snapshot as the control. Compare one SQLite database, per-run databases with a transactional catalog, and per-run databases with explicit recovery records. Hold the public v1 contract, input order and clock fixed. Keep measurements of the current implementation separate from predictions about new designs.</p>
+<ol>
+<li>Stop while A and B are expiring at tick 10. Can C serve a query before every due run is accounted for?</li>
+<li>Force a write failure in north. What positive evidence permits south to open?</li>
+<li>Stop after publishing a generation but before replying. Can a caller distinguish that operation from a later rebuild?</li>
+<li>Interrupt preview release on either side of ticket consumption. Which evidence survives and which authority must be renewed?</li>
+</ol>
+<p>No new storage schema, automatic repair or writer recovery is enabled. Preserve the current reference and all unresolved stores.</p>
 </section><footer><span>reef-context · Research documentation</span><a href="#guide">Back to top</a></footer></main></body></html>
