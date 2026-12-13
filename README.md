@@ -29,6 +29,7 @@ Three questions need different answers.
 | [E3.2 baseline](docs/e3.md) | The original rebuild failure, earlier pins and E3.1 contract decisions |
 | [E3.2a review handoff](docs/publication.md) | Search during capture, interruption results and the next decision |
 | [E3.3 review kit](verification/e3.3/index.html) | Independent scenarios, verification procedure, fault controls and scope |
+| [Review and design decision](docs/decision.md) | Independent verdict, ownership of stored evidence and options for recovering an interrupted operation |
 | [Contract proposal](proposals/e3.1/index.html) | E3.1 examples, v1 clarifications and an optional profile for dense identifiers |
 | [TypeScript adapter](adapters/typescript/) | E3.2a entry point and mapping between stdio and the pinned engine |
 | [Candidate observations](verification/publication/observations/) | Results, comparison with the [baseline](verification/e3/observations/) and direct store observations |

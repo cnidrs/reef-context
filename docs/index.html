@@ -21,7 +21,7 @@ pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px sol
 @media(max-width:680px){main{width:calc(100% - 32px)}section{padding:22px 0}table,tbody,tr,td{display:block}thead{display:none}tr{margin:14px 0}td{padding:8px 12px}td:first-child{background:#102b36;color:var(--teal)}td:not(:first-child):before{content:attr(data-label);display:block;font-size:.82rem;color:#9fbfd4;font-weight:650}}
 @media print{html,body,main{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#07151c!important}tr{break-inside:avoid}@page{margin:0}main{padding:24px}}
 </style></head><body><main>
-<header><span class="tag">Reef / Local evidence</span><nav><a href="#guide">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#e3">Baseline</a><a href="#publication">Publication</a></nav></header><section id="guide"><div class="tag">01 / Project guide</div><h1>reef-context</h1>
+<header><span class="tag">Reef / Local evidence</span><nav><a href="#guide">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#e3">Baseline</a><a href="#publication">Publication</a><a href="#decision">Decision</a></nav></header><section id="guide"><div class="tag">01 / Project guide</div><h1>reef-context</h1>
 <p>A local evidence engine for <a href="https://github.com/cnidrs/reef">Reef</a>. Recover the original output of an engineering run, follow a search result back to exact bytes and tell which results are incomplete.</p>
 <p class="callout"><strong>Research stage.</strong> E3.2a makes completed streams searchable while capture continues. The clean replay passed 32 frozen v1 scenarios and 17 supplemental scenarios. The orchestrator also reproduced 14/14 challenges from the independent E3.3 kit. <a href="#publication">Independent acceptance is pending</a>. All trials use synthetic data. Live assignment remains disabled.</p>
 <h2>Why it exists</h2>
@@ -82,6 +82,10 @@ pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px sol
 <tr>
 <td data-label="Component"><a href="../verification/e3.3/index.html">E3.3 review kit</a></td>
 <td data-label="Purpose">Independent scenarios, verification procedure, fault controls and scope</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="#decision">Review and design decision</a></td>
+<td data-label="Purpose">Independent verdict, ownership of stored evidence and options for recovering an interrupted operation</td>
 </tr>
 <tr>
 <td data-label="Component"><a href="../proposals/e3.1/index.html">Contract proposal</a></td>
@@ -283,9 +287,14 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required">32/32 frozen and 17/17 supplemental scenarios passed, including all 23 previously unreached requests. Six process interruptions confirmed the observed SQLite boundary.</td>
 </tr>
 <tr>
-<td data-label="Stage">E3.3 · Tests prepared</td>
+<td data-label="Stage">E3.3 · Under review</td>
 <td data-label="Question">Can a separate reviewer reproduce and challenge the adapter?</td>
-<td data-label="Evidence required">Independent kit frozen. The orchestrator reproduced 7/14 on the baseline and 14/14 on the candidate. Separate reviewer verdict pending.</td>
+<td data-label="Evidence required">The independent reviewer has the frozen E3.2a export and the sealed kit. Judge protocol behavior and interruption limits separately.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.4a · Research in progress</td>
+<td data-label="Question">Which facts need to survive writer loss, and who should own them?</td>
+<td data-label="Evidence required">OmO is tracing durable metadata, transaction boundaries and recovery options in a separate read-only export.</td>
 </tr>
 <tr>
 <td data-label="Stage">E3.4 · Pending</td>
@@ -303,7 +312,7 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required">Independently observed ownership, revocation, shutdown and recovery</td>
 </tr>
 </tbody></table>
-<p><strong>Next decision.</strong> Give the independent reviewer the <a href="#publication">candidate and reproduction instructions</a> and the <a href="../verification/e3.3/index.html">frozen kit</a>. Ask for distinct findings on protocol behavior and recovery limits. Keep the <a href="#e3">previous baseline</a>, frozen v1 and E2.4 experiment available for comparison. E3.4 follows an independent decision on the candidate.</p>
+<p><strong>Current work.</strong> The independent review and the architecture investigation use separate exports of <code>6f8fbb6</code>. The <a href="#publication">review handoff</a> and <a href="../verification/e3.3/index.html">sealed kit</a> define the candidate. The <a href="#decision">decision brief</a> separates the acceptance question from future architecture choices.</p>
 <h2>Baseline</h2>
 <p>The initial Windows research package used 20 synthetic captures totaling 4,623,768 bytes. Its first closed store occupied 18,051,072 bytes. The independent reviewer reproduced all 12 supplied research scenarios. All 22 returned citations were byte-exact on an independent sample, while 7 of 8 search expectations were satisfied. A skipped mixed-binary source accounted for the remaining expectation.</p>
 <p>At equal sizes of 1 MiB, the original profiling run produced closed stores of 4,571,136 bytes on repetitive text and 12,017,664 bytes on varied logs. Identifiers and citations accounted for 53.2% of the varied store. Those numbers describe synthetic workloads on one host. They motivate the storage experiment, and do not promise production costs.</p>
@@ -715,4 +724,32 @@ pwsh -NoProfile -File experiments/replay.ps1
 </tr>
 </tbody></table>
 <p>The reviewer should independently reconstruct the candidate, assess the two native expectation changes, challenge publication and ticket behavior, and state which recovery claims the evidence supports. Keep formal acceptance, contract ratification and future implementation choices separate.</p>
+</section><section id="decision"><div class="tag">06 / Decision brief</div><h1>Evidence ownership and recovery</h1>
+<h2>Decisions under review</h2>
+<p>The frozen candidate is <code>6f8fbb692b70dd31758f560f14cf1c41d9af20f8</code>. On 13 December 2026 the E3.3 reviewer and OmO received separate exports of that revision. The implementation, original tests and recorded results stay frozen while the documentation evolves.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Decision owner</th>
+<th>Evidence needed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Question">Does E3.2a conform within the serialized, synthetic v1 scope?</td>
+<td data-label="Decision owner">Independent E3.3 reviewer</td>
+<td data-label="Evidence needed">Fresh build, sealed challenges, controls and review of the two revised native expectations</td>
+</tr>
+<tr>
+<td data-label="Question">What can a new reader establish after an interrupted request?</td>
+<td data-label="Decision owner">E3.4a design investigation</td>
+<td data-label="Evidence needed">Actual transaction order, saved observations and limits of reconstruction</td>
+</tr>
+<tr>
+<td data-label="Question">Which change, if any, should be made next?</td>
+<td data-label="Decision owner">Project owner following review</td>
+<td data-label="Evidence needed">Smallest discriminating experiment, measurable criteria and rollback</td>
+</tr>
+</tbody></table>
+<p>The <a href="#publication">publication handoff</a> records what the orchestrator reproduced. Independent review is in progress. Contract ratification, production recovery, a storage migration, the Rust comparison and memory integration are outside this decision.</p>
 </section><footer><span>reef-context · Research documentation</span><a href="#guide">Back to top</a></footer></main></body></html>
