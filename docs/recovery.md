@@ -2,9 +2,62 @@
 
 [Dark reading copy](index.html#recovery)
 
-**E3.4b is in progress.** Can an operator distinguish a committed native change, an updated adapter snapshot and a reply seen by the caller? All three can happen at different points. Treat an incomplete exchange as unresolved.
+**Experiment reproduced. Formal independent review is pending.** A run can reach generation 2 while the adapter still records generation 1. The directory can even reopen before a caller gets a reply. Preserve the original evidence and keep automatic recovery disabled.
 
-## Work split
+The [interactive explorer](recovery.html) follows 20 forced stops. Start with the rebuild just before and just after commit. Then compare the flush and rename. Only the final step allowed the directory to open.
+
+## What survived the stop
+
+[Explore all 20 interruption points](recovery.html) · [Reported cases](../verification/recovery/cuts.jsonl) · [Independent checker output](../verification/recovery/check.json) · [Coordinator trace checks](../verification/recovery/audit.json)
+
+OmO ran one worker per case in a fresh directory. An outside observer waited for the named boundary, examined the store, terminated the worker and compared the reopened SQLite view with the held view. Two fresh adapters then received EOF without a request. Nineteen cases refused both starts. Only the post-rename case opened twice. One interruption happened during initialization, before there was a request. None of the 19 in-flight operations returned a complete reply.
+
+| Observed boundary | What was visible after exit | What remains unknown |
+| --- | --- | --- |
+| Directory creation | No snapshot or marker. Both starts failed on missing `wire.json`. | An absent marker alone says nothing about initialization. |
+| Begin, first append, empty seal | Run state can predate its plan. A zero-byte stream can predate its first part or empty seal. | Intended contents and completion. |
+| Outcome, second append | A native null exit preceded the cancellation flag. Two parts existed while the snapshot still counted one. | Why the command ended or whether the caller saw an acknowledgement. |
+| Before and after the rebuild commit | SQLite changed from pending generation 1 to ready generation 2. Both had a pending marker and a generation 1 snapshot. | The adapter’s earlier generation cannot decide which native transition happened. |
+| Flush and rename | A fully written `wire.next` still blocked startup. Renaming it to `wire.json` allowed startup before reply. | Whether the original caller learned the result. |
+| Before and after ticket consumption | Identical persisted state despite opposite in-memory ticket observations. | Whether release reached a caller. A healthy restart separately required fresh authorization and a new preview. |
+| Before and after retirement | A committed retirement removed commands and captured parts for that run. The uncommitted retirement left them in place. | Whether the directory snapshot caught up. |
+
+**The directory is the current failure boundary.** A forced uniqueness error during a north rebuild rolled back the selected rows without changing south. Both [new attach attempts](../verification/recovery/controls/north-south.json) still failed because the shared marker remained pending.
+
+A and B both expire at tick 10. The following rows show separate interruptions at that tick. The saved directory clock was still 1 in every row.
+
+| Stop | A | B | C |
+| --- | --- | --- | --- |
+| After A retired | Retired | Still present | Ready at generation 1 |
+| After B retired | Retired | Retired | Ready at generation 1 |
+| Before C committed | Retired | Retired | Ready at generation 1 |
+| After C committed | Retired | Retired | Ready at generation 2 |
+
+Stopping after A produced identical stored observations for a greeting, a valid rebuild and a rebuild headed for a handle denial. The uninterrupted controls retired both expired scopes in all three cases. Only the valid rebuild advanced C. A reader of C alone cannot decide which work remains due.
+
+## Which metadata can be derived
+
+Five pairs had the same observed native rows and different adapter facts. They varied command names, declarations of absent pipes, unmaterialized pipe order, cancellation versus unknown execution, and global time. A sixth pair materialized both pipes. Their stream IDs then exposed the order. That distinction matters when considering a smaller snapshot.
+
+Native rows can supply current generation, part boundaries, byte counts and seals after a known transition. Preserve the expected plan, scope mapping, cancellation distinction and directory clock as authoritative facts. The evidence does not establish a safe way to reconstruct a missing snapshot or remove an unresolved marker.
+
+## Implementation decision pending review
+
+Keep a single cooperating writer and preserve directory-wide refusal for v1. If independent review confirms these observations, decide whether unrelated runs must stay available after interruption. If so, require one authority for advancing the clock and tracking every expiration due before serving a run. A change confined to one run database cannot provide that evidence.
+
+Decide separately whether callers need historical answers for a specific operation. In a healthy control two equivalent rebuilds with distinct request IDs advanced the generation twice. Reissuing an ambiguous request could change state again. Historical answers would require stable operation identity and a result persisted with its effect. Do not infer delivery from a clean startup.
+
+This experiment covers forced worker loss on Windows with synthetic data. It leaves competing writers, power loss, production recovery, automatic repair, Rust parity, memory and live assignment outside its scope. Rollback consists of setting aside the experimental directories. Keep unresolved stores and original evidence intact.
+
+## Evidence and handoff
+
+OmO ran the experiment twice. The coordinator replayed the frozen source from a separate Git export. All three runs returned the same 20 records byte for byte. Of the 49 files in each run manifest, five were identical and the other 44 differed only in process IDs. The [builder handoff](../verification/recovery/handoff.json) describes the two OmO runs. The [comparison](../verification/recovery/replay.json) binds the builder and coordinator manifests. The shared SHA-256 of `cuts.jsonl` is `36681a74737c2bcbeeb403f0dafe0d4fd03e43835b25583ff0c262e931243f9e`.
+
+Each run matched 12 pairs of uninterrupted workers with and without the observer. The [14 altered observations](../verification/recovery/negative.json) and separate missed and wrong stop controls were rejected. The coordinator cross-checked 94 setup replies and 40 cold starts per matrix against the [raw observations](../verification/recovery/observations/) and [controls](../verification/recovery/controls/). Seven additional alterations tested worker identity, commit phase, the committing run, ticket state, snapshot digest, refusal cause and post-restart state.
+
+The 40 cold starts tested startup only. No request was sent in those processes. The two successful opens establish neither attachment to a run nor permission to retry. A separate stop during an unknown outcome served as a comparison with cancellation. It is outside the 20 scored cases.
+
+For independent review, start from the [frozen guide](../verification/e3.4b/index.html). Verify the original manifest and run a new export. Check the actual worker and the SQL or ticket boundary before crediting a forced stop. In particular, compare cancellation with unknown, both sides of ticket consumption and the three paths that stop after A expires. The same saved state arose through different histories in each group. Issue separate conclusions on the experiment and the architecture decision.
 
 | Evidence | Owner | Method |
 | --- | --- | --- |
@@ -53,3 +106,31 @@ Five paired trials per size alternated plain and metered workers on fresh Window
 Times are medians from the plain workers, including local IPC. Cold attach starts before launching a new process against an existing directory. OS caches were warm and machine load varied. These samples establish a byte cost. They do not establish a latency trend or measure physical disk writes. The meter counts successful JavaScript flush requests, renames and SQLite statement calls through `get`, `all` and `iterate`. See [all calls and medians by operation](../verification/recovery/cost.json). E2.4 measured a separate citation layout.
 
 An initial setup trial used `READY` as a code query and failed the one-hit assertion because v1 codes require a digit. The recorded pairs use `READY7`. No engine or contract change was needed.
+
+The coordinator repeated the observer and cost checks on a clean export. All state and reply records matched byte for byte. The cost records matched after excluding elapsed times.
+
+## Reproduce locally
+
+Use a fresh, short-path export and leave the output directories absent. Verification used Windows x64, Node 24.19.0, SQLite 3.53.3, Python 3.12.14 and an existing npm cache. Run from the export root in PowerShell. Check each exit before continuing. The test stores stay in that disposable export.
+
+```powershell
+Push-Location typescript
+npm.cmd ci --offline --ignore-scripts --no-audit --no-fund
+node build.mjs
+Pop-Location
+
+python -B verification/e3.4b/verify.py c4856e94bf3248ce65fe032bd3ae458af261349c16a51faa49ee671d118cca12
+python -B verification/e3.4b/baseline.py .
+python -B verification/e3.4b/trial.py . trial34
+node --no-warnings experiments/e3.4b-observer/observe.mjs state
+node --no-warnings experiments/e3.4b-observer/cost.mjs cost
+python -B verification/publication/cuts.py
+
+node experiments/e3.4b/run.mjs cuts
+python -B verification/e3.4b/check.py cuts
+node --no-warnings experiments/e3.4b-observer/audit.mjs cuts
+python -B experiments/e3.4b-observer/compare.py cuts
+Get-FileHash cuts/cuts.jsonl
+```
+
+To inspect the checked-in records without running workers, pass `verification/recovery` to both `check.py` and `audit.mjs`. Regenerate the [interactive view](recovery.html) from those checked records with `node experiments/e3.4b-observer/report.mjs`. The [earlier decision brief](decision.md) stays byte-identical because the experiment verifies its digest.

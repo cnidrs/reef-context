@@ -56,6 +56,20 @@ The E3.2a engine reads the stream inventory inside the SQLite replacement transa
 
 A new part or seal changes a ready index to pending in the same transaction as the capture change. Retrying identical content leaves readiness unchanged. Successful publication invalidates the old previews. Rollback preserves the committed state, which can itself be pending. The [interruption experiment](publication.md) distinguishes SQLite visibility from the separate adapter metadata and restart checks.
 
+## Recovery boundaries
+
+Three events matter when a worker stops. SQLite makes a run change visible. The adapter publishes directory metadata by replacing `wire.json`. The caller receives a response. The [E3.4b experiment](recovery.md) examines each event separately.
+
+| Fact to establish | What to inspect | Where the inference ends |
+| --- | --- | --- |
+| Current captured bytes | Original parts, offsets, seal and digest in a consistent run snapshot | A zero-byte stream could still be open. |
+| Identity of the expected work | Full approved command and pipe plan, associated scope and run | A missing stream cannot describe its intended name or position. |
+| Cause of an incomplete outcome | Saved cancellation metadata together with the observed command row | A null native exit admits multiple interpretations. |
+| Directory expiry | Shared clock plus the disposition of every scope due at that tick | One healthy run cannot prove the sweep completed. |
+| Delivery to a caller | An independently observed reply | A visible generation or consumed preview cannot prove delivery. |
+
+For the current adapter, maintain one cooperating writer per directory. Treat an unresolved directory as unavailable. Keep original evidence, including any marker. A new process needs fresh authority. Historical retry lookup, recovery policy and a future schema require an explicit decision.
+
 ## Comparing implementations
 
 A conforming adapter should be replaceable without changing the external test runner or the meaning of an observation. Test the same required outcomes, restart sequences and negative controls before comparing speed. Keep placement of memory, permission checks and process supervision independent of the database layout.

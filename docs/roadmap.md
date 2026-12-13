@@ -19,12 +19,12 @@
 | E3.2a · Accepted within v1 | Can the engine publish sealed sources while another stream is open? | 32/32 frozen and 17/17 supplemental scenarios passed, including all 23 previously unreached requests. Six process interruptions confirmed the observed SQLite boundary. |
 | E3.3 · Review complete | Can a separate reviewer reproduce and challenge the adapter? | 14/14 additional scenarios passed. The reviewer accepted the two historical test revisions and reproduced the directory-wide recovery limitation on both builds. |
 | E3.4a · Investigation complete | Which facts need to survive writer loss, and who should own them? | OmO identified duplicated metadata, facts the engine cannot reconstruct and expiry effects that cross run databases. |
-| E3.4 · Ready for decision | What must survive an interruption and who may resume work? | Choose the scope of writer ownership, acknowledgement, recovery and failure isolation. Contract and storage choices remain open. |
-| E3.4b · Tests frozen | Which facts can be recovered from committed evidence alone? | The [review kit](../verification/e3.4b/index.html) is frozen. A fresh replay matched 1,046 stored-state comparisons and the stable fields of 15 paired cost trials. The [recovery log](recovery.md) separates controls from interrupted runs. |
+| E3.4b · Reproduced | Which facts can be recovered from committed evidence alone? | The builder and coordinator reproduced the same 20 forced stops. The [recovery report](recovery.md) also covers 1,046 stored-state comparisons and 15 paired cost trials. |
+| E3.4 · Review pending | What must survive an interruption and who may resume work? | Independently review the raw observations using the [frozen kit](../verification/e3.4b/index.html). Decide whether healthy scopes must remain available and whether callers need historical operation lookup. |
 | E4 · Rust comparison | Which implementation best fits a supervised local worker? | A Rust adapter, equivalent outcomes, controlled measurements |
 | Later · Polyp | Can the actual worker enforce the same guarantees? | Independently observed ownership, revocation, shutdown and recovery |
 
-**Next decision.** The [E3.3 verdict](e33-review.html) accepts `6f8fbb6` as a local behavioral reference. [OmO’s investigation](e34a-research.html) explains why a per-run transaction cannot settle the shared clock or a multi-run expiry sweep. The [decision brief](decision.md) recommends a small experiment before a schema change. Keep the v1 runner, E3.1 proposal and E2.4 variant separate.
+**Next step.** Review the [interruption evidence](recovery.html) against the [original decision brief](decision.md). The [E3.3 verdict](e33-review.html) still applies to serialized local v1. Keep one cooperating writer per directory and preserve refusal on uncertainty. Automatic recovery, a schema change, Polyp integration and live assignment remain outside the experiment.
 
 ## Baseline
 
