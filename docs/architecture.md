@@ -46,7 +46,9 @@ Compare each adapter against a named contract version. Preserve the original res
 
 Suppose a command has finished writing stdout and stderr is still open. Under v1 a successful rebuild publishes the sealed output. A query can return a hit from stdout and must mark the result partial with stderr skipped as open. A caller can still read the acknowledged stderr prefix and verify its digest. It cannot infer that a token is absent from the rest of stderr.
 
-The current E2.3 engine refuses this rebuild before publishing. E3.2 returns an error and leaves the initial index pending. An engine correction should publish eligible sources and the generation together, preserve the evidence, and keep earlier previews from surviving a successful replacement. A failed publication must leave the previous generation intact.
+The E3.2a engine reads the stream inventory inside the SQLite replacement transaction. Open streams increment the skipped count. They contribute no tokens or references. Sealed streams retain their original integrity checks. Index contents, coverage count, ready state and generation commit together. The adapter reports each missing or excluded stream in plan order. Only complete coverage with no hit establishes a miss.
+
+A new part or seal changes a ready index to pending in the same transaction as the capture change. Retrying identical content leaves readiness unchanged. Successful publication invalidates the old previews. Rollback preserves the committed state, which can itself be pending. The [interruption experiment](publication.md) distinguishes SQLite visibility from the separate adapter metadata and restart checks.
 
 ## Comparing implementations
 

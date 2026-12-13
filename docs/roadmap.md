@@ -15,14 +15,14 @@
 | E2.4 · Storage | What does repeated citation metadata cost? | Paired writes, reads and page counts with identical evidence |
 | E3.0 · Frozen | Can adapters be judged through one interface? | The v1 control passed 32 scenarios and the runner detected 13 deliberate faults. |
 | E3.1 · Proposed | Which differences require a contract revision? | Separate v1 clarifications and optional version 2 density rules. Both control profiles passed 17 scenarios each. Ratification is pending. |
-| E3.2 · Acceptance on hold | Can a thin adapter use the real TypeScript engine? | 31/32 frozen scenarios and 15/17 extra v1 scenarios passed. Each first mismatch occurred on a rebuild with open evidence. |
-| E3.2a · In progress | Can the engine publish sealed sources while another stream is open? | OmO is working in an isolated export. Require original bytes, explicit coverage, transactional publication and all previously interrupted cases. |
-| E3.3 · Independent preparation | Can a separate reviewer reproduce and challenge the adapter? | Freeze independent scenarios, expectations and controls before the reviewer sees the new source. A formal verdict follows separately. |
+| E3.2 · Historical baseline | Can a thin adapter use the real TypeScript engine? | 31/32 frozen scenarios and 15/17 extra v1 scenarios passed. Each first mismatch occurred on a rebuild with open evidence. |
+| E3.2a · Candidate ready | Can the engine publish sealed sources while another stream is open? | 32/32 frozen and 17/17 supplemental scenarios passed, including all 23 previously unreached requests. Six process interruptions confirmed the observed SQLite boundary. |
+| E3.3 · Tests prepared | Can a separate reviewer reproduce and challenge the adapter? | Independent kit frozen. The orchestrator reproduced 7/14 on the baseline and 14/14 on the candidate. Separate reviewer verdict pending. |
 | E3.4 · Pending | Which contract and storage choices should become the shared baseline? | Ratified version, compatibility rules and explicit deferrals |
 | E4 · Rust comparison | Which implementation best fits a supervised local worker? | A Rust adapter, equivalent outcomes, controlled measurements |
 | Later · Polyp | Can the actual worker enforce the same guarantees? | Independently observed ownership, revocation, shutdown and recovery |
 
-**Current work.** Both tracks start at `d162ef4`. Preserve the [previous engineering handoff](e3.md), frozen runner, E2.3 reference build and E2.4 storage variant. The [publication experiment](publication.md) records the interruption checks. Require a clean replay and a separate challenge of the corrected build before moving to contract selection.
+**Next decision.** Give the independent reviewer the [candidate and reproduction instructions](publication.md) and the [frozen kit](../verification/e3.3/index.html). Ask for distinct findings on protocol behavior and recovery limits. Keep the [previous baseline](e3.md), frozen v1 and E2.4 experiment available for comparison. E3.4 follows an independent decision on the candidate.
 
 ## Baseline
 

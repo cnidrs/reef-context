@@ -4,7 +4,7 @@ A local evidence engine for [Reef](https://github.com/cnidrs/reef). Recover the 
 
 [Dark reading copy](docs/index.html) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [Evidence contract](conformance/contract.html)
 
-**Research stage.** E3.2a addresses the [original rebuild failure](docs/e3.md) while a separate reviewer prepares E3.3. The [publication experiment](docs/publication.md) checks what a reader can see during capture and after writer loss. All trials use synthetic data. Live assignment remains disabled.
+**Research stage.** E3.2a makes completed streams searchable while capture continues. The clean replay passed 32 frozen v1 scenarios and 17 supplemental scenarios. The orchestrator also reproduced 14/14 challenges from the independent E3.3 kit. [Independent acceptance is pending](docs/publication.md). All trials use synthetic data. Live assignment remains disabled.
 
 ## Why it exists
 
@@ -26,13 +26,14 @@ Three questions need different answers.
 | [Runner guide](conformance/handoff.html) | Reproduction steps, fault controls and the original TypeScript diagnostic |
 | [Profile](conformance/profile.json) | Wire version, operation fields, limits and error names |
 | [Cases](conformance/cases/) | Requests and literal expected replies for reproduction across languages |
-| [E3 engineering handoff](docs/e3.md) | Scope, version pins, independent verification and unresolved decisions |
-| [Partial publication](docs/publication.md) | Search during capture, interruption checks and independent test preparation |
+| [E3.2 baseline](docs/e3.md) | The original rebuild failure, earlier pins and E3.1 contract decisions |
+| [E3.2a review handoff](docs/publication.md) | Search during capture, interruption results and the next decision |
+| [E3.3 review kit](verification/e3.3/index.html) | Independent scenarios, verification procedure, fault controls and scope |
 | [Contract proposal](proposals/e3.1/index.html) | E3.1 examples, v1 clarifications and an optional profile for dense identifiers |
-| [TypeScript adapter](adapters/typescript/) | E3.2 entry point and mapping between stdio and the pinned engine |
-| [Verification records](verification/e3/observations/) | Clean export results for the adapter, controls and direct store observations |
+| [TypeScript adapter](adapters/typescript/) | E3.2a entry point and mapping between stdio and the pinned engine |
+| [Candidate observations](verification/publication/observations/) | Results, comparison with the [baseline](verification/e3/observations/) and direct store observations |
 | [Independent spot checks](verification/e3/spot.py) | Standard-library Python client for additional v1 examples over stdio |
-| [TypeScript research candidate](typescript/) | E2.3 source, upstream notices, fixtures and original replay |
+| [TypeScript research candidate](typescript/) | Current engine, upstream notices, fixtures and regression tests |
 | [Storage experiment](experiments/e2.4/) | E2.4 disposable layout comparison with paired measurements |
 | [Recorded observations](experiments/observations/) | Pinned results and independent checks for both stages |
 | [Architecture](docs/architecture.md) | Capture, custody, exact citations, lifecycle and responsibilities |
@@ -60,7 +61,7 @@ The adapter paths above are examples. The runner sends newline-delimited JSON ov
 
 ## Reproduce E3
 
-Use a short checkout path, Node 24, Python 3.10 or newer and a populated npm cache. The adapter uses the E2.3 JavaScript API and checks the compiled engine digest at startup. In PowerShell from the repository root, run the following commands.
+Use a short checkout path, Node 24.15 or later in the 24 series, Python 3.10 or newer and a populated npm cache. The adapter checks the [compiled engine digest](verification/publication/pin.json) at startup. In PowerShell from the repository root, run the following commands.
 
 ```powershell
 Push-Location typescript
@@ -68,15 +69,18 @@ npm.cmd ci --offline --ignore-scripts --no-audit --no-fund
 node build.mjs
 Pop-Location
 node typescript/node_modules/typescript/bin/tsc --noEmit -p adapters/typescript
-node conformance/run.mjs --node adapters/typescript/main.ts
+node --test verification/e32a/engine.test.mjs verification/e32a/wire.test.mjs
 python -B verification/e3/replay.py
+node verification/e3.3/verify.mjs
+node verification/e3.3/run.mjs --calibrate --node conformance/control.mjs
+node verification/e3.3/run.mjs --node adapters/typescript/main.ts
 ```
 
-The last two commands each return **exit 1** on this revision. The first shows the frozen-suite failure in `06-open`. The second repeats the suite alongside the proposal, controls and additional probes. It prints a fresh results directory and writes `summary.json` there. An optional profile refusal is recorded separately.
+These commands returned exit 0 on the candidate. The Python replay runs both v1 suites, controls, backend checks and six interruption trials. It prints a fresh results directory and writes `summary.json` there. The optional `dense-all` handshake returns unsupported. The last three commands check the separate E3.3 kit, calibrate its checker and run the strict challenges. The [review handoff](docs/publication.md) explains the limits of these results.
 
 ## Reproduce E2.3 and E2.4
 
-The optional suite diagnostic pins the historical E2 bundle. Keep that pin separate from the E2.3 adapter build.
+For the historical E2.3 and E2.4 comparison, use a separate export of `d162ef4` from `research/e3-contract-adapter`. The current branch changes the engine and updates two direct engine tests. The frozen v1 suite is unchanged. The optional suite diagnostic has its own historical E2 pin.
 
 Use PowerShell 7, Node 24 with SQLite FTS5 and dbstat, Git Bash on Windows and a populated npm cache. Run these commands at the repository root. Each verification needs a fresh result directory.
 
@@ -85,7 +89,7 @@ pwsh -NoProfile -File experiments/checks/verify-candidate.ps1 -Engine ./typescri
 pwsh -NoProfile -File experiments/replay.ps1
 ```
 
-The first command rebuilds the candidate offline and checks the original 12 research scenarios, six corrective tests, 19 targeted behaviors and six density cases. The second stages a clean copy, generates synthetic inputs and compares the two layouts over 16 fresh stores. Inspect the reported result directory for the exact observations. Large temporary databases are left there for inspection. Use a short checkout path on Windows. The deeply nested replay path used in one trial produced a SQLite file-open error. The default project path succeeded.
+The first command also works on this branch to test the new engine. It rebuilds offline and checks 12 research scenarios, six corrective tests, 19 targeted behaviors and six density cases. The second belongs to the historic storage experiment. It stages a clean copy, generates synthetic inputs and compares the two layouts over 16 fresh stores. Large temporary databases remain in the results directory. Use a short checkout path on Windows to avoid SQLite path limits.
 
 The [two interface observations](experiments/observations/interface.json) cover a Unicode-adjacent identifier and a readable prefix without a seal. The [command-only example](experiments/observations/receipt-first.json) demonstrates a closed successful command whose streams are missing. The [roadmap](docs/roadmap.md) separates these direct engine observations from adapter results.
 
