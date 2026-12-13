@@ -10,6 +10,9 @@ verification/e3.3/** -text
 verification/e3.4b/** -text whitespace=-blank-at-eof
 verification/recovery/** -text
 verification/recovery/independent/** -text whitespace=cr-at-eol
+# Preserve the independent E3.6b kit and the original recorded event streams.
+verification/e3.6b/** -text whitespace=cr-at-eol,-blank-at-eof
+verification/catalog/** -text whitespace=cr-at-eol
 typescript/** -text
 experiments/** -text
 *.png binary

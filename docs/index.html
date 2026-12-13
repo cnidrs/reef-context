@@ -25,7 +25,7 @@ pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px sol
 <p>A local evidence engine for <a href="https://github.com/cnidrs/reef">Reef</a>. Recover the original output of an engineering run, follow a search result back to exact bytes and tell which results are incomplete.</p>
 <p><strong>E3.2a passed independent review for serialized, local v1 use.</strong> The TypeScript reference passed 63 scenarios across 1,304 requests. Completed streams are searchable while other streams remain open. A failed exchange can still block unrelated runs in the same directory. The <a href="#decision">E3.4 decision brief</a> explains the options. The results cover synthetic inputs. Live assignment remains disabled.</p>
 <p>The <a href="e34c-review.html">independent E3.4c review</a> accepted the <a href="#recovery">E3.4b recovery experiment</a> within its serialized synthetic scope. In 19 cases both fresh processes refused to open the directory. In the remaining case the snapshot had been renamed but the caller received no reply. Explore <a href="recovery.html">the 20 stop points</a> and <a href="#storage">the storage decision</a>. Automatic recovery remains disabled.</p>
-<p><strong>The <a href="#catalog">E3.5b decision</a> authorizes an isolated catalog experiment.</strong> OmO and independent Codex are developing the prototype and its tests in parallel. The existing adapter stays the default research reference.</p>
+<p><strong><a href="#catalog">E3.6 is ready for independent review</a>.</strong> OmO built a catalog prototype under the five E3.5b decisions. Independent Codex prepared its tests without seeing the implementation. The coordinator’s replay passed all 28 cases. When one run lost its database, a fresh worker could still attach to a healthy run, read its bytes and verify a citation. Losing the shared catalog closed access to both. The existing adapter stays the default research reference.</p>
 <h2>Why it exists</h2>
 <p>An agent runs formatting, tests and a final inventory. The commands exit <code>0, 7, 0</code>. A useful handoff identifies the failed test, gives a reviewer a bounded citation to its error stream and keeps the previous failure out of a search scoped to a later healthy run.</p>
 <p>Three questions need different answers.</p>
@@ -115,7 +115,19 @@ pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px sol
 </tr>
 <tr>
 <td data-label="Component"><a href="#storage">Storage decision guide</a></td>
-<td data-label="Purpose">Availability, expiry and historical lookup choices for the next experiment</td>
+<td data-label="Purpose">Availability, expiry and historical lookup choices</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="#catalog">E3.5b decision and E3.6 results</a></td>
+<td data-label="Purpose">The five adopted limits, evidence, cost comparison and independent review handoff</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../experiments/e3.6a/">Catalog experiment</a></td>
+<td data-label="Purpose">OmO’s isolated worker, catalog and run transactions, fault tests and interruption controls</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../verification/e3.6b/index.html">E3.6b test kit</a></td>
+<td data-label="Purpose">Frozen schedules, independent observations and portable verification commands</td>
 </tr>
 <tr>
 <td data-label="Component"><a href="../experiments/e3.4b/">Recovery experiment</a></td>
@@ -395,7 +407,7 @@ pwsh -NoProfile -File experiments/replay.ps1
 <tr>
 <td data-label="Stage">E3.5a · Comparison complete</td>
 <td data-label="Question">Where should state changes commit together?</td>
-<td data-label="Evidence required"><a href="e35a-comparison.html">OmO’s comparison</a> identifies when a catalog is worth testing. No new layout has been implemented or measured.</td>
+<td data-label="Evidence required"><a href="e35a-comparison.html">OmO’s comparison</a> identified when a catalog is worth testing. E3.6 supplies the first prototype measurements.</td>
 </tr>
 <tr>
 <td data-label="Stage">E3.5b · Accepted</td>
@@ -403,19 +415,19 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required"><a href="#catalog">Five owner decisions</a> authorize an isolated catalog experiment and preserve the current control.</td>
 </tr>
 <tr>
-<td data-label="Stage">E3.6a · In progress</td>
+<td data-label="Stage">E3.6a · Built, awaiting review</td>
 <td data-label="Question">Can a healthy run still serve evidence?</td>
-<td data-label="Evidence required">OmO builds a disposable TypeScript adapter with per-run stores and a transactional catalog.</td>
+<td data-label="Evidence required"><a href="../experiments/e3.6a/">OmO’s adapter</a> uses a directory catalog and separate run databases. It matched the control across 63 scenarios. The reference remains unchanged.</td>
 </tr>
 <tr>
-<td data-label="Stage">E3.6b · In progress</td>
+<td data-label="Stage">E3.6b · Tests frozen</td>
 <td data-label="Question">Can tests distinguish useful availability from unsafe reopening?</td>
-<td data-label="Evidence required">Independent Codex prepares blind tests and negative controls on a separate export.</td>
+<td data-label="Evidence required"><a href="../verification/e3.6b/index.html">Independent Codex</a> prepared the checks without seeing the build. The coordinator reproduced all 28 schedules against the prototype and all seven shared schedules against the control.</td>
 </tr>
 <tr>
 <td data-label="Stage">E3.6c · Pending</td>
 <td data-label="Question">Is the prototype credible within scope?</td>
-<td data-label="Evidence required">Independently review the frozen candidate, raw observations, limitations and comparison before widening scope.</td>
+<td data-label="Evidence required">Independently rebuild, verify where each test actually interrupts execution, inspect the recorded rows and compare <a href="#catalog">costs and limitations</a>.</td>
 </tr>
 <tr>
 <td data-label="Stage">E4 · Rust comparison</td>
@@ -428,7 +440,7 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required">Independently observed ownership, revocation, shutdown and recovery</td>
 </tr>
 </tbody></table>
-<p><strong>Next step.</strong> Reconcile the E3.6a and E3.6b packages. Preserve the serialized v1 reference, one cooperating writer and refusal on shared uncertainty. Production migration, Polyp integration and live assignment remain outside the experiment.</p>
+<p><strong>Next step.</strong> Ask an independent reviewer to reproduce E3.6 from the frozen source and kit, then decide whether the availability gain justifies the extra storage and transaction boundaries. Preserve the serialized v1 reference, one cooperating writer and refusal on shared uncertainty. Production migration, Polyp integration and live assignment remain outside the experiment.</p>
 <h2>Baseline</h2>
 <p>The initial Windows research package used 20 synthetic captures totaling 4,623,768 bytes. Its first closed store occupied 18,051,072 bytes. The independent reviewer reproduced all 12 supplied research scenarios. All 22 returned citations were byte-exact on an independent sample, while 7 of 8 search expectations were satisfied. A skipped mixed-binary source accounted for the remaining expectation.</p>
 <p>At equal sizes of 1 MiB, the original profiling run produced closed stores of 4,571,136 bytes on repetitive text and 12,017,664 bytes on varied logs. Identifiers and citations accounted for 53.2% of the varied store. Those numbers describe synthetic workloads on one host. They motivate the storage experiment, and do not promise production costs.</p>
@@ -1394,8 +1406,8 @@ Get-FileHash cuts/cuts.jsonl
 </tbody></table>
 <p>The reviewer found one wording issue. The <a href="../verification/recovery/negative.json">14 negative checks</a> include incorrect interpretations of unchanged evidence. The <a href="#recovery">recovery report</a> now says so. No implementation change was required.</p>
 <h2>The choice turns on retirement</h2>
-<p>Imagine two runs expire while a third is still healthy. A transactional catalog could record the new clock and both retirements in one commit. Access to both runs would end immediately. Removing their stored bytes might take longer. <strong>May the healthy run continue during that interval?</strong></p>
-<p>The current contract tests permanent denial of access. It leaves physical cleanup outside the test. If denial is sufficient, a catalog deserves a trial because it can retain existing per-run databases. If every relevant deletion must finish first, a single database can put retirement and all affected rows in the same transaction. Neither approach establishes physical erasure of storage media.</p>
+<p>Imagine two runs expire while a third is still healthy. The experiment records the new clock and both retirements in one catalog commit. Access to both runs ends immediately. Removing their stored bytes might take longer. The owner allows the healthy run to continue during that interval when its own binding and the directory decision are trustworthy.</p>
+<p>The current contract tests permanent denial of access. The experiment counts pending cleanup separately. If every relevant deletion must finish first, a single database can put retirement and all affected rows in the same transaction. Neither approach establishes physical erasure of storage media.</p>
 <table>
 <thead>
 <tr>
@@ -1517,8 +1529,9 @@ Get-FileHash cuts/cuts.jsonl
 </ul>
 <p>OmO exited successfully. Its Windows CLI reported that memory reflection ran without sandbox support under the automatic policy, the shutdown wait reached its time limit, Senpi closed one timer and the Bun child reaper was unavailable. The file comparison checks the final export contents. It makes no claim of process isolation.</p>
 <p>The original reference keeps its schema and refusal policy. The new schema belongs to the isolated experiment. Preserve all unresolved stores.</p>
-</section><section id="catalog"><div class="tag">09 / Catalog</div><h1>E3.5b · Catalog availability decision</h1>
+</section><section id="catalog"><div class="tag">09 / Catalog</div><h1>E3.5b decision and E3.6 catalog results</h1>
 <p><strong>Accepted by the owner on 13 December 2026 for the E3.6 experiment.</strong> Test a transactional SQLite catalog alongside separate run databases. Keep the accepted TypeScript v1 adapter as the unchanged control. This decision authorizes a disposable prototype and independent test preparation. A production layout remains undecided.</p>
+<p><strong>Coordinator result · ready for E3.6c review.</strong> A fresh worker could still read and verify south’s evidence when north was missing, corrupt or bound to the wrong file. When the shared catalog was missing, corrupt or ambiguous, even a greeting failed. The catalog also adds storage and a second commit boundary. <a href="catalog-results.html">Compare the measurements</a> or <a href="../verification/e3.6b/index.html">inspect the independent test design</a>.</p>
 <h2>Five decisions</h2>
 <table>
 <thead>
@@ -1553,12 +1566,108 @@ Get-FileHash cuts/cuts.jsonl
 <p>The catalog owns full scope identities, immutable file bindings, lifecycle, the shared clock and cleanup obligations. One catalog transaction handles time and the complete due set before dispatch, including a well-formed request that receives a domain denial. Each run owns its full plan, outcomes, original parts, seals, closure, generation and publication. A new run stays unavailable until its initialized identity and plan agree with the catalog. Treat an untrusted catalog as a directory-wide failure. Never recreate missing evidence to satisfy a lookup.</p>
 <p>Catalog and run commits are separate. Test the gaps. The <a href="#storage">storage comparison</a> explains the transaction constraints. An operation result and delivery of a reply are distinct observations.</p>
 <h2>Parallel work and acceptance</h2>
-<p>OmO builds the isolated E3.6a adapter. Independent Codex prepares and freezes E3.6b against the same public test interface without seeing the implementation. The coordinator checks the packages and runs the frozen checks on a fresh export. E3.6c is a separate independent review.</p>
-<p>Compare local rollback and unreadable north, missing or damaged catalog, interrupted creation, mixed expiry at tick 10, publication and ticket consumption. Require fresh authority and a real south read. Check shared failure by observing the actual refusal reason. A timeout, missed boundary or unrelated startup error is inconclusive. Preserve the frozen conformance and recovery evidence. Measure comparable work at 1, 8 and 32 scopes separately from the correctness checks.</p>
+<p>OmO built the <a href="../experiments/e3.6a/main.mjs">E3.6a adapter</a>. Independent Codex froze <a href="../verification/e3.6b/index.html">E3.6b</a> against the public test interface without seeing the implementation. Both worked from separate copies of commit <code>2a42052868d2ae3a39f20c356b8b4929623b82e9</code>. The coordinator assembled the two packages, checked the source bytes and ran the following checks on a fresh export. E3.6c remains a separate independent review.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Check"><a href="../verification/catalog/shared/summary.json">Seven shared schedules</a></td>
+<td data-label="Observation">The reference completed 475 exchanges in 14 workers. These are the common cases within the prototype plan.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/catalog/trial/summary.json">28 prototype schedules</a></td>
+<td data-label="Observation">All matched. The parent observed 66 starts and exits, 1,424 requests, 1,398 replies, 13 deliberate interruptions and 13 classified refusals. It captured 108 SQLite views.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/catalog/trial/missing.jsonl">Local fault</a> and <a href="../verification/catalog/trial/rollback.jsonl">rollback</a></td>
+<td data-label="Observation">The worker refused the damaged run or confirmed rollback. A fresh south grant allowed an exact read and citation verification. Old authority failed.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/catalog/trial/global-ambiguous.jsonl">Shared ambiguity</a></td>
+<td data-label="Observation">A second directory row closed service. Across the three global faults, six attempts ended with the expected catalog diagnostic and no reply.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/catalog/trial/initialized.jsonl">Creation</a></td>
+<td data-label="Observation">An interrupted reservation or initialized run stayed unavailable while south remained useful. After activation, a new grant could open the run even though the caller missed the original reply.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/catalog/trial/denied-catalog-before.jsonl">Before expiry commit</a> and <a href="../verification/catalog/trial/denied-catalog-after.jsonl">after</a></td>
+<td data-label="Observation">With a greeting, a denied rebuild and a valid rebuild, the held views showed either tick 1 with both scopes live or tick 10 with both retired. C remained usable. The catalog commit alone never advanced C’s generation.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/catalog/trial/rebuild-after.jsonl">Publication</a> and <a href="../verification/catalog/trial/ticket-after.jsonl">ticket use</a></td>
+<td data-label="Observation">Reopening showed the committed generation. A missing reply stayed historically unknown. Old previews failed after reattachment. No operation was replayed automatically.</td>
+</tr>
+</tbody></table>
+<p>The independent checker’s calibration accepted 12 valid controls and rejected 55 invalid ones. Eight further checks rejected altered records or inventories. An early control run exposed a logging error and the initial reading copy needed a margin correction. The preparation packet preserves those attempts. The coordinator also reproduced OmO’s 13 interruption points, one rollback test and 17 fault tests. These overlap with the independent cases.</p>
+<h3>Where the transactions meet</h3>
+<p>The <a href="../experiments/e3.6a/catalog.mjs">catalog</a> verifies the directory identity, clock and inventory on open. It selects and retires the full due set in one transaction. It commits a new run as <code>creating</code> before initialization. Only a later activation makes the run available. The directory identity file stays beside the catalog directory. Preserve it with the database.</p>
+<p>The <a href="../experiments/e3.6a/run.mjs">run adapter</a> checks the pinned bundle hash, then modifies the loaded code in memory to obtain the same SQLite connection before initialization. It records the full plan and distinguishes cancellation from an unknown exit. It verifies existing bindings, plan and capture data before writable open. The original engine file stays unchanged. The in-memory modification depends on this particular build and needs independent review before reuse.</p>
+<p>The external parent observes process exit before starting a new worker. A held test marker identifies the worker, request, operation and boundary. The test parent checks committed rows during the pause and after exit. A missed pause, unexpected diagnostic, timeout or unrelated crash fails the test.</p>
 <h2>Coordinator measurements</h2>
-<p>The unchanged control rebuilt from its offline lockfile. Its engine SHA-256 matched the accepted build. The <a href="../verification/catalog/control/v1.json">32 frozen scenarios</a>, <a href="../verification/catalog/control/supplement.json">17 supplemental v1 scenarios</a> and <a href="../verification/catalog/control/review.json">14 strict review scenarios</a> passed all 1,304 requests. The prototype must earn its own result against the same inputs.</p>
+<p>The unchanged control rebuilt from its offline lockfile. Its engine SHA-256 matched the accepted build. The <a href="../verification/catalog/control/v1.json">32 frozen scenarios</a>, <a href="../verification/catalog/control/supplement.json">17 supplemental v1 scenarios</a> and <a href="../verification/catalog/control/review.json">14 strict review scenarios</a> passed all 1,304 requests on both layouts. All 63 scenario records matched. The two suites reporting wire hashes matched on every one of their 46 cases. The <a href="../verification/catalog/catalog/">prototype reports</a> retain the same case order.</p>
+<p><a href="catalog-results.html">Explore the cost comparison</a> · <a href="../verification/catalog/cost/samples.jsonl">Raw trials</a> · <a href="../verification/catalog/cost/summary.json">Medians</a></p>
+<table>
+<thead>
+<tr>
+<th>Scopes</th>
+<th>Greeting bytes via Node, reference → catalog</th>
+<th>Closed directory metadata, reference → catalog</th>
+<th>Launch through exact read, reference → catalog</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Scopes">1</td>
+<td data-label="Greeting bytes via Node, reference → catalog">470 → 0</td>
+<td data-label="Closed directory metadata, reference → catalog">463 → 28,708 B</td>
+<td data-label="Launch through exact read, reference → catalog">161.2 → 174.3 ms</td>
+</tr>
+<tr>
+<td data-label="Scopes">8</td>
+<td data-label="Greeting bytes via Node, reference → catalog">2,808 → 0</td>
+<td data-label="Closed directory metadata, reference → catalog">2,801 → 28,708 B</td>
+<td data-label="Launch through exact read, reference → catalog">153.5 → 184.9 ms</td>
+</tr>
+<tr>
+<td data-label="Scopes">32</td>
+<td data-label="Greeting bytes via Node, reference → catalog">10,824 → 0</td>
+<td data-label="Closed directory metadata, reference → catalog">10,817 → 40,996 B</td>
+<td data-label="Launch through exact read, reference → catalog">168.2 → 174.6 ms</td>
+</tr>
+</tbody></table>
+<p>The same-tick greeting replaced two requested flushes and one rename with a catalog transaction. The catalog used an additional 12,288 bytes per run in these closed databases. At 32 scopes the directory metadata and run databases together measured 5,122,625 bytes for the reference and 5,546,020 bytes for the catalog. After expiry, both refused every attachment. All 32 catalog cleanup obligations remained pending. Run database lengths stayed unchanged. This demonstrates the cost of deferred cleanup for this input.</p>
+<p>Five paired trials per size covered 385 matched request positions, 1,540 ordinary and instrumented exchanges and 440 additional expiry exchanges. The median greeting and rebuild took less time with the prototype at all three sizes. Launch through the first exact read took longer. Five samples on one Windows host cannot establish a general speed advantage.</p>
 <p>The <a href="../experiments/e3.6-cost/run.mjs">paired measurement client</a> uses separate private stores for ordinary and metered workers. It alternates launch order each round, compares every parsed reply and requires a matching exact read after fresh attachment. Each size uses a fixed two-pipe plan per scope and one 17-byte target stream. A same-tick greeting and an advancing greeting are measured separately. After the timed work, a fresh worker advances to tick 100, tries every expired scope and closes. The client measures retained file lengths and checks the catalog’s pending cleanup count.</p>
 <p>The <a href="../experiments/e3.6-cost/meter.mjs">observer</a> records successful synchronous Node file writes, requested flushes, renames, explicit SQLite transaction completions and statement reads. SQLite’s own writes and flushes occur below this interface. File lengths, including write-ahead logs, describe space at observation time. They cannot establish physical write traffic or crash durability. The startup measurement runs from launch through the first exact read and includes the attachment response and one file size sample.</p>
 <p>The first control calibration stopped because the client expected a generation from a deliberately denied rebuild. The corrected check validates the denial separately. <a href="../verification/catalog/control/calibration.json">Control calibration</a> reproduced 470, 2,808 and 10,824 bytes written through the file API for same-tick greetings at 1, 8 and 32 scopes. This calibration carries no prototype credit.</p>
+<h2>Reproduce and review</h2>
+<p>Use a fresh, short-path Windows export with Node 24.19.0, Python 3.12 and the pinned npm inputs available offline. Use fresh output directories. The saved-record checks work without the build.</p>
+<pre><code class="language-powershell">$kit = &#39;verification/e3.6b&#39;
+$pin = &#39;41ae1aab06844706b499e7f205f411a403e78d338bb971b44b6d6de13ca30269&#39;
+python -B &quot;$kit/verify.py&quot; $pin --results verification/catalog/trial
+python -B &quot;$kit/verify.py&quot; $pin --results verification/catalog/shared
+python -B experiments/e3.6-cost/compare.py verification/catalog
+</code></pre>
+<p>For a live replay of the synthetic fixture, start in the same clean export.</p>
+<pre><code class="language-powershell">Push-Location typescript
+npm.cmd ci --offline --ignore-scripts --no-audit --no-fund
+node build.mjs
+Pop-Location
+node experiments/e3.6a/suites.mjs
+node --no-warnings experiments/e3.6a/cuts.mjs
+node --no-warnings experiments/e3.6a/faults.mjs
+$root = (Get-Location).Path
+python -B &quot;$kit/selftest.py&quot; &quot;$env:TEMP/e36-cal&quot;
+python -B &quot;$kit/run.py&quot; $root &quot;$env:TEMP/e36-old&quot; --control
+python -B &quot;$kit/verify.py&quot; $pin --results &quot;$env:TEMP/e36-old&quot;
+python -B &quot;$kit/run.py&quot; $root &quot;$env:TEMP/e36-new&quot;
+python -B &quot;$kit/verify.py&quot; $pin --results &quot;$env:TEMP/e36-new&quot;
+node --no-warnings experiments/e3.6-cost/run.mjs &quot;$env:TEMP/e36-cost&quot;
+</code></pre>
+<p><strong>E3.6c handoff.</strong> Verify the source and independent kit inventories before rebuilding. Corroborate the exact location of each pause, the actual mutation and rollback, the complete persisted plan before activation and the in-memory ticket consumption. Challenge directory-wide refusal, isolation of local damage and eligibility after retirement. Independently recompute the cost comparison. Decide on the experiment and any subsequent design work separately.</p>
 <p><strong>Rollback.</strong> Set the disposable experiment aside. Keep unresolved stores and original evidence. No live import, deletion of pending markers, automatic replay, Rust port or memory integration is authorized.</p>
 </section><footer><span>reef-context · Research documentation</span><a href="#guide">Back to top</a></footer></main></body></html>

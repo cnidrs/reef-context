@@ -1,0 +1,112 @@
+{
+  "base": "2a42052868d2ae3a39f20c356b8b4929623b82e9",
+  "engine": "0a9b2ab0b4e8f0ebd7d9564c370eb45fd93dda57d4a45b91f0fb648c7e7bc4d3",
+  "entry": "7e9ec38a7e187d279bbe6b9405a642688eb014accfc422669bd2c8c6c1014fe4",
+  "node": "v24.19.0",
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "role": "original-control",
+  "matched": 7,
+  "total": 7,
+  "counts": {
+    "start": 14,
+    "request": 475,
+    "reply": 475,
+    "exit": 14,
+    "sqlite": 20
+  },
+  "results": [
+    {
+      "case": "authority",
+      "counts": {
+        "start": 2,
+        "request": 78,
+        "reply": 78,
+        "exit": 2,
+        "sqlite": 2
+      },
+      "schedule": "c9ceb33e640d136b04b1ff295d2ac02a84af2675aa2b17997d9df2d4461fafb1",
+      "pass": true,
+      "sha256": "19b0a60d4eb4c4f19330429341e1ba480efbab38c176f4529233ceac86a32459"
+    },
+    {
+      "case": "publish-clean",
+      "counts": {
+        "start": 2,
+        "request": 64,
+        "reply": 64,
+        "sqlite": 3,
+        "exit": 2
+      },
+      "schedule": "24fcbd1cff1b68b8f0d365c1c17afb07cac2cc302d2fb625c36e9aad494f044c",
+      "pass": true,
+      "sha256": "2ada0a2a42cd4d99e60487d5a0c15ca440f626e7fefcbd53a9a2162f086d9517"
+    },
+    {
+      "case": "repeat-clean",
+      "counts": {
+        "start": 2,
+        "request": 54,
+        "reply": 54,
+        "sqlite": 3,
+        "exit": 2
+      },
+      "schedule": "d976077a3640cb744050e3d2d73e30e0e75d257662be5a1adacb075977090230",
+      "pass": true,
+      "sha256": "63ca06059ffde8a31be5ea4e941b759ed2a9a99b1555e8aa8c4a139ece444092"
+    },
+    {
+      "case": "ticket-clean",
+      "counts": {
+        "start": 2,
+        "request": 54,
+        "reply": 54,
+        "sqlite": 3,
+        "exit": 2
+      },
+      "schedule": "0db54fb0b1c8f78c999291e88a8766ca67a9c29cf7deca2e3c73224035a9ef88",
+      "pass": true,
+      "sha256": "3a597db834efafc551aa8a36fea914a4003d6440374e78bf9efee6341a37722f"
+    },
+    {
+      "case": "hello-clean",
+      "counts": {
+        "start": 2,
+        "request": 75,
+        "reply": 75,
+        "sqlite": 3,
+        "exit": 2
+      },
+      "schedule": "15938a64f42417d57c02fa1acd72708b3aaa299d3ebfb54e45fca8f77a6e1846",
+      "pass": true,
+      "sha256": "efe2a8a4133f41081a8789d9c096f8fb65b11ac5a0ba1e53cd2bbbea411e9bc3"
+    },
+    {
+      "case": "denied-clean",
+      "counts": {
+        "start": 2,
+        "request": 75,
+        "reply": 75,
+        "sqlite": 3,
+        "exit": 2
+      },
+      "schedule": "2e5b4ac3e33601faa7e50ee53e9f1a4f75e3b9daea416fd82912ad356d965314",
+      "pass": true,
+      "sha256": "406a2901c079aeb3c6b76dfb74fb89e0e7aaafb2cc4a3180b6d88613e7610577"
+    },
+    {
+      "case": "valid-clean",
+      "counts": {
+        "start": 2,
+        "request": 75,
+        "reply": 75,
+        "sqlite": 3,
+        "exit": 2
+      },
+      "schedule": "fbdfbbfb9cc2f70000c36ce81abcff8c66448941160d1d2a85be155cf1ab338b",
+      "pass": true,
+      "sha256": "a2f0ccb4776d5e69020039e47efebee773a22e494b623e5c18a7688cccf7103d"
+    }
+  ],
+  "kitManifest": "41ae1aab06844706b499e7f205f411a403e78d338bb971b44b6d6de13ca30269"
+}

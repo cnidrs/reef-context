@@ -21,15 +21,15 @@
 | E3.4a · Investigation complete | Which facts need to survive writer loss, and who should own them? | OmO identified duplicated metadata, facts the engine cannot reconstruct and expiry effects that cross run databases. |
 | E3.4b · Reproduced | Which facts can be recovered from committed evidence alone? | The builder and coordinator reproduced the same 20 forced stops. The [recovery report](recovery.md) also covers 1,046 stored-state comparisons and 15 paired cost trials. |
 | E3.4c · Accepted within scope | Do the observations support the stated recovery limits? | The [independent review](e34c-review.html) reproduced 20 interruptions and 1,046 acknowledged exchanges. The report supports an architecture decision under the tested conditions. |
-| E3.5a · Comparison complete | Where should state changes commit together? | [OmO’s comparison](e35a-comparison.html) identifies when a catalog is worth testing. No new layout has been implemented or measured. |
+| E3.5a · Comparison complete | Where should state changes commit together? | [OmO’s comparison](e35a-comparison.html) identified when a catalog is worth testing. E3.6 supplies the first prototype measurements. |
 | E3.5b · Accepted | Which guarantee justifies a prototype? | [Five owner decisions](catalog.md) authorize an isolated catalog experiment and preserve the current control. |
-| E3.6a · In progress | Can a healthy run still serve evidence? | OmO builds a disposable TypeScript adapter with per-run stores and a transactional catalog. |
-| E3.6b · In progress | Can tests distinguish useful availability from unsafe reopening? | Independent Codex prepares blind tests and negative controls on a separate export. |
-| E3.6c · Pending | Is the prototype credible within scope? | Independently review the frozen candidate, raw observations, limitations and comparison before widening scope. |
+| E3.6a · Built, awaiting review | Can a healthy run still serve evidence? | [OmO’s adapter](../experiments/e3.6a/) uses a directory catalog and separate run databases. It matched the control across 63 scenarios. The reference remains unchanged. |
+| E3.6b · Tests frozen | Can tests distinguish useful availability from unsafe reopening? | [Independent Codex](../verification/e3.6b/index.html) prepared the checks without seeing the build. The coordinator reproduced all 28 schedules against the prototype and all seven shared schedules against the control. |
+| E3.6c · Pending | Is the prototype credible within scope? | Independently rebuild, verify where each test actually interrupts execution, inspect the recorded rows and compare [costs and limitations](catalog.md). |
 | E4 · Rust comparison | Which implementation best fits a supervised local worker? | A Rust adapter, equivalent outcomes, controlled measurements |
 | Later · Polyp | Can the actual worker enforce the same guarantees? | Independently observed ownership, revocation, shutdown and recovery |
 
-**Next step.** Reconcile the E3.6a and E3.6b packages. Preserve the serialized v1 reference, one cooperating writer and refusal on shared uncertainty. Production migration, Polyp integration and live assignment remain outside the experiment.
+**Next step.** Ask an independent reviewer to reproduce E3.6 from the frozen source and kit, then decide whether the availability gain justifies the extra storage and transaction boundaries. Preserve the serialized v1 reference, one cooperating writer and refusal on shared uncertainty. Production migration, Polyp integration and live assignment remain outside the experiment.
 
 ## Baseline
 

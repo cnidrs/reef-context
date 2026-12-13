@@ -1,0 +1,193 @@
+{
+  "authority": {
+    "start": 2,
+    "request": 78,
+    "reply": 78,
+    "sha256": "c9ceb33e640d136b04b1ff295d2ac02a84af2675aa2b17997d9df2d4461fafb1"
+  },
+  "publish-clean": {
+    "start": 2,
+    "request": 64,
+    "reply": 64,
+    "sha256": "24fcbd1cff1b68b8f0d365c1c17afb07cac2cc302d2fb625c36e9aad494f044c"
+  },
+  "repeat-clean": {
+    "start": 2,
+    "request": 54,
+    "reply": 54,
+    "sha256": "d976077a3640cb744050e3d2d73e30e0e75d257662be5a1adacb075977090230"
+  },
+  "ticket-clean": {
+    "start": 2,
+    "request": 54,
+    "reply": 54,
+    "sha256": "0db54fb0b1c8f78c999291e88a8766ca67a9c29cf7deca2e3c73224035a9ef88"
+  },
+  "hello-clean": {
+    "start": 2,
+    "request": 75,
+    "reply": 75,
+    "sha256": "15938a64f42417d57c02fa1acd72708b3aaa299d3ebfb54e45fca8f77a6e1846"
+  },
+  "denied-clean": {
+    "start": 2,
+    "request": 75,
+    "reply": 75,
+    "sha256": "2e5b4ac3e33601faa7e50ee53e9f1a4f75e3b9daea416fd82912ad356d965314"
+  },
+  "valid-clean": {
+    "start": 2,
+    "request": 75,
+    "reply": 75,
+    "sha256": "fbdfbbfb9cc2f70000c36ce81abcff8c66448941160d1d2a85be155cf1ab338b"
+  },
+  "unavailable-expiry": {
+    "start": 4,
+    "request": 55,
+    "reply": 54,
+    "refused": 1,
+    "sha256": "890ffcd7e960ce9942ac01923fea0295006a94790f28e39b44734903eac42b0b"
+  },
+  "rollback": {
+    "start": 2,
+    "request": 56,
+    "reply": 55,
+    "refused": 1,
+    "sha256": "bc4f5e44577a19416d67e1e615caf5da7253af3b598e461b78652682eedf3df1"
+  },
+  "rebuild-before": {
+    "start": 2,
+    "request": 47,
+    "reply": 46,
+    "cut": 1,
+    "sha256": "e628307a577961be367181d40b8a70ce7b55ee227e5c7c9440cf391ecbd10cb3"
+  },
+  "rebuild-after": {
+    "start": 2,
+    "request": 47,
+    "reply": 46,
+    "cut": 1,
+    "sha256": "6cd0981c73ab88e0ef1712e419ca67f9e955b262ad3b1fc137fc9f261f57b6e7"
+  },
+  "ticket-before": {
+    "start": 2,
+    "request": 52,
+    "reply": 51,
+    "cut": 1,
+    "sha256": "42d532460a091cc707c5fb169eefe7ba1c7086e363c7153864756dc44065e7e9"
+  },
+  "ticket-after": {
+    "start": 2,
+    "request": 52,
+    "reply": 51,
+    "cut": 1,
+    "sha256": "8fae64aff2b45b94808d8bfae5ed1b56dc73bad03ecfa56c1326a0d02cf91d9d"
+  },
+  "reserved": {
+    "start": 3,
+    "request": 26,
+    "reply": 24,
+    "cut": 1,
+    "refused": 1,
+    "sha256": "d8ed5cf1b9b4aafb06c6813d7728d7fbe4337755a3104d0ea03ccc80c98693cf"
+  },
+  "initialized": {
+    "start": 3,
+    "request": 26,
+    "reply": 24,
+    "cut": 1,
+    "refused": 1,
+    "sha256": "1c374c6a99d202ca96cf9d368335c15363ba395ff00f6371b18829afcd237f04"
+  },
+  "activated": {
+    "start": 2,
+    "request": 27,
+    "reply": 26,
+    "cut": 1,
+    "sha256": "07d709b806750b7c9e0b928a906b63089f36662b7765e3098bd97bb5a703848a"
+  },
+  "missing": {
+    "start": 3,
+    "request": 38,
+    "reply": 37,
+    "refused": 1,
+    "sha256": "1ea696ceae94c34fe5198f8b809f805911a0ccb97ba6da9f4343b3fbcf2de3b4"
+  },
+  "corrupt": {
+    "start": 3,
+    "request": 38,
+    "reply": 37,
+    "refused": 1,
+    "sha256": "1ea696ceae94c34fe5198f8b809f805911a0ccb97ba6da9f4343b3fbcf2de3b4"
+  },
+  "misbound": {
+    "start": 3,
+    "request": 38,
+    "reply": 37,
+    "refused": 1,
+    "sha256": "1ea696ceae94c34fe5198f8b809f805911a0ccb97ba6da9f4343b3fbcf2de3b4"
+  },
+  "global-missing": {
+    "start": 3,
+    "request": 28,
+    "reply": 26,
+    "refused": 2,
+    "sha256": "51bdab17bf394a2422287075c6336f2ea64885f093837504f7d9319387620958"
+  },
+  "global-corrupt": {
+    "start": 3,
+    "request": 28,
+    "reply": 26,
+    "refused": 2,
+    "sha256": "51bdab17bf394a2422287075c6336f2ea64885f093837504f7d9319387620958"
+  },
+  "global-ambiguous": {
+    "start": 3,
+    "request": 28,
+    "reply": 26,
+    "refused": 2,
+    "sha256": "51bdab17bf394a2422287075c6336f2ea64885f093837504f7d9319387620958"
+  },
+  "hello-catalog-before": {
+    "start": 2,
+    "request": 61,
+    "reply": 60,
+    "cut": 1,
+    "sha256": "36a5adc4f76026eaa2e1284e2e7349e1a7aaac65d8bcee743b25a0e628f8073d"
+  },
+  "hello-catalog-after": {
+    "start": 2,
+    "request": 60,
+    "reply": 59,
+    "cut": 1,
+    "sha256": "d72102ca3c734b0d04bc1e9f87995a81e70d2f35dff224f4f01ee7aee54f7e87"
+  },
+  "denied-catalog-before": {
+    "start": 2,
+    "request": 61,
+    "reply": 60,
+    "cut": 1,
+    "sha256": "fb46529df31a7306c0c61d6edb986224aa12238fe7b543e78c056bb97b76b171"
+  },
+  "denied-catalog-after": {
+    "start": 2,
+    "request": 60,
+    "reply": 59,
+    "cut": 1,
+    "sha256": "0c2ae8ef3636e21d2da7c2ee5a70cc3943c88bdacfeb3fb5ee538809e082de52"
+  },
+  "valid-catalog-before": {
+    "start": 2,
+    "request": 61,
+    "reply": 60,
+    "cut": 1,
+    "sha256": "ad0e22337a01f7cb2d22fee0030140774026b8c57c7a32b6f9b45389992914e0"
+  },
+  "valid-catalog-after": {
+    "start": 2,
+    "request": 60,
+    "reply": 59,
+    "cut": 1,
+    "sha256": "8c6ec48f8c53d3dcd69ff87b6cd3fabca829dbb792725b5f7ef792af545641a2"
+  }
+}

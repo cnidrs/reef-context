@@ -17,9 +17,9 @@ The reviewer found one wording issue. The [14 negative checks](../verification/r
 
 ## The choice turns on retirement
 
-Imagine two runs expire while a third is still healthy. A transactional catalog could record the new clock and both retirements in one commit. Access to both runs would end immediately. Removing their stored bytes might take longer. **May the healthy run continue during that interval?**
+Imagine two runs expire while a third is still healthy. The experiment records the new clock and both retirements in one catalog commit. Access to both runs ends immediately. Removing their stored bytes might take longer. The owner allows the healthy run to continue during that interval when its own binding and the directory decision are trustworthy.
 
-The current contract tests permanent denial of access. It leaves physical cleanup outside the test. If denial is sufficient, a catalog deserves a trial because it can retain existing per-run databases. If every relevant deletion must finish first, a single database can put retirement and all affected rows in the same transaction. Neither approach establishes physical erasure of storage media.
+The current contract tests permanent denial of access. The experiment counts pending cleanup separately. If every relevant deletion must finish first, a single database can put retirement and all affected rows in the same transaction. Neither approach establishes physical erasure of storage media.
 
 | Layout | What commits together | What could still stop a healthy run |
 | --- | --- | --- |

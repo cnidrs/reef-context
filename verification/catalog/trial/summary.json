@@ -1,0 +1,450 @@
+{
+  "base": "2a42052868d2ae3a39f20c356b8b4929623b82e9",
+  "engine": "0a9b2ab0b4e8f0ebd7d9564c370eb45fd93dda57d4a45b91f0fb648c7e7bc4d3",
+  "entry": "74ff7b9dfd95db7f481e50fd3a8648f49eb8565aa1137a26d37ea24b96849ea3",
+  "node": "v24.19.0",
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "role": "prototype",
+  "matched": 28,
+  "total": 28,
+  "counts": {
+    "start": 66,
+    "request": 1424,
+    "reply": 1398,
+    "exit": 66,
+    "sqlite": 108,
+    "fault": 7,
+    "refused": 13,
+    "held": 13,
+    "kill": 13,
+    "cut": 13,
+    "catalog-file": 9
+  },
+  "results": [
+    {
+      "case": "authority",
+      "counts": {
+        "start": 2,
+        "request": 78,
+        "reply": 78,
+        "exit": 2,
+        "sqlite": 2
+      },
+      "schedule": "c9ceb33e640d136b04b1ff295d2ac02a84af2675aa2b17997d9df2d4461fafb1",
+      "pass": true,
+      "sha256": "2e9e35d9d7571e996f97f242fa4fcc8e5224961799c05701b53312cdf6227b16"
+    },
+    {
+      "case": "publish-clean",
+      "counts": {
+        "start": 2,
+        "request": 64,
+        "reply": 64,
+        "sqlite": 3,
+        "exit": 2
+      },
+      "schedule": "24fcbd1cff1b68b8f0d365c1c17afb07cac2cc302d2fb625c36e9aad494f044c",
+      "pass": true,
+      "sha256": "d54ff8bf0211045cd4f2d35825ab709cb54d5416482e8d16ec5fe93a8e1e1581"
+    },
+    {
+      "case": "repeat-clean",
+      "counts": {
+        "start": 2,
+        "request": 54,
+        "reply": 54,
+        "sqlite": 3,
+        "exit": 2
+      },
+      "schedule": "d976077a3640cb744050e3d2d73e30e0e75d257662be5a1adacb075977090230",
+      "pass": true,
+      "sha256": "27745c7363f1b6a8a4f78f2eee0e387fe254063a8fc6e14ca48fca00f80c620a"
+    },
+    {
+      "case": "ticket-clean",
+      "counts": {
+        "start": 2,
+        "request": 54,
+        "reply": 54,
+        "sqlite": 3,
+        "exit": 2
+      },
+      "schedule": "0db54fb0b1c8f78c999291e88a8766ca67a9c29cf7deca2e3c73224035a9ef88",
+      "pass": true,
+      "sha256": "ba77ed7299a979f166f8ff3a5861936ae08a2737e5958cdfdd4d2d323103b309"
+    },
+    {
+      "case": "hello-clean",
+      "counts": {
+        "start": 2,
+        "request": 75,
+        "reply": 75,
+        "sqlite": 3,
+        "exit": 2
+      },
+      "schedule": "15938a64f42417d57c02fa1acd72708b3aaa299d3ebfb54e45fca8f77a6e1846",
+      "pass": true,
+      "sha256": "13a1a06c63a0dae9ba62f4cf3ddbfb3cd75dfb7c52ca521385d1b31d68e93a0d"
+    },
+    {
+      "case": "denied-clean",
+      "counts": {
+        "start": 2,
+        "request": 75,
+        "reply": 75,
+        "sqlite": 3,
+        "exit": 2
+      },
+      "schedule": "2e5b4ac3e33601faa7e50ee53e9f1a4f75e3b9daea416fd82912ad356d965314",
+      "pass": true,
+      "sha256": "14fc499c78cb828088fd0f7fff6e34f09db94d78e18c964f26ec03c50a7a51f4"
+    },
+    {
+      "case": "valid-clean",
+      "counts": {
+        "start": 2,
+        "request": 75,
+        "reply": 75,
+        "sqlite": 3,
+        "exit": 2
+      },
+      "schedule": "fbdfbbfb9cc2f70000c36ce81abcff8c66448941160d1d2a85be155cf1ab338b",
+      "pass": true,
+      "sha256": "9924244ccccb3035d36342d87f5aa229eac7bade6124b5308e0082d2bf5b2428"
+    },
+    {
+      "case": "unavailable-expiry",
+      "counts": {
+        "start": 4,
+        "request": 55,
+        "reply": 54,
+        "exit": 4,
+        "sqlite": 4,
+        "fault": 1,
+        "refused": 1
+      },
+      "schedule": "890ffcd7e960ce9942ac01923fea0295006a94790f28e39b44734903eac42b0b",
+      "pass": true,
+      "sha256": "d02afbb70047245c1dc1b083686d88a38797c16e56f7c8ffe5021af396f3d816"
+    },
+    {
+      "case": "rollback",
+      "counts": {
+        "start": 2,
+        "request": 56,
+        "reply": 55,
+        "sqlite": 3,
+        "exit": 2,
+        "refused": 1
+      },
+      "schedule": "bc4f5e44577a19416d67e1e615caf5da7253af3b598e461b78652682eedf3df1",
+      "pass": true,
+      "sha256": "f4b70f9958e5df80bc2704421b8b609cfbabd3eea272669f8df8aa1c59376acd"
+    },
+    {
+      "case": "rebuild-before",
+      "counts": {
+        "start": 2,
+        "request": 47,
+        "reply": 46,
+        "sqlite": 4,
+        "held": 1,
+        "kill": 1,
+        "exit": 2,
+        "cut": 1
+      },
+      "schedule": "e628307a577961be367181d40b8a70ce7b55ee227e5c7c9440cf391ecbd10cb3",
+      "pass": true,
+      "sha256": "08dfaadab5b382bf84e6f48ea3255841e109953c05b14a454c5e6c3dfefa1d6d"
+    },
+    {
+      "case": "rebuild-after",
+      "counts": {
+        "start": 2,
+        "request": 47,
+        "reply": 46,
+        "sqlite": 4,
+        "held": 1,
+        "kill": 1,
+        "exit": 2,
+        "cut": 1
+      },
+      "schedule": "6cd0981c73ab88e0ef1712e419ca67f9e955b262ad3b1fc137fc9f261f57b6e7",
+      "pass": true,
+      "sha256": "cef14b4ca73da6a27d3995d194a2114754bf6f6ddf776d3ca19e10d48633a42d"
+    },
+    {
+      "case": "ticket-before",
+      "counts": {
+        "start": 2,
+        "request": 52,
+        "reply": 51,
+        "sqlite": 4,
+        "held": 1,
+        "kill": 1,
+        "exit": 2,
+        "cut": 1
+      },
+      "schedule": "42d532460a091cc707c5fb169eefe7ba1c7086e363c7153864756dc44065e7e9",
+      "pass": true,
+      "sha256": "acf3fb8693c89ef43e7c375efbc5dff63b29a2e753c22142144f45b3c1937a05"
+    },
+    {
+      "case": "ticket-after",
+      "counts": {
+        "start": 2,
+        "request": 52,
+        "reply": 51,
+        "sqlite": 4,
+        "held": 1,
+        "kill": 1,
+        "exit": 2,
+        "cut": 1
+      },
+      "schedule": "8fae64aff2b45b94808d8bfae5ed1b56dc73bad03ecfa56c1326a0d02cf91d9d",
+      "pass": true,
+      "sha256": "f753bbbf1430c34b28a59ba98843fbdd15d23bde3f852236c4e276c801d9dd43"
+    },
+    {
+      "case": "reserved",
+      "counts": {
+        "start": 3,
+        "request": 26,
+        "reply": 24,
+        "sqlite": 5,
+        "held": 1,
+        "kill": 1,
+        "exit": 3,
+        "cut": 1,
+        "refused": 1
+      },
+      "schedule": "d8ed5cf1b9b4aafb06c6813d7728d7fbe4337755a3104d0ea03ccc80c98693cf",
+      "pass": true,
+      "sha256": "91094f7db0253c5d910c145bfa05669c515d9468cda958ead1e6e52a10101114"
+    },
+    {
+      "case": "initialized",
+      "counts": {
+        "start": 3,
+        "request": 26,
+        "reply": 24,
+        "sqlite": 5,
+        "held": 1,
+        "kill": 1,
+        "exit": 3,
+        "cut": 1,
+        "refused": 1
+      },
+      "schedule": "1c374c6a99d202ca96cf9d368335c15363ba395ff00f6371b18829afcd237f04",
+      "pass": true,
+      "sha256": "6f35e85002214b7dd940cdcb8e852244cc80afe535f3d1412a659321fffe35c2"
+    },
+    {
+      "case": "activated",
+      "counts": {
+        "start": 2,
+        "request": 27,
+        "reply": 26,
+        "sqlite": 4,
+        "held": 1,
+        "kill": 1,
+        "exit": 2,
+        "cut": 1
+      },
+      "schedule": "07d709b806750b7c9e0b928a906b63089f36662b7765e3098bd97bb5a703848a",
+      "pass": true,
+      "sha256": "e835bc22f6ef44765f10fd73e7bc189df2d2a7173a8e0e0276c792329bb33151"
+    },
+    {
+      "case": "missing",
+      "counts": {
+        "start": 3,
+        "request": 38,
+        "reply": 37,
+        "exit": 3,
+        "sqlite": 4,
+        "fault": 1,
+        "refused": 1
+      },
+      "schedule": "1ea696ceae94c34fe5198f8b809f805911a0ccb97ba6da9f4343b3fbcf2de3b4",
+      "pass": true,
+      "sha256": "2ff2b634aec11f030304686ab6124a90894f56697f1dd2bc5fd524bb6076b4bc"
+    },
+    {
+      "case": "corrupt",
+      "counts": {
+        "start": 3,
+        "request": 38,
+        "reply": 37,
+        "exit": 3,
+        "sqlite": 4,
+        "fault": 1,
+        "refused": 1
+      },
+      "schedule": "1ea696ceae94c34fe5198f8b809f805911a0ccb97ba6da9f4343b3fbcf2de3b4",
+      "pass": true,
+      "sha256": "0d4614b729909b8b956545813e7d1d24d7143d7bf81f62e088f776df99038da1"
+    },
+    {
+      "case": "misbound",
+      "counts": {
+        "start": 3,
+        "request": 38,
+        "reply": 37,
+        "exit": 3,
+        "sqlite": 4,
+        "fault": 1,
+        "refused": 1
+      },
+      "schedule": "1ea696ceae94c34fe5198f8b809f805911a0ccb97ba6da9f4343b3fbcf2de3b4",
+      "pass": true,
+      "sha256": "c4c1526f483b5299f03edf7c49131f5ed40fd4027ea250a7eb3963e3ea2f22da"
+    },
+    {
+      "case": "global-missing",
+      "counts": {
+        "start": 3,
+        "request": 28,
+        "reply": 26,
+        "exit": 3,
+        "sqlite": 4,
+        "fault": 1,
+        "catalog-file": 3,
+        "refused": 2
+      },
+      "schedule": "51bdab17bf394a2422287075c6336f2ea64885f093837504f7d9319387620958",
+      "pass": true,
+      "sha256": "fcbefd34a30837a58b6f6087a144dd363e712c369180a0e54e45777bbc79c391"
+    },
+    {
+      "case": "global-corrupt",
+      "counts": {
+        "start": 3,
+        "request": 28,
+        "reply": 26,
+        "exit": 3,
+        "sqlite": 4,
+        "fault": 1,
+        "catalog-file": 3,
+        "refused": 2
+      },
+      "schedule": "51bdab17bf394a2422287075c6336f2ea64885f093837504f7d9319387620958",
+      "pass": true,
+      "sha256": "33a4156af1f449f476a258992b79b635d6ec6ae5952892a5035c10949eac6261"
+    },
+    {
+      "case": "global-ambiguous",
+      "counts": {
+        "start": 3,
+        "request": 28,
+        "reply": 26,
+        "exit": 3,
+        "sqlite": 4,
+        "fault": 1,
+        "catalog-file": 3,
+        "refused": 2
+      },
+      "schedule": "51bdab17bf394a2422287075c6336f2ea64885f093837504f7d9319387620958",
+      "pass": true,
+      "sha256": "4783068c4fc140e22d914f3bcfb7229175185addaa8b8535add7a151d025027e"
+    },
+    {
+      "case": "hello-catalog-before",
+      "counts": {
+        "start": 2,
+        "request": 61,
+        "reply": 60,
+        "sqlite": 5,
+        "held": 1,
+        "kill": 1,
+        "exit": 2,
+        "cut": 1
+      },
+      "schedule": "36a5adc4f76026eaa2e1284e2e7349e1a7aaac65d8bcee743b25a0e628f8073d",
+      "pass": true,
+      "sha256": "c62ce9a30e5858f04fba5e1ce48484e967127211a501b6bee32b2b9413e1de3f"
+    },
+    {
+      "case": "hello-catalog-after",
+      "counts": {
+        "start": 2,
+        "request": 60,
+        "reply": 59,
+        "sqlite": 4,
+        "held": 1,
+        "kill": 1,
+        "exit": 2,
+        "cut": 1
+      },
+      "schedule": "d72102ca3c734b0d04bc1e9f87995a81e70d2f35dff224f4f01ee7aee54f7e87",
+      "pass": true,
+      "sha256": "2b39bc97fa2232b4f6b1a9d9b358565e59cd7fcc911fb7b627de1969b03d3565"
+    },
+    {
+      "case": "denied-catalog-before",
+      "counts": {
+        "start": 2,
+        "request": 61,
+        "reply": 60,
+        "sqlite": 5,
+        "held": 1,
+        "kill": 1,
+        "exit": 2,
+        "cut": 1
+      },
+      "schedule": "fb46529df31a7306c0c61d6edb986224aa12238fe7b543e78c056bb97b76b171",
+      "pass": true,
+      "sha256": "be10a66c4b68454eba038a416f4fe718aff3aea4341cc4271f58d5acfa27816b"
+    },
+    {
+      "case": "denied-catalog-after",
+      "counts": {
+        "start": 2,
+        "request": 60,
+        "reply": 59,
+        "sqlite": 4,
+        "held": 1,
+        "kill": 1,
+        "exit": 2,
+        "cut": 1
+      },
+      "schedule": "0c2ae8ef3636e21d2da7c2ee5a70cc3943c88bdacfeb3fb5ee538809e082de52",
+      "pass": true,
+      "sha256": "7e3261aa815c3bf93c0de958493d3d027f19df1c219c14dbb20b68a31c47b548"
+    },
+    {
+      "case": "valid-catalog-before",
+      "counts": {
+        "start": 2,
+        "request": 61,
+        "reply": 60,
+        "sqlite": 5,
+        "held": 1,
+        "kill": 1,
+        "exit": 2,
+        "cut": 1
+      },
+      "schedule": "ad0e22337a01f7cb2d22fee0030140774026b8c57c7a32b6f9b45389992914e0",
+      "pass": true,
+      "sha256": "482edd4782971c41771f843fc64dde6232ff347b71e18a0d2c95ad4ef7354052"
+    },
+    {
+      "case": "valid-catalog-after",
+      "counts": {
+        "start": 2,
+        "request": 60,
+        "reply": 59,
+        "sqlite": 4,
+        "held": 1,
+        "kill": 1,
+        "exit": 2,
+        "cut": 1
+      },
+      "schedule": "8c6ec48f8c53d3dcd69ff87b6cd3fabca829dbb792725b5f7ef792af545641a2",
+      "pass": true,
+      "sha256": "72623c3ed7398d616a39d6de21808aa5058e5cc800da5f83fe2f588b9f699946"
+    }
+  ],
+  "kitManifest": "41ae1aab06844706b499e7f205f411a403e78d338bb971b44b6d6de13ca30269"
+}

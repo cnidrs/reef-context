@@ -8,7 +8,7 @@ A local evidence engine for [Reef](https://github.com/cnidrs/reef). Recover the 
 
 The [independent E3.4c review](docs/e34c-review.html) accepted the [E3.4b recovery experiment](docs/recovery.md) within its serialized synthetic scope. In 19 cases both fresh processes refused to open the directory. In the remaining case the snapshot had been renamed but the caller received no reply. Explore [the 20 stop points](docs/recovery.html) and [the storage decision](docs/storage.md). Automatic recovery remains disabled.
 
-**The [E3.5b decision](docs/catalog.md) authorizes an isolated catalog experiment.** OmO and independent Codex are developing the prototype and its tests in parallel. The existing adapter stays the default research reference.
+**[E3.6 is ready for independent review](docs/catalog.md).** OmO built a catalog prototype under the five E3.5b decisions. Independent Codex prepared its tests without seeing the implementation. The coordinator’s replay passed all 28 cases. When one run lost its database, a fresh worker could still attach to a healthy run, read its bytes and verify a citation. Losing the shared catalog closed access to both. The existing adapter stays the default research reference.
 
 ## Why it exists
 
@@ -40,7 +40,10 @@ Three questions need different answers.
 | [Recovery tests](verification/e3.4b/index.html) | Independent checks, negative controls and the raw evidence needed for a formal review |
 | [E3.4c review](docs/e34c-review.html) | Independent reproduction, decisions and measurement limits |
 | [E3.5a storage comparison](docs/e35a-comparison.html) | One database, a transactional catalog or explicit recovery records |
-| [Storage decision guide](docs/storage.md) | Availability, expiry and historical lookup choices for the next experiment |
+| [Storage decision guide](docs/storage.md) | Availability, expiry and historical lookup choices |
+| [E3.5b decision and E3.6 results](docs/catalog.md) | The five adopted limits, evidence, cost comparison and independent review handoff |
+| [Catalog experiment](experiments/e3.6a/) | OmO’s isolated worker, catalog and run transactions, fault tests and interruption controls |
+| [E3.6b test kit](verification/e3.6b/index.html) | Frozen schedules, independent observations and portable verification commands |
 | [Recovery experiment](experiments/e3.4b/) | OmO’s isolated worker and interruption schedules |
 | [Stored-state observer](experiments/e3.4b-observer/) | Coordinator checks for acknowledged requests, raw observations and metadata cost |
 | [Review and design decision](docs/decision.md) | Independent verdict, ownership of stored evidence and options for recovering an interrupted operation |
