@@ -40,6 +40,8 @@ OmO built the [E3.6a adapter](../experiments/e3.6a/main.mjs). Independent Codex 
 
 The independent checker’s calibration accepted 12 valid controls and rejected 55 invalid ones. Eight further checks rejected altered records or inventories. An early control run exposed a logging error and the initial reading copy needed a margin correction. The preparation packet preserves those attempts. The coordinator also reproduced OmO’s 13 interruption points, one rollback test and 17 fault tests. These overlap with the independent cases.
 
+OmO’s builder CLI exited successfully. It reported that Windows lacked the Bun child reaper and a sandbox for memory reflection. Reflection ran unsandboxed under the automatic policy. Shutdown reached its time budget and Senpi closed one remaining timer. All 403 supplied files matched their original hashes in each workspace. These checks establish file integrity and observed test worker exits within the experiment. They provide no evidence of operating system isolation for the builder.
+
 ### Where the transactions meet
 
 The [catalog](../experiments/e3.6a/catalog.mjs) verifies the directory identity, clock and inventory on open. It selects and retires the full due set in one transaction. It commits a new run as `creating` before initialization. Only a later activation makes the run available. The directory identity file stays beside the catalog directory. Preserve it with the database.
@@ -72,11 +74,17 @@ The first control calibration stopped because the client expected a generation f
 
 ## Reproduce and review
 
-Use a fresh, short-path Windows export with Node 24.19.0, Python 3.12 and the pinned npm inputs available offline. Use fresh output directories. The saved-record checks work without the build.
+Use a fresh, short-path Windows export with Node 24.19.0, Python 3.12 and the pinned npm inputs available offline. Use fresh output directories. The saved-record checks work without the build. The [verified inventories](../verification/catalog/inventories.json) record the independent kit, preparation evidence and builder hashes. The [builder inventory](../verification/catalog/sources.sha256) covers the seven prototype modules and 15 supporting inputs.
+
+All nine new JavaScript modules passed Node syntax checks. An auxiliary Bun diagnostic timed out. Its TypeScript checks exclude these JavaScript modules. Lint and type checking remain unverified. The fixture assumes cooperating processes and cannot detect rollback of the whole directory to an earlier consistent state. The observed checks cover selected stored fields and queries. They do not validate every index entry.
 
 ```powershell
 $kit = 'verification/e3.6b'
 $pin = '41ae1aab06844706b499e7f205f411a403e78d338bb971b44b6d6de13ca30269'
+Get-Content verification/catalog/sources.sha256 | ForEach-Object {
+    $expected, $path = $_ -split '  ', 2
+    if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $expected) { throw $path }
+}
 python -B "$kit/verify.py" $pin --results verification/catalog/trial
 python -B "$kit/verify.py" $pin --results verification/catalog/shared
 python -B experiments/e3.6-cost/compare.py verification/catalog

@@ -1604,6 +1604,7 @@ Get-FileHash cuts/cuts.jsonl
 </tr>
 </tbody></table>
 <p>The independent checker’s calibration accepted 12 valid controls and rejected 55 invalid ones. Eight further checks rejected altered records or inventories. An early control run exposed a logging error and the initial reading copy needed a margin correction. The preparation packet preserves those attempts. The coordinator also reproduced OmO’s 13 interruption points, one rollback test and 17 fault tests. These overlap with the independent cases.</p>
+<p>OmO’s builder CLI exited successfully. It reported that Windows lacked the Bun child reaper and a sandbox for memory reflection. Reflection ran unsandboxed under the automatic policy. Shutdown reached its time budget and Senpi closed one remaining timer. All 403 supplied files matched their original hashes in each workspace. These checks establish file integrity and observed test worker exits within the experiment. They provide no evidence of operating system isolation for the builder.</p>
 <h3>Where the transactions meet</h3>
 <p>The <a href="../experiments/e3.6a/catalog.mjs">catalog</a> verifies the directory identity, clock and inventory on open. It selects and retires the full due set in one transaction. It commits a new run as <code>creating</code> before initialization. Only a later activation makes the run available. The directory identity file stays beside the catalog directory. Preserve it with the database.</p>
 <p>The <a href="../experiments/e3.6a/run.mjs">run adapter</a> checks the pinned bundle hash, then modifies the loaded code in memory to obtain the same SQLite connection before initialization. It records the full plan and distinguishes cancellation from an unknown exit. It verifies existing bindings, plan and capture data before writable open. The original engine file stays unchanged. The in-memory modification depends on this particular build and needs independent review before reuse.</p>
@@ -1645,9 +1646,14 @@ Get-FileHash cuts/cuts.jsonl
 <p>The <a href="../experiments/e3.6-cost/meter.mjs">observer</a> records successful synchronous Node file writes, requested flushes, renames, explicit SQLite transaction completions and statement reads. SQLite’s own writes and flushes occur below this interface. File lengths, including write-ahead logs, describe space at observation time. They cannot establish physical write traffic or crash durability. The startup measurement runs from launch through the first exact read and includes the attachment response and one file size sample.</p>
 <p>The first control calibration stopped because the client expected a generation from a deliberately denied rebuild. The corrected check validates the denial separately. <a href="../verification/catalog/control/calibration.json">Control calibration</a> reproduced 470, 2,808 and 10,824 bytes written through the file API for same-tick greetings at 1, 8 and 32 scopes. This calibration carries no prototype credit.</p>
 <h2>Reproduce and review</h2>
-<p>Use a fresh, short-path Windows export with Node 24.19.0, Python 3.12 and the pinned npm inputs available offline. Use fresh output directories. The saved-record checks work without the build.</p>
+<p>Use a fresh, short-path Windows export with Node 24.19.0, Python 3.12 and the pinned npm inputs available offline. Use fresh output directories. The saved-record checks work without the build. The <a href="../verification/catalog/inventories.json">verified inventories</a> record the independent kit, preparation evidence and builder hashes. The <a href="../verification/catalog/sources.sha256">builder inventory</a> covers the seven prototype modules and 15 supporting inputs.</p>
+<p>All nine new JavaScript modules passed Node syntax checks. An auxiliary Bun diagnostic timed out. Its TypeScript checks exclude these JavaScript modules. Lint and type checking remain unverified. The fixture assumes cooperating processes and cannot detect rollback of the whole directory to an earlier consistent state. The observed checks cover selected stored fields and queries. They do not validate every index entry.</p>
 <pre><code class="language-powershell">$kit = &#39;verification/e3.6b&#39;
 $pin = &#39;41ae1aab06844706b499e7f205f411a403e78d338bb971b44b6d6de13ca30269&#39;
+Get-Content verification/catalog/sources.sha256 | ForEach-Object {
+    $expected, $path = $_ -split &#39;  &#39;, 2
+    if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $expected) { throw $path }
+}
 python -B &quot;$kit/verify.py&quot; $pin --results verification/catalog/trial
 python -B &quot;$kit/verify.py&quot; $pin --results verification/catalog/shared
 python -B experiments/e3.6-cost/compare.py verification/catalog

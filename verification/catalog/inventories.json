@@ -1,0 +1,31 @@
+{
+  "seal": {
+    "sha256": "81b63f6c9252a115b8e9f368c0d962b3bc4262ed3a0f08da7d67a1ab22f239ee",
+    "files": 2
+  },
+  "kit": {
+    "sha256": "41ae1aab06844706b499e7f205f411a403e78d338bb971b44b6d6de13ca30269",
+    "files": 9
+  },
+  "evidence": {
+    "sha256": "75d538d98cd0e23b8f79d7d79469ced285f57d3addaea04648e808ba00c8b617",
+    "files": 22
+  },
+  "builder": {
+    "sha256": "d62c8294a1f03c2c6a02727332b03794f3fc035ede1ada737067ef79251d0027",
+    "files": 22
+  },
+  "conformance": 32,
+  "e31": 17,
+  "e33": 14,
+  "cuts": {
+    "builder": 14,
+    "replayed": 14,
+    "sameSemantics": true
+  },
+  "faults": {
+    "builder": 17,
+    "replayed": 17,
+    "sameSemantics": true
+  }
+}
