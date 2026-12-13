@@ -48,13 +48,21 @@ test('required commands need explicit closure and evidence, not index state',asy
   const interrupted=resumed.receipt(pass);
   assert.equal(interrupted.workload,'unknown');
   assert.deepEqual(interrupted.incomplete,[1]);
-  assert.throws(()=>resumed.rebuild(pass),/incomplete/);
+  resumed.rebuild(pass);
+  const partial=resumed.search(pass,'warning');
+  assert.deepEqual([partial.generation,partial.skipped,partial.exhaustive],[2,1,false]);
+  assert.deepEqual(partial.hits.map(hit=>hit.stream),['cmd:1:stderr']);
+  assert.deepEqual(resumed.search(pass,'abc').hits,[]);
+  assert.deepEqual(resumed.receipt(pass),{...interrupted,index:'ready'});
+  assert.equal(Buffer.from(resumed.read(pass,pipe,0,3).data).toString(),'abc');
   for(const [out,err] of [['axc','warning'],['abcdef','different']]){
     assert.throws(()=>resumed.record(pass,1,0,Buffer.from(out),Buffer.from(err)),/conflicting capture/);
+    assert.deepEqual(resumed.search(pass,'warning'),partial);
     assert.equal(resumed.receipt(pass).commands.length,1);
     assert.deepEqual(resumed.info(pass,pipe),{length:3,sealed:false,sha256:null});
   }
   resumed.record(pass,1,0,Buffer.from('abcdef'),Buffer.from('warning'));
+  assert.equal(resumed.receipt(pass).index,'pending');
   assert.equal(Buffer.from(resumed.read(pass,pipe,0,6).data).toString(),'abcdef');
   resumed.record(pass,2,7,empty,empty,false);
   assert.equal(resumed.receipt(pass).workload,'unknown');

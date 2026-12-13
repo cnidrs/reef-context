@@ -26,7 +26,7 @@ const suffix = Buffer.from(`${marker} ` + 'øR2 '.repeat(19) + 'end');
 const data = Buffer.concat([prefix, suffix]);
 const binary = Buffer.from([255, 0, 200, 155]);
 const pin = sha(readFileSync(new URL('../typescript/dist/engine.mjs', import.meta.url)));
-assert.equal(pin, '9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb');
+assert.equal(pin, JSON.parse(readFileSync(new URL('./publication/pin.json', import.meta.url))).engine);
 let sequence = 0;
 const evidence = { pin, checks: [] };
 const child = () => spawn(process.execPath, [entry], {
@@ -76,7 +76,7 @@ await session('alpha', true, async send => {
   await send('put', first);
 });
 
-// No adapter code loaded here: the unchanged Run must see the same open prefix and commands.
+// Inspect the prefix and commands through Run with no adapter code loaded here.
 const interrupted = await Run.connect(root, mapped, () => sequence);
 try {
   const pass = interrupted.grant(mapped);
@@ -96,23 +96,32 @@ await session('bravo', false, async send => {
   await send('receipt', { handle: 'alpha' }, 'denied');
   await send('attach', { until });
   await send('put', first);
-  // Known negative capability: never advertise a successful partial build.
-  await send('rebuild', {}, 'invalid');
+  assert.deepEqual(await send('rebuild'), { generation: 1 });
+  const partial = await send('search', query);
+  assert.deepEqual(partial, {
+    status: 'partial', limited: false, generation: 1, hits: [],
+    skipped: [{ slot: 0, pipe: 'err', reason: 'absent' }, { ...out, reason: 'open' }],
+  });
+  evidence.firstPublication = partial;
+  await send('put', first);
   await send('put', { ...first, bytes: prefix.subarray(0, 2).toString('base64') }, 'conflict');
   const receipt = await send('receipt');
   assert.deepEqual(receipt.values, [0, 'cancelled']);
   assert.equal(receipt.workload, 'passed');
-  assert.equal(receipt.generation, 0);
-  assert.equal(receipt.index, 'pending');
+  assert.equal(receipt.generation, 1);
+  assert.equal(receipt.index, 'ready');
   assert.deepEqual(receipt.sources[1], { ...out, state: 'open', length: prefix.length, sha256: sha(prefix) });
   const claim = { ...out, length: data.length, sha256: sha(data) };
   await send('seal', claim, 'integrity');
+  assert.equal((await send('receipt')).index, 'ready');
   await send('put', { ...out, start: prefix.length, bytes: suffix.toString('base64') });
+  const pending = await send('receipt');
+  assert.deepEqual([pending.index, pending.generation], ['pending', 1]);
   await send('seal', { ...claim, sha256: sha(prefix) }, 'integrity');
   await send('seal', claim);
   await send('put', first, 'sealed');
   assert.equal((await send('search', query)).status, 'pending');
-  assert.deepEqual(await send('rebuild'), { generation: 1 });
+  assert.deepEqual(await send('rebuild'), { generation: 2 });
   const found = await send('search', query);
   ref = { scope, ...out, start: prefix.length, end: prefix.length + marker.length, sha256: sha(data) };
   assert.deepEqual(found.hits, [ref]);
@@ -126,7 +135,7 @@ const reopened = await Run.connect(root, mapped, () => sequence);
 try {
   const pass = reopened.grant(mapped);
   const result = reopened.search(pass, marker);
-  assert.equal(result.generation, 1);
+  assert.equal(result.generation, 2);
   assert.equal(result.hits.length, 1);
   const [hit] = result.hits;
   assert.equal(hit.sha256, sha(data));
@@ -149,7 +158,7 @@ await session('charlie', false, async send => {
   await send('seal', { ...err, length: binary.length, sha256: sha(binary) });
   assert.equal((await send('read', { ...err, start: 1, end: 3 })).bytes, binary.subarray(1, 3).toString('base64'));
   await send('read', { ...err, start: 1, end: 5 }, 'bounds');
-  assert.deepEqual(await send('rebuild'), { generation: 2 });
+  assert.deepEqual(await send('rebuild'), { generation: 3 });
   const miss = await send('search', { mode: 'literal', query: 'absent word', take: 2 });
   assert.equal(miss.status, 'partial');
   assert.deepEqual(miss.skipped, [{ ...err, reason: 'format' }]);

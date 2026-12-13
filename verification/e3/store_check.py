@@ -1,4 +1,4 @@
-"""Direct E2.3 SQLite comparison after the adapter exits. Uses synthetic data only."""
+"""Direct SQLite comparison after the adapter exits. Uses synthetic data only."""
 import argparse
 import json
 from pathlib import Path
@@ -10,7 +10,7 @@ from spot import Session, digest, encode, equal
 
 def inspect(directory, raw, cut):
     paths = list(Path(directory).rglob("context.db"))
-    equal(len(paths), 1, "one physical E2.3 database for this run")
+    equal(len(paths), 1, "one physical engine database for this run")
     path = paths[0]
     before = digest(path.read_bytes())
     db = sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)

@@ -13,17 +13,36 @@ V1 = REPO / "conformance"
 DRAFT = REPO / "proposals" / "e3.1"
 ADAPTER = REPO / "adapters" / "typescript"
 BUNDLE = REPO / "typescript" / "dist" / "engine.mjs"
-EXPECTED = "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb"
+PUBLICATION = HERE.parent / "publication"
+PIN = json.loads((PUBLICATION / "pin.json").read_bytes())
 
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def check_coverage(name, data):
+    """The protocol runners validate replies. Also require all scheduled work to have run."""
+    if name in ("v1-control", "v1-adapter", "proposal-v1-adapter"):
+        supplemental = name == "proposal-v1-adapter"
+        expected = (17, 285) if supplemental else (32, 761)
+        counts = (len(data["cases"]), sum(case["requests"] for case in data["cases"]))
+        if counts != expected or data["summary"]["failed"]:
+            return f"required {expected}, observed {counts} scenarios and requests"
+        if name == "v1-control" and data["summary"]["detected"] != 13:
+            return "missing frozen fault detections"
+    if name == "proposal-control":
+        counts = {p["profile"]: (p["scenarios"], p["requests"], p["failed"]) for p in data["profiles"]}
+        if counts != {"v1": (17, 285, 0), "dense-all": (17, 285, 0)} or data["caught"] != 21:
+            return "proposal calibration incomplete"
+
+
 def collect(dest):
-    if sha(BUNDLE) != EXPECTED:
-        raise SystemExit("Rebuild the pinned E2.3 engine first.")
-    record = {"engine": EXPECTED, "adapter": {}, "runs": {}}
+    for key, path in (("source", REPO / "typescript/engine.ts"),
+                      ("lock", REPO / "typescript/package-lock.json"), ("engine", BUNDLE)):
+        if sha(path) != PIN[key]:
+            raise SystemExit(f"E3.2a pin mismatch for {path.name}. Verify the checkout and rebuild.")
+    record = {**PIN, "adapter": {}, "runs": {}}
     for path in sorted(ADAPTER.glob("*.ts")):
         record["adapter"][path.name] = sha(path)
     failures = []
@@ -33,15 +52,31 @@ def collect(dest):
         (dest / (name + ".json")).write_bytes(proc.stdout)
         if proc.stderr:
             (dest / (name + ".stderr")).write_bytes(proc.stderr)
-        data = json.loads(proc.stdout)
         result = {"exit": proc.returncode, "sha256": hashlib.sha256(proc.stdout).hexdigest()}
+        try:
+            data = json.loads(proc.stdout)
+        except (ValueError, UnicodeError):
+            result["error"] = "missing or invalid JSON report"
+            failures.append(name)
+            record["runs"][name] = result
+            print(name, result["error"], "exit", proc.returncode, flush=True)
+            return
         if isinstance(data, dict) and "summary" in data:
             result["summary"] = data["summary"]
             result["mismatches"] = [
                 case for case in data["cases"] if case.get("ok") is False or case.get("result") == "fail"
             ]
         record["runs"][name] = result
-        declined = optional and proc.returncode == 2 and result.get("summary", {}).get("result") == "unsupported"
+        summary = result.get("summary", {})
+        declined = (optional and proc.returncode == 2 and summary.get("result") == "unsupported"
+                    and summary.get("profile") == "dense-all" and summary.get("requests") == 1)
+        if proc.returncode == 0:
+            error = check_coverage(name, data)
+            if error:
+                result["error"] = error
+                failures.append(name)
+                print(name, error, flush=True)
+                return
         print(name, "unsupported" if declined else f"exit {proc.returncode}", flush=True)
         if proc.returncode != 0 and not declined:
             failures.append(name)
@@ -62,6 +97,7 @@ def collect(dest):
         for script in ("spot", "open_stream"):
             run(f"{script}-{kind}", sys.executable, "-B", HERE / (script + ".py"), node, entry)
     run("stored-bytes", sys.executable, "-B", HERE / "store_check.py", node, adapter)
+    run("publication-cuts", sys.executable, "-B", PUBLICATION / "cuts.py")
     record["failures"] = failures
     (dest / "summary.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf8")
     print("Required checks with differences:", ", ".join(failures) if failures else "none")

@@ -31,8 +31,14 @@ if(process.argv[4]==='crash-writer'){
  const [r,t]=await open(fixtures,'resume');
  const got=r.read(t,'partial',0,prefix.length);assert.equal(got.sealed,false);
  assert.deepEqual(Buffer.from(got.data),prefix);assert.equal(got.sha256,null);
- assert.throws(()=>r.rebuild(t),/incomplete/);
+ // The only source is open. A ready generation must withhold its prefix.
+ r.rebuild(t);
+ const page=r.search(t,'Q851');
+ assert.deepEqual([r.receipt(t).index,page.generation,page.skipped,page.exhaustive,page.hits],
+                  ['ready',1,1,false,[]]);
+ assert.deepEqual(r.read(t,'partial',0,prefix.length),got);
  assert.throws(()=>r.seal(t,'partial',prefix.length+1,hash(prefix)));
+ assert.equal(r.receipt(t).index,'ready');
  assert.throws(()=>r.read(t,'partial',0,prefix.length+1));
  assert.equal(r.receipt(t).workload,'unknown');
  r.close();console.log('checked');
