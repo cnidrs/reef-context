@@ -6,7 +6,7 @@ A local evidence engine for [Reef](https://github.com/cnidrs/reef). Recover the 
 
 **E3.2a passed independent review for serialized, local v1 use.** The TypeScript reference passed 63 scenarios across 1,304 requests. Completed streams are searchable while other streams remain open. A failed exchange can still block unrelated runs in the same directory. The [E3.4 decision brief](docs/decision.md) explains the options. The results cover synthetic inputs. Live assignment remains disabled.
 
-The [E3.4b recovery experiment](docs/recovery.md) reproduced 20 forced stops. In 19 cases both fresh processes refused to open the directory. In the remaining case the snapshot had been renamed but the caller received no reply. Explore [the 20 stop points](docs/recovery.html). The [independent review and storage comparison](docs/storage.md) are in progress. Automatic recovery remains disabled.
+The [E3.4b recovery experiment](docs/recovery.md) reproduced 20 forced stops. In 19 cases both fresh processes refused to open the directory. In the remaining case the snapshot had been renamed but the caller received no reply. Explore [the 20 stop points](docs/recovery.html) and the [storage comparison](docs/storage.md). Independent review is underway. Automatic recovery remains disabled.
 
 ## Why it exists
 

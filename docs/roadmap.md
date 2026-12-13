@@ -21,7 +21,7 @@
 | E3.4a · Investigation complete | Which facts need to survive writer loss, and who should own them? | OmO identified duplicated metadata, facts the engine cannot reconstruct and expiry effects that cross run databases. |
 | E3.4b · Reproduced | Which facts can be recovered from committed evidence alone? | The builder and coordinator reproduced the same 20 forced stops. The [recovery report](recovery.md) also covers 1,046 stored-state comparisons and 15 paired cost trials. |
 | E3.4c · In review | Do the observations support the stated recovery limits? | Independent Codex is reconstructing the experiment and checking the raw evidence against the [frozen kit](../verification/e3.4b/index.html). |
-| E3.5a · In analysis | Where should state changes commit together? | OmO is comparing three storage designs against the same [decision criteria](storage.md) on a separate read-only export. |
+| E3.5a · Comparison complete | Where should state changes commit together? | [OmO’s comparison](e35a-comparison.html) identifies when a catalog is worth testing. No new layout has been implemented or measured. |
 | E3.5b · Proposed | Which guarantee justifies a prototype? | Record the required availability, retry semantics and ownership rules after reconciling the review and comparison. |
 | E4 · Rust comparison | Which implementation best fits a supervised local worker? | A Rust adapter, equivalent outcomes, controlled measurements |
 | Later · Polyp | Can the actual worker enforce the same guarantees? | Independently observed ownership, revocation, shutdown and recovery |

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" style="background:#07151c;color:#edf5f6;color-scheme:dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark only">
+<title>Storage alternatives · reef-context</title>
+<style>
+:root{color-scheme:dark only;--ink:#edf5f6;--muted:#bad0dd;--line:#2e4854;--teal:#72e1c0;--gold:#f5c77d;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:#07151c;color:var(--muted);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+main{max-width:1040px;margin:auto;width:calc(100% - 48px)}header,footer,nav{display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;align-items:baseline}
+header,footer{padding:22px 0}header{border-bottom:1px solid var(--line)}section{border-bottom:1px solid var(--line);padding:38px 0}
+.tag,th{font-weight:650;color:var(--teal);font-size:12px;letter-spacing:.11em;text-transform:uppercase}
+nav a{font-size:.9rem}a{color:#a9d6fe;text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:var(--teal)}
+h1,h2,h3,b,strong{color:var(--ink)}h1,h2,h3{line-height:1.17;margin:1.25em 0 .52em;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,4.1vw,3.2rem);margin:12px 0 20px}#guide h1{font-size:clamp(2.6rem,6.8vw,4.5rem)}
+#guide h1+p{font-size:clamp(1.1rem,2.3vw,1.38rem);line-height:1.47;max-width:65ch}
+a:focus-visible{outline:3px solid var(--teal);outline-offset:4px}p,li{max-width:87ch;overflow-wrap:anywhere}
+li+li{margin-top:10px}ol,ul{padding-left:25px}li::marker{color:var(--teal);font-weight:600}
+p{margin:16px 0}table{border-collapse:collapse;width:100%;font-size:.97rem}td,th{text-align:left;border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top;overflow-wrap:anywhere}
+td{background:#0b1e28}th{background:#102b36}td:first-child{color:var(--ink);font-weight:550;min-width:155px}
+code,pre{font:.93em/1.6 var(--mono);background:#061016;color:#d2ecfb;white-space:pre-wrap;overflow-wrap:anywhere}code{padding:.14em .22em;border-radius:4px}pre{padding:16px 18px;border-left:3px solid var(--teal);border-radius:4px}
+pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px solid var(--gold);padding:13px 18px}.callout strong:first-child{color:var(--gold)}
+::selection{background:#295469;color:#edf5f6}
+@media(max-width:680px){main{width:calc(100% - 32px)}section{padding:22px 0}table,tbody,tr,td{display:block}thead{display:none}tr{margin:14px 0}td{padding:8px 12px}td:first-child{background:#102b36;color:var(--teal)}td:not(:first-child):before{content:attr(data-label);display:block;font-size:.82rem;color:#9fbfd4;font-weight:650}}
+@media print{html,body,main{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#07151c!important}tr{break-inside:avoid}@page{margin:0}main{padding:24px}}
+
+main{max-width:900px}h2{border-top:1px solid var(--line);padding-top:26px;margin:36px 0 16px}
+h3{color:var(--teal)}li{overflow-wrap:anywhere}code{word-break:break-word}
+</style></head><body><main>
+<header><a href="index.html#storage">← Decision guide</a><span class="tag">OmO / Read-only research</span></header>
+<nav style="margin-top:18px"><a href="#part-0">Recommendation</a><a href="#part-3">Designs</a><a href="#part-5">Failures</a><a href="#part-7">Experiment</a><a href="#part-8">Choices</a></nav>
+<section id="research"><p class="callout">OmO compared source and saved evidence. Only the baseline was measured. Codex edited this reading copy for clarity, linked the sources and trimmed three line ranges at end of file. Line numbers refer to the frozen revision.</p>
+<h1>E3.5a — Storage architecture comparison for reef-context</h1>
+<p><strong>Research pin</strong> <code>e26034d522b8574338f49c8f6ad734d01dbc1c2a</code></p>
+<h2 id="part-0">Recommendation</h2>
+<p>Keep the existing adapter as the behavioral and cost control for serialized v1. Its directory-wide refusal is expensive in availability, but conservative and consistent with the current research boundary.</p>
+<p>If an unrelated healthy run must remain available after another run fails, I would investigate <strong>per-run SQLite databases with a transactional catalog</strong> first. Make the catalog authoritative for global time and scope eligibility. Keep evidence and its irreducible run metadata together. Add explicit recovery records where a transition crosses those authorities. Leave ordinary exchanges unlogged unless a historical answer is required.</p>
+<p>A single database offers the clearest atomicity model and deserves comparison. Its principal disadvantage is the extent of the engine and vendor integration changes required to preserve isolation.</p>
+<p>This recommendation concerns the next experiment only. The pinned roadmap still identifies recovery review and availability requirements as outstanding decisions (<a href="../docs/roadmap.md"><code>docs/roadmap.md:20–27</code></a>).</p>
+<h2 id="part-1">1. Common workload and failure criteria</h2>
+<p>Compare all four layouts against identical command plans, scope identities, request order, ticks, evidence, searches, authorization changes and restart schedules.</p>
+<p>The existing acknowledged-state investigation reports 761 frozen and 285 supplemental exchanges with matching selected observations. The interruption investigation reports 20 forced stops, 19 cases refusing both cold starts and one post-rename case opening twice. Those cold starts received no requests. Opening a directory therefore establishes less than successfully attaching to a run.</p>
+<p>Supporting evidence appears in <a href="../docs/recovery.md"><code>docs/recovery.md:13–23,54–58,83–92</code></a>.</p>
+<p>The following criteria apply to all candidates.</p>
+<ul>
+<li>No acknowledged evidence disappears or changes identity.</li>
+<li>An interruption never manufactures a seal, command outcome, successful publication or delivery acknowledgement.</li>
+<li>A failed replacement preserves the prior committed search state, including a previously pending state.</li>
+<li>Expired and retired scopes cannot regain access.</li>
+<li>Uncertain state blocks service wherever that uncertainty matters.</li>
+<li>Fresh processes require fresh authorization. Recovery never reruns an external command.</li>
+</ul>
+<p>The stronger availability requirement adds a distinct test. A healthy scope must remain usable following a demonstrably local failure when the shared clock and all relevant expiration obligations are independently established.</p>
+<p>The current evidence concerns synthetic Windows worker loss. It does not establish power-loss durability, competing-writer safety or production supervision (<a href="../docs/recovery.md"><code>docs/recovery.md:46–50</code></a>).</p>
+<h2 id="part-2">2. Facts that must survive</h2>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Recommended authority and treatment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Fact">Full scope and lifecycle</td>
+<td data-label="Recommended authority and treatment">Retain the complete five-field identity, expiry and durable retirement tombstone. A hash alone cannot reconstruct identity.</td>
+</tr>
+<tr>
+<td data-label="Fact">Intended workload</td>
+<td data-label="Recommended authority and treatment">Retain ordered command names, required flags, declared pipes and their order, including absent pipes.</td>
+</tr>
+<tr>
+<td data-label="Fact">Execution</td>
+<td data-label="Recommended authority and treatment">Retain closure and distinct missing, unknown, cancelled and numeric outcomes.</td>
+</tr>
+<tr>
+<td data-label="Fact">Capture</td>
+<td data-label="Recommended authority and treatment">Retain original parts, positions, bytes and explicit seals. Derive accepted counts and lengths from validated parts. Compute open-prefix digests from original bytes.</td>
+</tr>
+<tr>
+<td data-label="Fact">Publication</td>
+<td data-label="Recommended authority and treatment">Persist generation and readiness with replacement. Derive searchable rows from verified originals under a pinned indexing configuration. Never infer publication history from content alone.</td>
+</tr>
+<tr>
+<td data-label="Fact">Time</td>
+<td data-label="Recommended authority and treatment">Persist one authoritative directory clock and enough lifecycle information to establish every due expiration.</td>
+</tr>
+<tr>
+<td data-label="Fact">Live authority</td>
+<td data-label="Recommended authority and treatment">Keep grants, handles, leases and preview tickets outside recoverable evidence.</td>
+</tr>
+<tr>
+<td data-label="Fact">Historical operations</td>
+<td data-label="Recommended authority and treatment">Retain correlated terminal results only if the owner requires historical lookup.</td>
+</tr>
+</tbody></table>
+<p>Five observed pairs had indistinguishable native facts but different adapter information. Command names, absent declarations, unmaterialized order, cancellation and global time cannot generally be reconstructed. Materialized stream identifiers reveal only part of the plan (<a href="../docs/recovery.md"><code>docs/recovery.md:38–42</code></a>).</p>
+<p>The adapter also computes a different workload receipt from the native engine. A known required failure wins. Closed required successes can pass despite missing capture. Evidence completeness remains separate (<a href="../adapters/typescript/evidence.ts"><code>adapters/typescript/evidence.ts:150–164</code></a>, <a href="../typescript/engine.ts"><code>typescript/engine.ts:209–220</code></a>).</p>
+<h2 id="part-3">3. Four physical layouts</h2>
+<p>All proposed designs retain one cooperating writer per directory, held for the worker&#39;s lifetime by an external supervisor or equivalent exclusive ownership mechanism. SQLite serializes participating writes. Application ownership still requires separate enforcement. The current native active-scope set is process-local (<a href="../typescript/engine.ts"><code>typescript/engine.ts:18–20,65–93</code></a>).</p>
+<h3>Baseline — Per-run databases and shared snapshot</h3>
+<p>The adapter owns the directory clock, scope registry, tombstones, extended plans, cancellation flags and duplicate counters. Each run database owns capture, native commands, publication and local lifecycle state. The adapter combines them into wire receipts.</p>
+<p><strong>Commit sequence</strong></p>
+<ol>
+<li>Validate the envelope and reject backward time.</li>
+<li>Exclusively create and flush the pending marker.</li>
+<li>Retire due runs individually and advance the adapter clock.</li>
+<li>Dispatch the request, potentially committing several native transactions.</li>
+<li>Flush the complete checksummed snapshot, rename it into place and then emit the reply.</li>
+</ol>
+<p>Normal domain rejections also publish the advanced clock (<a href="../adapters/typescript/service.ts"><code>adapters/typescript/service.ts:30–37,108–123</code></a>, <a href="../adapters/typescript/store.ts"><code>adapters/typescript/store.ts:47–75</code></a>, <a href="../adapters/typescript/main.ts"><code>adapters/typescript/main.ts:8–23</code></a>).</p>
+<p><strong>Recovery and cost.</strong> A surviving marker, missing snapshot or invalid mapping prevents startup. Preserve the directory and withhold access. The implementation burden is lowest because this is the existing control. The availability boundary is the entire directory.</p>
+<p>Measured greeting metadata grew from 470 bytes at one scope to 10,824 bytes at 32 scopes, with two flush requests and one rename. Each additional idle scope contributed 334 bytes in this workload. These measurements establish the serialized byte count. Latency trends and physical write volume remain unproven (<a href="../docs/recovery.md"><code>docs/recovery.md:96–108</code></a>).</p>
+<h3>Option 1 — One SQLite database for everything</h3>
+<p>One database owns the clock, registry, plans, commands, originals, indexes, tombstones and any local operation results.</p>
+<p><strong>Commit sequence.</strong> Begin one write transaction after envelope and clock validation. Apply every due expiry, advance time, then dispatch against that transactional view. Use a savepoint around target changes where necessary so a domain rejection preserves required clock and expiry effects. Commit before emitting a reply. Publish process-local authorization changes only consistently with the committed outcome.</p>
+<p><strong>Recovery.</strong> Reopen the database and validate its committed state. A worker killed before commit leaves the earlier state. A worker killed afterward leaves the complete new state. Neither establishes delivery. An unexpected transaction failure must not be converted into an ordinary domain reply.</p>
+<p>A confirmed north rollback permits south to continue once the common database is trustworthy. Database corruption, inaccessible shared storage or unresolved global integrity problems still block everyone.</p>
+<p><strong>Expected costs, unmeasured.</strong> One transaction avoids cross-file coordination and whole-registry serialization. Large rebuilds and retirement sweeps occupy the common writer. Startup has one database to open, but potentially a substantial shared WAL and integrity-check burden.</p>
+<p>Implementation burden is high because the existing engine assumes database-level isolation. Sharing a database requires engine changes.</p>
+<h3>Option 2 — Per-run databases and transactional catalog</h3>
+<p>The catalog owns clock, full scope identity, immutable run-file binding, expiry, admission status and tombstones. Each run owns its full plan, outcomes, capture, closure, publication and run-local receipts.</p>
+<p><strong>Commit sequence.</strong></p>
+<ol>
+<li>Commit the new clock and every due logical retirement together in the catalog.</li>
+<li>Withdraw affected live authority and prohibit access through those catalog entries.</li>
+<li>Apply authorized target changes in one run transaction, including metadata otherwise split across stores.</li>
+<li>Complete any catalog lifecycle transition and return the reply.</li>
+</ol>
+<p>Creation needs a reserved, nonservable catalog entry, an initialized run containing its plan, then activation against a verified identity. Retirement makes the catalog tombstone authoritative before native cleanup. Cleanup must be independently tracked and must not imply verified erasure.</p>
+<p><strong>Recovery.</strong> Open and validate the catalog first. Resolve incomplete creation or retirement states using their immutable bindings. Open eligible runs on demand. Quarantine a mismatched or unreadable run. Never silently create a replacement. A trustworthy catalog can permit south while north remains quarantined.</p>
+<p>Catalog loss or uncertainty about the due set blocks all service. A run commit establishes local state. A historical answer about a particular request requires more evidence.</p>
+<p><strong>Expected costs, unmeasured.</strong> Indexed expiry and incremental catalog changes could avoid full snapshot rewrites. Additional commits, file handles, WALs, lazy opens and reconciliation remain. Implementation burden is moderate to high, but most existing per-run isolation can survive.</p>
+<p>This option depends on accepting logical retirement before physical cleanup. That distinction needs explicit owner approval.</p>
+<h3>Option 3 — Per-run databases with durable recovery records</h3>
+<p>Keep run-local ownership as above. Add a durable coordinator that owns global time, the scope inventory and explicit records of unfinished work. This could itself use SQLite. What distinguishes this design is explicit tracking of recovery progress.</p>
+<p><strong>Commit sequence.</strong> Persist an identified intent containing the old and proposed tick, affected scope bindings, complete due set and intended operation. Apply each run transition with an associated local completion record in the same transaction. Record progress, verify every prerequisite, finalize the global transition and then reply.</p>
+<p>A durable intent is not proof of completion. A coordinator completion flag written separately from the native change is insufficient without corresponding participant evidence.</p>
+<p><strong>Recovery.</strong> Examine unfinished records and matching run-local results. Complete only explicitly authorized, deterministic bookkeeping. Do not replay commands, release bytes, or repeat an ambiguous rebuild. Refuse service when participant evidence conflicts or the global sweep cannot be resolved.</p>
+<p>Unrelated scopes can resume only after proving their eligibility independently of unfinished work. A conventional globally blocking recovery log could actually preserve the baseline&#39;s availability problem.</p>
+<p><strong>Expected costs, unmeasured.</strong> More durable writes, retained records, reconciliation queries, retention rules and recovery testing. Startup work follows unresolved records if indexed correctly. This is the highest coordination burden, justified primarily by stronger recovery or historical guarantees.</p>
+<h2 id="part-4">4. The pinned SQLite integration matters</h2>
+<p>The vendor schema selects WAL, and its migration sequence extends through version 10. <code>withWrite</code> joins an existing transaction on the same connection or starts <code>BEGIN IMMEDIATE</code>. It rolls back failed commits where necessary.</p>
+<p>Supporting evidence appears in <a href="../typescript/upstream/src/core/store/schema.ts"><code>typescript/upstream/src/core/store/schema.ts:9–15,175–208</code></a>, <a href="../typescript/upstream/src/core/store/db.ts"><code>typescript/upstream/src/core/store/db.ts:194–221</code></a>.</p>
+<p><strong>Do not assume crash-atomic transactions across attached WAL databases.</strong> The pinned implementation supplies no such coordinator. See the <a href="https://www.sqlite.org/wal.html">SQLite WAL rules</a> and <a href="https://www.sqlite.org/lang_attach.html">atomicity of attached databases</a>. Separate run handles and the catalog require an explicit protocol. Changing journal modes to pursue different guarantees would be a separate experiment.</p>
+<p>The single-database option faces specific obstacles.</p>
+<ul>
+<li><code>state_b</code> is read without a scope predicate. Commands use slot-only keys, capture streams use stream-only keys, and the plan uses one metadata key (<a href="../typescript/engine.ts"><code>typescript/engine.ts:21–22,76–101</code></a>, <a href="../typescript/captures.ts"><code>typescript/captures.ts:41–57</code></a>).</li>
+<li>Rebuild and retirement perform database-wide deletion. Code lookup lacks a run predicate (<a href="../typescript/engine.ts"><code>typescript/engine.ts:224–273,318–325</code></a>).</li>
+<li>Vendor FTS combines Porter Unicode tokenization, contentless trigram rows sharing chunk row IDs, and line units. Scoped deletion must preserve those relationships (<a href="../typescript/upstream/src/core/store/schema.ts"><code>typescript/upstream/src/core/store/schema.ts:89–134</code></a>, <a href="../typescript/upstream/src/core/store/fts.ts"><code>typescript/upstream/src/core/store/fts.ts:180–196</code></a>).</li>
+</ul>
+<p>A shared database therefore needs comprehensive scope keys, scoped joins, deletion audits and isolation tests. Using the run name alone is insufficient when principals, projects, visits or revisions differ.</p>
+<p>All options also need an engine transaction API covering creation with plan, first append with stream creation, empty seal with creation, and cancellation with outcome. Merely replacing <code>wire.json</code> does not close those gaps (<a href="../docs/recovery.md"><code>docs/recovery.md:17–20</code></a>).</p>
+<h2 id="part-5">5. Failure walkthrough</h2>
+<h3>Tick 10 with A, B and C</h3>
+<p>A and B expire at 10. C remains live. In the recorded interruption after A, the saved clock remained 1, A was retired, B remained present and C was ready at generation 1. Greeting, valid rebuild and eventual handle denial produced identical observations at that cut. Only the uninterrupted valid rebuild advanced C (<a href="../docs/recovery.md"><code>docs/recovery.md:25–36</code></a>).</p>
+<ul>
+<li><strong>Baseline</strong> refuses the directory.</li>
+<li><strong>One database</strong> exposes either the prior complete state or the committed sweep and dispatch outcome.</li>
+<li><strong>Catalog</strong> commits both logical tombstones and tick 10 before dispatch. C may proceed despite unfinished cleanup only under the approved logical-retirement rule.</li>
+<li><strong>Recovery records</strong> identify both due runs and their progress. A completed A alone never establishes a completed sweep.</li>
+</ul>
+<p>Every design must preserve time advancement on a denied receipt and an otherwise successful search. A retired scope must remain unavailable across restart and attempted recreation (<a href="../conformance/cases/18-lease.jsonl"><code>conformance/cases/18-lease.jsonl:13–16</code></a>, <a href="../conformance/cases/20-expiry.jsonl"><code>conformance/cases/20-expiry.jsonl:5–11</code></a>).</p>
+<h3>North rollback</h3>
+<p>The recorded uniqueness fault restored selected north rows and left south unchanged, yet both attachment attempts failed through the shared marker (<a href="../verification/recovery/controls/north-south.json"><code>verification/recovery/controls/north-south.json:1</code></a>).</p>
+<p>The single database should demonstrate transactional rollback without collateral changes. The catalog should demonstrate independent south attachment. Recovery records must distinguish a failed north transition from an unfinished global obligation.</p>
+<h3>Rename, release and ambiguous rebuild</h3>
+<p>Post-rename startup succeeded before reply. Ticket consumption on either side of interruption produced identical persisted observations (<a href="../docs/recovery.md"><code>docs/recovery.md:20–22</code></a>).</p>
+<p>No design should restore a usable ticket. Preserve one-shot release, lease checks, renewal invalidation, scope-wide withdrawal and successful rebuild invalidation of peer previews. A sealed wire range can remain releasable while search is pending, unlike native prepared delivery (<a href="../adapters/typescript/service.ts"><code>adapters/typescript/service.ts:53–72,84–102</code></a>, <a href="../docs/decision.md"><code>docs/decision.md:26–28</code></a>).</p>
+<p>An identical original part can be retried under its existing rules. A matching slice cannot substitute for that part (<a href="../conformance/cases/07-replay.jsonl"><code>conformance/cases/07-replay.jsonl:2–9</code></a>). Equivalent rebuilds legitimately advance generation twice. Never automatically retry an ambiguous rebuild.</p>
+<h2 id="part-6">6. Historical identity and live ownership</h2>
+<p>If historical answers are required, assign stable operation identities to every operation whose particular decision must be recoverable. Prioritize rebuild, creation, retirement, expiry sweeps and release decisions. Include puts, seals, outcomes, closure, authorization decisions and rejections when historical attribution matters, even where current-state retry is safe.</p>
+<p>Bind identity to scope, attempt, operation and canonical inputs. Persist the terminal result with the effect it certifies. Reject conflicting reuse. Distinguish historical commitment, rejection, unknown outcome and unavailable storage. Neither a request ID nor payload equality establishes logical retry identity (<a href="../docs/decision.md"><code>docs/decision.md:92–105</code></a>).</p>
+<p>A release record can establish a local decision, never external receipt of bytes.</p>
+<p>Calyx retains identity. Colony retains assignment, attempt and authoritative operation receipts. Polyp retains workload intent, finalization and current release policy. Reef-context supplies evidence and local storage facts. Reef-memory remains deferred (<a href="../docs/architecture.md"><code>docs/architecture.md:11–22</code></a>).</p>
+<h2 id="part-7">7. Migration, comparison and next experiment</h2>
+<p>Preserve the original directory, WAL companions, snapshots and unresolved markers. Consider only offline, versioned import from coherent stores into separate destinations. Verify every scope, plan, part boundary, seal, receipt, tombstone and generation before comparison. Never reconstruct missing intent by guessing. Return to the untouched control only if it preserves all acknowledged work. Never downgrade a modified store or discard newer writes.</p>
+<p>Preserve the frozen limits, including 16 slots, 128 parts per source, 64 KiB parts, 2 MiB sources, 3 MiB runs, 8 KiB reads and 32 hits (<a href="../conformance/profile.json"><code>conformance/profile.json:4–17</code></a>). Preserve ordered exclusions, Unicode delimiters, literal overlap, density exclusion above 65,536 occurrences and explicit partial coverage (<a href="../adapters/typescript/search.ts"><code>adapters/typescript/search.ts:34–64,68–107</code></a>).</p>
+<p><strong>Minimal falsifiable experiment.</strong> Pair the untouched baseline with the catalog design on disposable synthetic stores. Use north/south rollback and tick-10 greeting, denial and rebuild variants. Interrupt before and after catalog commitment, each retirement, C publication and reply. Include an unreadable north and an incomplete creation.</p>
+<p>Require exact acknowledged behavior, correct global time, no expired access, no invented result, no stale tickets and successful authorized south access after a proven local fault. Fail on any unexplained discrepancy, missed stop, false recovery or incomplete sweep treated as complete. Measure metadata bytes, commits, flushes, WAL size, native reads and cold attachment separately at 1, 8 and 32 scopes.</p>
+<p>For Rust, first match the same schema, SQLite version, tokenizer, transactions, chunking, framing and schedules. Require equivalent outcomes and negative controls before alternating fresh-process performance trials. Keep E2.4 and optional density changes separate (<a href="../docs/roadmap.md"><code>docs/roadmap.md:68–74</code></a>).</p>
+<h2 id="part-8">8. Decisions for the owner</h2>
+<p>The strongest reason to reject my preferred catalog experiment is that <strong>logical retirement may not satisfy the required lifecycle guarantee</strong>. If all native deletion must complete before any unrelated service, the catalog&#39;s availability advantage shrinks considerably. A single database then becomes the more compelling atomicity experiment.</p>
+<p>Resolve these questions before implementation.</p>
+<ol>
+<li>Must healthy scopes survive local failure, and which shared failures may still stop them?</li>
+<li>Is authoritative denial sufficient for retirement while cleanup remains pending?</li>
+<li>Are historical operation decisions required, for which operations and for how long?</li>
+<li>Who enforces exclusive writer ownership across processes?</li>
+<li>Is worker loss the intended failure model, or must subsequent research include power loss?</li>
+</ol>
+<p>Until those answers change the requirements, retain the existing v1 control and its conservative refusal behavior.</p>
+</section><footer><a href="index.html#storage">Decision guide</a><a href="index.html#roadmap">Roadmap</a></footer>
+</main></body></html>

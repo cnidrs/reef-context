@@ -24,7 +24,7 @@ pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px sol
 <header><span class="tag">Reef / Local evidence</span><nav><a href="#guide">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#e3">Baseline</a><a href="#publication">Publication</a><a href="#decision">Decision</a><a href="#recovery">Recovery</a><a href="#storage">Storage</a></nav></header><section id="guide"><div class="tag">01 / Project guide</div><h1>reef-context</h1>
 <p>A local evidence engine for <a href="https://github.com/cnidrs/reef">Reef</a>. Recover the original output of an engineering run, follow a search result back to exact bytes and tell which results are incomplete.</p>
 <p><strong>E3.2a passed independent review for serialized, local v1 use.</strong> The TypeScript reference passed 63 scenarios across 1,304 requests. Completed streams are searchable while other streams remain open. A failed exchange can still block unrelated runs in the same directory. The <a href="#decision">E3.4 decision brief</a> explains the options. The results cover synthetic inputs. Live assignment remains disabled.</p>
-<p>The <a href="#recovery">E3.4b recovery experiment</a> reproduced 20 forced stops. In 19 cases both fresh processes refused to open the directory. In the remaining case the snapshot had been renamed but the caller received no reply. Explore <a href="recovery.html">the 20 stop points</a>. The <a href="#storage">independent review and storage comparison</a> are in progress. Automatic recovery remains disabled.</p>
+<p>The <a href="#recovery">E3.4b recovery experiment</a> reproduced 20 forced stops. In 19 cases both fresh processes refused to open the directory. In the remaining case the snapshot had been renamed but the caller received no reply. Explore <a href="recovery.html">the 20 stop points</a> and the <a href="#storage">storage comparison</a>. Independent review is underway. Automatic recovery remains disabled.</p>
 <h2>Why it exists</h2>
 <p>An agent runs formatting, tests and a final inventory. The commands exit <code>0, 7, 0</code>. A useful handoff identifies the failed test, gives a reviewer a bounded citation to its error stream and keeps the previous failure out of a search scoped to a later healthy run.</p>
 <p>Three questions need different answers.</p>
@@ -376,9 +376,9 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required">Independent Codex is reconstructing the experiment and checking the raw evidence against the <a href="../verification/e3.4b/index.html">frozen kit</a>.</td>
 </tr>
 <tr>
-<td data-label="Stage">E3.5a · In analysis</td>
+<td data-label="Stage">E3.5a · Comparison complete</td>
 <td data-label="Question">Where should state changes commit together?</td>
-<td data-label="Evidence required">OmO is comparing three storage designs against the same <a href="#storage">decision criteria</a> on a separate read-only export.</td>
+<td data-label="Evidence required"><a href="e35a-comparison.html">OmO’s comparison</a> identifies when a catalog is worth testing. No new layout has been implemented or measured.</td>
 </tr>
 <tr>
 <td data-label="Stage">E3.5b · Proposed</td>
@@ -1329,7 +1329,40 @@ Get-FileHash cuts/cuts.jsonl
 </code></pre>
 <p>To inspect the checked-in records without running workers, pass <code>verification/recovery</code> to both <code>check.py</code> and <code>audit.mjs</code>. Regenerate the <a href="recovery.html">interactive view</a> from those checked records with <code>node experiments/e3.4b-observer/report.mjs</code>. The <a href="#decision">earlier decision brief</a> stays byte-identical because the experiment verifies its digest.</p>
 </section><section id="storage"><div class="tag">08 / Storage</div><h1>What has to commit together?</h1>
-<p><strong>E3.4c and E3.5a are running in parallel.</strong> Independent Codex is reviewing the <a href="#recovery">interrupted exchanges</a>. OmO is comparing storage options without changing code. Both received the same 399 source and evidence files from <code>e26034d522b8574338f49c8f6ad734d01dbc1c2a</code>. The reviewer also has the sealed packet with both repeat runs.</p>
+<p><strong>E3.5a is complete. E3.4c is in review.</strong> <a href="e35a-comparison.html">OmO compared three alternatives</a> against the <a href="#recovery">recorded interruptions</a>. Independent Codex is testing the evidence separately. Both received the same 399 source and evidence files from <code>e26034d522b8574338f49c8f6ad734d01dbc1c2a</code>. The reviewer also has the sealed packet with both repeat runs.</p>
+<h2>The choice turns on retirement</h2>
+<p>Imagine two runs expire while a third is still healthy. A transactional catalog could record the new clock and both retirements in one commit. Access to both runs would end immediately. Removing their stored bytes might take longer. <strong>May the healthy run continue during that interval?</strong></p>
+<p>The current contract tests permanent denial of access. It leaves physical cleanup outside the test. If denial is sufficient, a catalog deserves a trial because it can retain existing per-run databases. If every relevant deletion must finish first, a single database can put retirement and all affected rows in the same transaction. Neither approach establishes physical erasure of storage media.</p>
+<table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>What commits together</th>
+<th>What could still stop a healthy run</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Layout">Current control</td>
+<td data-label="What commits together">One run changes locally. A separate snapshot then records directory state.</td>
+<td data-label="What could still stop a healthy run">A single unfinished exchange can block the directory.</td>
+</tr>
+<tr>
+<td data-label="Layout">One database</td>
+<td data-label="What commits together">Clock, due retirements, run changes and metadata can commit together.</td>
+<td data-label="What could still stop a healthy run">An unavailable database affects everyone. A long rebuild holds the shared writer.</td>
+</tr>
+<tr>
+<td data-label="Layout">Per-run files with a catalog</td>
+<td data-label="What commits together">The catalog commits time and eligibility. Each run separately commits the complete local effect.</td>
+<td data-label="What could still stop a healthy run">An untrusted catalog or unknown expiry set blocks service. A failed run can be isolated only after those shared facts are established.</td>
+</tr>
+<tr>
+<td data-label="Layout">Per-run files with explicit recovery records</td>
+<td data-label="What commits together">Each participant commits evidence of its own effect. A coordinator records which obligations remain.</td>
+<td data-label="What could still stop a healthy run">Missing participant evidence can leave a global operation unresolved. More records need retention and reconciliation.</td>
+</tr>
+</tbody></table>
+<p>These choices can overlap. A catalog still needs explicit state for incomplete creation and cleanup. Persisting a historical answer to every operation is a separate requirement. A lost reply after a rebuild is the first example to test if callers need that capability. A receipt must bind the operation and its inputs to the local commit. It cannot establish delivery to the caller.</p>
 <h2>Decisions to keep separate</h2>
 <table>
 <thead>
@@ -1363,5 +1396,10 @@ Get-FileHash cuts/cuts.jsonl
 <li>Stop after publishing a generation but before replying. Can a caller distinguish that operation from a later rebuild?</li>
 <li>Interrupt preview release on either side of ticket consumption. Which evidence survives and which authority must be renewed?</li>
 </ol>
+<h2>What the source rules out</h2>
+<p><strong>Sharing an existing run database by changing its path.</strong> <a href="../typescript/engine.ts">Run</a> rebuilds or retires a run by clearing whole tables. Its identifier query applies a limit within a database that currently represents one run. <a href="../typescript/captures.ts">Capture keys</a> repeat across runs. A shared file would need run-specific keys, deletion, index replacement and filtering before any result limit. Test identical pipe names and identifiers in two runs and confirm that rebuilding or expiring either leaves the other unchanged.</p>
+<p><strong>Counting a local write as a cross-file commit.</strong> The <a href="../typescript/upstream/src/core/store/schema.ts">pinned schema</a> enables write-ahead logging (WAL). SQLite documents <a href="https://www.sqlite.org/wal.html#concurrency">one writer per WAL database</a> and <a href="https://www.sqlite.org/lang_attach.html">separate atomicity for attached WAL files</a>. A catalog and a run file need an explicit rule for the interval between their commits. A shared file avoids that particular interval but introduces shared writer contention.</p>
+<p><strong>Reusing an old commit probe without checking its position.</strong> Captures use a savepoint. Its <a href="https://www.sqlite.org/lang_savepoint.html">release commits only when it closes the outermost transaction</a>. If a future prototype wraps the exchange in a larger transaction, pause at both the inner release and the outer commit. Verify visibility using another connection.</p>
+<p><strong>Rolling back all time on rejection.</strong> Under the <a href="../conformance/contract.html">v1 contract</a>, a well-shaped request can expire other runs even when its own handle is denied. Preserve the time transition in that case. A backward tick or malformed envelope does not advance the clock. The contract tests logical retirement. Physical deletion and proof of receipt are separate questions.</p>
 <p>No new storage schema, automatic repair or writer recovery is enabled. Preserve the current reference and all unresolved stores.</p>
 </section><footer><span>reef-context · Research documentation</span><a href="#guide">Back to top</a></footer></main></body></html>
