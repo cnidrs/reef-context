@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Does E3.2a conform within the agreed v1 scope? | Independent E3.3 reviewer | Accepted. Both revised native tests are justified. |
 | What can a new reader establish after an interruption? | OmO and independent reviewer | The SQLite state of one run can be consistent while the entire adapter directory remains unavailable. |
-| Which change should come next? | Project owner | Proposed E3.4b experiment. Keep storage, retry semantics and the Rust design open until the required guarantee is clear. |
+| Which change should come next? | Project owner | E3.4b experiment authorized. Keep storage, retry semantics and the Rust design open until the required guarantee is clear. |
 
 ## Independent evidence
 

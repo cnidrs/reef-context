@@ -1,0 +1,600 @@
+{
+  "totals": {
+    "frozen": {
+      "scenarios": 32,
+      "requests": 761,
+      "rejections": 85,
+      "restarts": 16,
+      "kills": 5,
+      "dbReads": 773,
+      "discarded": 1
+    },
+    "supplement": {
+      "scenarios": 17,
+      "requests": 285,
+      "rejections": 7,
+      "restarts": 10,
+      "kills": 3,
+      "dbReads": 264,
+      "discarded": 0
+    }
+  },
+  "controls": {
+    "global time": [
+      "frozen",
+      "01-wire",
+      "q1"
+    ],
+    "part count": [
+      "frozen",
+      "02-planned",
+      "q6"
+    ],
+    "part digest": [
+      "frozen",
+      "02-planned",
+      "q6"
+    ],
+    "pipe order": [
+      "frozen",
+      "04-success",
+      "q1"
+    ],
+    "stale generation": [
+      "frozen",
+      "04-success",
+      "q13"
+    ],
+    "cancellation": [
+      "frozen",
+      "05-unknown",
+      "q3"
+    ],
+    "scope swap": [
+      "frozen",
+      "15-isolation",
+      "q6"
+    ]
+  },
+  "results": [
+    {
+      "suite": "frozen",
+      "name": "01-wire",
+      "requests": 13,
+      "rejections": 9,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 9,
+      "discarded": 0,
+      "digest": "83de8eb68745a17848177e1f4f417166aef9d7d04c1efd255a1712c58463ea24"
+    },
+    {
+      "suite": "frozen",
+      "name": "02-planned",
+      "requests": 13,
+      "rejections": 2,
+      "restarts": 2,
+      "kills": 1,
+      "dbReads": 13,
+      "discarded": 0,
+      "digest": "5ad8a51979bdfb1cfd23f16913ae6e956d6838524bcb0423fc08d2c1c5c0159c"
+    },
+    {
+      "suite": "frozen",
+      "name": "03-failure",
+      "requests": 8,
+      "rejections": 0,
+      "restarts": 1,
+      "kills": 0,
+      "dbReads": 8,
+      "discarded": 0,
+      "digest": "cf9032b3de39d4b06978ef30a31b7672f45d1f8fecf4ef37e86a226776c828f3"
+    },
+    {
+      "suite": "frozen",
+      "name": "04-success",
+      "requests": 15,
+      "rejections": 0,
+      "restarts": 1,
+      "kills": 0,
+      "dbReads": 15,
+      "discarded": 0,
+      "digest": "1875fef5a6f3bc1fa2cb0dc95ea7ef57063f612804480d90ab9c1bc9440d2906"
+    },
+    {
+      "suite": "frozen",
+      "name": "05-unknown",
+      "requests": 5,
+      "rejections": 0,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 5,
+      "discarded": 0,
+      "digest": "cc9214013ed164443d47c57c3b68c9aae11f9d1a3de0f33ccc4fdc3a70d65afd"
+    },
+    {
+      "suite": "frozen",
+      "name": "06-open",
+      "requests": 20,
+      "rejections": 5,
+      "restarts": 1,
+      "kills": 1,
+      "dbReads": 20,
+      "discarded": 0,
+      "digest": "030992b4838c467e31c6844339d36de32eb8eaa0c0825a66ceff6a7107ad1709"
+    },
+    {
+      "suite": "frozen",
+      "name": "07-replay",
+      "requests": 17,
+      "rejections": 3,
+      "restarts": 2,
+      "kills": 1,
+      "dbReads": 17,
+      "discarded": 1,
+      "digest": "5b7b7c4a21552cb2ace948523d503339b8f8d1a1becd10b1ee3c60a4a484cb66"
+    },
+    {
+      "suite": "frozen",
+      "name": "08-pages",
+      "requests": 158,
+      "rejections": 0,
+      "restarts": 1,
+      "kills": 0,
+      "dbReads": 158,
+      "discarded": 0,
+      "digest": "20153ec5fda1eed7dcf5db3344b8f15ad0d20375aa5c0139ce78c76b0e121642"
+    },
+    {
+      "suite": "frozen",
+      "name": "09-bounds",
+      "requests": 15,
+      "rejections": 8,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 15,
+      "discarded": 0,
+      "digest": "b74dccbed7c65ef1cbd10e9431d84a411c7f1f7309523c80dcdb4c125c61675c"
+    },
+    {
+      "suite": "frozen",
+      "name": "10-coverage",
+      "requests": 17,
+      "rejections": 0,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 17,
+      "discarded": 0,
+      "digest": "02b4f84a8e604a44ce6aa83060430de52506e40bf6eafad3b6962345f07b0963"
+    },
+    {
+      "suite": "frozen",
+      "name": "11-cuts",
+      "requests": 16,
+      "rejections": 0,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 16,
+      "discarded": 0,
+      "digest": "3f7a9e57cff05e36093215e04ae6d339661a3226248f2853447f23cd0b48b2da"
+    },
+    {
+      "suite": "frozen",
+      "name": "12-grammar",
+      "requests": 23,
+      "rejections": 0,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 23,
+      "discarded": 0,
+      "digest": "4e0bb8db70732c0445570fb0fb89718d1f177b4e734cf7913f24c19126ed9054"
+    },
+    {
+      "suite": "frozen",
+      "name": "13-dense-65535",
+      "requests": 20,
+      "rejections": 0,
+      "restarts": 1,
+      "kills": 0,
+      "dbReads": 20,
+      "discarded": 0,
+      "digest": "8eaf4f797b4126a9fee2065cf01962846580cfe7c873b948f92c996eb7c0a61c"
+    },
+    {
+      "suite": "frozen",
+      "name": "13-dense-65536",
+      "requests": 20,
+      "rejections": 0,
+      "restarts": 1,
+      "kills": 0,
+      "dbReads": 20,
+      "discarded": 0,
+      "digest": "932eaa6765aa9a76174c9bd02d25caedfed6e7b2555d080874a1838da5c3a866"
+    },
+    {
+      "suite": "frozen",
+      "name": "13-dense-65537",
+      "requests": 21,
+      "rejections": 0,
+      "restarts": 1,
+      "kills": 0,
+      "dbReads": 21,
+      "discarded": 0,
+      "digest": "4ae4ee301ff4d3cc470529720cdb64b4b72a3500ecb942c34b482fd6e5991db0"
+    },
+    {
+      "suite": "frozen",
+      "name": "14-budget",
+      "requests": 7,
+      "rejections": 0,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 7,
+      "discarded": 0,
+      "digest": "ac99f9570324d4e6768cd7a7233347ae187abb28107e92e20059ed82c4e0b568"
+    },
+    {
+      "suite": "frozen",
+      "name": "15-isolation",
+      "requests": 13,
+      "rejections": 1,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 21,
+      "discarded": 0,
+      "digest": "2fe755fdd975dfe416cb9fdf40377da7d169367ed6ff178b4e61cade3cf7c9e0"
+    },
+    {
+      "suite": "frozen",
+      "name": "16-reference",
+      "requests": 23,
+      "rejections": 6,
+      "restarts": 1,
+      "kills": 0,
+      "dbReads": 29,
+      "discarded": 0,
+      "digest": "41245a09e0762b2854b9e52bdb2a2a042c81063e2cfc8227fe4f1d1f8a95b209"
+    },
+    {
+      "suite": "frozen",
+      "name": "17-withdrawal",
+      "requests": 20,
+      "rejections": 9,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 20,
+      "discarded": 0,
+      "digest": "567c06f4aabaa48383b6e56215dfa6226da0c9b3cb310ea857f1c1ab3c81e477"
+    },
+    {
+      "suite": "frozen",
+      "name": "18-lease",
+      "requests": 16,
+      "rejections": 5,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 16,
+      "discarded": 0,
+      "digest": "f9b6c3ad7219ad7592c2944e3cefe65f7b05da753cb90095d3ce77b9d5179789"
+    },
+    {
+      "suite": "frozen",
+      "name": "19-retire",
+      "requests": 12,
+      "rejections": 5,
+      "restarts": 1,
+      "kills": 0,
+      "dbReads": 12,
+      "discarded": 0,
+      "digest": "fe435924c06829bca6246949d7beac10a5b705aafb7f341bf2f9d2a426c3ce6f"
+    },
+    {
+      "suite": "frozen",
+      "name": "20-expiry",
+      "requests": 10,
+      "rejections": 4,
+      "restarts": 1,
+      "kills": 0,
+      "dbReads": 10,
+      "discarded": 0,
+      "digest": "d5afed1b1fcc516136efd278738348e57fdbe68be1dd932fa383c6702ead4e5f"
+    },
+    {
+      "suite": "frozen",
+      "name": "21-scope",
+      "requests": 15,
+      "rejections": 11,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 15,
+      "discarded": 0,
+      "digest": "7dcefb9d4868d0967452fb372b8313a8d5dca9e71f40d347fef5c74f24a8f335"
+    },
+    {
+      "suite": "frozen",
+      "name": "22-capacity",
+      "requests": 56,
+      "rejections": 2,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 56,
+      "discarded": 0,
+      "digest": "c631a91777bc50cc87b13d1c6c4cb603116c7535324c8d5925b10e36aeb6b3da"
+    },
+    {
+      "suite": "frozen",
+      "name": "23-parts",
+      "requests": 133,
+      "rejections": 1,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 133,
+      "discarded": 0,
+      "digest": "254073fa9f7287dfe2cad6584d413d6441ecc708b5f4333914f4ad84f22cca0e"
+    },
+    {
+      "suite": "frozen",
+      "name": "24-plan",
+      "requests": 12,
+      "rejections": 8,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 7,
+      "discarded": 0,
+      "digest": "a35093e67e019096aeaa5cacb5bcd682dec4c285281faad38d1d37ea1dee99c2"
+    },
+    {
+      "suite": "frozen",
+      "name": "25-open-ref",
+      "requests": 10,
+      "rejections": 3,
+      "restarts": 1,
+      "kills": 1,
+      "dbReads": 10,
+      "discarded": 0,
+      "digest": "6ed61e4fa75f19188aeb0e0555529b2c40a1faa2cc0e758efdf3c257dbfc0c26"
+    },
+    {
+      "suite": "frozen",
+      "name": "26-optional-fold",
+      "requests": 5,
+      "rejections": 0,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 5,
+      "discarded": 0,
+      "digest": "f54fdc5708e2e0d3acb68eea709a7a356b05b30ea9fef24be1855ad62d20af7a"
+    },
+    {
+      "suite": "frozen",
+      "name": "27-peer",
+      "requests": 15,
+      "rejections": 2,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 22,
+      "discarded": 0,
+      "digest": "2badcae05f4a1819266789a4328c93143b132fcc742142787ab70a7f116ec47d"
+    },
+    {
+      "suite": "frozen",
+      "name": "28-order",
+      "requests": 12,
+      "rejections": 0,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 12,
+      "discarded": 0,
+      "digest": "476dbe7ac874acb04881245f0adc1d32602f995d1ce94124a7316fc349a964a9"
+    },
+    {
+      "suite": "frozen",
+      "name": "29-limit-ref",
+      "requests": 7,
+      "rejections": 1,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 7,
+      "discarded": 0,
+      "digest": "a0b3025b565cacd7d729e53d4fc9684115c2a78e9d2b7991773b1d55ef4fb1a2"
+    },
+    {
+      "suite": "frozen",
+      "name": "30-late",
+      "requests": 14,
+      "rejections": 0,
+      "restarts": 1,
+      "kills": 1,
+      "dbReads": 14,
+      "discarded": 0,
+      "digest": "5af8afdcf41de60d2671f0484581777d4dd586de2bfabc894c7f6ac79df2ccb1"
+    },
+    {
+      "suite": "supplement",
+      "name": "01-profile",
+      "requests": 9,
+      "rejections": 2,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 4,
+      "discarded": 0,
+      "digest": "f85d7ffe7f5839f11a801ac1759073c45bfb4bf62f6690ca86584bf191c43d66"
+    },
+    {
+      "suite": "supplement",
+      "name": "02-absent",
+      "requests": 20,
+      "rejections": 2,
+      "restarts": 1,
+      "kills": 0,
+      "dbReads": 19,
+      "discarded": 0,
+      "digest": "0b6fd71f59e0228074ac4ff3ec5a4fb3b97558d19a33710677c80a2f99ce25d0"
+    },
+    {
+      "suite": "supplement",
+      "name": "03-open",
+      "requests": 18,
+      "rejections": 0,
+      "restarts": 1,
+      "kills": 1,
+      "dbReads": 17,
+      "discarded": 0,
+      "digest": "88c17c7a84001e4ab1205410d9df6c5390ef42d104f239bd511150652ab2eebc"
+    },
+    {
+      "suite": "supplement",
+      "name": "04-outcomes",
+      "requests": 9,
+      "rejections": 0,
+      "restarts": 1,
+      "kills": 0,
+      "dbReads": 8,
+      "discarded": 0,
+      "digest": "20c5912e987ee29a4b8d33cf474d2786a09d83db4a27f7b27084f360a59332b7"
+    },
+    {
+      "suite": "supplement",
+      "name": "05-unknown",
+      "requests": 10,
+      "rejections": 0,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 9,
+      "discarded": 0,
+      "digest": "7aaf6e1a5ef418dc4537bd120bf8902cb6fac4fbc429f22eae1bcd7369316c45"
+    },
+    {
+      "suite": "supplement",
+      "name": "06-no-pipes",
+      "requests": 5,
+      "rejections": 0,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 4,
+      "discarded": 0,
+      "digest": "691d22c6efa1f32c63e18f3232ec10edfd6e9654f535e8f57bfdc26991dcf77f"
+    },
+    {
+      "suite": "supplement",
+      "name": "07-prefix",
+      "requests": 22,
+      "rejections": 3,
+      "restarts": 2,
+      "kills": 1,
+      "dbReads": 21,
+      "discarded": 0,
+      "digest": "ffcdbe79e0227c7a429a97c2c095ca8ad5123cfd5e02c8a13743747cb8dc3ce8"
+    },
+    {
+      "suite": "supplement",
+      "name": "08-unicode",
+      "requests": 16,
+      "rejections": 0,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 15,
+      "discarded": 0,
+      "digest": "70d6e4af6ae10dbfa1a6972dacc5442bf3b0e1b100b4bc323842de3d3b078da8"
+    },
+    {
+      "suite": "supplement",
+      "name": "09-cuts",
+      "requests": 14,
+      "rejections": 0,
+      "restarts": 1,
+      "kills": 0,
+      "dbReads": 13,
+      "discarded": 0,
+      "digest": "385627bac4fe94093d17e9096292af9e2ae36b0012e3587342e7c599377cca09"
+    },
+    {
+      "suite": "supplement",
+      "name": "10-repeated-65535",
+      "requests": 20,
+      "rejections": 0,
+      "restarts": 1,
+      "kills": 0,
+      "dbReads": 19,
+      "discarded": 0,
+      "digest": "384747dc6ecbfe7eb865770e4463dd6eb8b59f906d68673238bdcd0a9395c14d"
+    },
+    {
+      "suite": "supplement",
+      "name": "10-repeated-65536",
+      "requests": 21,
+      "rejections": 0,
+      "restarts": 1,
+      "kills": 0,
+      "dbReads": 20,
+      "discarded": 0,
+      "digest": "e94cc19589f6217382ee11d0abcafadbd40f90deecc8eddb76a6ae6c61f7a3f9"
+    },
+    {
+      "suite": "supplement",
+      "name": "10-repeated-65537",
+      "requests": 22,
+      "rejections": 0,
+      "restarts": 1,
+      "kills": 0,
+      "dbReads": 21,
+      "discarded": 0,
+      "digest": "dd56b8bc08129095bae0e057d87010c032cc9afb954e643eb93871a677e54c1a"
+    },
+    {
+      "suite": "supplement",
+      "name": "11-distinct",
+      "requests": 21,
+      "rejections": 0,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 20,
+      "discarded": 0,
+      "digest": "3a1410b04446b800628199afb9394d0b2eb8990f466514edb68a213228ee89d1"
+    },
+    {
+      "suite": "supplement",
+      "name": "12-max",
+      "requests": 43,
+      "rejections": 0,
+      "restarts": 1,
+      "kills": 1,
+      "dbReads": 42,
+      "discarded": 0,
+      "digest": "0f0d798b1b80257e03d65d8045260b5ed7ec53ccfd9d2c993e2f5c1ab5be1caf"
+    },
+    {
+      "suite": "supplement",
+      "name": "13-exclusions",
+      "requests": 15,
+      "rejections": 0,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 14,
+      "discarded": 0,
+      "digest": "ca97be9062a88e23d1c09c517859a8e1348178a315ad0a74a245fe7d19857eda"
+    },
+    {
+      "suite": "supplement",
+      "name": "14-per-source",
+      "requests": 13,
+      "rejections": 0,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 12,
+      "discarded": 0,
+      "digest": "8f591425ba27a2eb23ba5698c3592033fc3da102ff73d3e5d6dabff170208f6e"
+    },
+    {
+      "suite": "supplement",
+      "name": "15-exact-take",
+      "requests": 7,
+      "rejections": 0,
+      "restarts": 0,
+      "kills": 0,
+      "dbReads": 6,
+      "discarded": 0,
+      "digest": "a28b8513d2772dedd389e02f9e008f1c9bc65bd10c179f4bc3a3bc479ae0b38a"
+    }
+  ]
+}

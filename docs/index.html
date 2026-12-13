@@ -310,7 +310,7 @@ pwsh -NoProfile -File experiments/replay.ps1
 <tr>
 <td data-label="Stage">E3.4a · Investigation complete</td>
 <td data-label="Question">Which facts need to survive writer loss, and who should own them?</td>
-<td data-label="Evidence required">OmO identified duplicated metadata, facts the engine cannot reconstruct, and expiry effects that cross run databases. The next experiment is proposed.</td>
+<td data-label="Evidence required">OmO identified duplicated metadata, facts the engine cannot reconstruct and expiry effects that cross run databases.</td>
 </tr>
 <tr>
 <td data-label="Stage">E3.4 · Ready for decision</td>
@@ -320,7 +320,7 @@ pwsh -NoProfile -File experiments/replay.ps1
 <tr>
 <td data-label="Stage">E3.4b · In progress</td>
 <td data-label="Question">Which facts can be recovered from committed evidence alone?</td>
-<td data-label="Evidence required">OmO is building the isolated interruption experiment. Independent Codex is preparing tests on a separate export. The coordinator is checking stored facts and cost. Follow the <a href="#recovery">recovery log</a>.</td>
+<td data-label="Evidence required">The <a href="#recovery">recovery log</a> covers 1,046 stored-state comparisons and 15 paired cost trials. Interruption results and independent checks are pending.</td>
 </tr>
 <tr>
 <td data-label="Stage">E4 · Rust comparison</td>
@@ -770,7 +770,7 @@ pwsh -NoProfile -File experiments/replay.ps1
 <tr>
 <td data-label="Question">Which change should come next?</td>
 <td data-label="Owner">Project owner</td>
-<td data-label="Disposition">Proposed E3.4b experiment. Keep storage, retry semantics and the Rust design open until the required guarantee is clear.</td>
+<td data-label="Disposition">E3.4b experiment authorized. Keep storage, retry semantics and the Rust design open until the required guarantee is clear.</td>
 </tr>
 </tbody></table>
 <h2>Independent evidence</h2>
@@ -1063,4 +1063,82 @@ pwsh -NoProfile -File experiments/replay.ps1
 </tr>
 </tbody></table>
 <p>All copies start from <code>8224a24</code>, with the same executable sources as the accepted <code>6f8fbb6</code>. The <a href="#decision">experiment brief</a> defines the stop conditions. Use disposable synthetic stores only. Preserve ambiguous markers and withhold automatic recovery, migration and deployment pending a separate decision.</p>
+<h2>Acknowledged exchanges</h2>
+<p>The coordinator replayed the two public v1 suites with a separate state model. After each complete reply and before the next request, the observer checked the reply, the adapter snapshot and its checksum, the absence of an unfinished marker and every present run database. Each database check used a fresh read-only SQLite connection with a read transaction. The supplemental cases also matched their golden input hashes.</p>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th align="right">Requests checked</th>
+<th align="right">Expected rejections</th>
+<th align="right">Cold restarts</th>
+<th align="right">Forced stops included</th>
+<th align="right">Run databases read</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Suite">Frozen v1 · 32 cases</td>
+<td align="right">761</td>
+<td align="right">85</td>
+<td align="right">16</td>
+<td align="right">5</td>
+<td align="right">773</td>
+</tr>
+<tr>
+<td data-label="Suite">E3.1 v1 · 17 cases</td>
+<td align="right">285</td>
+<td align="right">7</td>
+<td align="right">10</td>
+<td align="right">3</td>
+<td align="right">264</td>
+</tr>
+</tbody></table>
+<p>All 1,046 observations matched. Some exchanges have no run yet. Others have multiple runs. The model checked required and optional slots, closure, outcomes, expiry, retirement, original part positions, lengths and digests, seals, readiness, skipped counts and generation. The global clock matched the envelope rules. Native clocks were monotonic and bounded by that clock. An idle run can lag it.</p>
+<p>Seven mutations of captured observations failed at the expected comparison. They changed global time, part count, part digest, pipe order, generation, cancellation or scope. The observer checks selected facts. It does not rebuild the search index or prove that a particular caller received a reply.</p>
+<p>The <a href="../verification/recovery/state.json">state summary</a> gives the first detection site and per-case counts. The <a href="../verification/recovery/barriers.jsonl">request records</a> contain a hash of each parsed reply and observed state. The six earlier <a href="#publication">publication cuts</a> also reproduced their saved observations.</p>
+<h2>Cost of a shared snapshot</h2>
+<p>Even a greeting at the same tick rewrote the whole adapter snapshot. Each additional idle scope in this workload added <strong>334 bytes</strong>. A greeting made zero measured SQLite query calls at every size. The rewrite grew with the number of scopes.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Live scopes</th>
+<th align="right">Snapshot</th>
+<th align="right">Total metadata written per greeting</th>
+<th align="right">Flush requests</th>
+<th align="right">Renames</th>
+<th align="right">Median greeting</th>
+<th align="right">Median cold attach</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td align="right">463 B</td>
+<td align="right">470 B</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">3.28 ms</td>
+<td align="right">240.35 ms</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td align="right">2,801 B</td>
+<td align="right">2,808 B</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">2.62 ms</td>
+<td align="right">223.18 ms</td>
+</tr>
+<tr>
+<td align="right">32</td>
+<td align="right">10,817 B</td>
+<td align="right">10,824 B</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">3.43 ms</td>
+<td align="right">184.40 ms</td>
+</tr>
+</tbody></table>
+<p>Five paired trials per size alternated plain and metered workers on fresh Windows stores. All 355 paired exchanges had equal replies and snapshot bytes. Each pair ended with equal selected native facts. One target stored a 17-byte sealed stream. Other scopes had the same two-pipe plan and no data. The seven extra bytes are the pending marker. A rejected rebuild, a read and a search wrote the same metadata volume as a greeting after publication.</p>
+<p>Times are medians from the plain workers, including local IPC. Cold attach starts before launching a new process against an existing directory. OS caches were warm and machine load varied. These samples establish a byte cost. They do not establish a latency trend or measure physical disk writes. The meter counts successful JavaScript flush requests, renames and SQLite statement calls through <code>get</code>, <code>all</code> and <code>iterate</code>. See <a href="../verification/recovery/cost.json">all calls and medians by operation</a>. E2.4 measured a separate citation layout.</p>
+<p>An initial setup trial used <code>READY</code> as a code query and failed the one-hit assertion because v1 codes require a digit. The recorded pairs use <code>READY7</code>. No engine or contract change was needed.</p>
 </section><footer><span>reef-context · Research documentation</span><a href="#guide">Back to top</a></footer></main></body></html>

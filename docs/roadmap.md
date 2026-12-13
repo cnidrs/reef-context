@@ -18,9 +18,9 @@
 | E3.2 · Historical baseline | Can a thin adapter use the real TypeScript engine? | 31/32 frozen scenarios and 15/17 extra v1 scenarios passed. Each first mismatch occurred on a rebuild with open evidence. |
 | E3.2a · Accepted within v1 | Can the engine publish sealed sources while another stream is open? | 32/32 frozen and 17/17 supplemental scenarios passed, including all 23 previously unreached requests. Six process interruptions confirmed the observed SQLite boundary. |
 | E3.3 · Review complete | Can a separate reviewer reproduce and challenge the adapter? | 14/14 additional scenarios passed. The reviewer accepted the two historical test revisions and reproduced the directory-wide recovery limitation on both builds. |
-| E3.4a · Investigation complete | Which facts need to survive writer loss, and who should own them? | OmO identified duplicated metadata, facts the engine cannot reconstruct, and expiry effects that cross run databases. The next experiment is proposed. |
+| E3.4a · Investigation complete | Which facts need to survive writer loss, and who should own them? | OmO identified duplicated metadata, facts the engine cannot reconstruct and expiry effects that cross run databases. |
 | E3.4 · Ready for decision | What must survive an interruption and who may resume work? | Choose the scope of writer ownership, acknowledgement, recovery and failure isolation. Contract and storage choices remain open. |
-| E3.4b · In progress | Which facts can be recovered from committed evidence alone? | OmO is building the isolated interruption experiment. Independent Codex is preparing tests on a separate export. The coordinator is checking stored facts and cost. Follow the [recovery log](recovery.md). |
+| E3.4b · In progress | Which facts can be recovered from committed evidence alone? | The [recovery log](recovery.md) covers 1,046 stored-state comparisons and 15 paired cost trials. Interruption results and independent checks are pending. |
 | E4 · Rust comparison | Which implementation best fits a supervised local worker? | A Rust adapter, equivalent outcomes, controlled measurements |
 | Later · Polyp | Can the actual worker enforce the same guarantees? | Independently observed ownership, revocation, shutdown and recovery |
 
