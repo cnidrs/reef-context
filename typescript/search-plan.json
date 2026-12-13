@@ -1,0 +1,107 @@
+{
+  "corpus": [
+    "worker.log",
+    "prior.log",
+    "current.log",
+    "violet.log",
+    "warning.log"
+  ],
+  "extra": {
+    "compiler.log": "error E0425 cannot find value abcdefinition in this scope\r\n",
+    "trace.log": "﻿first line\r\n\r\n\r\njob reference mdictation encountered in integration\r\n",
+    "accent.log": "révision opérateur confirmée\n"
+  },
+  "queries": [
+    [
+      "MISMATCH",
+      "worker.log",
+      "ordinary"
+    ],
+    [
+      "completed",
+      "worker.log",
+      "ordinary"
+    ],
+    [
+      "quasar",
+      "prior.log",
+      "ordinary"
+    ],
+    [
+      "healthy",
+      "current.log",
+      "ordinary"
+    ],
+    [
+      "E0425",
+      "compiler.log",
+      "ordinary"
+    ],
+    [
+      "opérateur",
+      "accent.log",
+      "ordinary"
+    ],
+    [
+      "mismat",
+      "worker.log",
+      "prefix"
+    ],
+    [
+      "violetmea",
+      "violet.log",
+      "prefix"
+    ],
+    [
+      "operateur",
+      "accent.log",
+      "accent"
+    ],
+    [
+      "ismatch",
+      "worker.log",
+      "infix"
+    ],
+    [
+      "oletmea",
+      "violet.log",
+      "infix"
+    ],
+    [
+      "dictation",
+      "trace.log",
+      "infix"
+    ],
+    [
+      "mismotch",
+      "worker.log",
+      "typo"
+    ],
+    [
+      "quasor",
+      "prior.log",
+      "typo"
+    ],
+    [
+      "E0427",
+      null,
+      "absent identifier"
+    ],
+    [
+      "E0426",
+      null,
+      "absent identifier"
+    ],
+    [
+      "nonexistentzzzzz",
+      null,
+      "unrelated"
+    ],
+    [
+      "unrelatedsmoke",
+      null,
+      "unrelated"
+    ]
+  ],
+  "method": "Top source must equal the label, including no match for null. Single words. Allow prefixes and misspellings for ordinary text. Require distinct identifiers. Same plain-text chunks and FTS5 Porter tokenizer. SQL control only uses native prefix match with BM25. No claim of general retrieval accuracy."
+}

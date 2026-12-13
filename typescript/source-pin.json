@@ -1,0 +1,555 @@
+{
+  "url": "https://github.com/mksglu/context-mode",
+  "commit": "32e8e36b2e3e3384262e65ee8710a162f15da0bf",
+  "tree": "3e9ac9d37521091384effc7f6c6f8b3f8251deec",
+  "sourceVersion": "2.2.17",
+  "license": "Elastic-2.0",
+  "scope": "Unmodified source selection for local tests. Original repository had no npm lockfile. Lock in this research project records the offline dependency resolution.",
+  "gitBlobs": [
+    {
+      "mode": "100644",
+      "blob": "15259beb88afda1c8790d41cdf948c9e0e4f211d",
+      "path": "LICENSE"
+    },
+    {
+      "mode": "100644",
+      "blob": "beddb4c704058c41ede21a42ffff42004ad5ba95",
+      "path": "package.json"
+    },
+    {
+      "mode": "100644",
+      "blob": "f019daf3e1ecd49c0f9479e568e92127b58299bc",
+      "path": "src/core/compaction/candidates.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "a9fe77ad067b0ad80683419ad03d4e90d4a81db0",
+      "path": "src/core/compaction/recall.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "87c93ed4ff8ee93cdf96f111b76f521e44c90601",
+      "path": "src/core/compaction/render.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "7c38779cf8dad20b5c364ecae44ea21574395f0f",
+      "path": "src/core/compaction/score.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "58b7a2aab7916bcc0f20c898d9f019e30945b2b2",
+      "path": "src/core/contracts/agents.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "e259d820228bb964babd119bbe78cc810ba315e5",
+      "path": "src/core/contracts/client-map.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "98e6a8ec2c71042f2335f77d7ba40bd9354b98a5",
+      "path": "src/core/contracts/constants.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "eb6b8c876b0da4d39e70bc1cc1722897555f366b",
+      "path": "src/core/contracts/errors.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "99b2fb9caac623fe7ac7c8b659b80712a28c307b",
+      "path": "src/core/contracts/types.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "294fe05ee49c23cbccc6a2f0108ecf2b9424afb3",
+      "path": "src/core/hooks/decision.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "41fb2e1e9eda64dded179bdcac82647756b5fa2a",
+      "path": "src/core/hooks/detached.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "4bf7132c736016b7aacf731fcc47c2eaacf1ce78",
+      "path": "src/core/hooks/dispatch.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "7fda8917ba86113b994f29b30d066530d88b32f7",
+      "path": "src/core/hooks/fallback.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "13f1e32659ee505f6da850d20c913826c75cd487",
+      "path": "src/core/hooks/handle-query.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "e4e9cf7b3cdf17a0cdb55f6527fde2227a1d950e",
+      "path": "src/core/hooks/io.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "8ea59076972d5570e506d767dfce584923f92754",
+      "path": "src/core/hooks/spool.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "17838f8b0440716cafa8ab766de4a3fc85401396",
+      "path": "src/core/hooks/throttle.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "1f04b89038ed30764978eb5d6f5a731bcb05d71e",
+      "path": "src/core/index/auto-memory.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "4bef7058582a3f989cb8790da1fa037992d11790",
+      "path": "src/core/index/chunk.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "a73d20319bb3457b96c11f4590059193725b3033",
+      "path": "src/core/index/html-text.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "228e8980ff759c40f376b73b7c89a52851971b0a",
+      "path": "src/core/index/select.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "a89c80a2a46bd6b6be61d936540135e1bd5885cb",
+      "path": "src/core/index/shape.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "56623ed457837b101f23922cbb5748da39f2c6b5",
+      "path": "src/core/index/text.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "6220b7169af42ea73e3e64a25e7b51a11b9b462b",
+      "path": "src/core/index/units.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "b70c284c8b5fb3d0f162bea36ef1fb1581acb718",
+      "path": "src/core/index/walk.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "206dd39a4f16ac4f82780bf5c6df2d42dfbca0ca",
+      "path": "src/core/journal/append.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "99131723f0d99d9d9f0034dcb973beff61b096f7",
+      "path": "src/core/journal/own-call.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "b68eb563a7e8bbd10d64d2f04462cf283f57ed0c",
+      "path": "src/core/journal/read.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "6b0ccffddafc69eb596baed2f789df5da2e44e84",
+      "path": "src/core/lifecycle/exit.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "9359f700f7b975be10e0a28d1af462758094bc2a",
+      "path": "src/core/ops/atomic-file.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "9a224ba2500772295c5c2ba91956f67d324033bf",
+      "path": "src/core/ops/bundle-dir.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "3f6c36294e19f26ad7c020c1d404bff4c9c891d7",
+      "path": "src/core/ops/db-heal.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "27bac7ee360cad22187305cac7bb7121b49be4f3",
+      "path": "src/core/ops/detect-v1.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "aac9d64e3bd40725c0ab426f3ba83d4413b6cbe9",
+      "path": "src/core/ops/doctor-config.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "7f6664aa72203ec5d194abec066be1ceb6352dec",
+      "path": "src/core/ops/doctor-db.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "59bf04926cf1e03d62a08497696266c7f1a485ba",
+      "path": "src/core/ops/doctor-env.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "c81018b89339813670e2d0c24ac0a828c1e35791",
+      "path": "src/core/ops/doctor-hook.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "085c69ef8f443364f330de7a4285d9cd971b188d",
+      "path": "src/core/ops/doctor-issue.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "1e83dc4964904b740a8a98a2333a89b3fc794b00",
+      "path": "src/core/ops/hook-shape.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "6906f0109788207d96ac2c68760d8da36c4a12c1",
+      "path": "src/core/ops/host-config.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "e76c316620a65415574aee29e243eaef65d9f19d",
+      "path": "src/core/ops/host-text.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "5bfa385a11e3481998a8ec9be2051d4dc0a06b98",
+      "path": "src/core/ops/host-write.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "9a06d37800d0ea07567ccc2547b78d1e166f92b9",
+      "path": "src/core/ops/omp-import.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "f7052f44f7628143be0805f2151a0a8ec8cb496a",
+      "path": "src/core/ops/plugin-root.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "01750513a105d9e094f81e34cdccee8093a935b3",
+      "path": "src/core/ops/plugin-swap.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "1b128e3e98da2eb4cfec110a85024db5abb49295",
+      "path": "src/core/ops/report.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "e381a6770014ef13853463d60d7396ed3873c724",
+      "path": "src/core/ops/uninstall.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "783f0dbf89fa28a9b70d3af733c3d4fbfa2aa5d6",
+      "path": "src/core/ops/unsupported-host.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "46d677c7a8a2df0b95f3cdefb6b5e6a8c4d3adf8",
+      "path": "src/core/ops/v1-remove.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "0b4889fe4ddc219b77f60bb090f80fce1747b648",
+      "path": "src/core/ops/verify-sums.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "896def30df794e4df7ec240f80c01a207a510c4a",
+      "path": "src/core/policy/decide.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "45967cca3a233fb1309142999c6347fe4d3e103a",
+      "path": "src/core/policy/lexer.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "ef2026835e38df7130a73bfb43a56b86e3a41a01",
+      "path": "src/core/policy/own-file.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "552b600076f187174b3ec9f1cd2c7825537841ec",
+      "path": "src/core/policy/parse.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "2305efba3d0d6d3033221e88b7688621f5c38919",
+      "path": "src/core/policy/powershell.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "1e76168cf1b46fbbab481d90821113982340ed65",
+      "path": "src/core/policy/read-deny.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "cfcdd088e8db42fbfa22844e28f0fff39902fca1",
+      "path": "src/core/policy/read-media.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "bca4605ba27748fde6f6513983be469ae656cadc",
+      "path": "src/core/policy/subagent.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "2f8c93a13726aafb0ea71e258fd9ee84e4e094f9",
+      "path": "src/core/policy/unwrap.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "1a180e0dfbc42a310c5f4cdb359be31933740e21",
+      "path": "src/core/policy/user-deny.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "25d5a2251e2ccc593c7a753102ca8188b9f92843",
+      "path": "src/core/project/config-dir.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "6742309918eda11b6e3b94dd755d49d5a2a1b404",
+      "path": "src/core/project/contain.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "fa9daf17efdff3fb4c1721de1cdb0c4161f398c6",
+      "path": "src/core/project/resolve.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "6861ccb3c26726ae4b6740fa1830278a80b231bd",
+      "path": "src/core/project/sha256.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "e9da907874abceb180d5ceccedd4c7fe17c2f283",
+      "path": "src/core/sandbox/cap.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "2ee209e9f74ce385266138d784b1d7c257b4056d",
+      "path": "src/core/sandbox/env.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "ac33ecff31203e94802dced09709aa23cdc638b2",
+      "path": "src/core/sandbox/fetch.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "3d9a6f1416a2df778b78eea94f6c80434a7c3429",
+      "path": "src/core/sandbox/host-node.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "591bd46ba87c8040991bd60eb81e0af14122f66b",
+      "path": "src/core/sandbox/kill.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "9dbe01ba87af714e406fd39d295bcb171fc86022",
+      "path": "src/core/sandbox/path-entries.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "863cbcc3059c49ca1b0a67541a959b06499a3f01",
+      "path": "src/core/sandbox/runtimes.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "6641661b7e5bb1ab2b8048b7148f60c46250e765",
+      "path": "src/core/sandbox/spawn.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "0c645c2aefe8bee192c62b3e98afa71cb49e24be",
+      "path": "src/core/sandbox/win-build.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "455c08f46714d5907280b466d7b7cbd4973200a0",
+      "path": "src/core/store/cleanup.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "aba93328edd001459e55b5df023b44f1572914db",
+      "path": "src/core/store/db.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "e7031612fe5599c0ea04712ac35714c334c912b8",
+      "path": "src/core/store/fts.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "f77a242d3bd8333e4061820d7c705add053c2c75",
+      "path": "src/core/store/lost-bet.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "facc3d112df2865790a7c4fed994b74003b333aa",
+      "path": "src/core/store/open-read.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "852aad5db7920c668b09f66ee70ca275e2fa1486",
+      "path": "src/core/store/ordered-read.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "4c175a035ef43cb9a5267b95d6382bfca7f0ff3a",
+      "path": "src/core/store/owners.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "5579dcb6553caa0753b3990a142e2b31734928db",
+      "path": "src/core/store/schema.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "ec45ef36e818bb4a65b175a654bb90767754a416",
+      "path": "src/core/store/snippet.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "a0fe98ee89fe1d1726ef3388177414ff2634768f",
+      "path": "src/core/store/words.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "f100989c9dfc54b6bc147ff4fe0788b14122e68c",
+      "path": "src/core/tools/batch.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "f02beeb2ed5078df650cb17b2bb4c281b5d9bf91",
+      "path": "src/core/tools/doctor.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "a58d1a2c4a78c1bef2ea4428629d6a8c35b23291",
+      "path": "src/core/tools/execute.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "52a48201f2564c812d31cb792c9b8af7d9e75fd1",
+      "path": "src/core/tools/index.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "22b3509399af1427bb2fa469e1662aa61bfc373b",
+      "path": "src/core/tools/purge.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "a8cf656c4e4488b095d47f7be685c49a3e07b4e6",
+      "path": "src/core/tools/registry.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "5f07f126194eef2bce535e0af97ae9ec037314d5",
+      "path": "src/core/tools/resume.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "fba5b4010bfaf91ad5ae395b4626f993404b309d",
+      "path": "src/core/tools/run-wrapper.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "ff1249dc9fc58532bc72d84de5122489a9948286",
+      "path": "src/core/tools/search.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "0e189462aa591d07efa102ba6f3117ed53839a14",
+      "path": "src/core/tools/stats.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "1bed242d37b1eeeb58d0f0d296c05164d14b270d",
+      "path": "src/core/tools/upgrade.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "40c57afc880f46b4ecd12a2faaa91613bc14fd0a",
+      "path": "src/prompt/_generated.d.ts"
+    },
+    {
+      "mode": "100644",
+      "blob": "103ee168d9b9c6aadcd55303a9fcfe77f7f128eb",
+      "path": "src/prompt/hooks/read-deny-range.md"
+    },
+    {
+      "mode": "100644",
+      "blob": "4697485ac9f88a0d0102781a772f96950bd794c1",
+      "path": "src/prompt/hooks/read-deny.md"
+    },
+    {
+      "mode": "100644",
+      "blob": "8a88f5e13c25bbeca0afa40cb950be9e7926663b",
+      "path": "src/prompt/instructions.md"
+    },
+    {
+      "mode": "100644",
+      "blob": "29c09df3f4a76f9cba11a6a1b9ea063e1d0f2af3",
+      "path": "src/prompt/tools/ctx_batch.md"
+    },
+    {
+      "mode": "100644",
+      "blob": "07283d5ecd80a6a347648f8344a7840bd1c10df9",
+      "path": "src/prompt/tools/ctx_doctor.md"
+    },
+    {
+      "mode": "100644",
+      "blob": "0fad0830503c7be2cf9efa6810affb60d67d6d4b",
+      "path": "src/prompt/tools/ctx_execute.md"
+    },
+    {
+      "mode": "100644",
+      "blob": "d15b9048596885a0ba91ab3f771d3a3db9526672",
+      "path": "src/prompt/tools/ctx_index.md"
+    },
+    {
+      "mode": "100644",
+      "blob": "18abdf86a94edc14f4c37cfe90232e8712137384",
+      "path": "src/prompt/tools/ctx_purge.md"
+    },
+    {
+      "mode": "100644",
+      "blob": "1b2555202cac51c082905619b5ed087df556b0f2",
+      "path": "src/prompt/tools/ctx_resume.md"
+    },
+    {
+      "mode": "100644",
+      "blob": "e3ab8fe797da3a45a559fe88d5424b200b6f1028",
+      "path": "src/prompt/tools/ctx_search.md"
+    },
+    {
+      "mode": "100644",
+      "blob": "5fc0a4798283ccf7ba7aac55230f2b14a8a17e25",
+      "path": "src/prompt/tools/ctx_stats.md"
+    },
+    {
+      "mode": "100644",
+      "blob": "a878ddc40391206742a5a2edb9eb3e4738b8614d",
+      "path": "src/prompt/tools/ctx_upgrade.md"
+    }
+  ]
+}

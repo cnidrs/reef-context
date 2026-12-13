@@ -1,0 +1,5 @@
+Reef Context · Local research build · Workstream B
+Modified work using Context Mode v2.2.17, Copyright 2026 Mert Koseoglu, Elastic License 2.0.
+https://github.com/mksglu/context-mode/tree/32e8e36b2e3e3384262e65ee8710a162f15da0bf
+Source excerpts in upstream/ are unchanged. See upstream/LICENSE or the adjacent LICENSE.
+The research build adds original per-stream storage, command records, one isolated database per run, range references, controlled release, retirement and a test harness. It bundles selected upstream functions without the upstream command service. The compiled file is a modified build. No license grant for redistribution of the added research code is made here. This research has not undergone distribution or hosting review.

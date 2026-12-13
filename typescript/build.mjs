@@ -1,0 +1,10 @@
+import {build} from 'esbuild';
+import {writeFileSync} from 'node:fs';
+const m=await build({entryPoints:['engine.ts'],bundle:true,platform:'node',format:'esm',target:'node24',outfile:'dist/engine.mjs',metafile:true,legalComments:'inline',banner:{js:'// Modified research build including Context Mode 2.2.17 by Mert Koseoglu. See LICENSE and NOTICE.txt.'}});
+const sources=Object.keys(m.metafile.inputs).filter(p=>p.includes('upstream/')).sort();
+if(!sources.includes('upstream/src/core/store/fts.ts'))throw Error('Missing upstream FTS');
+writeFileSync('dist/inputs.json',JSON.stringify(m.metafile,null,2)+'\n');
+import {copyFileSync} from 'node:fs';
+copyFileSync('upstream/LICENSE','dist/LICENSE');
+copyFileSync('NOTICE.txt','dist/NOTICE.txt');
+console.log('Bundled upstream modules',sources.length);
