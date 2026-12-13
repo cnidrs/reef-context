@@ -57,6 +57,8 @@ Each run matched 12 pairs of uninterrupted workers with and without the observer
 
 The 40 cold starts tested startup only. No request was sent in those processes. The two successful opens establish neither attachment to a run nor permission to retry. A separate stop during an unknown outcome served as a comparison with cancellation. It is outside the 20 scored cases.
 
+**Builder environment.** The OmO CLI exited successfully. It reported an unavailable Bun child reaper on Windows, an exhausted memory shutdown budget, one timer closed by Senpi and memory reflection running without its optional sandbox under the configured automatic policy. These warnings concern the builder session. The test workers had separate exit observations. This experiment makes no claim about harness isolation or general process-tree accounting.
+
 For independent review, start from the [frozen guide](../verification/e3.4b/index.html). Verify the original manifest and run a new export. Check the actual worker and the SQL or ticket boundary before crediting a forced stop. In particular, compare cancellation with unknown, both sides of ticket consumption and the three paths that stop after A expires. The same saved state arose through different histories in each group. Issue separate conclusions on the experiment and the architecture decision.
 
 | Evidence | Owner | Method |
