@@ -21,9 +21,10 @@ pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px sol
 @media(max-width:680px){main{width:calc(100% - 32px)}section{padding:22px 0}table,tbody,tr,td{display:block}thead{display:none}tr{margin:14px 0}td{padding:8px 12px}td:first-child{background:#102b36;color:var(--teal)}td:not(:first-child):before{content:attr(data-label);display:block;font-size:.82rem;color:#9fbfd4;font-weight:650}}
 @media print{html,body,main{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#07151c!important}tr{break-inside:avoid}@page{margin:0}main{padding:24px}}
 </style></head><body><main>
-<header><span class="tag">Reef / Local evidence</span><nav><a href="#guide">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#e3">Baseline</a><a href="#publication">Publication</a><a href="#decision">Decision</a></nav></header><section id="guide"><div class="tag">01 / Project guide</div><h1>reef-context</h1>
+<header><span class="tag">Reef / Local evidence</span><nav><a href="#guide">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#e3">Baseline</a><a href="#publication">Publication</a><a href="#decision">Decision</a><a href="#recovery">Recovery</a></nav></header><section id="guide"><div class="tag">01 / Project guide</div><h1>reef-context</h1>
 <p>A local evidence engine for <a href="https://github.com/cnidrs/reef">Reef</a>. Recover the original output of an engineering run, follow a search result back to exact bytes and tell which results are incomplete.</p>
 <p><strong>E3.2a passed independent review for serialized, local v1 use.</strong> The TypeScript reference passed 63 scenarios across 1,304 requests. Completed streams are searchable while other streams remain open. A failed exchange can still block unrelated runs in the same directory. The <a href="#decision">E3.4 decision brief</a> explains the options. The results cover synthetic inputs. Live assignment remains disabled.</p>
+<p>The <a href="#recovery">E3.4b recovery experiment</a> measures what survives an interruption. The existing refusal policy stays in force.</p>
 <h2>Why it exists</h2>
 <p>An agent runs formatting, tests and a final inventory. The commands exit <code>0, 7, 0</code>. A useful handoff identifies the failed test, gives a reviewer a bounded citation to its error stream and keeps the previous failure out of a search scoped to a later healthy run.</p>
 <p>Three questions need different answers.</p>
@@ -317,9 +318,9 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required">Choose the scope of writer ownership, acknowledgement, recovery and failure isolation. Contract and storage choices remain open.</td>
 </tr>
 <tr>
-<td data-label="Stage">E3.4b · Proposed only</td>
+<td data-label="Stage">E3.4b · In progress</td>
 <td data-label="Question">Which facts can be recovered from committed evidence alone?</td>
-<td data-label="Evidence required">Compare derived metadata, inject interrupted operations and test isolation between scopes in a disposable observer experiment. Require a separate implementation decision.</td>
+<td data-label="Evidence required">OmO is building the isolated interruption experiment. Independent Codex is preparing tests on a separate export. The coordinator is checking stored facts and cost. Follow the <a href="#recovery">recovery log</a>.</td>
 </tr>
 <tr>
 <td data-label="Stage">E4 · Rust comparison</td>
@@ -996,8 +997,8 @@ pwsh -NoProfile -File experiments/replay.ps1
 <p><strong>Keep the frozen build as the comparison. First decide whether an unrelated, healthy run must continue after a failed exchange.</strong> If the goal is limited to acknowledged v1 behavior, the current conservative refusal is a viable baseline. If healthy runs must remain available, require evidence that neither the shared clock nor an incomplete expiry sweep can invalidate the apparently healthy run. Moving or deleting the marker alone cannot supply that proof.</p>
 <p>I recommend a test-only E3.4b investigation before choosing a schema. Start with the north/south failure and the three-scope expiry schedule. They distinguish a local failure from a directory-wide obligation. Compare command cancellation with unknown execution to expose information lost by deriving metadata. If recovery must also answer what happened to a specific retry, require a stable operation identity and a result committed with its effect. Avoid adding an operation ledger solely to answer current-state queries.</p>
 <p>Before an implementation decision, record four explicit choices. Define the unit of exclusive writer ownership, the authoritative commit and caller acknowledgement points, the smallest scope that must refuse service after uncertainty, and whether callers require historical operation answers. Keep v1, optional full-density coverage, E2.4 storage, Rust and memory decisions separate.</p>
-<h2>E3.4b · Proposed decision test</h2>
-<p><strong>Proposal only.</strong> Retain the current refusal behavior as the comparison. Use disposable synthetic copies, an external observer and the existing protocol. Record the exact stop point, the independently visible state, the adapter snapshot and marker, any complete reply and two cold starts. Preserve the untouched control. A missed stop point fails the experiment.</p>
+<h2>E3.4b · Original experiment brief</h2>
+<p><strong>Test scope approved.</strong> Follow the <a href="#recovery">recovery log</a> for results. Retain the current refusal behavior as the comparison. Use disposable synthetic copies, an external observer and the existing protocol. Record the exact stop point, the independently visible state, the adapter snapshot and marker, any complete reply and two cold starts. Preserve the untouched control. A missed stop point fails the experiment.</p>
 <table>
 <thead>
 <tr>
@@ -1029,4 +1030,37 @@ pwsh -NoProfile -File experiments/replay.ps1
 </tbody></table>
 <p>Calibrate with stale generation, incorrect part counts, omitted cancellation, swapped scopes, reordered pipes, incorrect global time, a false recovery, an incomplete sweep reported as complete and a second rebuild mistaken for a retry. Require detection for the intended reason in each case. Stop if instrumentation changes the transition, a control escapes detection, acknowledged history changes, an unavailable store serves data or the experiment requires a protocol change.</p>
 <p>Rollback means setting the disposable experiment aside and retaining its results. Preserve the baseline and every unresolved marker. No migration, automatic repair, new wire operation or deployment is authorized by this brief.</p>
+</section><section id="recovery"><div class="tag">07 / Recovery</div><h1>Recovery after an interrupted exchange</h1>
+<p><strong>E3.4b is in progress.</strong> Can an operator distinguish a committed native change, an updated adapter snapshot and a reply seen by the caller? All three can happen at different points. Treat an incomplete exchange as unresolved.</p>
+<h2>Work split</h2>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Owner</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Evidence">Acknowledged state</td>
+<td data-label="Owner">Coordinator</td>
+<td data-label="Method">Compare the stored facts after 761 frozen and 285 supplemental v1 requests.</td>
+</tr>
+<tr>
+<td data-label="Evidence">Interrupted state</td>
+<td data-label="Owner">OmO</td>
+<td data-label="Method">Pause the adapter at named boundaries. Observe the process, the SQLite commits, the files and two fresh starts.</td>
+</tr>
+<tr>
+<td data-label="Evidence">Independent checks</td>
+<td data-label="Owner">Codex reviewer</td>
+<td data-label="Method">Develop the checker and negative controls on a separate export before seeing the experiment.</td>
+</tr>
+<tr>
+<td data-label="Evidence">Cost</td>
+<td data-label="Owner">Coordinator</td>
+<td data-label="Method">Measure bytes, flushes, renames, native reads and latency at increasing scope counts.</td>
+</tr>
+</tbody></table>
+<p>All copies start from <code>8224a24</code>, with the same executable sources as the accepted <code>6f8fbb6</code>. The <a href="#decision">experiment brief</a> defines the stop conditions. Use disposable synthetic stores only. Preserve ambiguous markers and withhold automatic recovery, migration and deployment pending a separate decision.</p>
 </section><footer><span>reef-context · Research documentation</span><a href="#guide">Back to top</a></footer></main></body></html>

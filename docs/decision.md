@@ -113,9 +113,9 @@ I recommend a test-only E3.4b investigation before choosing a schema. Start with
 
 Before an implementation decision, record four explicit choices. Define the unit of exclusive writer ownership, the authoritative commit and caller acknowledgement points, the smallest scope that must refuse service after uncertainty, and whether callers require historical operation answers. Keep v1, optional full-density coverage, E2.4 storage, Rust and memory decisions separate.
 
-## E3.4b · Proposed decision test
+## E3.4b · Original experiment brief
 
-**Proposal only.** Retain the current refusal behavior as the comparison. Use disposable synthetic copies, an external observer and the existing protocol. Record the exact stop point, the independently visible state, the adapter snapshot and marker, any complete reply and two cold starts. Preserve the untouched control. A missed stop point fails the experiment.
+**Test scope approved.** Follow the [recovery log](recovery.md) for results. Retain the current refusal behavior as the comparison. Use disposable synthetic copies, an external observer and the existing protocol. Record the exact stop point, the independently visible state, the adapter snapshot and marker, any complete reply and two cold starts. Preserve the untouched control. A missed stop point fails the experiment.
 
 | Stage | Experiment | Evidence needed before proceeding |
 | --- | --- | --- |

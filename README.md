@@ -6,6 +6,8 @@ A local evidence engine for [Reef](https://github.com/cnidrs/reef). Recover the 
 
 **E3.2a passed independent review for serialized, local v1 use.** The TypeScript reference passed 63 scenarios across 1,304 requests. Completed streams are searchable while other streams remain open. A failed exchange can still block unrelated runs in the same directory. The [E3.4 decision brief](docs/decision.md) explains the options. The results cover synthetic inputs. Live assignment remains disabled.
 
+The [E3.4b recovery experiment](docs/recovery.md) measures what survives an interruption. The existing refusal policy stays in force.
+
 ## Why it exists
 
 An agent runs formatting, tests and a final inventory. The commands exit `0, 7, 0`. A useful handoff identifies the failed test, gives a reviewer a bounded citation to its error stream and keeps the previous failure out of a search scoped to a later healthy run.
