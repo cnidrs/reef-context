@@ -48,6 +48,8 @@ Consider a log with completed stdout and an unfinished stderr. A command may alr
 
 ## Interruption experiment
 
+[Compare the recorded states before and after commit](interruptions.html) for each of the three stream configurations.
+
 The [outside observer](../verification/publication/cuts.py) starts a real adapter in a disposable directory. A [test-only Node preload](../verification/publication/pause.mjs) pauses the writer just before or just after the SQLite commit of generation 2. It records the proposed generation, transaction state and indexed codes. The production source has no pause switch.
 
 An independent SQLite connection checks the visible generation, code references, original parts and seals before and after forced writer exit. The observer checks that no reply was returned, then starts two fresh adapter processes without instrumentation. It verifies the exact refusal reason and rechecks both stores. Only the designated barrier counts as an interruption. A startup error or a missed pause fails the test.

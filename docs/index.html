@@ -669,6 +669,7 @@ pwsh -NoProfile -File experiments/replay.ps1
 </tr>
 </tbody></table>
 <h2>Interruption experiment</h2>
+<p><a href="interruptions.html">Compare the recorded states before and after commit</a> for each of the three stream configurations.</p>
 <p>The <a href="../verification/publication/cuts.py">outside observer</a> starts a real adapter in a disposable directory. A <a href="../verification/publication/pause.mjs">test-only Node preload</a> pauses the writer just before or just after the SQLite commit of generation 2. It records the proposed generation, transaction state and indexed codes. The production source has no pause switch.</p>
 <p>An independent SQLite connection checks the visible generation, code references, original parts and seals before and after forced writer exit. The observer checks that no reply was returned, then starts two fresh adapter processes without instrumentation. It verifies the exact refusal reason and rechecks both stores. Only the designated barrier counts as an interruption. A startup error or a missed pause fails the test.</p>
 <p>The original E3.2 build supports the sealed-only calibration. The outside reader saw generation 1 before commit and generation 2 after commit. In both cases the last acknowledged adapter metadata still showed generation 1 and the in-flight marker remained. Both fresh adapter processes refused service on each trial.</p>
@@ -752,4 +753,114 @@ pwsh -NoProfile -File experiments/replay.ps1
 </tr>
 </tbody></table>
 <p>The <a href="#publication">publication handoff</a> records what the orchestrator reproduced. Independent review is in progress. Contract ratification, production recovery, a storage migration, the Rust comparison and memory integration are outside this decision.</p>
+<h2>What can a fresh reader know?</h2>
+<p><a href="interruptions.html">Explore the six recorded interruptions</a> with both streams sealed, one stream open or a repeated partial publication. Each pair of trials started with generation 1 and reached the proposed generation 2. At the earlier stop a separate reader saw generation 1. At the later stop it saw generation 2. Both stops left a generation 1 adapter snapshot, the same unfinished marker and no reply. All 12 attempts to reopen the adapter refused service.</p>
+<p>Three questions have different witnesses.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Evidence available today</th>
+<th>Remaining limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Question">What search view is visible?</td>
+<td data-label="Evidence available today">A consistent SQLite read of one run’s generation, readiness and references.</td>
+<td data-label="Remaining limit">Pending rows may belong to an older publication.</td>
+</tr>
+<tr>
+<td data-label="Question">Did this particular request commit?</td>
+<td data-label="Evidence available today">The test observer knows where it stopped the process. A normal reader has only the saved state.</td>
+<td data-label="Remaining limit">The unfinished marker contains no operation identity. Repeating a rebuild advances the generation again.</td>
+</tr>
+<tr>
+<td data-label="Question">Did the caller receive the reply or bytes?</td>
+<td data-label="Evidence available today">The test client records a complete response.</td>
+<td data-label="Remaining limit">A local database commit cannot establish that a caller received it.</td>
+</tr>
+</tbody></table>
+<p>The <a href="../verification/publication/cuts.py">transaction observer</a> covers the two measured stops. Interruption during initialization, metadata replacement, cleanup or output requires separate evidence. There is no power-loss or multi-writer claim.</p>
+<h2>Where the facts currently live</h2>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Current owner</th>
+<th>Implication for a redesign</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Fact">Original bytes, part boundaries and seals</td>
+<td data-label="Current owner">SQLite tables in <a href="../typescript/captures.ts">Captures</a></td>
+<td data-label="Implication for a redesign">Derive the accepted part count from actual parts. Total length alone loses retry boundaries.</td>
+</tr>
+<tr>
+<td data-label="Fact">Generation, readiness, current references and native skipped count</td>
+<td data-label="Current owner"><a href="../typescript/engine.ts">Run</a>, one database per scope</td>
+<td data-label="Implication for a redesign">Read a consistent snapshot through an engine API. The wire adapter currently maintains a second generation counter.</td>
+</tr>
+<tr>
+<td data-label="Fact">Full scope identity, command names and pipe order</td>
+<td data-label="Current owner"><a href="../adapters/typescript/store.ts">Adapter mapping</a></td>
+<td data-label="Implication for a redesign">Native identity is hashed. Required and optional slot lists cannot reconstruct names or pipes that never emitted a byte.</td>
+</tr>
+<tr>
+<td data-label="Fact">Outcomes, closure and cancellation</td>
+<td data-label="Current owner"><a href="../typescript/engine.ts">Engine commands</a> and <a href="../adapters/typescript/evidence.ts">wire evidence</a></td>
+<td data-label="Implication for a redesign">A missing row, an unknown exit and cancellation have three different meanings. The native nullable exit loses the last distinction.</td>
+</tr>
+<tr>
+<td data-label="Fact">Search coverage</td>
+<td data-label="Current owner"><a href="../adapters/typescript/search.ts">Search adapter</a> plus native index</td>
+<td data-label="Implication for a redesign">The ordered plan, source states and search mode determine per-source exclusions. A skipped count cannot reconstruct them.</td>
+</tr>
+<tr>
+<td data-label="Fact">Expiry, retired scope identities and time</td>
+<td data-label="Current owner">Per-run rows plus a directory-wide tick and mapping in the adapter</td>
+<td data-label="Implication for a redesign">A well-shaped request can expire multiple runs. A transaction in one run file does not cover the directory.</td>
+</tr>
+<tr>
+<td data-label="Fact">Handles, leases, grants and preview tickets</td>
+<td data-label="Current owner"><a href="../adapters/typescript/service.ts">Session service</a> and the live engine</td>
+<td data-label="Implication for a redesign">Require fresh authority after restart. Historical outcomes must never become reusable permissions.</td>
+</tr>
+</tbody></table>
+<p>The <a href="../adapters/typescript/service.ts">service</a> checks the envelope and clock, writes <code>wire.next</code>, processes expiry, dispatches the request, then replaces <code>wire.json</code>. Only then can <a href="../adapters/typescript/main.ts">the stdio writer</a> return a frame. A normal domain rejection also saves the advanced clock. An unexpected interruption can leave one marker blocking the whole directory.</p>
+<h2>What the saved traffic tells us</h2>
+<p>The orchestrator counted requests using the frozen schedules and original <a href="../verification/publication/observations/">candidate reports</a>. These figures describe test traffic. They are unsuitable as latency estimates or production workload forecasts.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th align="right">Requests</th>
+<th align="right">Passed envelope and clock</th>
+<th align="right">Read, receipt or search</th>
+<th align="right">Of these, same tick</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Input">Frozen v1</td>
+<td align="right">761</td>
+<td align="right">757</td>
+<td align="right">276</td>
+<td align="right">274</td>
+</tr>
+<tr>
+<td data-label="Input">Independent E3.3</td>
+<td align="right">258</td>
+<td align="right">256</td>
+<td align="right">85</td>
+<td align="right">85</td>
+</tr>
+<tr>
+<td data-label="Input">Total</td>
+<td align="right">1,019</td>
+<td align="right">1,013</td>
+<td align="right">361</td>
+<td align="right">359</td>
+</tr>
+</tbody></table>
+<p>Each request past those checks enters the marker and snapshot path. The counts exclude initialization and SQLite operations. For v1 the analysis followed each fixture’s tick and envelope against the passing case lengths. For E3.3 every saved request and reply was matched to the 14 transcript hashes. These are source-based counts of expected calls, with no direct measurement of filesystem writes.</p>
+<p>Two cases show why an optimization must consider time. In <a href="../conformance/cases/18-lease.jsonl">18-lease</a>, the denied receipt at q16 still advanced the clock from 8 to 10. In <a href="../conformance/cases/20-expiry.jsonl">20-expiry</a>, search q5 advanced it from 1 to 9. A same-tick read can still open a previously detached database. Verify actual effects at every owner before considering a way to skip metadata writes.</p>
 </section><footer><span>reef-context · Research documentation</span><a href="#guide">Back to top</a></footer></main></body></html>
