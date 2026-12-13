@@ -1,0 +1,44 @@
+[
+  {
+    "case": "close_before_capture",
+    "pass": true,
+    "requests": 9,
+    "restarts": 1,
+    "peak_reply_bytes": 462
+  },
+  {
+    "case": "prefix_across_loss",
+    "pass": true,
+    "requests": 11,
+    "restarts": 1,
+    "peak_reply_bytes": 162
+  },
+  {
+    "case": "codes_at_unicode_edges",
+    "pass": true,
+    "requests": 5,
+    "restarts": 0,
+    "peak_reply_bytes": 544
+  },
+  {
+    "case": "overlap_at_part_boundary",
+    "pass": true,
+    "requests": 7,
+    "restarts": 0,
+    "peak_reply_bytes": 786
+  },
+  {
+    "case": "dense_source",
+    "pass": true,
+    "requests": 12,
+    "restarts": 1,
+    "peak_reply_bytes": 364
+  },
+  {
+    "case": "two_leases",
+    "pass": true,
+    "requests": 15,
+    "restarts": 0,
+    "peak_reply_bytes": 148
+  }
+]

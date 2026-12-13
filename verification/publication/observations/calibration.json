@@ -1,0 +1,82 @@
+{
+  "engine": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+  "cuts": [
+    {
+      "mode": "sealed",
+      "edge": "before",
+      "prior": {
+        "generation": 1,
+        "state": "pending",
+        "skipped": 0,
+        "codes": [
+          "Q915"
+        ]
+      },
+      "writer": {
+        "edge": "before",
+        "row": {
+          "generation": 2,
+          "state": "ready",
+          "skipped": 0
+        },
+        "codes": [
+          "Q915",
+          "R812"
+        ],
+        "inTransaction": true
+      },
+      "visible": {
+        "generation": 1,
+        "state": "pending",
+        "skipped": 0,
+        "codes": [
+          "Q915"
+        ]
+      },
+      "forcedExit": true,
+      "reply": false,
+      "bytesVerified": true,
+      "metadataGeneration": 1,
+      "refusals": 2
+    },
+    {
+      "mode": "sealed",
+      "edge": "after",
+      "prior": {
+        "generation": 1,
+        "state": "pending",
+        "skipped": 0,
+        "codes": [
+          "Q915"
+        ]
+      },
+      "writer": {
+        "edge": "after",
+        "row": {
+          "generation": 2,
+          "state": "ready",
+          "skipped": 0
+        },
+        "codes": [
+          "Q915",
+          "R812"
+        ],
+        "inTransaction": false
+      },
+      "visible": {
+        "generation": 2,
+        "state": "ready",
+        "skipped": 0,
+        "codes": [
+          "Q915",
+          "R812"
+        ]
+      },
+      "forcedExit": true,
+      "reply": false,
+      "bytesVerified": true,
+      "metadataGeneration": 1,
+      "refusals": 2
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "base": "d162ef4b0e89962f361451dfd81e4a434b02aadc",
+  "testedCommit": "d67a36a3383ea8c50a960445551081da3c51ceec",
+  "node": "24.19.0",
+  "python": "3.12.14",
+  "platform": "Windows x64",
+  "originalEngine": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+  "engine": "0a9b2ab0b4e8f0ebd7d9564c370eb45fd93dda57d4a45b91f0fb648c7e7bc4d3",
+  "historicalExpectations": {
+    "typescript/verify.mjs": {
+      "originalSHA256": "25ed74439350d8d7d3673e52d4a1b4f474fb73dded84b489e4508b86144ef879",
+      "line": 34,
+      "originalAssertion": "assert.throws(()=>r.rebuild(t),/incomplete/);",
+      "candidateBefore": "C01 through C05 passed, stopped at C06",
+      "originalError": "Missing expected exception.",
+      "revisedSHA256": "5b52edf877fa2ce39775494babdc1a5436bd7a8c26b24d41e2654be1aa2eb18e",
+      "candidateAfter": "12 of 12"
+    },
+    "typescript/e23.test.mjs": {
+      "originalSHA256": "30d76584a733f06474e951d3ed0c1773d54f241757bf1eb310ed9ab303c5ef9e",
+      "line": 51,
+      "originalAssertion": "assert.throws(()=>resumed.rebuild(pass),/incomplete/);",
+      "candidateBefore": "5 of 6",
+      "originalError": "Missing expected exception.",
+      "revisedSHA256": "736699f45c7335535a418adb21a3624f1c5d7dffbe2596c9414d8229b480aa87",
+      "candidateAfter": "6 of 6"
+    }
+  },
+  "reruns": {
+    "v1-adapter": {
+      "unchanged": 31,
+      "changed": [
+        {
+          "name": "06-open",
+          "first": "q7",
+          "additional": 13
+        }
+      ]
+    },
+    "proposal-v1-adapter": {
+      "unchanged": 15,
+      "changed": [
+        {
+          "name": "03-open",
+          "first": "q10",
+          "additional": 6
+        },
+        {
+          "name": "13-exclusions",
+          "first": "q10",
+          "additional": 4
+        }
+      ]
+    }
+  },
+  "engineTests": {
+    "bundle": "0a9b2ab0b4e8f0ebd7d9564c370eb45fd93dda57d4a45b91f0fb648c7e7bc4d3",
+    "lock": "3d86f1b04d621b5b8e90570f6ab820c8b3c40e381b11b08efb3bb88dda5d2399",
+    "original": 12,
+    "targeted": 19,
+    "density": 6
+  },
+  "focused": 5,
+  "independentKit": "0d792fc3337d103b421d654b942d0dd3d14f207dcdffc0327d32e58b399fe142",
+  "reviewerDecision": "pending"
+}

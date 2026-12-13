@@ -1,0 +1,230 @@
+{
+  "engine": "0a9b2ab0b4e8f0ebd7d9564c370eb45fd93dda57d4a45b91f0fb648c7e7bc4d3",
+  "cuts": [
+    {
+      "mode": "sealed",
+      "edge": "before",
+      "prior": {
+        "generation": 1,
+        "state": "pending",
+        "skipped": 0,
+        "codes": [
+          "Q915"
+        ]
+      },
+      "writer": {
+        "edge": "before",
+        "row": {
+          "generation": 2,
+          "state": "ready",
+          "skipped": 0
+        },
+        "codes": [
+          "Q915",
+          "R812"
+        ],
+        "inTransaction": true
+      },
+      "visible": {
+        "generation": 1,
+        "state": "pending",
+        "skipped": 0,
+        "codes": [
+          "Q915"
+        ]
+      },
+      "forcedExit": true,
+      "reply": false,
+      "bytesVerified": true,
+      "metadataGeneration": 1,
+      "refusals": 2
+    },
+    {
+      "mode": "sealed",
+      "edge": "after",
+      "prior": {
+        "generation": 1,
+        "state": "pending",
+        "skipped": 0,
+        "codes": [
+          "Q915"
+        ]
+      },
+      "writer": {
+        "edge": "after",
+        "row": {
+          "generation": 2,
+          "state": "ready",
+          "skipped": 0
+        },
+        "codes": [
+          "Q915",
+          "R812"
+        ],
+        "inTransaction": false
+      },
+      "visible": {
+        "generation": 2,
+        "state": "ready",
+        "skipped": 0,
+        "codes": [
+          "Q915",
+          "R812"
+        ]
+      },
+      "forcedExit": true,
+      "reply": false,
+      "bytesVerified": true,
+      "metadataGeneration": 1,
+      "refusals": 2
+    },
+    {
+      "mode": "mixed",
+      "edge": "before",
+      "prior": {
+        "generation": 1,
+        "state": "pending",
+        "skipped": 0,
+        "codes": [
+          "Q915"
+        ]
+      },
+      "writer": {
+        "edge": "before",
+        "row": {
+          "generation": 2,
+          "state": "ready",
+          "skipped": 1
+        },
+        "codes": [
+          "Q915"
+        ],
+        "inTransaction": true
+      },
+      "visible": {
+        "generation": 1,
+        "state": "pending",
+        "skipped": 0,
+        "codes": [
+          "Q915"
+        ]
+      },
+      "forcedExit": true,
+      "reply": false,
+      "bytesVerified": true,
+      "metadataGeneration": 1,
+      "refusals": 2
+    },
+    {
+      "mode": "mixed",
+      "edge": "after",
+      "prior": {
+        "generation": 1,
+        "state": "pending",
+        "skipped": 0,
+        "codes": [
+          "Q915"
+        ]
+      },
+      "writer": {
+        "edge": "after",
+        "row": {
+          "generation": 2,
+          "state": "ready",
+          "skipped": 1
+        },
+        "codes": [
+          "Q915"
+        ],
+        "inTransaction": false
+      },
+      "visible": {
+        "generation": 2,
+        "state": "ready",
+        "skipped": 1,
+        "codes": [
+          "Q915"
+        ]
+      },
+      "forcedExit": true,
+      "reply": false,
+      "bytesVerified": true,
+      "metadataGeneration": 1,
+      "refusals": 2
+    },
+    {
+      "mode": "repeat",
+      "edge": "before",
+      "prior": {
+        "generation": 1,
+        "state": "ready",
+        "skipped": 1,
+        "codes": [
+          "Q915"
+        ]
+      },
+      "writer": {
+        "edge": "before",
+        "row": {
+          "generation": 2,
+          "state": "ready",
+          "skipped": 1
+        },
+        "codes": [
+          "Q915"
+        ],
+        "inTransaction": true
+      },
+      "visible": {
+        "generation": 1,
+        "state": "ready",
+        "skipped": 1,
+        "codes": [
+          "Q915"
+        ]
+      },
+      "forcedExit": true,
+      "reply": false,
+      "bytesVerified": true,
+      "metadataGeneration": 1,
+      "refusals": 2
+    },
+    {
+      "mode": "repeat",
+      "edge": "after",
+      "prior": {
+        "generation": 1,
+        "state": "ready",
+        "skipped": 1,
+        "codes": [
+          "Q915"
+        ]
+      },
+      "writer": {
+        "edge": "after",
+        "row": {
+          "generation": 2,
+          "state": "ready",
+          "skipped": 1
+        },
+        "codes": [
+          "Q915"
+        ],
+        "inTransaction": false
+      },
+      "visible": {
+        "generation": 2,
+        "state": "ready",
+        "skipped": 1,
+        "codes": [
+          "Q915"
+        ]
+      },
+      "forcedExit": true,
+      "reply": false,
+      "bytesVerified": true,
+      "metadataGeneration": 1,
+      "refusals": 2
+    }
+  ]
+}

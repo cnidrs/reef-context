@@ -4,6 +4,8 @@ conformance/** -text
 proposals/e3.1/** -text
 # Preserve captured stdout, including CRLF from the Windows Python clients.
 verification/e3/observations/** -text whitespace=cr-at-eol
+verification/publication/observations/** -text whitespace=cr-at-eol
+verification/e3.3/** -text
 typescript/** -text
 experiments/** -text
 *.png binary

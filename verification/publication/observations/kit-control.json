@@ -1,0 +1,409 @@
+{
+  "summary": {
+    "mode": "calibrate",
+    "gating": false,
+    "ok": true,
+    "scenarios": 14,
+    "passed": 14,
+    "planned": 258,
+    "reached": 258,
+    "matched": 258,
+    "unreached": 0,
+    "restarts": 9,
+    "kills": 7,
+    "peakReply": 11070,
+    "faults": 25,
+    "detected": 25
+  },
+  "cases": [
+    {
+      "name": "01-all-open",
+      "planned": 22,
+      "reached": 22,
+      "matched": 22,
+      "restarts": 1,
+      "kills": 1,
+      "peakReply": 457,
+      "mismatches": [],
+      "unreached": 0,
+      "ok": true,
+      "wireSHA256": "87ab4b020e6997b9b7c77cfa2fdd0b42d18933243c4ae819e5a8c0e650b59cd0"
+    },
+    {
+      "name": "02-mixed-order",
+      "planned": 20,
+      "reached": 20,
+      "matched": 20,
+      "restarts": 1,
+      "kills": 1,
+      "peakReply": 872,
+      "mismatches": [],
+      "unreached": 0,
+      "ok": true,
+      "wireSHA256": "f7ef4138301f7ad980af7a996ce56d9474fed0a21b7998d59171c545e967716e"
+    },
+    {
+      "name": "03-append-cut",
+      "planned": 37,
+      "reached": 37,
+      "matched": 37,
+      "restarts": 2,
+      "kills": 1,
+      "peakReply": 11070,
+      "mismatches": [],
+      "unreached": 0,
+      "ok": true,
+      "wireSHA256": "eed25ac6657ab070a7964329c899dfcfe6cc0cae834173582e3fedca8722df12"
+    },
+    {
+      "name": "04-publish-first",
+      "planned": 13,
+      "reached": 13,
+      "matched": 13,
+      "restarts": 0,
+      "kills": 0,
+      "peakReply": 464,
+      "mismatches": [],
+      "unreached": 0,
+      "ok": true,
+      "wireSHA256": "6c9df7e204089c2f33c29627b231650da720054bace76f7080fe4a3e8ab01cea"
+    },
+    {
+      "name": "05-capture-first",
+      "planned": 13,
+      "reached": 13,
+      "matched": 13,
+      "restarts": 0,
+      "kills": 0,
+      "peakReply": 462,
+      "mismatches": [],
+      "unreached": 0,
+      "ok": true,
+      "wireSHA256": "7df7d39f20b1a343b4055456530f04e9055b9ddf6099e09bfb9bd0265b9393e4"
+    },
+    {
+      "name": "06-peer-epoch",
+      "planned": 20,
+      "reached": 20,
+      "matched": 20,
+      "restarts": 0,
+      "kills": 0,
+      "peakReply": 159,
+      "mismatches": [],
+      "unreached": 0,
+      "ok": true,
+      "wireSHA256": "c0477014b3cfd2b520db364321ad036fae122c7bbf18af4c4b08ecc6e2e81f92"
+    },
+    {
+      "name": "07-rejected-rebuild",
+      "planned": 17,
+      "reached": 17,
+      "matched": 17,
+      "restarts": 1,
+      "kills": 1,
+      "peakReply": 332,
+      "mismatches": [],
+      "unreached": 0,
+      "ok": true,
+      "wireSHA256": "4966d036662c383ff939fc0a63ffa54e4c79bf8fb3c281a26d08a8c9118bb30e"
+    },
+    {
+      "name": "08-rejected-pending",
+      "planned": 16,
+      "reached": 16,
+      "matched": 16,
+      "restarts": 1,
+      "kills": 1,
+      "peakReply": 473,
+      "mismatches": [],
+      "unreached": 0,
+      "ok": true,
+      "wireSHA256": "ab083aa76adeebb1c9fc894f1488ecb7d2a468f13c9c34a1f1f1e804cbe905dc"
+    },
+    {
+      "name": "09-twins",
+      "planned": 31,
+      "reached": 31,
+      "matched": 31,
+      "restarts": 0,
+      "kills": 0,
+      "peakReply": 320,
+      "mismatches": [],
+      "unreached": 0,
+      "ok": true,
+      "wireSHA256": "ce0f0e849dda86e84b4e467ebfe17fb4d2f2d1c72e39eb83d425a7727a42bd9d"
+    },
+    {
+      "name": "10-ack-boundaries",
+      "planned": 20,
+      "reached": 20,
+      "matched": 20,
+      "restarts": 2,
+      "kills": 2,
+      "peakReply": 471,
+      "mismatches": [],
+      "unreached": 0,
+      "ok": true,
+      "wireSHA256": "ee64836ffcc8c8b63d98e2212449293d22e618d85f8b7cffc2b0caf8768e84cc"
+    },
+    {
+      "name": "11-encoding",
+      "planned": 13,
+      "reached": 13,
+      "matched": 13,
+      "restarts": 0,
+      "kills": 0,
+      "peakReply": 574,
+      "mismatches": [],
+      "unreached": 0,
+      "ok": true,
+      "wireSHA256": "249cce0dbe0f2cab5d9efd3c9d26e5c74eff1857682da082343cca8b3f0abdde"
+    },
+    {
+      "name": "12-dense-sibling",
+      "planned": 14,
+      "reached": 14,
+      "matched": 14,
+      "restarts": 0,
+      "kills": 0,
+      "peakReply": 568,
+      "mismatches": [],
+      "unreached": 0,
+      "ok": true,
+      "wireSHA256": "fdc8f3a0b10674d0363d3603a60154eebaa8103fd60f00d63a890d13b79552a2"
+    },
+    {
+      "name": "13-no-rows",
+      "planned": 9,
+      "reached": 9,
+      "matched": 9,
+      "restarts": 1,
+      "kills": 0,
+      "peakReply": 201,
+      "mismatches": [],
+      "unreached": 0,
+      "ok": true,
+      "wireSHA256": "2cd618dca34c4dba7b732aefe6fd9e56b27b182b3f3dca4c043352114f57afe3"
+    },
+    {
+      "name": "14-late-source",
+      "planned": 13,
+      "reached": 13,
+      "matched": 13,
+      "restarts": 0,
+      "kills": 0,
+      "peakReply": 470,
+      "mismatches": [],
+      "unreached": 0,
+      "ok": true,
+      "wireSHA256": "a6b6d2fee12799d767bcb011e584ad0535c46990571aa44ff7a726add1d990a2"
+    }
+  ],
+  "controls": {
+    "planned": 25,
+    "caught": 25,
+    "ok": true,
+    "results": [
+      {
+        "fault": "lost-failure",
+        "name": "01-all-open",
+        "id": "state",
+        "expected": "$.ok.workload",
+        "observed": "$.ok.workload",
+        "caught": true
+      },
+      {
+        "fault": "index-hangs",
+        "name": "01-all-open",
+        "id": "actual-token",
+        "expected": "$.ok.status",
+        "observed": "$.ok.status",
+        "caught": true
+      },
+      {
+        "fault": "open-as-binary",
+        "name": "01-all-open",
+        "id": "actual-token",
+        "expected": "$.ok.skipped.1.reason",
+        "observed": "$.ok.skipped.1.reason",
+        "caught": true
+      },
+      {
+        "fault": "empty-as-complete",
+        "name": "01-all-open",
+        "id": "missing-text",
+        "expected": "$.ok.status",
+        "observed": "$.ok.status",
+        "caught": true
+      },
+      {
+        "fault": "invented-seal",
+        "name": "01-all-open",
+        "id": "out-prefix",
+        "expected": "$.ok.state",
+        "observed": "$.ok.state",
+        "caught": true
+      },
+      {
+        "fault": "forgot-last-skip",
+        "name": "02-mixed-order",
+        "id": "full-page",
+        "expected": "$.ok.skipped.2",
+        "observed": "$.ok.skipped.2",
+        "caught": true
+      },
+      {
+        "fault": "scope-swap",
+        "name": "02-mixed-order",
+        "id": "full-page",
+        "expected": "$.ok.hits.0.scope.run",
+        "observed": "$.ok.hits.0.scope.run",
+        "caught": true
+      },
+      {
+        "fault": "clipped-hit",
+        "name": "02-mixed-order",
+        "id": "full-page",
+        "expected": "$.ok.hits.1.end",
+        "observed": "$.ok.hits.1.end",
+        "caught": true
+      },
+      {
+        "fault": "hidden-limit",
+        "name": "02-mixed-order",
+        "id": "full-page",
+        "expected": "$.ok.limited",
+        "observed": "$.ok.limited",
+        "caught": true
+      },
+      {
+        "fault": "wrong-order",
+        "name": "02-mixed-order",
+        "id": "whole-set",
+        "expected": "$.ok.hits.0.start",
+        "observed": "$.ok.hits.0.start",
+        "caught": true
+      },
+      {
+        "fault": "changed-byte",
+        "name": "03-append-cut",
+        "id": "page-7",
+        "expected": "$.ok.bytes",
+        "observed": "$.ok.bytes",
+        "caught": true
+      },
+      {
+        "fault": "stale-digest",
+        "name": "03-append-cut",
+        "id": "empty-slice",
+        "expected": "$.ok.sha256",
+        "observed": "$.ok.sha256",
+        "caught": true
+      },
+      {
+        "fault": "partial-code",
+        "name": "03-append-cut",
+        "id": "short-miss",
+        "expected": "$.ok.hits",
+        "observed": "$.ok.hits",
+        "caught": true
+      },
+      {
+        "fault": "old-view",
+        "name": "04-publish-first",
+        "id": "cut-query",
+        "expected": "$.ok.status",
+        "observed": "$.ok.status",
+        "caught": true
+      },
+      {
+        "fault": "contaminated-release",
+        "name": "06-peer-epoch",
+        "id": "old-b",
+        "expected": "$.error",
+        "observed": "$.error",
+        "caught": true
+      },
+      {
+        "fault": "refusal-advanced",
+        "name": "07-rejected-rebuild",
+        "id": "preserved",
+        "expected": "$.ok.generation",
+        "observed": "$.ok.generation",
+        "caught": true
+      },
+      {
+        "fault": "refusal-spent",
+        "name": "07-rejected-rebuild",
+        "id": "unspent",
+        "expected": "$.ok",
+        "observed": "$.ok",
+        "caught": true
+      },
+      {
+        "fault": "foreign-invalidation",
+        "name": "09-twins",
+        "id": "d1-valid",
+        "expected": "$.ok",
+        "observed": "$.ok",
+        "caught": true
+      },
+      {
+        "fault": "peer-resurrection",
+        "name": "09-twins",
+        "id": "b2-dead",
+        "expected": "$.error",
+        "observed": "$.error",
+        "caught": true
+      },
+      {
+        "fault": "stale-generation",
+        "name": "10-ack-boundaries",
+        "id": "idempotent",
+        "expected": "$.ok.generation",
+        "observed": "$.ok.generation",
+        "caught": true
+      },
+      {
+        "fault": "mode-leak",
+        "name": "12-dense-sibling",
+        "id": "no-code",
+        "expected": "$.ok.skipped.0.reason",
+        "observed": "$.ok.skipped.0.reason",
+        "caught": true
+      },
+      {
+        "fault": "wrong-id",
+        "name": "14-late-source",
+        "id": "stale",
+        "expected": "$.id",
+        "observed": "$.id",
+        "caught": true
+      },
+      {
+        "fault": "extra-field",
+        "name": "14-late-source",
+        "id": "after",
+        "expected": "$.ok",
+        "observed": "$.ok",
+        "caught": true
+      },
+      {
+        "fault": "duplicate-id",
+        "name": "14-late-source",
+        "id": "after",
+        "expected": "!duplicate-key",
+        "observed": "!duplicate-key",
+        "caught": true
+      },
+      {
+        "fault": "line-too-long",
+        "name": "14-late-source",
+        "id": "after",
+        "expected": "!oversize",
+        "observed": "!oversize",
+        "caught": true
+      }
+    ]
+  }
+}
