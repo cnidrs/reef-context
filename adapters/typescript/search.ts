@@ -2,20 +2,13 @@ import { isAscii, isUtf8 } from 'node:buffer';
 import { metadata, original, sources, validateRef } from './evidence.ts';
 import type { Source } from './evidence.ts';
 import type { Session } from './store.ts';
-import { check, invariant, limits, Rejection, uint } from './wire.ts';
+import { check, invariant, limits, uint } from './wire.ts';
 import type { Fields, Ref } from './wire.ts';
 
 const code = (text: string) => /^[A-Za-z0-9_-]{2,96}$/.test(text) && /[a-zA-Z]/.test(text) && /\d/.test(text);
 
 export function rebuild(s: Session) {
-  try {
-    s.run.rebuild(s.pass);
-  } catch (err) {
-    if (!(err instanceof Error && err.message === 'incomplete')) throw err;
-    // V1 has no "unsupported rebuild" error. Do not acknowledge or synthesize a generation.
-    console.error('Run.rebuild rejected open evidence; partial publication unsupported');
-    throw new Rejection('invalid');
-  }
+  s.run.rebuild(s.pass);
   invariant(s.run.receipt(s.pass).index === 'ready');
   return { generation: ++s.meta.generation };
 }

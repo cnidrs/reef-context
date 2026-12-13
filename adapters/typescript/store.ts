@@ -9,7 +9,7 @@ const state = join(root, 'wire.json');
 const intent = join(root, 'wire.next');
 const bundle = new URL('../../typescript/dist/engine.mjs', import.meta.url);
 export const hash = (data: string | Uint8Array) => createHash('sha256').update(data).digest('hex');
-invariant(hash(readFileSync(bundle)) === '9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb');
+invariant(hash(readFileSync(bundle)) === '0a9b2ab0b4e8f0ebd7d9564c370eb45fd93dda57d4a45b91f0fb648c7e7bc4d3');
 const { Run }: typeof import('../../typescript/engine.ts') = await import(bundle.href);
 
 // Only metadata not recoverable from Run.receipt/info goes here. A null row is a tombstone.

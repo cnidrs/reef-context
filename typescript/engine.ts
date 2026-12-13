@@ -107,7 +107,9 @@ export class Run {
   }
   revoke(){this.#ticket=null;this.#previews.clear();this.#epoch++}
   #check(t:Ticket) { const state=this.#active();ensure(this.#ticket!==null&&t===this.#ticket);return state }
-  #pending(){this.#db.raw.exec("UPDATE state_b SET state='pending'");this.#previews.clear()}
+  // A surrounding record() can still roll back. Gate delivery on committed
+  // readiness and clear previews only after the replacement commits.
+  #pending(){this.#db.raw.exec("UPDATE state_b SET state='pending'")}
   #plan():Plan|null {
     const raw=metaGet(this.#db,planKey);
     return raw===null?null:JSON.parse(raw);
@@ -145,10 +147,27 @@ export class Run {
       this.#bytes.open(id);this.#pending();
     });
   }
-  append(t:Ticket,id:string,pos:number,bytes:Uint8Array){
-    this.#check(t);this.#checkPipe(asId(id));ensure(pos+bytes.length<=cap,'research stream cap');this.#bytes.append(id,pos,bytes);
+  #updateStream(t:Ticket,id:string,write:()=>void){
+    const state=this.#check(t);this.#checkPipe(asId(id));
+    if(state.state==='pending')return write();
+    // A published stream can still be open. Invalidate atomically with the
+    // first change, not on an identical part or seal replay.
+    withWrite(this.#db,()=>{
+      const before=this.#bytes.info(id);
+      write();
+      const after=this.#bytes.info(id);
+      if(before.length!==after.length||before.sealed!==after.sealed)this.#pending();
+    });
   }
-  seal(t:Ticket,id:string,n:number,sha:string){this.#check(t);this.#checkPipe(asId(id));this.#bytes.seal(id,n,sha)}
+  append(t:Ticket,id:string,pos:number,bytes:Uint8Array){
+    this.#updateStream(t,id,()=>{
+      ensure(pos+bytes.length<=cap,'research stream cap');
+      this.#bytes.append(id,pos,bytes);
+    });
+  }
+  seal(t:Ticket,id:string,n:number,sha:string){
+    this.#updateStream(t,id,()=>this.#bytes.seal(id,n,sha));
+  }
   ingest(t:Ticket,id:string,b:Buffer){
     ensure(b.length<=cap,'research stream cap');
     this.#check(t);this.open(t,id);
@@ -205,15 +224,15 @@ export class Run {
   rebuild(t:Ticket){
     this.#check(t);
     const db=this.#db;
-    const list=db.raw.prepare('SELECT id,size,sha256 FROM capture_streams ORDER BY id').all();
-    ensure(list.every(row=>row.sha256!==null),'incomplete');
     withWrite(db,()=>{
+      const list=db.raw.prepare('SELECT id,size,sha256 FROM capture_streams ORDER BY id').all();
       deleteChunkRows(db.raw,'all');
       db.raw.exec('DELETE FROM codes_b; DELETE FROM refs_b; DELETE FROM sources');
       const insert=db.raw.prepare('INSERT INTO refs_b VALUES(?,?,?,?,?,?)');
       const addCode=db.raw.prepare('INSERT INTO codes_b VALUES(?,?,?)');
       let skipped=0;
       for(const {id,size,sha256} of list){
+        if(sha256===null){skipped++;continue}
         ensure(typeof id==='string'&&typeof size==='number'&&typeof sha256==='string');
         const b=Buffer.alloc(size);
         for(let i=0;i<size;i+=MAX)b.set(this.#bytes.read(id,i,Math.min(size,i+MAX)),i);
@@ -292,7 +311,7 @@ export class Run {
   }
   deliver(t:Ticket,key:string){
     const s=this.#check(t);const item=this.#previews.get(key);
-    ensure(item&&item.pass===t&&s.generation===item.generation);
+    ensure(s.state==='ready'&&item&&item.pass===t&&s.generation===item.generation);
     this.#previews.delete(key);
     return this.read(t,item.ref.stream,item.ref.start,item.ref.end).data;
   }
