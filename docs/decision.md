@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Does E3.2a conform within the agreed v1 scope? | Independent E3.3 reviewer | Accepted. Both revised native tests are justified. |
 | What can a new reader establish after an interruption? | OmO and independent reviewer | The SQLite state of one run can be consistent while the entire adapter directory remains unavailable. |
-| Which change should come next? | Project owner | E3.4b experiment authorized. Keep storage, retry semantics and the Rust design open until the required guarantee is clear. |
+| Which change should come next? | Project owner | Proposed E3.4b experiment. Keep storage, retry semantics and the Rust design open until the required guarantee is clear. |
 
 ## Independent evidence
 
@@ -113,9 +113,9 @@ I recommend a test-only E3.4b investigation before choosing a schema. Start with
 
 Before an implementation decision, record four explicit choices. Define the unit of exclusive writer ownership, the authoritative commit and caller acknowledgement points, the smallest scope that must refuse service after uncertainty, and whether callers require historical operation answers. Keep v1, optional full-density coverage, E2.4 storage, Rust and memory decisions separate.
 
-## E3.4b · Original experiment brief
+## E3.4b · Proposed decision test
 
-**Test scope approved.** Follow the [recovery log](recovery.md) for results. Retain the current refusal behavior as the comparison. Use disposable synthetic copies, an external observer and the existing protocol. Record the exact stop point, the independently visible state, the adapter snapshot and marker, any complete reply and two cold starts. Preserve the untouched control. A missed stop point fails the experiment.
+**Proposal only.** Retain the current refusal behavior as the comparison. Use disposable synthetic copies, an external observer and the existing protocol. Record the exact stop point, the independently visible state, the adapter snapshot and marker, any complete reply and two cold starts. Preserve the untouched control. A missed stop point fails the experiment.
 
 | Stage | Experiment | Evidence needed before proceeding |
 | --- | --- | --- |

@@ -1,0 +1,60 @@
+{
+  "experiment": "reef-context E3.4b / OmO / 2026-12-13",
+  "scope": "Isolated serialized Windows process-loss trials, matched synthetic examples and controls only. No architecture change.",
+  "baseline": {
+    "suppliedDocumentationRevision": "8224a24e584b13ec498de8d71a566cdb89e5ed08",
+    "referenceRuntimeRevision": "6f8fbb692b70dd31758f560f14cf1c41d9af20f8",
+    "provenance": "Revision labels supplied by owner. No Git ancestry check. All 299 original file SHA-256 values compared before build and after both final runs; zero differences.",
+    "originalInventorySha256": "f76aa3467acfca936aac142f1541d3b6618c25c20de6687d94b1c2ead82225bd",
+    "inventoryFormat": "Sort relative slash paths in ascending code-unit order; hash UTF-8 lines of lowercase SHA-256, two spaces, path, LF.",
+    "sources": "experiments/e3.4b/",
+    "sourceInventorySha256": "4e1412e474a17c1c7cf8b62e8da6315346df4d75099887d3162ae09500e996f5",
+    "engineSha256": "0a9b2ab0b4e8f0ebd7d9564c370eb45fd93dda57d4a45b91f0fb648c7e7bc4d3",
+    "host": "win32 x64, Node v24.19.0, SQLite 3.53.3, npm 11.17.0",
+    "verified": "pins.json records engine, adapter, observer sources, docs and input pins. 38 freeze entries and 109 upstream blob identities matched. Original adapter and engine no-emit type checks and Node syntax checks passed."
+  },
+  "reproduction": {
+    "prerequisites": "Clean short-path disposable export with experiments/e3.4b/ copied into place, existing Node 24.19.0 and cached locked packages. No Python or additional packages. Run each command from the export root using cmd.exe, stopping on failure.",
+    "build": "cd typescript && npm.cmd ci --offline --ignore-scripts --no-audit --no-fund && node build.mjs",
+    "typecheck": "cd typescript && node node_modules/typescript/bin/tsc --noEmit && node node_modules/typescript/bin/tsc -p ../adapters/typescript",
+    "delivery": "node experiments/e3.4b/run.mjs out",
+    "freshRepeat": "cd scratch && node ../experiments/e3.4b/run.mjs portable-repeat",
+    "anotherRun": "node experiments/e3.4b/run.mjs out-new",
+    "destination": "Use a new directory name with an existing parent. Existing destinations are refused (EEXIST verified). Each execution creates a fresh scratch/e34b-* tree. Retain it with all unresolved markers. No deletion or replay is part of the procedure.",
+    "exit": "Require exit 0, summary.passed true, no missing cases, 20 distinct rows, empty failures.jsonl and successful controls. Control failure blocks the matrix. Trial failures are retained and do not certify refusal.",
+    "repeatResult": "Both final runs exited 0. cuts.jsonl byte-identical. All 49 manifest-listed files matched between runs after normalizing only pid values. Manifest hashes themselves vary with PIDs."
+  },
+  "deliverySha256": {
+    "manifest.sha256": "702b426349c47df367d69f688e99a71deb0d3c02b9770b32998fa9e25c0e47e9",
+    "cuts.jsonl": "36681a74737c2bcbeeb403f0dafe0d4fd03e43835b25583ff0c262e931243f9e",
+    "summary.json": "5b460fc12ac654c47be83087f298eef66fb62adabbeff9699377180cda814a6a",
+    "pins.json": "dfae1c2ed9147f8211a7b4c4dea86adf447a708edb9515f79380d89cc47e9fc7"
+  },
+  "evidence": {
+    "index": "manifest.sha256 covers runner outputs relative to this directory, excluding the manifest itself and this separate handoff.",
+    "raw": "observations/<case>.json: spec, selection, setup transcript, stdout tail, actual held PID/request/events and registry when available, before/at/after views and two separate restart records including input, stdout, path-redacted stderr, reason and post-start view.",
+    "observer": "Test-only preload on the real adapter main.ts. Watch exclusive fresh worker directory for completed barrier file. Worker blocks synchronously. Verify bound identity, action and edge; read outside while held; parent sends SIGKILL. Confirm worker signal and inspect again. No timing-based cut. 12 s parent deadline, 30 s worker failsafe.",
+    "native": "Read-only WAL-aware transaction per context.db, quick_check, table names, state, workload plan, command rows, streams, original part positions and hex bytes, references, codes and source count. Check native hash against supplied synthetic identity. Not a bytewise database or full FTS comparison.",
+    "wire": "Checksummed wire.json and wire.next contents or explicit absence, marker kind and digests. Wire tick is from the file, not proof of caller acknowledgement. Missing scopes are listed in raw missing. begin-state alone uses zero parts for an absent capture_parts table; raw parts/streams null and table list prove absence.",
+    "classification": "Startup only. Two fresh workers, no injection, zero input and clean stdin EOF. Refusal requires exact startup diagnostic, exit 1 and no stdout twice; opened requires clean EOF twice. No historical result or caller receipt is inferred. A failed barrier is inconclusive.",
+    "failureEvidence": "failures.jsonl contains unexpected failures only. controls/miss.json and controls/wrong.json retain deliberate observer failures; controls/north-south.json retains the SQL exception and startup diagnostics. negative.json records 14 intended mutation detections."
+  },
+  "results": {
+    "required": "20 of 20 held and externally killed, zero interrupted replies. 40 starts: 38 refusals across 19 trials and two clean opens for renamed. No missing or inconclusive required trials.",
+    "initialization": "init-dir lacked wire.json and wire.next; both starts failed with ENOENT. The other 18 refusals had inconsistent-state diagnostics: 17 pending markers and one checksummed replacement.",
+    "capture": "begin-state had state_b but no workload plan or capture tables. Both first opens left empty unsealed streams. appended retained two original parts while the saved count remained one. cancel-row and the additional unknown cut left the same selected native and saved wire observations.",
+    "publication": "Mixed generation 1 pending before COMMIT, generation 2 ready afterward with Q915 indexed and one open source skipped. flushed had generation 2 in wire.next, generation 1 in wire.json. renamed had generation 2 in wire.json, no marker and no reply.",
+    "releaseAndRetire": "The bound lease ticket was present immediately before deletion and absent immediately afterward. Selected persistent observations matched across those two cuts. Retirement retained evidence before COMMIT and removed it afterward while wire.json still listed A live.",
+    "expiry": "At tick 10, sweep-A retired only A; sweep-B retired A and B. C remained ready at generation 1 before its COMMIT and was ready at generation 2 after. C last_tick reached 10 before COMMIT. All six interrupted schedules still had wire tick 1. hello-A, reject-A and sweep-A matched on selected saved state.",
+    "uninterrupted": "All 12 distinct schedules matched ordinary workers against non-stopping preload workers on stdout and selected views. See controls/baseline-hello-A.json, baseline-reject-A.json and baseline-sweep-post.json: greeting, denied wrong-handle rebuild, and generation 2 respectively. All three retired A and B and saved tick 10. Only the successful rebuild advanced C.",
+    "abort": "An extra identical codes_b insertion inside north's real rebuild forced SQLite constraint 1555, without changing schema. Exit 1 and no interrupted reply. Both scopes' selected rows and wire.json digest matched prior observations. wire.next pending. Fresh workers given attach for south then north failed during startup, before dispatch.",
+    "pairs": "controls/pair-*.json: matched native observations could not distinguish command name, no pipes versus an absent declared pipe, reversed unmaterialized pipe order, cancelled versus unknown (same null exit), or fixture clock 1 versus 9. Wire metadata distinguished all five. A tick-2 probe succeeded versus clock rejection. With both pipes materialized, stream IDs revealed ordinals. Missing outcome had no command row, unlike a recorded null.",
+    "authority": "In a separate acknowledged restart control the stale handle was denied. Fresh attach did not revive the old ticket. A fresh preview released Q915 once only. Identical intentional rebuilds on a healthy fixture produced generations 1 then 2.",
+    "calibration": "Missed stop with a complete reply and wrong-scope stop with two genuine refusals both remained inconclusive. Detected 14 additional incorrect evidence or outcome claims, including stale generation, part count, omitted cancellation, swapped identity, pipe order, clock, partial sweep, repeat-as-retry, missing table, transaction phase, false reopen, false commit, false rejection and false delivery."
+  },
+  "limits": [
+    "Only these synthetic histories and selected observations. The observer knows the exact edge; a normal reader does not inherit its transcript. Historical wire outcomes remain unknown for interrupted operations, including renamed and reject-A.",
+    "No restart requests on required rows. An EOF open does not prove lazy scope attachment or recovery. No marker removal, repair, automatic reconciliation, migration, new wire operations or replay of uncertain work.",
+    "No multi-writer, power-loss, physical durability, external execution, production availability or performance inference. The full 1046-request comparison and cost measurements are outside this handoff."
+  ]
+}
