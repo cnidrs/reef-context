@@ -27,6 +27,7 @@ Three questions need different answers.
 | [Profile](conformance/profile.json) | Wire version, operation fields, limits and error names |
 | [Cases](conformance/cases/) | Requests and literal expected replies for reproduction across languages |
 | [E3 engineering handoff](docs/e3.md) | Scope, version pins, independent verification and unresolved decisions |
+| [Independent spot checks](verification/e3/spot.py) | Standard-library Python client for additional v1 examples over stdio |
 | [TypeScript research candidate](typescript/) | E2.3 source, upstream notices, fixtures and original replay |
 | [Storage experiment](experiments/e2.4/) | E2.4 disposable layout comparison with paired measurements |
 | [Recorded observations](experiments/observations/) | Pinned results and independent checks for both stages |

@@ -76,6 +76,10 @@ pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px sol
 <td data-label="Purpose">Scope, version pins, independent verification and unresolved decisions</td>
 </tr>
 <tr>
+<td data-label="Component"><a href="../verification/e3/spot.py">Independent spot checks</a></td>
+<td data-label="Purpose">Standard-library Python client for additional v1 examples over stdio</td>
+</tr>
+<tr>
 <td data-label="Component"><a href="../typescript/">TypeScript research candidate</a></td>
 <td data-label="Purpose">E2.3 source, upstream notices, fixtures and original replay</td>
 </tr>
@@ -379,4 +383,10 @@ pwsh -NoProfile -File experiments/replay.ps1
 <li>Check individual captures, outcomes and bounds against inputs outside the builder’s own tests. Compare restart behavior and prove that the actual engine is used.</li>
 <li>Review readiness for E3.3. Contract ratification, the Rust implementation and live integration remain separate decisions.</li>
 </ol>
+<h2>Independent Python client</h2>
+<p>The <a href="../verification/e3/spot.py">spot checks</a> use Python 3.10 or newer and the standard library. Run from the repository root. Pass an absolute adapter path because each scenario has a fresh working directory.</p>
+<pre><code class="language-powershell">python verification/e3/spot.py node (Resolve-Path conformance/control.mjs).Path
+</code></pre>
+<p>The client sends 59 requests across six scenarios when all steps complete. It checks capture after command closure, a lost acknowledgement and split UTF-8, Unicode neighbors, overlapping matches across a part boundary, an unaffected pipe beside dense code and two leases. The same inputs are sent to the implementation and to the independent control. A failing scenario stops at its first mismatch, and the remaining scenarios still run.</p>
+<p>Calibration on the control detected deliberate changes to original bytes, coverage information and response IDs. The 32-scenario Node suite remains the versioned comparison. These extra examples are targeted checks for this handoff.</p>
 </section><footer><span>reef-context · Research documentation</span><a href="#guide">Back to top</a></footer></main></body></html>
