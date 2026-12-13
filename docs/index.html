@@ -21,9 +21,9 @@ pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px sol
 @media(max-width:680px){main{width:calc(100% - 32px)}section{padding:22px 0}table,tbody,tr,td{display:block}thead{display:none}tr{margin:14px 0}td{padding:8px 12px}td:first-child{background:#102b36;color:var(--teal)}td:not(:first-child):before{content:attr(data-label);display:block;font-size:.82rem;color:#9fbfd4;font-weight:650}}
 @media print{html,body,main{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#07151c!important}tr{break-inside:avoid}@page{margin:0}main{padding:24px}}
 </style></head><body><main>
-<header><span class="tag">Reef / Local evidence</span><nav><a href="#guide">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a></nav></header><section id="guide"><div class="tag">01 / Project guide</div><h1>reef-context</h1>
+<header><span class="tag">Reef / Local evidence</span><nav><a href="#guide">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#e3">E3 handoff</a></nav></header><section id="guide"><div class="tag">01 / Project guide</div><h1>reef-context</h1>
 <p>A local evidence engine for <a href="https://github.com/cnidrs/reef">Reef</a>. Recover the original output of an engineering run, follow a search result back to exact bytes and tell which results are incomplete.</p>
-<p class="callout"><strong>Research stage.</strong> The independent suite is a proposed compatibility target for TypeScript and Rust. The current experiments use synthetic data. No live assignment or production access is enabled.</p>
+<p class="callout"><strong>Research stage.</strong> Two parallel tracks are under way. E3.1 reconciles the evidence contract and E3.2 connects the real TypeScript engine to the frozen v1 runner. Both use synthetic data. No live assignment or production access is enabled.</p>
 <h2>Why it exists</h2>
 <p>An agent runs formatting, tests and a final inventory. The commands exit <code>0, 7, 0</code>. A useful handoff identifies the failed test, gives a reviewer a bounded citation to its error stream and keeps the previous failure out of a search scoped to a later healthy run.</p>
 <p>Three questions need different answers.</p>
@@ -70,6 +70,10 @@ pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px sol
 <tr>
 <td data-label="Component"><a href="../conformance/cases/">Cases</a></td>
 <td data-label="Purpose">Requests and literal expected replies for reproduction across languages</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="#e3">E3 engineering handoff</a></td>
+<td data-label="Purpose">Scope, version pins, independent verification and unresolved decisions</td>
 </tr>
 <tr>
 <td data-label="Component"><a href="../typescript/">TypeScript research candidate</a></td>
@@ -173,6 +177,10 @@ pwsh -NoProfile -File experiments/replay.ps1
 </ol>
 <h2>A citation in practice</h2>
 <p>For a source containing <code>red\r\nblue</code> in UTF-8, the half-open range <code>[5,9)</code> identifies the four bytes for <code>blue</code>. A search index may turn CRLF into LF. The citation still starts at byte 5 of the original. A second run containing identical text must retain its own source identity.</p>
+<h2>Adapter boundary</h2>
+<p>The test runner launches an executable with an isolated working directory and exchanges one JSON request and reply per line. Its fixtures define the caller’s expected observations. The adapter maps those requests to a pinned engine. The independent control calibrates the runner and stays outside the implementation.</p>
+<p>The adapter may retain protocol state such as a mapping between a caller’s slot and the engine’s stream identifier. Document which owner persists each fact and the consequences of an interruption between writes. For missing or conflicting evidence, return an explicit error or an unknown result as the protocol allows. Never replay a command to reconstruct a receipt.</p>
+<p>Compare each adapter against a named contract version. Preserve the original response transcript when requirements change. Keep a proposed amendment and its test results separate from frozen v1. See the <a href="#e3">E3 engineering handoff</a>.</p>
 <h2>Comparing implementations</h2>
 <p>A conforming adapter should be replaceable without changing the external test runner or the meaning of an observation. Test the same required outcomes, restart sequences and negative controls before comparing speed. Keep placement of memory, permission checks and process supervision independent of the database layout.</p>
 <p>The first comparison should hold the database, tokenizer, transactions, chunking, framing and query order constant. In a separate experiment, optimize storage or ranking. That separation allows a runtime effect and a schema effect to be measured independently.</p>
@@ -213,9 +221,29 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required">Paired writes, reads and page counts with identical evidence</td>
 </tr>
 <tr>
-<td data-label="Stage">E3 · Contract review</td>
-<td data-label="Question">Can independent implementations be judged through one interface?</td>
-<td data-label="Evidence required">Portable runner, calibrated failures, explicit unsupported operations</td>
+<td data-label="Stage">E3.0 · Frozen</td>
+<td data-label="Question">Can adapters be judged through one interface?</td>
+<td data-label="Evidence required">The v1 control passed 32 scenarios and the runner detected 13 deliberate faults.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.1 · In progress</td>
+<td data-label="Question">Which differences require a contract revision?</td>
+<td data-label="Evidence required">A separate versioned proposal with independent examples and fault controls</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.2 · In progress</td>
+<td data-label="Question">Can a thin adapter use the real TypeScript engine?</td>
+<td data-label="Evidence required">A measured run against unchanged v1, with unsupported behavior and ownership documented</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.3 · Pending</td>
+<td data-label="Question">Can a separate reviewer reproduce and challenge the adapter?</td>
+<td data-label="Evidence required">A clean build, independently observed backend effects and fault cases</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.4 · Pending</td>
+<td data-label="Question">Which contract and storage choices should become the shared baseline?</td>
+<td data-label="Evidence required">Ratified version, compatibility rules and explicit deferrals</td>
 </tr>
 <tr>
 <td data-label="Stage">E4 · Rust comparison</td>
@@ -228,6 +256,7 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required">Independently observed ownership, revocation, shutdown and recovery</td>
 </tr>
 </tbody></table>
+<p>See the <a href="#e3">E3 engineering handoff</a> for the two parallel tracks and their acceptance criteria.</p>
 <h2>Baseline</h2>
 <p>The initial Windows research package used 20 synthetic captures totaling 4,623,768 bytes. Its first closed store occupied 18,051,072 bytes. The independent reviewer reproduced all 12 supplied research scenarios. All 22 returned citations were byte-exact on an independent sample, while 7 of 8 search expectations were satisfied. A skipped mixed-binary source accounted for the remaining expectation.</p>
 <p>At equal sizes of 1 MiB, the original profiling run produced closed stores of 4,571,136 bytes on repetitive text and 12,017,664 bytes on varied logs. Identifiers and citations accounted for 53.2% of the varied store. Those numbers describe synthetic workloads on one host. They motivate the storage experiment, and do not promise production costs.</p>
@@ -314,5 +343,40 @@ pwsh -NoProfile -File experiments/replay.ps1
 <li>Match SQLite version, tokenizer, schema, transaction boundaries, operating system and filesystem in the parity experiment. Evaluate changes to the database design separately.</li>
 <li>Alternate fresh processes and record cold start, ingestion, indexing, lookup, exact reads, reindexing and shutdown. Measure peak process memory, journal size, peak disk use and file sizes after closing and retiring a run.</li>
 <li>Keep raw trials and failed runs visible. Choose a default only after comparing correctness, operational cost and the maintenance burden.</li>
+</ol>
+</section><section id="e3"><div class="tag">04 / Parallel engineering</div><h1>E3 engineering handoff</h1>
+<h2>Scope and baseline</h2>
+<p>On 13 December 2026, two independent tracks started from commit <code>9ba1c88873f350eceb22a7ac9c6cfdf2f03aa0ba</code>. The TypeScript baseline is E2.3. The E2.4 storage variant stays separate. Both tracks use synthetic local evidence.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Input">Frozen v1 requirements and control manifest</td>
+<td data-label="SHA-256"><code>ea09575ab5bedfaf6afb67cdf8d073922a178c0d989d91bfb5f16f0d890d9570</code></td>
+</tr>
+<tr>
+<td data-label="Input">Complete v1 package manifest</td>
+<td data-label="SHA-256"><code>e01556af07c71507c9a15a52472cd82123523901059612071652a0851e8b9013</code></td>
+</tr>
+<tr>
+<td data-label="Input">E2.3 compiled engine</td>
+<td data-label="SHA-256"><code>9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb</code></td>
+</tr>
+</tbody></table>
+<h2>E3.1 · Independent proposal</h2>
+<p>The original contract author is reviewing command success with missing capture, high identifier density, Unicode neighbors and unsealed prefix digests. Keep the decisions, proposed fixtures and independent calibration outside the frozen suite. A result obtained by the proposal’s control describes that control only.</p>
+<h2>E3.2 · TypeScript adapter</h2>
+<p>The builder is targeting the unchanged v1 protocol. The adapter must use the real engine for source bytes and operations. The expected transcripts, oracle and synthetic control cannot supply adapter responses. Document any translated semantics and unsupported operations.</p>
+<h2>Checks before a decision</h2>
+<ol>
+<li>Rebuild the pinned engine and verify the independent manifests.</li>
+<li>Run the original suite against its positive and negative controls. Run the new proposal independently.</li>
+<li>Invoke the actual adapter as an external process. Retain the first mismatch for each failed scenario, failures to start and any unsupported behavior. A stopped scenario supplies no evidence for its remaining requests.</li>
+<li>Check individual captures, outcomes and bounds against inputs outside the builder’s own tests. Compare restart behavior and prove that the actual engine is used.</li>
+<li>Review readiness for E3.3. Contract ratification, the Rust implementation and live integration remain separate decisions.</li>
 </ol>
 </section><footer><span>reef-context · Research documentation</span><a href="#guide">Back to top</a></footer></main></body></html>

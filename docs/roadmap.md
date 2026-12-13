@@ -13,9 +13,15 @@
 | E2 · TypeScript reference | Can the engine retain originals and build a separate search view? | Reproducible offline build and independent checks |
 | E2.3 · Corrections | Can a restart, partial command or dense log mislead a caller? | Reproduction on the baseline, corrected behavior on a separate build |
 | E2.4 · Storage | What does repeated citation metadata cost? | Paired writes, reads and page counts with identical evidence |
-| E3 · Contract review | Can independent implementations be judged through one interface? | Portable runner, calibrated failures, explicit unsupported operations |
+| E3.0 · Frozen | Can adapters be judged through one interface? | The v1 control passed 32 scenarios and the runner detected 13 deliberate faults. |
+| E3.1 · In progress | Which differences require a contract revision? | A separate versioned proposal with independent examples and fault controls |
+| E3.2 · In progress | Can a thin adapter use the real TypeScript engine? | A measured run against unchanged v1, with unsupported behavior and ownership documented |
+| E3.3 · Pending | Can a separate reviewer reproduce and challenge the adapter? | A clean build, independently observed backend effects and fault cases |
+| E3.4 · Pending | Which contract and storage choices should become the shared baseline? | Ratified version, compatibility rules and explicit deferrals |
 | E4 · Rust comparison | Which implementation best fits a supervised local worker? | A Rust adapter, equivalent outcomes, controlled measurements |
 | Later · Polyp | Can the actual worker enforce the same guarantees? | Independently observed ownership, revocation, shutdown and recovery |
+
+See the [E3 engineering handoff](e3.md) for the two parallel tracks and their acceptance criteria.
 
 ## Baseline
 

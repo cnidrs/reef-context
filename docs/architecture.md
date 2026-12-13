@@ -34,6 +34,14 @@ The boundary above is the intended integration. The local fixtures use synthetic
 
 For a source containing `red\r\nblue` in UTF-8, the half-open range `[5,9)` identifies the four bytes for `blue`. A search index may turn CRLF into LF. The citation still starts at byte 5 of the original. A second run containing identical text must retain its own source identity.
 
+## Adapter boundary
+
+The test runner launches an executable with an isolated working directory and exchanges one JSON request and reply per line. Its fixtures define the caller’s expected observations. The adapter maps those requests to a pinned engine. The independent control calibrates the runner and stays outside the implementation.
+
+The adapter may retain protocol state such as a mapping between a caller’s slot and the engine’s stream identifier. Document which owner persists each fact and the consequences of an interruption between writes. For missing or conflicting evidence, return an explicit error or an unknown result as the protocol allows. Never replay a command to reconstruct a receipt.
+
+Compare each adapter against a named contract version. Preserve the original response transcript when requirements change. Keep a proposed amendment and its test results separate from frozen v1. See the [E3 engineering handoff](e3.md).
+
 ## Comparing implementations
 
 A conforming adapter should be replaceable without changing the external test runner or the meaning of an observation. Test the same required outcomes, restart sequences and negative controls before comparing speed. Keep placement of memory, permission checks and process supervision independent of the database layout.

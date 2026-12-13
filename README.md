@@ -4,7 +4,7 @@ A local evidence engine for [Reef](https://github.com/cnidrs/reef). Recover the 
 
 [Dark reading copy](docs/index.html) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [Evidence contract](conformance/contract.html)
 
-**Research stage.** The independent suite is a proposed compatibility target for TypeScript and Rust. The current experiments use synthetic data. No live assignment or production access is enabled.
+**Research stage.** Two parallel tracks are under way. E3.1 reconciles the evidence contract and E3.2 connects the real TypeScript engine to the frozen v1 runner. Both use synthetic data. No live assignment or production access is enabled.
 
 ## Why it exists
 
@@ -26,6 +26,7 @@ Three questions need different answers.
 | [Runner guide](conformance/handoff.html) | Reproduction steps, fault controls and the original TypeScript diagnostic |
 | [Profile](conformance/profile.json) | Wire version, operation fields, limits and error names |
 | [Cases](conformance/cases/) | Requests and literal expected replies for reproduction across languages |
+| [E3 engineering handoff](docs/e3.md) | Scope, version pins, independent verification and unresolved decisions |
 | [TypeScript research candidate](typescript/) | E2.3 source, upstream notices, fixtures and original replay |
 | [Storage experiment](experiments/e2.4/) | E2.4 disposable layout comparison with paired measurements |
 | [Recorded observations](experiments/observations/) | Pinned results and independent checks for both stages |
