@@ -6,6 +6,10 @@ proposals/e3.1/** -text
 verification/e3/observations/** -text whitespace=cr-at-eol
 verification/publication/observations/** -text whitespace=cr-at-eol
 verification/e3.3/** -text
+# Keep the independent kit's exact terminal lines and Windows reports.
+verification/e3.4b/** -text whitespace=-blank-at-eof
+verification/recovery/** -text
+verification/recovery/independent/** -text whitespace=cr-at-eol
 typescript/** -text
 experiments/** -text
 *.png binary

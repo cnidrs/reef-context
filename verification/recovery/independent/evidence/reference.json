@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "reference": "8224a24e584b13ec498de8d71a566cdb89e5ed08",
+  "engine": "0a9b2ab0b4e8f0ebd7d9564c370eb45fd93dda57d4a45b91f0fb648c7e7bc4d3",
+  "manifests": {
+    "conformance/manifest.sha256": 43,
+    "conformance/freeze.sha256": 38,
+    "proposals/e3.1/manifest.sha256": 27,
+    "verification/e3.3/manifest.sha256": 8
+  },
+  "pins": {
+    "conformance/manifest.sha256": "e01556af07c71507c9a15a52472cd82123523901059612071652a0851e8b9013",
+    "conformance/freeze.sha256": "ea09575ab5bedfaf6afb67cdf8d073922a178c0d989d91bfb5f16f0d890d9570",
+    "proposals/e3.1/manifest.sha256": "8f7d072acb6d92748c33c2f24ca97d3ed632303c498d4591d348eff8ed171580",
+    "verification/e3.3/manifest.sha256": "0d792fc3337d103b421d654b942d0dd3d14f207dcdffc0327d32e58b399fe142",
+    "verification/publication/observations/summary.json": "34b7cd37121d16f7840349c1fd369a5777ae6b0910fb16e3c272d4f213085ce4"
+  },
+  "adapterFiles": 6,
+  "sourceOrder": true,
+  "fixtureCases": [
+    "07-replay",
+    "16-reference",
+    "05-unknown",
+    "28-order",
+    "18-lease",
+    "20-expiry"
+  ],
+  "oldCuts": 6,
+  "oldRefusals": 12,
+  "newTrialsCredited": 0,
+  "oldCutsSHA256": "9cbf075d132390dde8c656744ef3f320903a13df2a8c75e3aac1f77f3a4c3617"
+}

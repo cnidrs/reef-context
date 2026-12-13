@@ -15,6 +15,14 @@
 
 All copies start from `8224a24`, with the same executable sources as the accepted `6f8fbb6`. The [experiment brief](decision.md) defines the stop conditions. Use disposable synthetic stores only. Preserve ambiguous markers and withhold automatic recovery, migration and deployment pending a separate decision.
 
+## Independent tests
+
+The [test guide](../verification/e3.4b/index.html) and [manifest](../verification/e3.4b/manifest.sha256) were frozen before the reviewer saw any implementation results. The checker accepted 20 model cases and 20 valid variations. It caught 66 malformed or contradictory sets, 13 further faults requiring a second observation and all 20 missed barriers.
+
+The reviewer’s first self-test accidentally changed both sides of one comparison. The [failed calibration](../verification/recovery/independent/evidence/development.json) records the error. Separating those objects allowed the unchanged comparison to catch the intended one-sided fault. A coordinator replay of the frozen kit matched all four saved reports, including [82 uninterrupted reference exchanges](../verification/recovery/independent/evidence/direct.json) and 18 cold starts. No modeled row or uninterrupted control counts as an interrupted trial.
+
+The combined seal is kept with the evidence. Its original `kit/` path corresponds to `verification/e3.4b/` in this tree. The test compares reported observations. A formal verdict also requires the raw barrier, worker, SQLite and restart evidence.
+
 ## Acknowledged exchanges
 
 The coordinator replayed the two public v1 suites with a separate state model. After each complete reply and before the next request, the observer checked the reply, the adapter snapshot and its checksum, the absence of an unfinished marker and every present run database. Each database check used a fresh read-only SQLite connection with a read transaction. The supplemental cases also matched their golden input hashes.

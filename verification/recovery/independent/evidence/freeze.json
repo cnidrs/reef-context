@@ -1,0 +1,26 @@
+{
+  "stage": "E3.4b independent blind preparation",
+  "reference": "8224a24e584b13ec498de8d71a566cdb89e5ed08",
+  "baselineFiles": 299,
+  "unchanged": true,
+  "accessedBuilderResults": false,
+  "newInterruptionTrials": 0,
+  "pretrialSHA256": "efd313c7a067fcc4a55e4dfc4dac551b57c84b1b7125bd5d03534a1f5b03a475",
+  "manifest": "c4856e94bf3248ce65fe032bd3ae458af261349c16a51faa49ee671d118cca12",
+  "path": "verification/e3.4b/",
+  "command": "python -B verification/e3.4b/check.py PATH_TO_RESULTS_DIR",
+  "node": "24.19.0",
+  "python": "3.12.14",
+  "builtEngine": "0a9b2ab0b4e8f0ebd7d9564c370eb45fd93dda57d4a45b91f0fb648c7e7bc4d3",
+  "offlineBuild": [
+    "npm.cmd ci --offline --ignore-scripts --no-audit --no-fund",
+    "node build.mjs"
+  ],
+  "layoutReplayIdentical": {
+    "verified": "7d7442f554d91e239add37f02ab006586af9d5cce7dd018afbb3d01653656936",
+    "model": "43f51969c4c0cc1ae001e6a2f8881be548af4985f2ee81462dbb7e22ee4a0155",
+    "reference": "13f38696d2de3ffdc408d15abd960e87b24ea9a6a461bccc95a59693de391e8b",
+    "negative-cli": "8ded2e4b0f437ac349efcc3c4d0e1910809c2e9c10de6b2d6f5f613af08413e8",
+    "direct": "8e013340e5f75724af7ae8f25832e21241faf5c91f205716a9bdeaa1b23e064c"
+  }
+}

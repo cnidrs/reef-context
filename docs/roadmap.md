@@ -20,7 +20,7 @@
 | E3.3 · Review complete | Can a separate reviewer reproduce and challenge the adapter? | 14/14 additional scenarios passed. The reviewer accepted the two historical test revisions and reproduced the directory-wide recovery limitation on both builds. |
 | E3.4a · Investigation complete | Which facts need to survive writer loss, and who should own them? | OmO identified duplicated metadata, facts the engine cannot reconstruct and expiry effects that cross run databases. |
 | E3.4 · Ready for decision | What must survive an interruption and who may resume work? | Choose the scope of writer ownership, acknowledgement, recovery and failure isolation. Contract and storage choices remain open. |
-| E3.4b · In progress | Which facts can be recovered from committed evidence alone? | The [recovery log](recovery.md) covers 1,046 stored-state comparisons and 15 paired cost trials. Interruption results and independent checks are pending. |
+| E3.4b · Tests frozen | Which facts can be recovered from committed evidence alone? | The [review kit](../verification/e3.4b/index.html) is frozen. A fresh replay matched 1,046 stored-state comparisons and the stable fields of 15 paired cost trials. The [recovery log](recovery.md) separates controls from interrupted runs. |
 | E4 · Rust comparison | Which implementation best fits a supervised local worker? | A Rust adapter, equivalent outcomes, controlled measurements |
 | Later · Polyp | Can the actual worker enforce the same guarantees? | Independently observed ownership, revocation, shutdown and recovery |
 

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" style="background:#0a131e;color:#dce7f0;color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="dark only">
+<meta name="theme-color" content="#0a131e">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reef context · E3.4b independent review kit</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#0a131e;color:#dce7f0;color-scheme:only dark}
+body{font:17px/1.53 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere;word-wrap:break-word}
+main,header,section,footer,nav{display:block}main{width:92%;max-width:972px;padding:2.2em 0 4em;margin:auto}
+header{border-top:4px solid #67d9c4;padding-top:1em}
+h1,h2,h3{line-height:1.19;letter-spacing:-.02em;color:#eaf3fa;margin:.4em 0}
+h1{font-size:2.35em}h2{font-size:1.56em}h3{font-size:1.1em;margin-top:1.2em}p{margin:.55em 0 .9em}
+.kicker{font-size:.82em;text-transform:uppercase;font-weight:650;letter-spacing:.11em;color:#89e1ce}
+.lead{padding:1em 1.15em;background:#102a33;border-left:4px solid #65d8be;border-radius:0 8px 8px 0}
+.lead strong{color:#96e8d4}.muted,footer{font-size:.91em;color:#b0c5d7}
+a{display:inline-block;margin-right:1em;color:#9dd2ff;text-underline-offset:.24em}a:focus{outline:2px solid #ffc782}nav{margin-top:1em;font-size:.94em}
+section,footer{margin-top:1.65em;padding-top:1.2em;border-top:1px solid #365069}
+pre,code{font: .91em/1.5 Consolas,monospace;color:#bfe7ff;background:#102132;overflow-wrap:anywhere;word-break:break-all}
+pre{padding:1em;border:1px solid #314c64;white-space:pre-wrap}code{padding:.05em .14em}
+table{border-collapse:collapse;width:100%;font-size:.93em;margin:1em 0;background:#102031}
+th,td{padding:.65em .8em;vertical-align:top;border-bottom:1px solid #334c60;text-align:left;background:#102031}
+th{background:#1a3247;color:#e5f0f9}td:first-child{color:#9bdbc9}
+ul,ol{padding-left:1.32em}li{margin:.52em 0}li::marker{color:#98caff}
+.note{background:#30231e;color:#f0dece;border-left:4px solid #e9ac6a;padding:.86em 1.1em}.note strong{color:#ffd295}
+@media(max-width:650px){body{font-size:15px}main{padding-top:1.4em}h1{font-size:1.9em}th,td{font-size:.92em;padding:.55em .42em}}
+@page{margin:0;background:#0a131e}
+@media print{*{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+html,body,main{background:#0a131e!important;color:#dce7f0!important}main{width:100%;padding:12mm;font-size:11pt}
+nav{display:none}h2,h3{break-after:avoid}tr,pre,.lead,.note{break-inside:avoid}}
+</style>
+</head>
+<body style="background:#0a131e;color:#dce7f0">
+<main>
+<header>
+<div class="kicker">Reef context &nbsp; / &nbsp; E3.4b &nbsp; / &nbsp; Blind preparation</div>
+<h1>What survived the interruption?</h1>
+<p class="lead"><strong>Review kit only.</strong> The checker compares 20 reported interruption cases with the accepted local reference. The test worker, visible SQLite state, adapter startup and client reply each need their own evidence. No builder results were inspected. No candidate verdict is included.</p>
+<p class="muted">Reference export <code>8224a24e584b13ec498de8d71a566cdb89e5ed08</code><br>
+Pinned engine <code>0a9b2ab0b4e8f0ebd7d9564c370eb45fd93dda57d4a45b91f0fb648c7e7bc4d3</code></p>
+<nav><a href="#run">Run</a><a href="#matrix">20 cases</a><a href="#raw">Raw evidence</a><a href="#controls">Calibration</a><a href="#optional">Reference trial</a></nav>
+</header>
+<section id="run">
+<h2>01 &nbsp; Run from the export root</h2>
+<pre>python -B verification/e3.4b/verify.py
+python -B verification/e3.4b/selftest.py
+python -B verification/e3.4b/baseline.py .
+python -B verification/e3.4b/check.py PATH_TO_RESULTS_DIR</pre>
+<p>Python 3.12 and its standard library suffice. Supply the independent manifest digest as the optional argument to <code>verify.py</code> to check the external pin. The verifier compares the entire kit inventory. Keep logs and Python bytecode outside the kit. The self-test creates its positive models in memory. The reference cross-check reads the historical export only. The results checker reads only <code>cuts.jsonl</code> in the supplied directory.</p>
+<p>Exit 0 means all required projections agree. Exit 1 denotes a missing file, malformed input or contradiction. Exit 2 indicates a command line error. Capture stdout separately. The report includes the exact file SHA-256, per-case observations, line numbers, issue codes and unscored extra case lines. A successful summary still needs the raw checks below.</p>
+<p>Use one UTF-8 JSON object per line. Keys and case names are case sensitive. Duplicate keys anywhere, duplicate trials, omitted cases, invalid types and empty lines fail. Integer and Boolean values are distinct. File order is immaterial. Extra scenario names and extension fields receive no semantic credit. Review any extra claims separately. A missing required name cannot be supplied by an alias.</p>
+</section>
+<section id="matrix">
+<h2>02 &nbsp; Expected visibility at each edge</h2>
+<p>All 20 cases require a reached barrier, an actual forced stop and no complete reply. Both fresh starts use the same state with clean stdin EOF, no requests and no observer injection. Both must emit zero stdout bytes. On the pinned Node build, 19 cases require two exit-1 refusals. Only <code>renamed</code> requires two exit-0 openings.</p>
+<p>Each present scope carries generation, index, retired, parts and commands. The expected result starts from the observed precondition. All five fields must remain unchanged except for the transitions below. State maps include exactly the scopes present at that edge. The first 14 trials are single-run or initialization cases. Their unfinished marker is pending except as specified.</p>
+<table>
+<thead><tr><th>Cases</th><th>Operation</th><th>Expected after exit</th></tr></thead>
+<tbody>
+<tr><td>init-dir</td><td>init</td><td>No scopes, no marker, no snapshot tick. The root already exists, so startup refuses.</td></tr>
+<tr><td>begin-state</td><td>begin</td><td>A appears at generation 0, pending, active, with zero parts and commands.</td></tr>
+<tr><td>first-open<br>empty-open</td><td>put<br>seal</td><td>Pending after open. No added part, command or generation. Verify the empty unsealed stream in raw evidence.</td></tr>
+<tr><td>cancel-row</td><td>outcome</td><td>One additional command. A count cannot distinguish cancellation from unknown.</td></tr>
+<tr><td>appended</td><td>put</td><td>One part becomes two. Search is pending.</td></tr>
+<tr><td>rebuild-before<br>rebuild-after</td><td>rebuild</td><td>Mixed evidence. Before commit preserve generation 1 and its readiness. After commit expose generation 2 ready.</td></tr>
+<tr><td>flushed<br>renamed</td><td>rebuild</td><td>Both expose generation 2 ready. Flushed has a snapshot marker and refuses. Renamed has no marker and opens.</td></tr>
+<tr><td>release-before<br>release-after</td><td>release</td><td>Same five fields before and after. A separate witness must show the side of ticket consumption.</td></tr>
+<tr><td>retire-before<br>retire-after</td><td>retire</td><td>Before commit preserve A. After commit retain its state row, generation and index, set retired and remove parts and commands.</td></tr>
+</tbody></table>
+<h3>Expiry across three scopes</h3>
+<p>A and B expire at 10. C expires later. All three are live with at least one part at tick 1, and C is ready at generation 1. The interrupted request carries tick 10. All six cuts retain the old wire tick of 1 and a pending marker. Retirement has the same row effects as explicit retirement.</p>
+<table>
+<thead><tr><th>Case</th><th>Operation</th><th>Retired after exit</th><th>C generation</th></tr></thead>
+<tbody>
+<tr><td>sweep-A</td><td>rebuild</td><td>A only</td><td>1</td></tr>
+<tr><td>sweep-B</td><td>rebuild</td><td>A and B</td><td>1</td></tr>
+<tr><td>sweep-pre</td><td>rebuild</td><td>A and B</td><td>1</td></tr>
+<tr><td>sweep-post</td><td>rebuild</td><td>A and B</td><td>2</td></tr>
+<tr><td>hello-A</td><td>hello</td><td>A only</td><td>1</td></tr>
+<tr><td>reject-A</td><td>rebuild</td><td>A only</td><td>1</td></tr>
+</tbody></table>
+<p>The checker derives <code>retirementSweep</code> from the observed retirement flags. Complete means both retirements are visible. It says nothing about C’s requested operation, clock publication or delivery. Compare the producer’s narrative with this field. At reject-A a wrong handle is intended, but dispatch has not yet occurred.</p>
+</section>
+<section id="raw">
+<h2>03 &nbsp; Required second witnesses</h2>
+<p class="note"><strong>Stop on an unobserved barrier.</strong> A timeout, unrelated process failure or startup refusal cannot certify that the requested worker reached a particular edge. An unavailable observation must remain a recorded failure. Keep every unresolved marker and original artifact intact.</p>
+<ol>
+<li><strong>Bind the worker and phase.</strong> Match the synthetic request, scope tuple and ID, actual process, observer signal and external termination. Check the worker was alive and waiting at the intended call. Compare with uninterrupted execution. Validate whether a transaction was open and whether commit actually ran. A sleep or pipe write is insufficient.</li>
+<li><strong>Check bytes and state.</strong> Use a separate WAL-aware read transaction per database. Verify identity from the full scope, state row, plan, part offsets and bytes, seals, outcome rows, expiry, references, generation and readiness before the request and after exit. At begin-state, permit a zero count for a table predating creation only with separate catalog evidence. A missing state row cannot stand in for a retired scope.</li>
+<li><strong>Check the files.</strong> Preserve the old and new wire file digests, embedded checksum, decoded rows and tick, plus the actual marker contents. Verify the initial directory exists. At flush, check the old published snapshot and complete replacement. At rename, verify generation 2 in the published snapshot. Exact single-scope request ticks and initial part totals outside the prescribed cases depend on setup. The checker validates their types and specified transitions. Resolve the remaining values against raw requests.</li>
+<li><strong>Check delivery and restart independently.</strong> Retain stdout bytes even for an incomplete line. Inspect both fresh processes, EOF, exit status, stderr and unchanged state. Establish the specific refusal reason. Missing initial metadata and an unfinished marker are different causes. Check ticket consumption on either side of release and fresh authority after a clean restart. A durable generation cannot prove the caller received bytes.</li>
+<li><strong>Check order and intent.</strong> Verify insertion order A, B, C, expiry values, the wrong C handle and the three real uninterrupted replies. Sweep-B and sweep-pre can have identical visible rows. Release-before and release-after can also agree. Only raw phase evidence distinguishes them. Preserve unresolved history as unknown and service availability as a separate finding.</li>
+</ol>
+<p>Independent paired comparisons require command names, declared pipe membership and order, cancellation records and the shared watermark. Cut totals omit those facts. No extra producer field is required. Additional claims, unavailability, partial frames and actual paired outputs require review outside the minimum checker.</p>
+</section>
+<section id="controls">
+<h2>04 &nbsp; Calibrate before reading results</h2>
+<table>
+<thead><tr><th>Check</th><th>Blind preparation result</th></tr></thead>
+<tbody>
+<tr><td>Minimum checker</td><td>20 model rows and 20 legal variations passed. All 66 deliberately wrong inputs failed for their intended reason.</td></tr>
+<tr><td>Additional witnesses</td><td>13 incorrect claims detected, including missing cancellation, swapped bindings, reordered pipes, changed names, timestamp drift, changed byte boundaries, an incomplete sweep called complete and a repeated rebuild mistaken for a retry.</td></tr>
+<tr><td>Missed barriers</td><td>The verifier independently clears reached in every case and requires 20 barrier failures with zero credited trials.</td></tr>
+<tr><td>Frozen evidence</td><td>Four inventories, six fixture cases and six saved publication cuts cross-checked. The old cuts used a request on cold start. They supply no new EOF trials.</td></tr>
+</tbody></table>
+<p>Calibration distinguishes an identical put retry at an existing part boundary from a second successful rebuild. The former preserves the part. The latter advances generation again and invalidates old previews. Neither a payload digest nor a request ID establishes retry intent.</p>
+<p class="muted">During development the first malformed-part control inadvertently changed both model snapshots through a shared object. That attempt was retained outside the kit. Copying the inputs separately made the mutation one-sided. The transition rule stayed fixed.</p>
+</section>
+<section id="optional">
+<h2>05 &nbsp; Optional direct reference trial</h2>
+<p>Use only a disposable copy of the indicated historical export with the pinned engine. With Node 24.19.0 and a populated offline npm cache, prepare that copy from its root using the commands below. Supply a new short private scratch path outside the export. Retain the JSON stdout and scratch separately from the kit.</p>
+<pre>Set-Location typescript
+npm.cmd ci --offline --ignore-scripts --no-audit --no-fund
+node build.mjs
+Set-Location ..
+python -B verification/e3.4b/trial.py . NEW_PRIVATE_SCRATCH</pre>
+<p>The trial checks source and bundle pins, uses a fresh worker directory per control and reads SQLite in read-only WAL mode. It sends only existing v1 requests. Nine uninterrupted workers completed 82 exchanges. Eighteen additional clean EOF starts preserved the selected state. All three tick-10 variants retired A and B and published tick 10.</p>
+<table>
+<thead><tr><th>Uninterrupted request</th><th>Actual reply</th><th>C generation</th><th>C last tick</th></tr></thead>
+<tbody>
+<tr><td>hello</td><td>v1 contract and limits</td><td>1</td><td>1</td></tr>
+<tr><td>Wrong-handle rebuild</td><td>denied</td><td>1</td><td>1</td></tr>
+<tr><td>Authorized rebuild</td><td>generation 2</td><td>2</td><td>10</td></tr>
+</tbody></table>
+<p>The next identical authorized rebuild returned generation 3. Five paired variants changed one fact each against a shared anchor. Changing a command name, an absent pipe declaration, pipe order, unknown versus cancelled, or the greeting tick changed the wire snapshot while the selected native projections stayed equal. These observations cover the inspected fields only.</p>
+<p>The direct trial supplies reference controls and zero interrupted trials. The full 761 + 285 barrier comparison and cost measurements belong to separate work. No repair, migration, new protocol, deployment, concurrent writer or power-loss claim is part of this kit.</p>
+</section>
+<footer>Independent blind handoff · Offline synthetic fixtures · Preserve failures and unresolved markers</footer>
+</main>
+</body>
+</html>
+

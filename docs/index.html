@@ -318,9 +318,9 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required">Choose the scope of writer ownership, acknowledgement, recovery and failure isolation. Contract and storage choices remain open.</td>
 </tr>
 <tr>
-<td data-label="Stage">E3.4b · In progress</td>
+<td data-label="Stage">E3.4b · Tests frozen</td>
 <td data-label="Question">Which facts can be recovered from committed evidence alone?</td>
-<td data-label="Evidence required">The <a href="#recovery">recovery log</a> covers 1,046 stored-state comparisons and 15 paired cost trials. Interruption results and independent checks are pending.</td>
+<td data-label="Evidence required">The <a href="../verification/e3.4b/index.html">review kit</a> is frozen. A fresh replay matched 1,046 stored-state comparisons and the stable fields of 15 paired cost trials. The <a href="#recovery">recovery log</a> separates controls from interrupted runs.</td>
 </tr>
 <tr>
 <td data-label="Stage">E4 · Rust comparison</td>
@@ -1063,6 +1063,10 @@ pwsh -NoProfile -File experiments/replay.ps1
 </tr>
 </tbody></table>
 <p>All copies start from <code>8224a24</code>, with the same executable sources as the accepted <code>6f8fbb6</code>. The <a href="#decision">experiment brief</a> defines the stop conditions. Use disposable synthetic stores only. Preserve ambiguous markers and withhold automatic recovery, migration and deployment pending a separate decision.</p>
+<h2>Independent tests</h2>
+<p>The <a href="../verification/e3.4b/index.html">test guide</a> and <a href="../verification/e3.4b/manifest.sha256">manifest</a> were frozen before the reviewer saw any implementation results. The checker accepted 20 model cases and 20 valid variations. It caught 66 malformed or contradictory sets, 13 further faults requiring a second observation and all 20 missed barriers.</p>
+<p>The reviewer’s first self-test accidentally changed both sides of one comparison. The <a href="../verification/recovery/independent/evidence/development.json">failed calibration</a> records the error. Separating those objects allowed the unchanged comparison to catch the intended one-sided fault. A coordinator replay of the frozen kit matched all four saved reports, including <a href="../verification/recovery/independent/evidence/direct.json">82 uninterrupted reference exchanges</a> and 18 cold starts. No modeled row or uninterrupted control counts as an interrupted trial.</p>
+<p>The combined seal is kept with the evidence. Its original <code>kit/</code> path corresponds to <code>verification/e3.4b/</code> in this tree. The test compares reported observations. A formal verdict also requires the raw barrier, worker, SQLite and restart evidence.</p>
 <h2>Acknowledged exchanges</h2>
 <p>The coordinator replayed the two public v1 suites with a separate state model. After each complete reply and before the next request, the observer checked the reply, the adapter snapshot and its checksum, the absence of an unfinished marker and every present run database. Each database check used a fresh read-only SQLite connection with a read transaction. The supplemental cases also matched their golden input hashes.</p>
 <table>

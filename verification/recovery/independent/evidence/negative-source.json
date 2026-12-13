@@ -1,0 +1,4 @@
+{
+  "exit": 1,
+  "content": "{\"case\":\"init-dir\",\"op\":\"init\",\"reached\":false,\"forced\":false,\"reply\":false,\"marker\":\"absent\",\"wireTick\":null,\"before\":{},\"after\":{},\"restarts\":[{\"exit\":1,\"stdoutBytes\":0},{\"exit\":1,\"stdoutBytes\":0}],\"disposition\":\"refused\"}\r\n{\"case\":\"init-dir\"}\r\n{\"case\":\r\n"
+}

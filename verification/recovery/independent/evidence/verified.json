@@ -1,0 +1,10 @@
+{
+  "manifest": "c4856e94bf3248ce65fe032bd3ae458af261349c16a51faa49ee671d118cca12",
+  "files": 7,
+  "modelCases": 20,
+  "legalVariations": 20,
+  "rowFaults": 66,
+  "secondWitnessFaults": 13,
+  "missedBarriersRejected": 20,
+  "actualCutTrials": 0
+}

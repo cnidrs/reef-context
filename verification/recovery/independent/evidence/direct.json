@@ -1,0 +1,4070 @@
+{
+  "kind": "direct uninterrupted reference controls",
+  "ok": true,
+  "engine": "0a9b2ab0b4e8f0ebd7d9564c370eb45fd93dda57d4a45b91f0fb648c7e7bc4d3",
+  "exchanges": 82,
+  "workers": 9,
+  "coldStarts": 18,
+  "comparedPairs": 5,
+  "creditedCuts": 0,
+  "controls": {
+    "hello": {
+      "exchanges": [
+        {
+          "request": {
+            "v": 1,
+            "id": "q1",
+            "at": 1,
+            "op": "begin",
+            "until": 10,
+            "expires": 10,
+            "plan": [
+              {
+                "name": "sample",
+                "required": true,
+                "pipes": [
+                  "out"
+                ]
+              }
+            ],
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q1",
+            "ok": {}
+          },
+          "frameSHA256": "91cf59a2fae10d58d4ee50cee92a2adcc133619cf3c3c6839d298b576498417f"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q2",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 0,
+            "bytes": "QTE=",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q2",
+            "ok": {}
+          },
+          "frameSHA256": "a6d7e113923fba3cee9470c6582ed229b2e32413bd8f70030910539e7754ded7"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q3",
+            "at": 1,
+            "op": "seal",
+            "slot": 0,
+            "pipe": "out",
+            "length": 2,
+            "sha256": "16a36e86f6fed5d465ff332511a0ce1a863b55d364b25a7cdaa25db19abf9648",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q3",
+            "ok": {}
+          },
+          "frameSHA256": "b98199e281455c0d6bc872d435f96c7260945495f2c6767554491ca7c397b8cb"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q4",
+            "at": 1,
+            "op": "outcome",
+            "slot": 0,
+            "value": 0,
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q4",
+            "ok": {}
+          },
+          "frameSHA256": "c59765b98261cb61c9c84e60eef7517952cff6fa6127464f6812751b5faf4395"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q5",
+            "at": 1,
+            "op": "begin",
+            "until": 10,
+            "expires": 10,
+            "plan": [
+              {
+                "name": "sample",
+                "required": true,
+                "pipes": [
+                  "out"
+                ]
+              }
+            ],
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "B",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "B"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q5",
+            "ok": {}
+          },
+          "frameSHA256": "e1995b93d3d1281339b2bd5f07051d4515f91673f1b7060ddd6fa7a8e001442b"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q6",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 0,
+            "bytes": "Qg==",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "B",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "B"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q6",
+            "ok": {}
+          },
+          "frameSHA256": "35b26ff2c298689118d9c8a2538b1cb8952e1fec3c03f72400e6ef7d2c8ac8b4"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q7",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 1,
+            "bytes": "Mg==",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "B",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "B"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q7",
+            "ok": {}
+          },
+          "frameSHA256": "8d417386440d1a344abd47c81ed2a5511e1417ba3634055bd70ed35bbfcfcb04"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q8",
+            "at": 1,
+            "op": "seal",
+            "slot": 0,
+            "pipe": "out",
+            "length": 2,
+            "sha256": "abdbc2b5cc2c7a519b72bf7a164c58ebf892ab0c2df6468213705cc2f0da8561",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "B",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "B"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q8",
+            "ok": {}
+          },
+          "frameSHA256": "ad8022f5ad20e9f2e8e988bddf75418da6b928bede9509ad6b1bfcfeb6019866"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q9",
+            "at": 1,
+            "op": "outcome",
+            "slot": 0,
+            "value": 0,
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "B",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "B"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q9",
+            "ok": {}
+          },
+          "frameSHA256": "eb8f7e1a8c6c03a528c9974135da7e9eb1ddeaa9fe97844d3c00279352469499"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q10",
+            "at": 1,
+            "op": "begin",
+            "until": 30,
+            "expires": 30,
+            "plan": [
+              {
+                "name": "sample",
+                "required": true,
+                "pipes": [
+                  "out"
+                ]
+              }
+            ],
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q10",
+            "ok": {}
+          },
+          "frameSHA256": "485cd556e8c074d01ed6c1ad2244e4cb19105e2753b124de48675ab6f495511f"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q11",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 0,
+            "bytes": "Qw==",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q11",
+            "ok": {}
+          },
+          "frameSHA256": "fa5f39124779999b3a25dcc419cc323d480e22517ba4c5967a689d7ecadeb672"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q12",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 0,
+            "bytes": "Qw==",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q12",
+            "ok": {}
+          },
+          "frameSHA256": "1caa02d053e10fd5c2216eb6d5412a7bfae4acf60fe9cb8f52ad93c4e214f21b"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q13",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 1,
+            "bytes": "Mw==",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q13",
+            "ok": {}
+          },
+          "frameSHA256": "aee4846bf589078b89b4fd6dc710bd7bb355d90906a1d930e7197cc7a4160315"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q14",
+            "at": 1,
+            "op": "seal",
+            "slot": 0,
+            "pipe": "out",
+            "length": 2,
+            "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q14",
+            "ok": {}
+          },
+          "frameSHA256": "2ffbb1b0778d6f6f94e4ac2172a8a76ddbfaaee4d7694149c70ef28b53fa0454"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q15",
+            "at": 1,
+            "op": "outcome",
+            "slot": 0,
+            "value": 0,
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q15",
+            "ok": {}
+          },
+          "frameSHA256": "da1461e761f9ed40dc1d35545c92dfa9b0b9952025749596f6b837a4f87f9ff4"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q16",
+            "at": 1,
+            "op": "rebuild",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q16",
+            "ok": {
+              "generation": 1
+            }
+          },
+          "frameSHA256": "78839ea091c6eda8a356035290f06092f9e43724eac27da2cb3128485853bb63"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q17",
+            "at": 10,
+            "op": "hello"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q17",
+            "ok": {
+              "contract": "reef-context/evidence/1",
+              "limits": {
+                "request": 98304,
+                "reply": 16384,
+                "part": 65536,
+                "read": 8192,
+                "source": 2097152,
+                "run": 3145728,
+                "partsPerSource": 128,
+                "slots": 16,
+                "name": 32,
+                "query": 96,
+                "occurrences": 65536,
+                "hits": 32
+              }
+            }
+          },
+          "frameSHA256": "bc9897751bc21e956c4f9d76653ea7f81e029c6d959768e6dafc743a055bbb01"
+        }
+      ],
+      "snapshots": {
+        "before": {
+          "wire": {
+            "tick": 1,
+            "rows": {
+              "[\"research\",\"water\",\"A\",\"visit\",\"rev\"]": {
+                "scope": {
+                  "principal": "research",
+                  "project": "water",
+                  "run": "A",
+                  "visit": "visit",
+                  "revision": "rev"
+                },
+                "plan": [
+                  {
+                    "name": "sample",
+                    "required": true,
+                    "pipes": [
+                      "out"
+                    ]
+                  }
+                ],
+                "expires": 10,
+                "cancelled": [],
+                "parts": {
+                  "pipe:00:0:out": 1
+                },
+                "generation": 0
+              },
+              "[\"research\",\"water\",\"B\",\"visit\",\"rev\"]": {
+                "scope": {
+                  "principal": "research",
+                  "project": "water",
+                  "run": "B",
+                  "visit": "visit",
+                  "revision": "rev"
+                },
+                "plan": [
+                  {
+                    "name": "sample",
+                    "required": true,
+                    "pipes": [
+                      "out"
+                    ]
+                  }
+                ],
+                "expires": 10,
+                "cancelled": [],
+                "parts": {
+                  "pipe:00:0:out": 2
+                },
+                "generation": 0
+              },
+              "[\"research\",\"water\",\"C\",\"visit\",\"rev\"]": {
+                "scope": {
+                  "principal": "research",
+                  "project": "water",
+                  "run": "C",
+                  "visit": "visit",
+                  "revision": "rev"
+                },
+                "plan": [
+                  {
+                    "name": "sample",
+                    "required": true,
+                    "pipes": [
+                      "out"
+                    ]
+                  }
+                ],
+                "expires": 30,
+                "cancelled": [],
+                "parts": {
+                  "pipe:00:0:out": 2
+                },
+                "generation": 1
+              }
+            }
+          },
+          "checksum": "67400b3d27d2e4b233fb5a6dbcf9c1a18a829a55178570e7b40df160d1e35ce9",
+          "native": {
+            "A": {
+              "state": {
+                "id": "56bd705ab8839ed0f254966b50dd35bf2d254e623357989701d8cfb9675141e7",
+                "retired": 0,
+                "expires": 10,
+                "generation": 0,
+                "state": "pending",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": {
+                "required": [
+                  0
+                ],
+                "optional": [],
+                "closed": false
+              },
+              "commands": [
+                {
+                  "slot": 0,
+                  "exit": 0,
+                  "required": 1
+                }
+              ],
+              "streams": [
+                {
+                  "id": "pipe:00:0:out",
+                  "size": 2,
+                  "sha256": "16a36e86f6fed5d465ff332511a0ce1a863b55d364b25a7cdaa25db19abf9648"
+                }
+              ],
+              "parts": [
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 0,
+                  "bytes": "4131"
+                }
+              ],
+              "codes": []
+            },
+            "B": {
+              "state": {
+                "id": "020ea1e7be61460238cf4f651404b510d94652b2a0435c305e39075cc6d2cedc",
+                "retired": 0,
+                "expires": 10,
+                "generation": 0,
+                "state": "pending",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": {
+                "required": [
+                  0
+                ],
+                "optional": [],
+                "closed": false
+              },
+              "commands": [
+                {
+                  "slot": 0,
+                  "exit": 0,
+                  "required": 1
+                }
+              ],
+              "streams": [
+                {
+                  "id": "pipe:00:0:out",
+                  "size": 2,
+                  "sha256": "abdbc2b5cc2c7a519b72bf7a164c58ebf892ab0c2df6468213705cc2f0da8561"
+                }
+              ],
+              "parts": [
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 0,
+                  "bytes": "42"
+                },
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 1,
+                  "bytes": "32"
+                }
+              ],
+              "codes": []
+            },
+            "C": {
+              "state": {
+                "id": "fdb7b7d21d7a918ff0640a3ccd3ab98e53f7cda5a65506c249c8f434db4537b1",
+                "retired": 0,
+                "expires": 30,
+                "generation": 1,
+                "state": "ready",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": {
+                "required": [
+                  0
+                ],
+                "optional": [],
+                "closed": false
+              },
+              "commands": [
+                {
+                  "slot": 0,
+                  "exit": 0,
+                  "required": 1
+                }
+              ],
+              "streams": [
+                {
+                  "id": "pipe:00:0:out",
+                  "size": 2,
+                  "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca"
+                }
+              ],
+              "parts": [
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 0,
+                  "bytes": "43"
+                },
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 1,
+                  "bytes": "33"
+                }
+              ],
+              "codes": [
+                {
+                  "token": "C3",
+                  "stream": "pipe:00:0:out",
+                  "start": 0,
+                  "end": 2,
+                  "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca"
+                }
+              ]
+            }
+          }
+        },
+        "after": {
+          "wire": {
+            "tick": 10,
+            "rows": {
+              "[\"research\",\"water\",\"A\",\"visit\",\"rev\"]": null,
+              "[\"research\",\"water\",\"B\",\"visit\",\"rev\"]": null,
+              "[\"research\",\"water\",\"C\",\"visit\",\"rev\"]": {
+                "scope": {
+                  "principal": "research",
+                  "project": "water",
+                  "run": "C",
+                  "visit": "visit",
+                  "revision": "rev"
+                },
+                "plan": [
+                  {
+                    "name": "sample",
+                    "required": true,
+                    "pipes": [
+                      "out"
+                    ]
+                  }
+                ],
+                "expires": 30,
+                "cancelled": [],
+                "parts": {
+                  "pipe:00:0:out": 2
+                },
+                "generation": 1
+              }
+            }
+          },
+          "checksum": "24e656e76a83def7b68a538633cefa17f9491c561b743287e722fa20a7adcdbe",
+          "native": {
+            "A": {
+              "state": {
+                "id": "56bd705ab8839ed0f254966b50dd35bf2d254e623357989701d8cfb9675141e7",
+                "retired": 1,
+                "expires": 10,
+                "generation": 0,
+                "state": "pending",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": null,
+              "commands": [],
+              "streams": [],
+              "parts": [],
+              "codes": []
+            },
+            "B": {
+              "state": {
+                "id": "020ea1e7be61460238cf4f651404b510d94652b2a0435c305e39075cc6d2cedc",
+                "retired": 1,
+                "expires": 10,
+                "generation": 0,
+                "state": "pending",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": null,
+              "commands": [],
+              "streams": [],
+              "parts": [],
+              "codes": []
+            },
+            "C": {
+              "state": {
+                "id": "fdb7b7d21d7a918ff0640a3ccd3ab98e53f7cda5a65506c249c8f434db4537b1",
+                "retired": 0,
+                "expires": 30,
+                "generation": 1,
+                "state": "ready",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": {
+                "required": [
+                  0
+                ],
+                "optional": [],
+                "closed": false
+              },
+              "commands": [
+                {
+                  "slot": 0,
+                  "exit": 0,
+                  "required": 1
+                }
+              ],
+              "streams": [
+                {
+                  "id": "pipe:00:0:out",
+                  "size": 2,
+                  "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca"
+                }
+              ],
+              "parts": [
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 0,
+                  "bytes": "43"
+                },
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 1,
+                  "bytes": "33"
+                }
+              ],
+              "codes": [
+                {
+                  "token": "C3",
+                  "stream": "pipe:00:0:out",
+                  "start": 0,
+                  "end": 2,
+                  "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca"
+                }
+              ]
+            }
+          }
+        },
+        "terminal": {
+          "v": 1,
+          "id": "q17",
+          "ok": {
+            "contract": "reef-context/evidence/1",
+            "limits": {
+              "request": 98304,
+              "reply": 16384,
+              "part": 65536,
+              "read": 8192,
+              "source": 2097152,
+              "run": 3145728,
+              "partsPerSource": 128,
+              "slots": 16,
+              "name": 32,
+              "query": 96,
+              "occurrences": 65536,
+              "hits": 32
+            }
+          }
+        }
+      },
+      "cold": [
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        },
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        }
+      ]
+    },
+    "denied": {
+      "exchanges": [
+        {
+          "request": {
+            "v": 1,
+            "id": "q1",
+            "at": 1,
+            "op": "begin",
+            "until": 10,
+            "expires": 10,
+            "plan": [
+              {
+                "name": "sample",
+                "required": true,
+                "pipes": [
+                  "out"
+                ]
+              }
+            ],
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q1",
+            "ok": {}
+          },
+          "frameSHA256": "91cf59a2fae10d58d4ee50cee92a2adcc133619cf3c3c6839d298b576498417f"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q2",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 0,
+            "bytes": "QTE=",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q2",
+            "ok": {}
+          },
+          "frameSHA256": "a6d7e113923fba3cee9470c6582ed229b2e32413bd8f70030910539e7754ded7"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q3",
+            "at": 1,
+            "op": "seal",
+            "slot": 0,
+            "pipe": "out",
+            "length": 2,
+            "sha256": "16a36e86f6fed5d465ff332511a0ce1a863b55d364b25a7cdaa25db19abf9648",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q3",
+            "ok": {}
+          },
+          "frameSHA256": "b98199e281455c0d6bc872d435f96c7260945495f2c6767554491ca7c397b8cb"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q4",
+            "at": 1,
+            "op": "outcome",
+            "slot": 0,
+            "value": 0,
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q4",
+            "ok": {}
+          },
+          "frameSHA256": "c59765b98261cb61c9c84e60eef7517952cff6fa6127464f6812751b5faf4395"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q5",
+            "at": 1,
+            "op": "begin",
+            "until": 10,
+            "expires": 10,
+            "plan": [
+              {
+                "name": "sample",
+                "required": true,
+                "pipes": [
+                  "out"
+                ]
+              }
+            ],
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "B",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "B"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q5",
+            "ok": {}
+          },
+          "frameSHA256": "e1995b93d3d1281339b2bd5f07051d4515f91673f1b7060ddd6fa7a8e001442b"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q6",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 0,
+            "bytes": "Qg==",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "B",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "B"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q6",
+            "ok": {}
+          },
+          "frameSHA256": "35b26ff2c298689118d9c8a2538b1cb8952e1fec3c03f72400e6ef7d2c8ac8b4"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q7",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 1,
+            "bytes": "Mg==",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "B",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "B"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q7",
+            "ok": {}
+          },
+          "frameSHA256": "8d417386440d1a344abd47c81ed2a5511e1417ba3634055bd70ed35bbfcfcb04"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q8",
+            "at": 1,
+            "op": "seal",
+            "slot": 0,
+            "pipe": "out",
+            "length": 2,
+            "sha256": "abdbc2b5cc2c7a519b72bf7a164c58ebf892ab0c2df6468213705cc2f0da8561",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "B",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "B"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q8",
+            "ok": {}
+          },
+          "frameSHA256": "ad8022f5ad20e9f2e8e988bddf75418da6b928bede9509ad6b1bfcfeb6019866"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q9",
+            "at": 1,
+            "op": "outcome",
+            "slot": 0,
+            "value": 0,
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "B",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "B"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q9",
+            "ok": {}
+          },
+          "frameSHA256": "eb8f7e1a8c6c03a528c9974135da7e9eb1ddeaa9fe97844d3c00279352469499"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q10",
+            "at": 1,
+            "op": "begin",
+            "until": 30,
+            "expires": 30,
+            "plan": [
+              {
+                "name": "sample",
+                "required": true,
+                "pipes": [
+                  "out"
+                ]
+              }
+            ],
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q10",
+            "ok": {}
+          },
+          "frameSHA256": "485cd556e8c074d01ed6c1ad2244e4cb19105e2753b124de48675ab6f495511f"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q11",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 0,
+            "bytes": "Qw==",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q11",
+            "ok": {}
+          },
+          "frameSHA256": "fa5f39124779999b3a25dcc419cc323d480e22517ba4c5967a689d7ecadeb672"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q12",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 0,
+            "bytes": "Qw==",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q12",
+            "ok": {}
+          },
+          "frameSHA256": "1caa02d053e10fd5c2216eb6d5412a7bfae4acf60fe9cb8f52ad93c4e214f21b"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q13",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 1,
+            "bytes": "Mw==",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q13",
+            "ok": {}
+          },
+          "frameSHA256": "aee4846bf589078b89b4fd6dc710bd7bb355d90906a1d930e7197cc7a4160315"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q14",
+            "at": 1,
+            "op": "seal",
+            "slot": 0,
+            "pipe": "out",
+            "length": 2,
+            "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q14",
+            "ok": {}
+          },
+          "frameSHA256": "2ffbb1b0778d6f6f94e4ac2172a8a76ddbfaaee4d7694149c70ef28b53fa0454"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q15",
+            "at": 1,
+            "op": "outcome",
+            "slot": 0,
+            "value": 0,
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q15",
+            "ok": {}
+          },
+          "frameSHA256": "da1461e761f9ed40dc1d35545c92dfa9b0b9952025749596f6b837a4f87f9ff4"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q16",
+            "at": 1,
+            "op": "rebuild",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q16",
+            "ok": {
+              "generation": 1
+            }
+          },
+          "frameSHA256": "78839ea091c6eda8a356035290f06092f9e43724eac27da2cb3128485853bb63"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q17",
+            "at": 10,
+            "op": "rebuild",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "wrong"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q17",
+            "error": "denied"
+          },
+          "frameSHA256": "4a315ba2ad397323879d252b875df2fdf01295b563fc6d17ebb74dd6d64d7438"
+        }
+      ],
+      "snapshots": {
+        "before": {
+          "wire": {
+            "tick": 1,
+            "rows": {
+              "[\"research\",\"water\",\"A\",\"visit\",\"rev\"]": {
+                "scope": {
+                  "principal": "research",
+                  "project": "water",
+                  "run": "A",
+                  "visit": "visit",
+                  "revision": "rev"
+                },
+                "plan": [
+                  {
+                    "name": "sample",
+                    "required": true,
+                    "pipes": [
+                      "out"
+                    ]
+                  }
+                ],
+                "expires": 10,
+                "cancelled": [],
+                "parts": {
+                  "pipe:00:0:out": 1
+                },
+                "generation": 0
+              },
+              "[\"research\",\"water\",\"B\",\"visit\",\"rev\"]": {
+                "scope": {
+                  "principal": "research",
+                  "project": "water",
+                  "run": "B",
+                  "visit": "visit",
+                  "revision": "rev"
+                },
+                "plan": [
+                  {
+                    "name": "sample",
+                    "required": true,
+                    "pipes": [
+                      "out"
+                    ]
+                  }
+                ],
+                "expires": 10,
+                "cancelled": [],
+                "parts": {
+                  "pipe:00:0:out": 2
+                },
+                "generation": 0
+              },
+              "[\"research\",\"water\",\"C\",\"visit\",\"rev\"]": {
+                "scope": {
+                  "principal": "research",
+                  "project": "water",
+                  "run": "C",
+                  "visit": "visit",
+                  "revision": "rev"
+                },
+                "plan": [
+                  {
+                    "name": "sample",
+                    "required": true,
+                    "pipes": [
+                      "out"
+                    ]
+                  }
+                ],
+                "expires": 30,
+                "cancelled": [],
+                "parts": {
+                  "pipe:00:0:out": 2
+                },
+                "generation": 1
+              }
+            }
+          },
+          "checksum": "67400b3d27d2e4b233fb5a6dbcf9c1a18a829a55178570e7b40df160d1e35ce9",
+          "native": {
+            "A": {
+              "state": {
+                "id": "56bd705ab8839ed0f254966b50dd35bf2d254e623357989701d8cfb9675141e7",
+                "retired": 0,
+                "expires": 10,
+                "generation": 0,
+                "state": "pending",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": {
+                "required": [
+                  0
+                ],
+                "optional": [],
+                "closed": false
+              },
+              "commands": [
+                {
+                  "slot": 0,
+                  "exit": 0,
+                  "required": 1
+                }
+              ],
+              "streams": [
+                {
+                  "id": "pipe:00:0:out",
+                  "size": 2,
+                  "sha256": "16a36e86f6fed5d465ff332511a0ce1a863b55d364b25a7cdaa25db19abf9648"
+                }
+              ],
+              "parts": [
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 0,
+                  "bytes": "4131"
+                }
+              ],
+              "codes": []
+            },
+            "B": {
+              "state": {
+                "id": "020ea1e7be61460238cf4f651404b510d94652b2a0435c305e39075cc6d2cedc",
+                "retired": 0,
+                "expires": 10,
+                "generation": 0,
+                "state": "pending",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": {
+                "required": [
+                  0
+                ],
+                "optional": [],
+                "closed": false
+              },
+              "commands": [
+                {
+                  "slot": 0,
+                  "exit": 0,
+                  "required": 1
+                }
+              ],
+              "streams": [
+                {
+                  "id": "pipe:00:0:out",
+                  "size": 2,
+                  "sha256": "abdbc2b5cc2c7a519b72bf7a164c58ebf892ab0c2df6468213705cc2f0da8561"
+                }
+              ],
+              "parts": [
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 0,
+                  "bytes": "42"
+                },
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 1,
+                  "bytes": "32"
+                }
+              ],
+              "codes": []
+            },
+            "C": {
+              "state": {
+                "id": "fdb7b7d21d7a918ff0640a3ccd3ab98e53f7cda5a65506c249c8f434db4537b1",
+                "retired": 0,
+                "expires": 30,
+                "generation": 1,
+                "state": "ready",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": {
+                "required": [
+                  0
+                ],
+                "optional": [],
+                "closed": false
+              },
+              "commands": [
+                {
+                  "slot": 0,
+                  "exit": 0,
+                  "required": 1
+                }
+              ],
+              "streams": [
+                {
+                  "id": "pipe:00:0:out",
+                  "size": 2,
+                  "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca"
+                }
+              ],
+              "parts": [
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 0,
+                  "bytes": "43"
+                },
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 1,
+                  "bytes": "33"
+                }
+              ],
+              "codes": [
+                {
+                  "token": "C3",
+                  "stream": "pipe:00:0:out",
+                  "start": 0,
+                  "end": 2,
+                  "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca"
+                }
+              ]
+            }
+          }
+        },
+        "after": {
+          "wire": {
+            "tick": 10,
+            "rows": {
+              "[\"research\",\"water\",\"A\",\"visit\",\"rev\"]": null,
+              "[\"research\",\"water\",\"B\",\"visit\",\"rev\"]": null,
+              "[\"research\",\"water\",\"C\",\"visit\",\"rev\"]": {
+                "scope": {
+                  "principal": "research",
+                  "project": "water",
+                  "run": "C",
+                  "visit": "visit",
+                  "revision": "rev"
+                },
+                "plan": [
+                  {
+                    "name": "sample",
+                    "required": true,
+                    "pipes": [
+                      "out"
+                    ]
+                  }
+                ],
+                "expires": 30,
+                "cancelled": [],
+                "parts": {
+                  "pipe:00:0:out": 2
+                },
+                "generation": 1
+              }
+            }
+          },
+          "checksum": "24e656e76a83def7b68a538633cefa17f9491c561b743287e722fa20a7adcdbe",
+          "native": {
+            "A": {
+              "state": {
+                "id": "56bd705ab8839ed0f254966b50dd35bf2d254e623357989701d8cfb9675141e7",
+                "retired": 1,
+                "expires": 10,
+                "generation": 0,
+                "state": "pending",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": null,
+              "commands": [],
+              "streams": [],
+              "parts": [],
+              "codes": []
+            },
+            "B": {
+              "state": {
+                "id": "020ea1e7be61460238cf4f651404b510d94652b2a0435c305e39075cc6d2cedc",
+                "retired": 1,
+                "expires": 10,
+                "generation": 0,
+                "state": "pending",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": null,
+              "commands": [],
+              "streams": [],
+              "parts": [],
+              "codes": []
+            },
+            "C": {
+              "state": {
+                "id": "fdb7b7d21d7a918ff0640a3ccd3ab98e53f7cda5a65506c249c8f434db4537b1",
+                "retired": 0,
+                "expires": 30,
+                "generation": 1,
+                "state": "ready",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": {
+                "required": [
+                  0
+                ],
+                "optional": [],
+                "closed": false
+              },
+              "commands": [
+                {
+                  "slot": 0,
+                  "exit": 0,
+                  "required": 1
+                }
+              ],
+              "streams": [
+                {
+                  "id": "pipe:00:0:out",
+                  "size": 2,
+                  "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca"
+                }
+              ],
+              "parts": [
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 0,
+                  "bytes": "43"
+                },
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 1,
+                  "bytes": "33"
+                }
+              ],
+              "codes": [
+                {
+                  "token": "C3",
+                  "stream": "pipe:00:0:out",
+                  "start": 0,
+                  "end": 2,
+                  "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca"
+                }
+              ]
+            }
+          }
+        },
+        "terminal": {
+          "v": 1,
+          "id": "q17",
+          "error": "denied"
+        }
+      },
+      "cold": [
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        },
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        }
+      ]
+    },
+    "published": {
+      "exchanges": [
+        {
+          "request": {
+            "v": 1,
+            "id": "q1",
+            "at": 1,
+            "op": "begin",
+            "until": 10,
+            "expires": 10,
+            "plan": [
+              {
+                "name": "sample",
+                "required": true,
+                "pipes": [
+                  "out"
+                ]
+              }
+            ],
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q1",
+            "ok": {}
+          },
+          "frameSHA256": "91cf59a2fae10d58d4ee50cee92a2adcc133619cf3c3c6839d298b576498417f"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q2",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 0,
+            "bytes": "QTE=",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q2",
+            "ok": {}
+          },
+          "frameSHA256": "a6d7e113923fba3cee9470c6582ed229b2e32413bd8f70030910539e7754ded7"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q3",
+            "at": 1,
+            "op": "seal",
+            "slot": 0,
+            "pipe": "out",
+            "length": 2,
+            "sha256": "16a36e86f6fed5d465ff332511a0ce1a863b55d364b25a7cdaa25db19abf9648",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q3",
+            "ok": {}
+          },
+          "frameSHA256": "b98199e281455c0d6bc872d435f96c7260945495f2c6767554491ca7c397b8cb"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q4",
+            "at": 1,
+            "op": "outcome",
+            "slot": 0,
+            "value": 0,
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q4",
+            "ok": {}
+          },
+          "frameSHA256": "c59765b98261cb61c9c84e60eef7517952cff6fa6127464f6812751b5faf4395"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q5",
+            "at": 1,
+            "op": "begin",
+            "until": 10,
+            "expires": 10,
+            "plan": [
+              {
+                "name": "sample",
+                "required": true,
+                "pipes": [
+                  "out"
+                ]
+              }
+            ],
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "B",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "B"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q5",
+            "ok": {}
+          },
+          "frameSHA256": "e1995b93d3d1281339b2bd5f07051d4515f91673f1b7060ddd6fa7a8e001442b"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q6",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 0,
+            "bytes": "Qg==",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "B",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "B"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q6",
+            "ok": {}
+          },
+          "frameSHA256": "35b26ff2c298689118d9c8a2538b1cb8952e1fec3c03f72400e6ef7d2c8ac8b4"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q7",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 1,
+            "bytes": "Mg==",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "B",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "B"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q7",
+            "ok": {}
+          },
+          "frameSHA256": "8d417386440d1a344abd47c81ed2a5511e1417ba3634055bd70ed35bbfcfcb04"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q8",
+            "at": 1,
+            "op": "seal",
+            "slot": 0,
+            "pipe": "out",
+            "length": 2,
+            "sha256": "abdbc2b5cc2c7a519b72bf7a164c58ebf892ab0c2df6468213705cc2f0da8561",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "B",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "B"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q8",
+            "ok": {}
+          },
+          "frameSHA256": "ad8022f5ad20e9f2e8e988bddf75418da6b928bede9509ad6b1bfcfeb6019866"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q9",
+            "at": 1,
+            "op": "outcome",
+            "slot": 0,
+            "value": 0,
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "B",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "B"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q9",
+            "ok": {}
+          },
+          "frameSHA256": "eb8f7e1a8c6c03a528c9974135da7e9eb1ddeaa9fe97844d3c00279352469499"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q10",
+            "at": 1,
+            "op": "begin",
+            "until": 30,
+            "expires": 30,
+            "plan": [
+              {
+                "name": "sample",
+                "required": true,
+                "pipes": [
+                  "out"
+                ]
+              }
+            ],
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q10",
+            "ok": {}
+          },
+          "frameSHA256": "485cd556e8c074d01ed6c1ad2244e4cb19105e2753b124de48675ab6f495511f"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q11",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 0,
+            "bytes": "Qw==",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q11",
+            "ok": {}
+          },
+          "frameSHA256": "fa5f39124779999b3a25dcc419cc323d480e22517ba4c5967a689d7ecadeb672"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q12",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 0,
+            "bytes": "Qw==",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q12",
+            "ok": {}
+          },
+          "frameSHA256": "1caa02d053e10fd5c2216eb6d5412a7bfae4acf60fe9cb8f52ad93c4e214f21b"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q13",
+            "at": 1,
+            "op": "put",
+            "slot": 0,
+            "pipe": "out",
+            "start": 1,
+            "bytes": "Mw==",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q13",
+            "ok": {}
+          },
+          "frameSHA256": "aee4846bf589078b89b4fd6dc710bd7bb355d90906a1d930e7197cc7a4160315"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q14",
+            "at": 1,
+            "op": "seal",
+            "slot": 0,
+            "pipe": "out",
+            "length": 2,
+            "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q14",
+            "ok": {}
+          },
+          "frameSHA256": "2ffbb1b0778d6f6f94e4ac2172a8a76ddbfaaee4d7694149c70ef28b53fa0454"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q15",
+            "at": 1,
+            "op": "outcome",
+            "slot": 0,
+            "value": 0,
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q15",
+            "ok": {}
+          },
+          "frameSHA256": "da1461e761f9ed40dc1d35545c92dfa9b0b9952025749596f6b837a4f87f9ff4"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q16",
+            "at": 1,
+            "op": "rebuild",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q16",
+            "ok": {
+              "generation": 1
+            }
+          },
+          "frameSHA256": "78839ea091c6eda8a356035290f06092f9e43724eac27da2cb3128485853bb63"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q17",
+            "at": 10,
+            "op": "rebuild",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q17",
+            "ok": {
+              "generation": 2
+            }
+          },
+          "frameSHA256": "1cbffbbb2977e6ed846f4c1098134a58bf9cc3b87ac14cb5e617fc70f5d0c48c"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q18",
+            "at": 10,
+            "op": "rebuild",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "C",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "C"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q18",
+            "ok": {
+              "generation": 3
+            }
+          },
+          "frameSHA256": "8afacf74803e2342940fef98e88a5a5abcf1dbf36f099f687e40ad7f43c7909a"
+        }
+      ],
+      "snapshots": {
+        "before": {
+          "wire": {
+            "tick": 1,
+            "rows": {
+              "[\"research\",\"water\",\"A\",\"visit\",\"rev\"]": {
+                "scope": {
+                  "principal": "research",
+                  "project": "water",
+                  "run": "A",
+                  "visit": "visit",
+                  "revision": "rev"
+                },
+                "plan": [
+                  {
+                    "name": "sample",
+                    "required": true,
+                    "pipes": [
+                      "out"
+                    ]
+                  }
+                ],
+                "expires": 10,
+                "cancelled": [],
+                "parts": {
+                  "pipe:00:0:out": 1
+                },
+                "generation": 0
+              },
+              "[\"research\",\"water\",\"B\",\"visit\",\"rev\"]": {
+                "scope": {
+                  "principal": "research",
+                  "project": "water",
+                  "run": "B",
+                  "visit": "visit",
+                  "revision": "rev"
+                },
+                "plan": [
+                  {
+                    "name": "sample",
+                    "required": true,
+                    "pipes": [
+                      "out"
+                    ]
+                  }
+                ],
+                "expires": 10,
+                "cancelled": [],
+                "parts": {
+                  "pipe:00:0:out": 2
+                },
+                "generation": 0
+              },
+              "[\"research\",\"water\",\"C\",\"visit\",\"rev\"]": {
+                "scope": {
+                  "principal": "research",
+                  "project": "water",
+                  "run": "C",
+                  "visit": "visit",
+                  "revision": "rev"
+                },
+                "plan": [
+                  {
+                    "name": "sample",
+                    "required": true,
+                    "pipes": [
+                      "out"
+                    ]
+                  }
+                ],
+                "expires": 30,
+                "cancelled": [],
+                "parts": {
+                  "pipe:00:0:out": 2
+                },
+                "generation": 1
+              }
+            }
+          },
+          "checksum": "67400b3d27d2e4b233fb5a6dbcf9c1a18a829a55178570e7b40df160d1e35ce9",
+          "native": {
+            "A": {
+              "state": {
+                "id": "56bd705ab8839ed0f254966b50dd35bf2d254e623357989701d8cfb9675141e7",
+                "retired": 0,
+                "expires": 10,
+                "generation": 0,
+                "state": "pending",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": {
+                "required": [
+                  0
+                ],
+                "optional": [],
+                "closed": false
+              },
+              "commands": [
+                {
+                  "slot": 0,
+                  "exit": 0,
+                  "required": 1
+                }
+              ],
+              "streams": [
+                {
+                  "id": "pipe:00:0:out",
+                  "size": 2,
+                  "sha256": "16a36e86f6fed5d465ff332511a0ce1a863b55d364b25a7cdaa25db19abf9648"
+                }
+              ],
+              "parts": [
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 0,
+                  "bytes": "4131"
+                }
+              ],
+              "codes": []
+            },
+            "B": {
+              "state": {
+                "id": "020ea1e7be61460238cf4f651404b510d94652b2a0435c305e39075cc6d2cedc",
+                "retired": 0,
+                "expires": 10,
+                "generation": 0,
+                "state": "pending",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": {
+                "required": [
+                  0
+                ],
+                "optional": [],
+                "closed": false
+              },
+              "commands": [
+                {
+                  "slot": 0,
+                  "exit": 0,
+                  "required": 1
+                }
+              ],
+              "streams": [
+                {
+                  "id": "pipe:00:0:out",
+                  "size": 2,
+                  "sha256": "abdbc2b5cc2c7a519b72bf7a164c58ebf892ab0c2df6468213705cc2f0da8561"
+                }
+              ],
+              "parts": [
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 0,
+                  "bytes": "42"
+                },
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 1,
+                  "bytes": "32"
+                }
+              ],
+              "codes": []
+            },
+            "C": {
+              "state": {
+                "id": "fdb7b7d21d7a918ff0640a3ccd3ab98e53f7cda5a65506c249c8f434db4537b1",
+                "retired": 0,
+                "expires": 30,
+                "generation": 1,
+                "state": "ready",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": {
+                "required": [
+                  0
+                ],
+                "optional": [],
+                "closed": false
+              },
+              "commands": [
+                {
+                  "slot": 0,
+                  "exit": 0,
+                  "required": 1
+                }
+              ],
+              "streams": [
+                {
+                  "id": "pipe:00:0:out",
+                  "size": 2,
+                  "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca"
+                }
+              ],
+              "parts": [
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 0,
+                  "bytes": "43"
+                },
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 1,
+                  "bytes": "33"
+                }
+              ],
+              "codes": [
+                {
+                  "token": "C3",
+                  "stream": "pipe:00:0:out",
+                  "start": 0,
+                  "end": 2,
+                  "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca"
+                }
+              ]
+            }
+          }
+        },
+        "after": {
+          "wire": {
+            "tick": 10,
+            "rows": {
+              "[\"research\",\"water\",\"A\",\"visit\",\"rev\"]": null,
+              "[\"research\",\"water\",\"B\",\"visit\",\"rev\"]": null,
+              "[\"research\",\"water\",\"C\",\"visit\",\"rev\"]": {
+                "scope": {
+                  "principal": "research",
+                  "project": "water",
+                  "run": "C",
+                  "visit": "visit",
+                  "revision": "rev"
+                },
+                "plan": [
+                  {
+                    "name": "sample",
+                    "required": true,
+                    "pipes": [
+                      "out"
+                    ]
+                  }
+                ],
+                "expires": 30,
+                "cancelled": [],
+                "parts": {
+                  "pipe:00:0:out": 2
+                },
+                "generation": 2
+              }
+            }
+          },
+          "checksum": "0b6bdbbafbd14e64f2552e27b48ac903cbbd4d5dd571a4591e754de8d3240555",
+          "native": {
+            "A": {
+              "state": {
+                "id": "56bd705ab8839ed0f254966b50dd35bf2d254e623357989701d8cfb9675141e7",
+                "retired": 1,
+                "expires": 10,
+                "generation": 0,
+                "state": "pending",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": null,
+              "commands": [],
+              "streams": [],
+              "parts": [],
+              "codes": []
+            },
+            "B": {
+              "state": {
+                "id": "020ea1e7be61460238cf4f651404b510d94652b2a0435c305e39075cc6d2cedc",
+                "retired": 1,
+                "expires": 10,
+                "generation": 0,
+                "state": "pending",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": null,
+              "commands": [],
+              "streams": [],
+              "parts": [],
+              "codes": []
+            },
+            "C": {
+              "state": {
+                "id": "fdb7b7d21d7a918ff0640a3ccd3ab98e53f7cda5a65506c249c8f434db4537b1",
+                "retired": 0,
+                "expires": 30,
+                "generation": 2,
+                "state": "ready",
+                "skipped": 0,
+                "last_tick": 10
+              },
+              "plan": {
+                "required": [
+                  0
+                ],
+                "optional": [],
+                "closed": false
+              },
+              "commands": [
+                {
+                  "slot": 0,
+                  "exit": 0,
+                  "required": 1
+                }
+              ],
+              "streams": [
+                {
+                  "id": "pipe:00:0:out",
+                  "size": 2,
+                  "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca"
+                }
+              ],
+              "parts": [
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 0,
+                  "bytes": "43"
+                },
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 1,
+                  "bytes": "33"
+                }
+              ],
+              "codes": [
+                {
+                  "token": "C3",
+                  "stream": "pipe:00:0:out",
+                  "start": 0,
+                  "end": 2,
+                  "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca"
+                }
+              ]
+            }
+          }
+        },
+        "terminal": {
+          "v": 1,
+          "id": "q17",
+          "ok": {
+            "generation": 2
+          }
+        },
+        "repeat": {
+          "wire": {
+            "tick": 10,
+            "rows": {
+              "[\"research\",\"water\",\"A\",\"visit\",\"rev\"]": null,
+              "[\"research\",\"water\",\"B\",\"visit\",\"rev\"]": null,
+              "[\"research\",\"water\",\"C\",\"visit\",\"rev\"]": {
+                "scope": {
+                  "principal": "research",
+                  "project": "water",
+                  "run": "C",
+                  "visit": "visit",
+                  "revision": "rev"
+                },
+                "plan": [
+                  {
+                    "name": "sample",
+                    "required": true,
+                    "pipes": [
+                      "out"
+                    ]
+                  }
+                ],
+                "expires": 30,
+                "cancelled": [],
+                "parts": {
+                  "pipe:00:0:out": 2
+                },
+                "generation": 3
+              }
+            }
+          },
+          "checksum": "81dc82eb7a8f22cf5285f1c2ee642e4f0ec7b839869edc36c874a72f3f1c6f4a",
+          "native": {
+            "A": {
+              "state": {
+                "id": "56bd705ab8839ed0f254966b50dd35bf2d254e623357989701d8cfb9675141e7",
+                "retired": 1,
+                "expires": 10,
+                "generation": 0,
+                "state": "pending",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": null,
+              "commands": [],
+              "streams": [],
+              "parts": [],
+              "codes": []
+            },
+            "B": {
+              "state": {
+                "id": "020ea1e7be61460238cf4f651404b510d94652b2a0435c305e39075cc6d2cedc",
+                "retired": 1,
+                "expires": 10,
+                "generation": 0,
+                "state": "pending",
+                "skipped": 0,
+                "last_tick": 1
+              },
+              "plan": null,
+              "commands": [],
+              "streams": [],
+              "parts": [],
+              "codes": []
+            },
+            "C": {
+              "state": {
+                "id": "fdb7b7d21d7a918ff0640a3ccd3ab98e53f7cda5a65506c249c8f434db4537b1",
+                "retired": 0,
+                "expires": 30,
+                "generation": 3,
+                "state": "ready",
+                "skipped": 0,
+                "last_tick": 10
+              },
+              "plan": {
+                "required": [
+                  0
+                ],
+                "optional": [],
+                "closed": false
+              },
+              "commands": [
+                {
+                  "slot": 0,
+                  "exit": 0,
+                  "required": 1
+                }
+              ],
+              "streams": [
+                {
+                  "id": "pipe:00:0:out",
+                  "size": 2,
+                  "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca"
+                }
+              ],
+              "parts": [
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 0,
+                  "bytes": "43"
+                },
+                {
+                  "id": "pipe:00:0:out",
+                  "pos": 1,
+                  "bytes": "33"
+                }
+              ],
+              "codes": [
+                {
+                  "token": "C3",
+                  "stream": "pipe:00:0:out",
+                  "start": 0,
+                  "end": 2,
+                  "sha256": "8a214cef6d474c9ad7249b3267218f8f0b7a5ad3a0f3ff09c692251fe9b827ca"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "cold": [
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        },
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        }
+      ]
+    }
+  },
+  "pairs": {
+    "anchor": {
+      "exchanges": [
+        {
+          "request": {
+            "v": 1,
+            "id": "q1",
+            "at": 1,
+            "op": "begin",
+            "plan": [
+              {
+                "name": "sample",
+                "required": true,
+                "pipes": [
+                  "out",
+                  "err"
+                ]
+              }
+            ],
+            "until": 10,
+            "expires": 10,
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q1",
+            "ok": {}
+          },
+          "frameSHA256": "91cf59a2fae10d58d4ee50cee92a2adcc133619cf3c3c6839d298b576498417f"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q2",
+            "at": 1,
+            "op": "outcome",
+            "slot": 0,
+            "value": "unknown",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q2",
+            "ok": {}
+          },
+          "frameSHA256": "a6d7e113923fba3cee9470c6582ed229b2e32413bd8f70030910539e7754ded7"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q3",
+            "at": 1,
+            "op": "close",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q3",
+            "ok": {}
+          },
+          "frameSHA256": "b98199e281455c0d6bc872d435f96c7260945495f2c6767554491ca7c397b8cb"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q4",
+            "at": 1,
+            "op": "receipt",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q4",
+            "ok": {
+              "plan": [
+                {
+                  "name": "sample",
+                  "required": true,
+                  "pipes": [
+                    "out",
+                    "err"
+                  ]
+                }
+              ],
+              "values": [
+                "unknown"
+              ],
+              "closed": true,
+              "workload": "unknown",
+              "sources": [
+                {
+                  "slot": 0,
+                  "pipe": "out",
+                  "state": "absent",
+                  "length": null,
+                  "sha256": null
+                },
+                {
+                  "slot": 0,
+                  "pipe": "err",
+                  "state": "absent",
+                  "length": null,
+                  "sha256": null
+                }
+              ],
+              "evidence": "missing",
+              "generation": 0,
+              "index": "pending"
+            }
+          },
+          "frameSHA256": "5deb011a3501fddbe8b5c82dea4cd0c93ac445fe1ab2d48831812dd8e994ef72"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q5",
+            "at": 1,
+            "op": "hello"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q5",
+            "ok": {
+              "contract": "reef-context/evidence/1",
+              "limits": {
+                "request": 98304,
+                "reply": 16384,
+                "part": 65536,
+                "read": 8192,
+                "source": 2097152,
+                "run": 3145728,
+                "partsPerSource": 128,
+                "slots": 16,
+                "name": 32,
+                "query": 96,
+                "occurrences": 65536,
+                "hits": 32
+              }
+            }
+          },
+          "frameSHA256": "4f7ccbf7c53713b4ee67908e98e48b8604a81d71f4e6035fd6665617cc41bdf7"
+        }
+      ],
+      "snapshots": {
+        "wire": {
+          "tick": 1,
+          "rows": {
+            "[\"research\",\"water\",\"A\",\"visit\",\"rev\"]": {
+              "scope": {
+                "principal": "research",
+                "project": "water",
+                "run": "A",
+                "visit": "visit",
+                "revision": "rev"
+              },
+              "plan": [
+                {
+                  "name": "sample",
+                  "required": true,
+                  "pipes": [
+                    "out",
+                    "err"
+                  ]
+                }
+              ],
+              "expires": 10,
+              "cancelled": [],
+              "parts": {},
+              "generation": 0
+            }
+          }
+        },
+        "checksum": "8fc2e617bdd217e676f4753ef6347f41d7a1c4263fa481a8ae5731995c737f18",
+        "native": {
+          "A": {
+            "state": {
+              "id": "56bd705ab8839ed0f254966b50dd35bf2d254e623357989701d8cfb9675141e7",
+              "retired": 0,
+              "expires": 10,
+              "generation": 0,
+              "state": "pending",
+              "skipped": 0,
+              "last_tick": 1
+            },
+            "plan": {
+              "required": [
+                0
+              ],
+              "optional": [],
+              "closed": true
+            },
+            "commands": [
+              {
+                "slot": 0,
+                "exit": null,
+                "required": 1
+              }
+            ],
+            "streams": [],
+            "parts": [],
+            "codes": []
+          }
+        }
+      },
+      "cold": [
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        },
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        }
+      ]
+    },
+    "name": {
+      "exchanges": [
+        {
+          "request": {
+            "v": 1,
+            "id": "q1",
+            "at": 1,
+            "op": "begin",
+            "plan": [
+              {
+                "name": "other",
+                "required": true,
+                "pipes": [
+                  "out",
+                  "err"
+                ]
+              }
+            ],
+            "until": 10,
+            "expires": 10,
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q1",
+            "ok": {}
+          },
+          "frameSHA256": "91cf59a2fae10d58d4ee50cee92a2adcc133619cf3c3c6839d298b576498417f"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q2",
+            "at": 1,
+            "op": "outcome",
+            "slot": 0,
+            "value": "unknown",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q2",
+            "ok": {}
+          },
+          "frameSHA256": "a6d7e113923fba3cee9470c6582ed229b2e32413bd8f70030910539e7754ded7"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q3",
+            "at": 1,
+            "op": "close",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q3",
+            "ok": {}
+          },
+          "frameSHA256": "b98199e281455c0d6bc872d435f96c7260945495f2c6767554491ca7c397b8cb"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q4",
+            "at": 1,
+            "op": "receipt",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q4",
+            "ok": {
+              "plan": [
+                {
+                  "name": "other",
+                  "required": true,
+                  "pipes": [
+                    "out",
+                    "err"
+                  ]
+                }
+              ],
+              "values": [
+                "unknown"
+              ],
+              "closed": true,
+              "workload": "unknown",
+              "sources": [
+                {
+                  "slot": 0,
+                  "pipe": "out",
+                  "state": "absent",
+                  "length": null,
+                  "sha256": null
+                },
+                {
+                  "slot": 0,
+                  "pipe": "err",
+                  "state": "absent",
+                  "length": null,
+                  "sha256": null
+                }
+              ],
+              "evidence": "missing",
+              "generation": 0,
+              "index": "pending"
+            }
+          },
+          "frameSHA256": "d8dd41cac4451689c9f184f287d2b78ef744b664f8597f67c66e7fbdd612accb"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q5",
+            "at": 1,
+            "op": "hello"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q5",
+            "ok": {
+              "contract": "reef-context/evidence/1",
+              "limits": {
+                "request": 98304,
+                "reply": 16384,
+                "part": 65536,
+                "read": 8192,
+                "source": 2097152,
+                "run": 3145728,
+                "partsPerSource": 128,
+                "slots": 16,
+                "name": 32,
+                "query": 96,
+                "occurrences": 65536,
+                "hits": 32
+              }
+            }
+          },
+          "frameSHA256": "4f7ccbf7c53713b4ee67908e98e48b8604a81d71f4e6035fd6665617cc41bdf7"
+        }
+      ],
+      "snapshots": {
+        "wire": {
+          "tick": 1,
+          "rows": {
+            "[\"research\",\"water\",\"A\",\"visit\",\"rev\"]": {
+              "scope": {
+                "principal": "research",
+                "project": "water",
+                "run": "A",
+                "visit": "visit",
+                "revision": "rev"
+              },
+              "plan": [
+                {
+                  "name": "other",
+                  "required": true,
+                  "pipes": [
+                    "out",
+                    "err"
+                  ]
+                }
+              ],
+              "expires": 10,
+              "cancelled": [],
+              "parts": {},
+              "generation": 0
+            }
+          }
+        },
+        "checksum": "dc7444f088b6f77d37678e8052493e7629f13ad22f2d36edea65a16c6a363d23",
+        "native": {
+          "A": {
+            "state": {
+              "id": "56bd705ab8839ed0f254966b50dd35bf2d254e623357989701d8cfb9675141e7",
+              "retired": 0,
+              "expires": 10,
+              "generation": 0,
+              "state": "pending",
+              "skipped": 0,
+              "last_tick": 1
+            },
+            "plan": {
+              "required": [
+                0
+              ],
+              "optional": [],
+              "closed": true
+            },
+            "commands": [
+              {
+                "slot": 0,
+                "exit": null,
+                "required": 1
+              }
+            ],
+            "streams": [],
+            "parts": [],
+            "codes": []
+          }
+        }
+      },
+      "cold": [
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        },
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        }
+      ]
+    },
+    "absent": {
+      "exchanges": [
+        {
+          "request": {
+            "v": 1,
+            "id": "q1",
+            "at": 1,
+            "op": "begin",
+            "plan": [
+              {
+                "name": "sample",
+                "required": true,
+                "pipes": [
+                  "out"
+                ]
+              }
+            ],
+            "until": 10,
+            "expires": 10,
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q1",
+            "ok": {}
+          },
+          "frameSHA256": "91cf59a2fae10d58d4ee50cee92a2adcc133619cf3c3c6839d298b576498417f"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q2",
+            "at": 1,
+            "op": "outcome",
+            "slot": 0,
+            "value": "unknown",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q2",
+            "ok": {}
+          },
+          "frameSHA256": "a6d7e113923fba3cee9470c6582ed229b2e32413bd8f70030910539e7754ded7"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q3",
+            "at": 1,
+            "op": "close",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q3",
+            "ok": {}
+          },
+          "frameSHA256": "b98199e281455c0d6bc872d435f96c7260945495f2c6767554491ca7c397b8cb"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q4",
+            "at": 1,
+            "op": "receipt",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q4",
+            "ok": {
+              "plan": [
+                {
+                  "name": "sample",
+                  "required": true,
+                  "pipes": [
+                    "out"
+                  ]
+                }
+              ],
+              "values": [
+                "unknown"
+              ],
+              "closed": true,
+              "workload": "unknown",
+              "sources": [
+                {
+                  "slot": 0,
+                  "pipe": "out",
+                  "state": "absent",
+                  "length": null,
+                  "sha256": null
+                }
+              ],
+              "evidence": "missing",
+              "generation": 0,
+              "index": "pending"
+            }
+          },
+          "frameSHA256": "1e386308ed3826841e11969909dcd259fa7761f6866752887fe470177c643a0d"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q5",
+            "at": 1,
+            "op": "hello"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q5",
+            "ok": {
+              "contract": "reef-context/evidence/1",
+              "limits": {
+                "request": 98304,
+                "reply": 16384,
+                "part": 65536,
+                "read": 8192,
+                "source": 2097152,
+                "run": 3145728,
+                "partsPerSource": 128,
+                "slots": 16,
+                "name": 32,
+                "query": 96,
+                "occurrences": 65536,
+                "hits": 32
+              }
+            }
+          },
+          "frameSHA256": "4f7ccbf7c53713b4ee67908e98e48b8604a81d71f4e6035fd6665617cc41bdf7"
+        }
+      ],
+      "snapshots": {
+        "wire": {
+          "tick": 1,
+          "rows": {
+            "[\"research\",\"water\",\"A\",\"visit\",\"rev\"]": {
+              "scope": {
+                "principal": "research",
+                "project": "water",
+                "run": "A",
+                "visit": "visit",
+                "revision": "rev"
+              },
+              "plan": [
+                {
+                  "name": "sample",
+                  "required": true,
+                  "pipes": [
+                    "out"
+                  ]
+                }
+              ],
+              "expires": 10,
+              "cancelled": [],
+              "parts": {},
+              "generation": 0
+            }
+          }
+        },
+        "checksum": "a08cda3832ef9dc060b706547802d3027dffc0bd8768d9268ac3ce95b11c72d0",
+        "native": {
+          "A": {
+            "state": {
+              "id": "56bd705ab8839ed0f254966b50dd35bf2d254e623357989701d8cfb9675141e7",
+              "retired": 0,
+              "expires": 10,
+              "generation": 0,
+              "state": "pending",
+              "skipped": 0,
+              "last_tick": 1
+            },
+            "plan": {
+              "required": [
+                0
+              ],
+              "optional": [],
+              "closed": true
+            },
+            "commands": [
+              {
+                "slot": 0,
+                "exit": null,
+                "required": 1
+              }
+            ],
+            "streams": [],
+            "parts": [],
+            "codes": []
+          }
+        }
+      },
+      "cold": [
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        },
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        }
+      ]
+    },
+    "order": {
+      "exchanges": [
+        {
+          "request": {
+            "v": 1,
+            "id": "q1",
+            "at": 1,
+            "op": "begin",
+            "plan": [
+              {
+                "name": "sample",
+                "required": true,
+                "pipes": [
+                  "err",
+                  "out"
+                ]
+              }
+            ],
+            "until": 10,
+            "expires": 10,
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q1",
+            "ok": {}
+          },
+          "frameSHA256": "91cf59a2fae10d58d4ee50cee92a2adcc133619cf3c3c6839d298b576498417f"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q2",
+            "at": 1,
+            "op": "outcome",
+            "slot": 0,
+            "value": "unknown",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q2",
+            "ok": {}
+          },
+          "frameSHA256": "a6d7e113923fba3cee9470c6582ed229b2e32413bd8f70030910539e7754ded7"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q3",
+            "at": 1,
+            "op": "close",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q3",
+            "ok": {}
+          },
+          "frameSHA256": "b98199e281455c0d6bc872d435f96c7260945495f2c6767554491ca7c397b8cb"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q4",
+            "at": 1,
+            "op": "receipt",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q4",
+            "ok": {
+              "plan": [
+                {
+                  "name": "sample",
+                  "required": true,
+                  "pipes": [
+                    "err",
+                    "out"
+                  ]
+                }
+              ],
+              "values": [
+                "unknown"
+              ],
+              "closed": true,
+              "workload": "unknown",
+              "sources": [
+                {
+                  "slot": 0,
+                  "pipe": "err",
+                  "state": "absent",
+                  "length": null,
+                  "sha256": null
+                },
+                {
+                  "slot": 0,
+                  "pipe": "out",
+                  "state": "absent",
+                  "length": null,
+                  "sha256": null
+                }
+              ],
+              "evidence": "missing",
+              "generation": 0,
+              "index": "pending"
+            }
+          },
+          "frameSHA256": "9ae3ac88681eab73178e76d37eb1d779abda90a8a2da6962713d1b20955f50fd"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q5",
+            "at": 1,
+            "op": "hello"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q5",
+            "ok": {
+              "contract": "reef-context/evidence/1",
+              "limits": {
+                "request": 98304,
+                "reply": 16384,
+                "part": 65536,
+                "read": 8192,
+                "source": 2097152,
+                "run": 3145728,
+                "partsPerSource": 128,
+                "slots": 16,
+                "name": 32,
+                "query": 96,
+                "occurrences": 65536,
+                "hits": 32
+              }
+            }
+          },
+          "frameSHA256": "4f7ccbf7c53713b4ee67908e98e48b8604a81d71f4e6035fd6665617cc41bdf7"
+        }
+      ],
+      "snapshots": {
+        "wire": {
+          "tick": 1,
+          "rows": {
+            "[\"research\",\"water\",\"A\",\"visit\",\"rev\"]": {
+              "scope": {
+                "principal": "research",
+                "project": "water",
+                "run": "A",
+                "visit": "visit",
+                "revision": "rev"
+              },
+              "plan": [
+                {
+                  "name": "sample",
+                  "required": true,
+                  "pipes": [
+                    "err",
+                    "out"
+                  ]
+                }
+              ],
+              "expires": 10,
+              "cancelled": [],
+              "parts": {},
+              "generation": 0
+            }
+          }
+        },
+        "checksum": "07b4cf09dd14e85ef04e7bfcece6ff75147e96097f54752b8c5e24a5613e2b22",
+        "native": {
+          "A": {
+            "state": {
+              "id": "56bd705ab8839ed0f254966b50dd35bf2d254e623357989701d8cfb9675141e7",
+              "retired": 0,
+              "expires": 10,
+              "generation": 0,
+              "state": "pending",
+              "skipped": 0,
+              "last_tick": 1
+            },
+            "plan": {
+              "required": [
+                0
+              ],
+              "optional": [],
+              "closed": true
+            },
+            "commands": [
+              {
+                "slot": 0,
+                "exit": null,
+                "required": 1
+              }
+            ],
+            "streams": [],
+            "parts": [],
+            "codes": []
+          }
+        }
+      },
+      "cold": [
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        },
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        }
+      ]
+    },
+    "cancel": {
+      "exchanges": [
+        {
+          "request": {
+            "v": 1,
+            "id": "q1",
+            "at": 1,
+            "op": "begin",
+            "plan": [
+              {
+                "name": "sample",
+                "required": true,
+                "pipes": [
+                  "out",
+                  "err"
+                ]
+              }
+            ],
+            "until": 10,
+            "expires": 10,
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q1",
+            "ok": {}
+          },
+          "frameSHA256": "91cf59a2fae10d58d4ee50cee92a2adcc133619cf3c3c6839d298b576498417f"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q2",
+            "at": 1,
+            "op": "outcome",
+            "slot": 0,
+            "value": "cancelled",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q2",
+            "ok": {}
+          },
+          "frameSHA256": "a6d7e113923fba3cee9470c6582ed229b2e32413bd8f70030910539e7754ded7"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q3",
+            "at": 1,
+            "op": "close",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q3",
+            "ok": {}
+          },
+          "frameSHA256": "b98199e281455c0d6bc872d435f96c7260945495f2c6767554491ca7c397b8cb"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q4",
+            "at": 1,
+            "op": "receipt",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q4",
+            "ok": {
+              "plan": [
+                {
+                  "name": "sample",
+                  "required": true,
+                  "pipes": [
+                    "out",
+                    "err"
+                  ]
+                }
+              ],
+              "values": [
+                "cancelled"
+              ],
+              "closed": true,
+              "workload": "unknown",
+              "sources": [
+                {
+                  "slot": 0,
+                  "pipe": "out",
+                  "state": "absent",
+                  "length": null,
+                  "sha256": null
+                },
+                {
+                  "slot": 0,
+                  "pipe": "err",
+                  "state": "absent",
+                  "length": null,
+                  "sha256": null
+                }
+              ],
+              "evidence": "missing",
+              "generation": 0,
+              "index": "pending"
+            }
+          },
+          "frameSHA256": "1616c10ba0d74d0e5048fb618d1521984f5ead87eac1eb59e7b145e659aedeea"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q5",
+            "at": 1,
+            "op": "hello"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q5",
+            "ok": {
+              "contract": "reef-context/evidence/1",
+              "limits": {
+                "request": 98304,
+                "reply": 16384,
+                "part": 65536,
+                "read": 8192,
+                "source": 2097152,
+                "run": 3145728,
+                "partsPerSource": 128,
+                "slots": 16,
+                "name": 32,
+                "query": 96,
+                "occurrences": 65536,
+                "hits": 32
+              }
+            }
+          },
+          "frameSHA256": "4f7ccbf7c53713b4ee67908e98e48b8604a81d71f4e6035fd6665617cc41bdf7"
+        }
+      ],
+      "snapshots": {
+        "wire": {
+          "tick": 1,
+          "rows": {
+            "[\"research\",\"water\",\"A\",\"visit\",\"rev\"]": {
+              "scope": {
+                "principal": "research",
+                "project": "water",
+                "run": "A",
+                "visit": "visit",
+                "revision": "rev"
+              },
+              "plan": [
+                {
+                  "name": "sample",
+                  "required": true,
+                  "pipes": [
+                    "out",
+                    "err"
+                  ]
+                }
+              ],
+              "expires": 10,
+              "cancelled": [
+                0
+              ],
+              "parts": {},
+              "generation": 0
+            }
+          }
+        },
+        "checksum": "f485691bdb8c942ce8516a214ee611f06bbce6005930ea4178afb92a388fd94c",
+        "native": {
+          "A": {
+            "state": {
+              "id": "56bd705ab8839ed0f254966b50dd35bf2d254e623357989701d8cfb9675141e7",
+              "retired": 0,
+              "expires": 10,
+              "generation": 0,
+              "state": "pending",
+              "skipped": 0,
+              "last_tick": 1
+            },
+            "plan": {
+              "required": [
+                0
+              ],
+              "optional": [],
+              "closed": true
+            },
+            "commands": [
+              {
+                "slot": 0,
+                "exit": null,
+                "required": 1
+              }
+            ],
+            "streams": [],
+            "parts": [],
+            "codes": []
+          }
+        }
+      },
+      "cold": [
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        },
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        }
+      ]
+    },
+    "clock": {
+      "exchanges": [
+        {
+          "request": {
+            "v": 1,
+            "id": "q1",
+            "at": 1,
+            "op": "begin",
+            "plan": [
+              {
+                "name": "sample",
+                "required": true,
+                "pipes": [
+                  "out",
+                  "err"
+                ]
+              }
+            ],
+            "until": 10,
+            "expires": 10,
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q1",
+            "ok": {}
+          },
+          "frameSHA256": "91cf59a2fae10d58d4ee50cee92a2adcc133619cf3c3c6839d298b576498417f"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q2",
+            "at": 1,
+            "op": "outcome",
+            "slot": 0,
+            "value": "unknown",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q2",
+            "ok": {}
+          },
+          "frameSHA256": "a6d7e113923fba3cee9470c6582ed229b2e32413bd8f70030910539e7754ded7"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q3",
+            "at": 1,
+            "op": "close",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q3",
+            "ok": {}
+          },
+          "frameSHA256": "b98199e281455c0d6bc872d435f96c7260945495f2c6767554491ca7c397b8cb"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q4",
+            "at": 1,
+            "op": "receipt",
+            "scope": {
+              "principal": "research",
+              "project": "water",
+              "run": "A",
+              "visit": "visit",
+              "revision": "rev"
+            },
+            "handle": "A"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q4",
+            "ok": {
+              "plan": [
+                {
+                  "name": "sample",
+                  "required": true,
+                  "pipes": [
+                    "out",
+                    "err"
+                  ]
+                }
+              ],
+              "values": [
+                "unknown"
+              ],
+              "closed": true,
+              "workload": "unknown",
+              "sources": [
+                {
+                  "slot": 0,
+                  "pipe": "out",
+                  "state": "absent",
+                  "length": null,
+                  "sha256": null
+                },
+                {
+                  "slot": 0,
+                  "pipe": "err",
+                  "state": "absent",
+                  "length": null,
+                  "sha256": null
+                }
+              ],
+              "evidence": "missing",
+              "generation": 0,
+              "index": "pending"
+            }
+          },
+          "frameSHA256": "5deb011a3501fddbe8b5c82dea4cd0c93ac445fe1ab2d48831812dd8e994ef72"
+        },
+        {
+          "request": {
+            "v": 1,
+            "id": "q5",
+            "at": 7,
+            "op": "hello"
+          },
+          "reply": {
+            "v": 1,
+            "id": "q5",
+            "ok": {
+              "contract": "reef-context/evidence/1",
+              "limits": {
+                "request": 98304,
+                "reply": 16384,
+                "part": 65536,
+                "read": 8192,
+                "source": 2097152,
+                "run": 3145728,
+                "partsPerSource": 128,
+                "slots": 16,
+                "name": 32,
+                "query": 96,
+                "occurrences": 65536,
+                "hits": 32
+              }
+            }
+          },
+          "frameSHA256": "4f7ccbf7c53713b4ee67908e98e48b8604a81d71f4e6035fd6665617cc41bdf7"
+        }
+      ],
+      "snapshots": {
+        "wire": {
+          "tick": 7,
+          "rows": {
+            "[\"research\",\"water\",\"A\",\"visit\",\"rev\"]": {
+              "scope": {
+                "principal": "research",
+                "project": "water",
+                "run": "A",
+                "visit": "visit",
+                "revision": "rev"
+              },
+              "plan": [
+                {
+                  "name": "sample",
+                  "required": true,
+                  "pipes": [
+                    "out",
+                    "err"
+                  ]
+                }
+              ],
+              "expires": 10,
+              "cancelled": [],
+              "parts": {},
+              "generation": 0
+            }
+          }
+        },
+        "checksum": "e2a3e2788761f189b7e9c2b398022645ed11507331ef5da8e096bf6ae4adf385",
+        "native": {
+          "A": {
+            "state": {
+              "id": "56bd705ab8839ed0f254966b50dd35bf2d254e623357989701d8cfb9675141e7",
+              "retired": 0,
+              "expires": 10,
+              "generation": 0,
+              "state": "pending",
+              "skipped": 0,
+              "last_tick": 1
+            },
+            "plan": {
+              "required": [
+                0
+              ],
+              "optional": [],
+              "closed": true
+            },
+            "commands": [
+              {
+                "slot": 0,
+                "exit": null,
+                "required": 1
+              }
+            ],
+            "streams": [],
+            "parts": [],
+            "codes": []
+          }
+        }
+      },
+      "cold": [
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        },
+        {
+          "exit": 0,
+          "stdoutBytes": 0
+        }
+      ]
+    }
+  }
+}
