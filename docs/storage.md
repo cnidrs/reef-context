@@ -58,9 +58,9 @@ Use the current directory and snapshot as the control. Compare one SQLite databa
 
 **Rolling back all time on rejection.** Under the [v1 contract](../conformance/contract.html), a well-shaped request can expire other runs even when its own handle is denied. Preserve the time transition in that case. A backward tick or malformed envelope does not advance the clock. The contract tests logical retirement. Physical deletion and proof of receipt are separate questions.
 
-## Recommended decision for E3.5b
+## [E3.5b decisions adopted for the isolated prototype](catalog.md)
 
-Keep the current implementation as the serialized v1 reference. For a **disposable availability experiment**, I recommend the following assumptions for owner review. They describe a proposed test and do not change the current contract.
+The owner adopted all five limits for a disposable availability experiment. Keep the current implementation as the serialized v1 reference. The experiment preserves the current contract.
 
 | Choice | Proposed limit | Reason to revisit it |
 | --- | --- | --- |

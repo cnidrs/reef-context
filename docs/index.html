@@ -21,10 +21,11 @@ pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px sol
 @media(max-width:680px){main{width:calc(100% - 32px)}section{padding:22px 0}table,tbody,tr,td{display:block}thead{display:none}tr{margin:14px 0}td{padding:8px 12px}td:first-child{background:#102b36;color:var(--teal)}td:not(:first-child):before{content:attr(data-label);display:block;font-size:.82rem;color:#9fbfd4;font-weight:650}}
 @media print{html,body,main{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#07151c!important}tr{break-inside:avoid}@page{margin:0}main{padding:24px}}
 </style></head><body><main>
-<header><span class="tag">Reef / Local evidence</span><nav><a href="#guide">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#e3">Baseline</a><a href="#publication">Publication</a><a href="#decision">Decision</a><a href="#recovery">Recovery</a><a href="#storage">Storage</a></nav></header><section id="guide"><div class="tag">01 / Project guide</div><h1>reef-context</h1>
+<header><span class="tag">Reef / Local evidence</span><nav><a href="#guide">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#e3">Baseline</a><a href="#publication">Publication</a><a href="#decision">Decision</a><a href="#recovery">Recovery</a><a href="#storage">Storage</a><a href="#catalog">Catalog</a></nav></header><section id="guide"><div class="tag">01 / Project guide</div><h1>reef-context</h1>
 <p>A local evidence engine for <a href="https://github.com/cnidrs/reef">Reef</a>. Recover the original output of an engineering run, follow a search result back to exact bytes and tell which results are incomplete.</p>
 <p><strong>E3.2a passed independent review for serialized, local v1 use.</strong> The TypeScript reference passed 63 scenarios across 1,304 requests. Completed streams are searchable while other streams remain open. A failed exchange can still block unrelated runs in the same directory. The <a href="#decision">E3.4 decision brief</a> explains the options. The results cover synthetic inputs. Live assignment remains disabled.</p>
 <p>The <a href="e34c-review.html">independent E3.4c review</a> accepted the <a href="#recovery">E3.4b recovery experiment</a> within its serialized synthetic scope. In 19 cases both fresh processes refused to open the directory. In the remaining case the snapshot had been renamed but the caller received no reply. Explore <a href="recovery.html">the 20 stop points</a> and <a href="#storage">the storage decision</a>. Automatic recovery remains disabled.</p>
+<p><strong>The <a href="#catalog">E3.5b decision</a> authorizes an isolated catalog experiment.</strong> OmO and independent Codex are developing the prototype and its tests in parallel. The existing adapter stays the default research reference.</p>
 <h2>Why it exists</h2>
 <p>An agent runs formatting, tests and a final inventory. The commands exit <code>0, 7, 0</code>. A useful handoff identifies the failed test, gives a reviewer a bounded citation to its error stream and keeps the previous failure out of a search scoped to a later healthy run.</p>
 <p>Three questions need different answers.</p>
@@ -397,14 +398,24 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required"><a href="e35a-comparison.html">OmO’s comparison</a> identifies when a catalog is worth testing. No new layout has been implemented or measured.</td>
 </tr>
 <tr>
-<td data-label="Stage">E3.5b · Next decision</td>
+<td data-label="Stage">E3.5b · Accepted</td>
 <td data-label="Question">Which guarantee justifies a prototype?</td>
-<td data-label="Evidence required">Decide when healthy runs may resume, what retirement means and whether historical lookup is required. See the <a href="#storage">proposed decision criteria</a>.</td>
+<td data-label="Evidence required"><a href="#catalog">Five owner decisions</a> authorize an isolated catalog experiment and preserve the current control.</td>
 </tr>
 <tr>
-<td data-label="Stage">E3.6 · Conditional prototype</td>
-<td data-label="Question">Will the selected layout improve availability without changing v1 behavior?</td>
-<td data-label="Evidence required">If authorized, compare fresh stores against the unchanged control. Require a successful attach and read from an unaffected run, plus refusal when shared state is uncertain.</td>
+<td data-label="Stage">E3.6a · In progress</td>
+<td data-label="Question">Can a healthy run still serve evidence?</td>
+<td data-label="Evidence required">OmO builds a disposable TypeScript adapter with per-run stores and a transactional catalog.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.6b · In progress</td>
+<td data-label="Question">Can tests distinguish useful availability from unsafe reopening?</td>
+<td data-label="Evidence required">Independent Codex prepares blind tests and negative controls on a separate export.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.6c · Pending</td>
+<td data-label="Question">Is the prototype credible within scope?</td>
+<td data-label="Evidence required">Independently review the frozen candidate, raw observations, limitations and comparison before widening scope.</td>
 </tr>
 <tr>
 <td data-label="Stage">E4 · Rust comparison</td>
@@ -417,7 +428,7 @@ pwsh -NoProfile -File experiments/replay.ps1
 <td data-label="Evidence required">Independently observed ownership, revocation, shutdown and recovery</td>
 </tr>
 </tbody></table>
-<p><strong>Next step.</strong> Record the owner’s decision before implementing a new layout. The <a href="e33-review.html">E3.3 verdict</a> still applies to serialized local v1. Keep one cooperating writer per directory and preserve refusal on uncertainty. Automatic recovery, a schema change, Polyp integration and live assignment remain outside the experiment.</p>
+<p><strong>Next step.</strong> Reconcile the E3.6a and E3.6b packages. Preserve the serialized v1 reference, one cooperating writer and refusal on shared uncertainty. Production migration, Polyp integration and live assignment remain outside the experiment.</p>
 <h2>Baseline</h2>
 <p>The initial Windows research package used 20 synthetic captures totaling 4,623,768 bytes. Its first closed store occupied 18,051,072 bytes. The independent reviewer reproduced all 12 supplied research scenarios. All 22 returned citations were byte-exact on an independent sample, while 7 of 8 search expectations were satisfied. A skipped mixed-binary source accounted for the remaining expectation.</p>
 <p>At equal sizes of 1 MiB, the original profiling run produced closed stores of 4,571,136 bytes on repetitive text and 12,017,664 bytes on varied logs. Identifiers and citations accounted for 53.2% of the varied store. Those numbers describe synthetic workloads on one host. They motivate the storage experiment, and do not promise production costs.</p>
@@ -1205,7 +1216,7 @@ pwsh -NoProfile -File experiments/replay.ps1
 <h2>Which metadata can be derived</h2>
 <p>Five pairs had the same observed native rows and different adapter facts. They varied command names, declarations of absent pipes, unmaterialized pipe order, cancellation versus unknown execution, and global time. A sixth pair materialized both pipes. Their stream IDs then exposed the order. That distinction matters when considering a smaller snapshot.</p>
 <p>Native rows can supply current generation, part boundaries, byte counts and seals after a known transition. Preserve the expected plan, scope mapping, cancellation distinction and directory clock as authoritative facts. The evidence does not establish a safe way to reconstruct a missing snapshot or remove an unresolved marker.</p>
-<h2><a href="#storage">Implementation decision pending owner direction</a></h2>
+<h2><a href="#catalog">Owner decision for the catalog experiment</a></h2>
 <p>Keep a single cooperating writer and preserve directory-wide refusal for v1. If independent review confirms these observations, decide whether unrelated runs must stay available after interruption. If so, require one authority for advancing the clock and tracking every expiration due before serving a run. A change confined to one run database cannot provide that evidence.</p>
 <p>Decide separately whether callers need historical answers for a specific operation. In a healthy control two equivalent rebuilds with distinct request IDs advanced the generation twice. Reissuing an ambiguous request could change state again. Historical answers would require stable operation identity and a result persisted with its effect. Do not infer delivery from a clean startup.</p>
 <p>This experiment covers forced worker loss on Windows with synthetic data. It leaves competing writers, power loss, production recovery, automatic repair, Rust parity, memory and live assignment outside its scope. Rollback consists of setting aside the experimental directories. Keep unresolved stores and original evidence intact.</p>
@@ -1453,8 +1464,8 @@ Get-FileHash cuts/cuts.jsonl
 <p><strong>Counting a local write as a cross-file commit.</strong> The <a href="../typescript/upstream/src/core/store/schema.ts">pinned schema</a> enables write-ahead logging (WAL). SQLite documents <a href="https://www.sqlite.org/wal.html#concurrency">one writer per WAL database</a> and <a href="https://www.sqlite.org/lang_attach.html">separate atomicity for attached WAL files</a>. A catalog and a run file need an explicit rule for the interval between their commits. A shared file avoids that particular interval but introduces shared writer contention.</p>
 <p><strong>Reusing an old commit probe without checking its position.</strong> Captures use a savepoint. Its <a href="https://www.sqlite.org/lang_savepoint.html">release commits only when it closes the outermost transaction</a>. If a future prototype wraps the exchange in a larger transaction, pause at both the inner release and the outer commit. Verify visibility using another connection.</p>
 <p><strong>Rolling back all time on rejection.</strong> Under the <a href="../conformance/contract.html">v1 contract</a>, a well-shaped request can expire other runs even when its own handle is denied. Preserve the time transition in that case. A backward tick or malformed envelope does not advance the clock. The contract tests logical retirement. Physical deletion and proof of receipt are separate questions.</p>
-<h2>Recommended decision for E3.5b</h2>
-<p>Keep the current implementation as the serialized v1 reference. For a <strong>disposable availability experiment</strong>, I recommend the following assumptions for owner review. They describe a proposed test and do not change the current contract.</p>
+<h2><a href="#catalog">E3.5b decisions adopted for the isolated prototype</a></h2>
+<p>The owner adopted all five limits for a disposable availability experiment. Keep the current implementation as the serialized v1 reference. The experiment preserves the current contract.</p>
 <table>
 <thead>
 <tr>
@@ -1506,4 +1517,43 @@ Get-FileHash cuts/cuts.jsonl
 </ul>
 <p>OmO exited successfully. Its Windows CLI reported that memory reflection ran without sandbox support under the automatic policy, the shutdown wait reached its time limit, Senpi closed one timer and the Bun child reaper was unavailable. The file comparison checks the final export contents. It makes no claim of process isolation.</p>
 <p>No new storage schema, automatic repair or writer recovery is enabled. Preserve the current reference and all unresolved stores.</p>
+</section><section id="catalog"><div class="tag">09 / Catalog</div><h1>E3.5b · Catalog availability decision</h1>
+<p><strong>Accepted by the owner on 13 December 2026 for the E3.6 experiment.</strong> Test a transactional SQLite catalog alongside separate run databases. Keep the accepted TypeScript v1 adapter as the unchanged control. This decision authorizes a disposable prototype and independent test preparation. A production layout remains undecided.</p>
+<h2>Five decisions</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Required behaviour</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Decision">Healthy runs may continue</td>
+<td data-label="Required behaviour">After a proven local fault, a fresh grant must permit attachment, exact reads and citation verification in an unaffected run. Withhold access whenever shared eligibility is uncertain.</td>
+</tr>
+<tr>
+<td data-label="Decision">Logical retirement comes first</td>
+<td data-label="Required behaviour">Commit permanent denial for every due full scope together with the directory clock. Invalidate handles and preview tickets. Track outstanding cleanup separately. A retained file grants no access.</td>
+</tr>
+<tr>
+<td data-label="Decision">Defer universal history</td>
+<td data-label="Required behaviour">Recover current state only. A missing reply leaves the caller’s historical outcome unknown. Never resend an ambiguous operation automatically or restore a live grant.</td>
+</tr>
+<tr>
+<td data-label="Decision">Polyp owns writer supervision</td>
+<td data-label="Required behaviour">One cooperating writer per directory. The synthetic parent serializes launch and waits for actual child exit before a successor starts. Cross-process exclusion and supervisor-loss recovery in Polyp require later work.</td>
+</tr>
+<tr>
+<td data-label="Decision">Local worker loss</td>
+<td data-label="Required behaviour">Use disposable Windows stores and synthetic input. Exclude power loss, competing writers, production migration, physical erasure, live permissions and deployment.</td>
+</tr>
+</tbody></table>
+<h2>Why a catalog</h2>
+<p>A failure in north blocked a healthy south in the <a href="#recovery">accepted recovery experiment</a>. A separate catalog could make directory eligibility decidable while one run remains unavailable. Preserving per-run storage also retains the current isolation of identifiers, indexes and deletion. A single database remains the alternative if the catalog introduces too many transitions or the availability benefit cannot be demonstrated.</p>
+<p>The catalog owns full scope identities, immutable file bindings, lifecycle, the shared clock and cleanup obligations. One catalog transaction handles time and the complete due set before dispatch, including a well-formed request that receives a domain denial. Each run owns its full plan, outcomes, original parts, seals, closure, generation and publication. A new run stays unavailable until its initialized identity and plan agree with the catalog. Treat an untrusted catalog as a directory-wide failure. Never recreate missing evidence to satisfy a lookup.</p>
+<p>Catalog and run commits are separate. Test the gaps. The <a href="#storage">storage comparison</a> explains the transaction constraints. An operation result and delivery of a reply are distinct observations.</p>
+<h2>Parallel work and acceptance</h2>
+<p>OmO builds the isolated E3.6a adapter. Independent Codex prepares and freezes E3.6b against the same public test interface without seeing the implementation. The coordinator checks the packages and runs the frozen checks on a fresh export. E3.6c is a separate independent review.</p>
+<p>Compare local rollback and unreadable north, missing or damaged catalog, interrupted creation, mixed expiry at tick 10, publication and ticket consumption. Require fresh authority and a real south read. Check shared failure by observing the actual refusal reason. A timeout, missed boundary or unrelated startup error is inconclusive. Preserve the frozen conformance and recovery evidence. Measure comparable work at 1, 8 and 32 scopes separately from the correctness checks.</p>
+<p><strong>Rollback.</strong> Set the disposable experiment aside. Keep unresolved stores and original evidence. No live import, deletion of pending markers, automatic replay, Rust port or memory integration is authorized.</p>
 </section><footer><span>reef-context · Research documentation</span><a href="#guide">Back to top</a></footer></main></body></html>

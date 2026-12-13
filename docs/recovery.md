@@ -41,7 +41,7 @@ Five pairs had the same observed native rows and different adapter facts. They v
 
 Native rows can supply current generation, part boundaries, byte counts and seals after a known transition. Preserve the expected plan, scope mapping, cancellation distinction and directory clock as authoritative facts. The evidence does not establish a safe way to reconstruct a missing snapshot or remove an unresolved marker.
 
-## [Implementation decision pending owner direction](storage.md)
+## [Owner decision for the catalog experiment](catalog.md)
 
 Keep a single cooperating writer and preserve directory-wide refusal for v1. If independent review confirms these observations, decide whether unrelated runs must stay available after interruption. If so, require one authority for advancing the clock and tracking every expiration due before serving a run. A change confined to one run database cannot provide that evidence.
 

@@ -8,6 +8,8 @@ A local evidence engine for [Reef](https://github.com/cnidrs/reef). Recover the 
 
 The [independent E3.4c review](docs/e34c-review.html) accepted the [E3.4b recovery experiment](docs/recovery.md) within its serialized synthetic scope. In 19 cases both fresh processes refused to open the directory. In the remaining case the snapshot had been renamed but the caller received no reply. Explore [the 20 stop points](docs/recovery.html) and [the storage decision](docs/storage.md). Automatic recovery remains disabled.
 
+**The [E3.5b decision](docs/catalog.md) authorizes an isolated catalog experiment.** OmO and independent Codex are developing the prototype and its tests in parallel. The existing adapter stays the default research reference.
+
 ## Why it exists
 
 An agent runs formatting, tests and a final inventory. The commands exit `0, 7, 0`. A useful handoff identifies the failed test, gives a reviewer a bounded citation to its error stream and keeps the previous failure out of a search scoped to a later healthy run.
