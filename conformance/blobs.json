@@ -1,0 +1,218 @@
+{
+  "empty": {
+    "chunks": [
+      ""
+    ],
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "ok": {
+    "chunks": [
+      "ready\r\n"
+    ],
+    "size": 7,
+    "sha256": "83e24203f3532a5d379e2dfcab2a0bffa0b0d059eddc22ab04155ed229343ef3"
+  },
+  "warning": {
+    "chunks": [
+      "amberwarning 🪸\r\n"
+    ],
+    "size": 19,
+    "sha256": "de9eb991a5da249cc7eddf67722bc7e433913669590ba39575f336999a48619f"
+  },
+  "prefix": {
+    "chunks": [
+      "turnstile A1\r\n"
+    ],
+    "size": 14,
+    "sha256": "781c584e1dbc4f4f01ca2e3a209c9faf4bbfbd08837616a8bbed8f3d6dbf10a9"
+  },
+  "more": {
+    "chunks": [
+      "tail"
+    ],
+    "size": 4,
+    "sha256": "0c62f876ef1dea830de9f32c2f4b46dd6d74d50d15896e09ef5a2fcd4ac7e1d7"
+  },
+  "joined": {
+    "chunks": [
+      "turnstile A1\r\ntail"
+    ],
+    "size": 18,
+    "sha256": "d9b276a5589009e7987e21bb176b3ab844d8b607bb2d3576f80d06985855cc5d"
+  },
+  "bad": {
+    "chunks": [
+      "turnstile B1\r\n"
+    ],
+    "size": 14,
+    "sha256": "f3151a92eb298d5f9ea78693772376af8c5ef6c87d70598f1224b3ddca3a5e14"
+  },
+  "mixed": {
+    "chunks": [
+      {
+        "hex": "ff0080"
+      },
+      "lilacwharf A1"
+    ],
+    "size": 16,
+    "sha256": "2f0528202e0b925066dbde3003319caa346607e740cee487cc68b3aaf99a0d7c"
+  },
+  "large": {
+    "chunks": [
+      {
+        "text": "a",
+        "n": 65535
+      },
+      "🪸\r\n",
+      {
+        "hex": "ff008102",
+        "n": 251000
+      },
+      "Z"
+    ],
+    "size": 1069542,
+    "sha256": "00e62baa34dd291e11e6993cbd0ad13a414195e81c75fcdefc0b4c0e66f621dc"
+  },
+  "part": {
+    "chunks": [
+      {
+        "text": "x",
+        "n": 65535
+      },
+      "y"
+    ],
+    "size": 65536,
+    "sha256": "c39f694944f0e90536dc2a5042a7fe566ea3ce86d86fb7b16c4b2749648341ce"
+  },
+  "flip": {
+    "chunks": [
+      {
+        "text": "x",
+        "n": 65535
+      },
+      "z"
+    ],
+    "size": 65536,
+    "sha256": "3b4da34fc713700d4c5e23d48816295799bb75f863138b2bc065205a8aa8049c"
+  },
+  "mib": {
+    "chunks": [
+      {
+        "text": "m",
+        "n": 1048576
+      }
+    ],
+    "size": 1048576,
+    "sha256": "a00d1a356de13b72a2b0ac1338e5cd6f2fd0c02dcb37bcfd06160c85a69c33bb"
+  },
+  "two": {
+    "chunks": [
+      {
+        "text": "m",
+        "n": 2097152
+      }
+    ],
+    "size": 2097152,
+    "sha256": "67c082ebaf8f24d2ad6f6e1ca6e37cbe7ff17f3dcde39ecd6a4ed311c6210fb7"
+  },
+  "old": {
+    "chunks": [
+      "quasar"
+    ],
+    "size": 6,
+    "sha256": "24a86a184ecdd7e67fdb1d3d5e7624ee64a3264f110a0b3339039b64c3f3f866"
+  },
+  "current": {
+    "chunks": [
+      "sunrise"
+    ],
+    "size": 7,
+    "sha256": "e9f2a0186210e30a516d12b001717fc17b1887acad69faf5c2141067f3f6b094"
+  },
+  "cuts": {
+    "chunks": [
+      {
+        "text": " ",
+        "n": 4091
+      },
+      "vaportrailhound",
+      {
+        "text": " ",
+        "n": 4079
+      },
+      "BUOY_86-F1",
+      {
+        "text": " ",
+        "n": 57337
+      },
+      "BRIDGE_42\nworker 2167 MISMATCH"
+    ],
+    "size": 65562,
+    "sha256": "112dd064a01e8144968b89f476611903213e0f14a9852467dcc724f2a182f2e3"
+  },
+  "ids": {
+    "chunks": [
+      "⚓A1界 A10 a1 A1_X A1-Y xA1 A1. ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ9 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ98 é é"
+    ],
+    "size": 235,
+    "sha256": "4cb0eaa2569d1325eb3d732aaabf41353515a98d816bb7c479a3d8c60d7cceb0"
+  },
+  "many": {
+    "chunks": [
+      {
+        "text": "🌊\n\"T9\" ",
+        "n": 40
+      }
+    ],
+    "size": 400,
+    "sha256": "32a63e08930ecbe1f999ad1fe0aadc72b01db3138a38016757dcbd30a35e66e2"
+  },
+  "d65535": {
+    "chunks": [
+      {
+        "text": "A1 ",
+        "n": 65535
+      }
+    ],
+    "size": 196605,
+    "sha256": "562cb97d4d3b9cda5886e840ce1ac4c680a8b992849239844559db0b06e0f34f"
+  },
+  "d65536": {
+    "chunks": [
+      {
+        "text": "A1 ",
+        "n": 65536
+      }
+    ],
+    "size": 196608,
+    "sha256": "b04364b5e5afc27bfceaf858a6e78b5edd52e3a455e9307ad9b63cbc6d6791e7"
+  },
+  "d65537": {
+    "chunks": [
+      {
+        "text": "A1 ",
+        "n": 65537
+      }
+    ],
+    "size": 196611,
+    "sha256": "545e29e605d2e8fde75bdbdf60c8830b2356c670dac6c2eb93e56a0ac3e454df"
+  },
+  "tiny": {
+    "chunks": [
+      {
+        "text": "m",
+        "n": 128
+      }
+    ],
+    "size": 128,
+    "sha256": "a7061f12c459e9a58c2368fad32b8bd799483e6f145b22cdaf6b0bc14ad384eb"
+  },
+  "overlap": {
+    "chunks": [
+      "aaaa"
+    ],
+    "size": 4,
+    "sha256": "61be55a8e2f6b4e172338bddf184d6dbee29c98853e0a0485ecee7f27b9af0b4"
+  }
+}

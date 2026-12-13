@@ -1,0 +1,49 @@
+{
+  "contract": "reef-context/evidence/1",
+  "version": 1,
+  "limits": {
+    "request": 98304,
+    "reply": 16384,
+    "part": 65536,
+    "read": 8192,
+    "source": 2097152,
+    "run": 3145728,
+    "partsPerSource": 128,
+    "slots": 16,
+    "name": 32,
+    "query": 96,
+    "occurrences": 65536,
+    "hits": 32
+  },
+  "errors": [
+    "version", "invalid", "clock", "exists", "missing", "denied",
+    "retired", "closed", "conflict", "gap", "limit", "sealed", "integrity",
+    "bounds", "reference", "preview"
+  ],
+  "requiredOps": {
+    "hello": [],
+    "begin": ["plan","until","expires"],
+    "attach": ["until"],
+    "renew": ["until"],
+    "revoke": [],
+    "retire": [],
+    "outcome": ["slot","value"],
+    "close": [],
+    "receipt": [],
+    "put": ["slot","pipe","start","bytes"],
+    "seal": ["slot","pipe","length","sha256"],
+    "read": ["slot","pipe","start","end"],
+    "rebuild": [],
+    "search": ["mode","query","take"],
+    "preview": ["ref"],
+    "release": ["ticket"]
+  },
+  "scope": ["principal","project","run","visit","revision"],
+  "requiredModes": ["code","literal"],
+  "optionalModes": ["fold"],
+  "sourceInputs": {
+    "contract.json": "fa1eb5c81b762efb7b72da6d63d55d4c9701f9db9f6e4fe84285614eadbb3c28",
+    "comparison-plan.json": "aefbc7b2157faf4ed571af1501769eb7fee98f5de0405d4fdb69a05ccecd3a98",
+    "review.html": "f6528833f0b2afd56a44b09d7f2a33066bd68eb8d110518765e30b2379919e9d"
+  }
+}

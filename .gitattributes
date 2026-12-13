@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# Preserve byte-for-byte pinned inputs and conformance manifests.
+conformance/** -text
+typescript/** -text
+experiments/** -text
+*.png binary
+*.zip binary

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" style="background:#0b121b;color:#e2ebf3;color-scheme:only dark">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark only">
+<meta name="theme-color" content="#0b121b">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reef Context · Evidence contract v1</title>
+<style>
+@page{margin:0;background:#0b121b}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0b121b;color:#e2ebf3;color-scheme:only dark}
+body{font:17px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:62rem;margin:auto;padding:3rem clamp(1rem,4vw,3.25rem) 6rem}
+header{border-top:4px solid #6fe5ca;padding-top:1rem}
+small,nav{color:#8edfcc;font-size:.82rem;letter-spacing:.08em;font-weight:650}
+nav{display:flex;gap:1rem;flex-wrap:wrap;padding:1rem 0;border-bottom:1px solid #354759}
+h1,h2,h3{line-height:1.16;color:#f0f5fb;letter-spacing:-.025em}
+h1{font-size:clamp(2rem,5vw,3.3rem);margin:.7rem 0}
+h2{margin:2.2rem 0 .8rem;font-size:1.55rem}
+h3{margin:1.5rem 0 .4rem;font-size:1.15rem;color:#a5cfff}
+a{color:#8dd3ff;text-underline-offset:.2em}
+strong{color:#a8efdc} em{color:#ffc686}
+p,li{max-width:80ch}
+code,pre{font: .92em/1.5 ui-monospace,Consolas,monospace;background:#162638;color:#cde0fa}
+code{padding:.12em .3em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #355069;padding:1rem}
+aside{border-left:3px solid #6fe5ca;background:#112331;padding:1rem;margin:1.4rem 0}
+table{border-collapse:collapse;background:#101c29;width:100%;font-size:.94rem}
+th,td{text-align:left;vertical-align:top;padding:.65rem .8rem;border-bottom:1px solid #314357}
+th{background:#1b3044;color:#b5e4ff} tr:nth-child(even){background:#142231}
+td:first-child{width:25%;color:#b5e4ff}
+@media print{html,body{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:1.2cm}h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
+</style>
+</head>
+<body style="margin:0;background:#0b121b;color:#e2ebf3"><main>
+<header><small>REEF CONTEXT &nbsp; / &nbsp; CONTRACT 01 &nbsp; / &nbsp; SYNTHETIC</small>
+<h1>Evidence over stdio</h1>
+<p>One trusted fixture owner declares a run, records command observations, and reads original bytes. A backend can use any language and representation. Only the wire behavior and recovery barriers are observable here.</p></header>
+<nav><a href="#wire">Wire</a><a href="#intent">Intent</a><a href="#capture">Capture</a><a href="#query">Search</a><a href="#use">Release</a><a href="#errors">Errors</a><a href="#vectors">Cases</a></nav>
+<aside><strong>Three separate answers</strong><br>Workload says whether the required commands succeeded. Evidence says which original streams exist and are sealed. Search says what the query covered. A successful reply, a seal, and an empty hit list each answer different questions.</aside>
+<h2 id="wire">01 &nbsp; Wire and version</h2>
+<p><code>reef-context/evidence/1</code> is a proposed test contract. Every rule below is required unless marked optional or outside the model. The concrete field sets and limits in <a href="profile.json">profile.json</a> and the literal expectations in <a href="cases/01-wire.jsonl">cases</a> are normative. A contradiction blocks adoption until resolved. Freeze v1 in place. A changed field, limit, grammar, failure rule or meaning requires a new integer version and new vectors. Reject other versions with <code>version</code> in a v1 envelope.</p>
+<p>Launch one trusted, offline child directly with its current directory set to a fresh private fixture directory. All durable state lives there. Read exactly one UTF-8 JSON object per LF on stdin and flush one correlated UTF-8 JSON object plus LF on stdout before the next request. No BOM, CR, duplicate members, extra lines or diagnostics on stdout. Exit zero on clean EOF. Only the test driver decides when to kill and restart. Stderr is separate. No shell, remote services, wall clock, live workload execution or network dependency.</p>
+<pre>{"v":1,"id":"q1","at":0,"op":"hello"}
+{"v":1,"id":"q1","ok":{"contract":"reef-context/evidence/1","limits":…}}
+{"v":1,"id":"q2","error":"missing"}</pre>
+<p>The ellipsis denotes the entire limits object in the profile. Examples show envelope shapes. The case files contain complete exchanges. Requests have exactly <code>v,id,at,op</code>, the operation fields listed in <code>requiredOps</code>, and for every operation except hello, <code>scope,handle</code>. Replies contain only <code>v,id</code> and one of <code>ok</code> or <code>error</code>. The default success value is <code>{}</code>. Objects compare by members, arrays by order, and strings by exact Unicode scalar sequence. All numbers are nonnegative integers through 2⁵³−1. Binary fields use canonical padded standard base64, without whitespace. Every SHA-256 is 64 lowercase hexadecimal characters over original bytes.</p>
+<p>IDs, handles, command names and each scope value are 1–32 ASCII letters, digits, underscores or hyphens. IDs are unique across the entire scenario, including restarts. Scope is the exact object <code>{principal,project,run,visit,revision}</code>. Its five values together identify one run. Time <code>at</code> is an explicit nondecreasing integer tick across the fixture. Equal ticks are allowed. A well-shaped v1 envelope advances time even on a domain error. No request can reverse it. Ill-framed inputs, duplicate request IDs and multiple simultaneous requests are outside the driver model.</p>
+<table><tr><th>Resource</th><th>Inclusive v1 maximum</th></tr>
+<tr><td>Wire</td><td>98,304 request bytes and 16,384 reply bytes including final LF, JSON, base64, escapes and any spaces. Use compact serialization. Limits apply to every operation.</td></tr>
+<tr><td>Capture</td><td>65,536 bytes per part, 128 accepted parts per source, 2,097,152 bytes per source and 3,145,728 original bytes per run across all pipes. Replay consumes no additional capacity.</td></tr>
+<tr><td>Return</td><td>8,192 original bytes per read or release. Up to 32 whole references per search. Keep original evidence intact.</td></tr>
+<tr><td>Plan and search</td><td>16 slots with at most two pipes each. 96 UTF-8 query bytes. A source with more than 65,536 code occurrences is excluded from code search under this profile.</td></tr></table>
+<h2 id="intent">02 &nbsp; Planned work and observations</h2>
+<p><code>begin(plan,until,expires)</code> atomically creates a new scope and binds a fresh handle. A plan is an ordered, nonempty array of <code>{name,required,pipes}</code>. Names are unique. At least one Boolean required flag must be true. A slot is its zero-based index. Each pipes array lists the expected sources, a unique ordered subset of <code>out</code> and <code>err</code>, possibly empty. Plan and expiry are immutable. Each source starts absent. Every slot starts with a null observation.</p>
+<p><code>outcome(slot,value)</code> records an integer exit 0–255, <code>"unknown"</code> for unavailable execution evidence or <code>"cancelled"</code> for observed cancellation. Before close, identical replay succeeds and a replacement conflicts. Null is reserved for missing slots. <code>close</code> is authoritative and idempotent. It freezes outcomes even if some slots are missing. It leaves evidence capture independent.</p>
+<p><code>receipt</code> returns <code>{plan,values,closed,workload,sources,evidence,generation,index}</code>. Values align with slots. A recorded nonzero required exit immediately yields <strong>failed</strong>. Otherwise only a closed run with every required exit equal to zero yields <strong>passed</strong>. All other states yield <strong>unknown</strong>. Optional slots cannot change that verdict. There is no implicit finalization on EOF, restart, seal, transport success or rebuild.</p>
+<p>Sources follow slot then declared pipe order. Each is <code>{slot,pipe,state,length,sha256}</code>. Absent sources have both metadata values null. Open and sealed sources report exact prefix or final metadata. Evidence is <code>none</code> for no declared pipes, <code>missing</code> for all absent, <code>sealed</code> for all sealed and <code>partial</code> otherwise.</p>
+<h2 id="capture">03 &nbsp; Exact bytes and recovery</h2>
+<p><code>put(slot,pipe,start,bytes)</code> accepts a nonempty part at the current byte length, starting at zero. A first put creates an open stream. Replaying an identical complete accepted part at the same offset while open succeeds once logically. Different bytes, sizes and partial overlaps conflict. A gap fails. A rejected write leaves all bytes and coverage unchanged. A response is a durability barrier for the fixture. An acknowledged open prefix must survive a process kill, with its true state, even if the client loses the acknowledgement.</p>
+<p><code>seal(slot,pipe,length,sha256)</code> must verify both length and digest. An absent declared source may be sealed with zero length and the empty digest. An identical seal succeeds again. Sealed sources reject any put and any different seal. The two pipes never share offsets. No stream or command is fabricated to fill a hole.</p>
+<p><code>read(slot,pipe,start,end)</code> returns <code>{state,length,sha256,bytes}</code>. Metadata covers the entire observed source. Bytes are exactly the half-open original range [start,end), allowing an empty read at the end, split characters, NUL and arbitrary binary. Never clamp an out-of-bounds range. Search readiness has no effect on raw reads.</p>
+<h2 id="query">04 &nbsp; Query meaning and coverage</h2>
+<p>A new run starts <code>pending</code> with generation 0. A new part or new seal sets pending without changing generation. Idempotent writes and rejected operations preserve readiness. <code>rebuild</code> atomically publishes <code>ready</code> and returns <code>{generation}</code> incremented by one even for a repeated build. It preserves source identity, original bytes and receipts. Ready generations survive restart. An index can be ready with excluded streams. Open and absent sources never block the other streams.</p>
+<p><code>search(mode,query,take)</code> takes two strings and a positive hit count. It returns <code>{status,generation,limited,skipped,hits}</code>. First validate take. Unsupported mode or grammar, empty query or overlong query gives <code>unsupported</code>. A valid query awaiting rebuild gives <code>pending</code>. Both have false limited and two empty arrays. Otherwise evaluate every declared source of the requested scope, in plan order, regardless of workload outcome.</p>
+<table><tr><th>Mode</th><th>Meaning</th></tr>
+<tr><td>literal</td><td>All exact UTF-8 byte substrings, case-sensitive, overlapping, without Unicode normalization. Cross all part, page and internal chunk boundaries.</td></tr>
+<tr><td>code</td><td>Every maximal run of ASCII letters, digits, hyphen or underscore is one candidate. A code is a candidate of 2–96 bytes containing at least one letter and one digit. Compare the entire candidate case-sensitively. Non-ASCII bytes delimit. Longer candidates contribute no substrings. Apply the same grammar to the whole query.</td></tr>
+<tr><td>fold · optional</td><td>Literal search with ASCII A–Z mapped to a–z on each side, preserving original offsets. An implementation may explicitly return unsupported for this mode.</td></tr></table>
+<p>Return one <code>{slot,pipe,reason}</code> per skipped source. First classify absent or open by that state. Then skip invalid UTF-8 or any NUL as <code>format</code>. Finally, for code only, count all code occurrences including repeats before selecting hits. At 65,537 or more skip the entire source as <code>density</code>. This deterministic exclusion is a v1 comparison choice. Literal coverage and unrelated sources remain available. Never retry a known exclusion as perpetual pending.</p>
+<p>Hits are complete immutable references in source order then ascending start. Return the first take or all if fewer. Set limited exactly when more eligible occurrences exist. Calculate skipped even after filling the hit budget. Status is <code>partial</code> if limited or skipped, otherwise <code>complete</code>. Only a complete empty result establishes a miss for this mode, scope and generation. No approximate ranking or snippet is implied.</p>
+<h2 id="use">05 &nbsp; Provenance, leases and withdrawal</h2>
+<p>A reference is <code>{scope,slot,pipe,start,end,sha256}</code> for a nonempty range within a sealed source. The digest covers the whole source. Record the enclosing generation separately when citing search. A reference remains a stable locator through rebuilds, regrant and reopen. A fresh grant can use it only against the identical scope, declared pipe, digest and valid bounds.</p>
+<p><code>attach(until)</code> represents an explicit new fixture grant for an existing run. Begin and attach require a handle name unused by this process and <code>at &lt; until ≤ expires</code>. Every other operation besides hello requires the exact live scope and handle, with <code>at &lt; until</code>. Multiple handles can coexist. <code>renew(until)</code> strictly extends a live handle up to the original expiry and invalidates that handle’s previews. A peer keeps its own lease. Reuse of an expired or revoked handle is denied. Restart discards all handles and tickets and requires fresh attach.</p>
+<p><code>preview(ref)</code> validates the sealed reference and returns <code>{ticket}</code> with the preview request ID as a deterministic, process-local test token. It delivers no bytes. <code>release(ticket)</code> rechecks current handle, scope, lifetime and reference, then consumes the matching ticket once and returns the same shape as read. A wrong handle cannot consume a peer’s ticket. Every successful rebuild invalidates all previews of that run. <code>revoke</code> withdraws every current handle and preview in that scope. A subsequent explicit attach can issue new previews. Old tickets remain invalid.</p>
+<p><code>retire</code> or reaching the immutable expiry permanently retires the scope. All operations against that scope, including fresh attach or begin after reopen, return retired. A miss, read, renewal or restart never postpones expiry. This tests logical denial and persistence of retirement.</p>
+<h2 id="errors">06 &nbsp; Error vocabulary</h2>
+<p>For well-framed requests check version, envelope, clock, scope and retirement before handle authority, then operation rules. Unknown scope on attach is missing. An unbound or mismatched handle on a regular operation is denied. Inputs with several simultaneous operation faults outside the vectors have no specified tie-break. A rejection changes no command, source, index or grant. Time and expiry still apply.</p>
+<table><tr><th>Code</th><th>Condition</th></tr>
+<tr><td>version · invalid · clock</td><td>Other wire version, malformed fields or unknown operation, or backward tick, respectively. Invalid includes noncanonical base64, negative integers, zero take and invalid lease intervals.</td></tr>
+<tr><td>exists · missing</td><td>Duplicate scope or bound handle. Missing scope on attach, undeclared slot or pipe, or absent source on read or preview.</td></tr>
+<tr><td>denied · retired</td><td>No current matching handle, or permanently withdrawn run. Retirement takes precedence.</td></tr>
+<tr><td>closed · conflict · gap</td><td>Outcome after close, changed observation or overlapping part, or a start beyond the prefix.</td></tr>
+<tr><td>limit · sealed · integrity</td><td>Exceeded slot, part, byte, range-size or hit-count cap. Mutation of a sealed source. Failed length or digest verification before sealing.</td></tr>
+<tr><td>bounds · reference · preview</td><td>Reversed, out-of-source or empty preview range. Wrong scope or digest, or open source used as sealed. Unknown, spent, stale or incorrectly bound ticket.</td></tr></table>
+<h2 id="vectors">07 &nbsp; Executable cases</h2>
+<p>Each sorted <code>cases/*.jsonl</code> file starts in its own empty store. Every <code>request</code> has an exact expected <code>reply</code>. Expand <code>{"$bytes":[key,start,end]}</code> on either side to the specified base64 slice of <a href="blobs.json">blobs.json</a>. Concatenate chunks in order. Strings mean UTF-8. Objects repeat the decoded hex or UTF-8 text by n, default one. Check size and SHA-256 before use. The backend receives only expanded requests.</p>
+<p>A standalone <code>restart</code> directive means clean EOF or forced kill after the preceding barrier, then a fresh process in the same directory. The <code>discard</code> marker models a lost client acknowledgement. The driver verifies the barrier on the wire, then replays without using its contents. The only optional reply is explicitly marked. An unsupported fold response must still have the prescribed shape and generation.</p>
+<table><tr><th>Cases</th><th>Required observations</th></tr>
+<tr><td>01–05, 24</td><td>Framing and clock, planned slots, incomplete and cancelled commands, failure precedence, success, independent stderr and empty streams.</td></tr>
+<tr><td>06–10, 22–23, 30</td><td>Interrupted writer, replay, paged binary, read bounds, missing and skipped sources, aggregate limits, late capture and recovery.</td></tr>
+<tr><td>11–15, 28</td><td>Cross-boundary literals and codes, grammar, all three density thresholds, whole replies, run isolation, overlap and deterministic ordering.</td></tr>
+<tr><td>16–21, 25, 27, 29</td><td>Sealed references, identical twins, release, competing handles, renew and revoke, scope, expiry, retirement, reopening and bounded delivery.</td></tr>
+<tr><td>26</td><td>Required setup and optional fold result or explicit decline.</td></tr></table>
+<h3>Outside this model</h3>
+<p>These are new synthetic vectors informed by E0 and the independent review. Historical C01–C12 scores and their 20 pinned captures remain separate. This suite does not score ranking, tokenizer internals, real command execution, authenticated permissions, durable grant distribution, concurrent writers, mid-transaction crashes, host power failure, file cleanup, physical erasure, disk or memory consumption, migrations, deployment or performance. There is no working Rust claim. Fixture grants and tickets are test inputs only.</p>
+</main></body></html>

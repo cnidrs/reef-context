@@ -1,0 +1,297 @@
+<!doctype html><html lang="en" style="background:#07151c;color:#e5f1f5;color-scheme:dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark only">
+<title>reef-context · Project guide</title>
+<style>
+:root{color-scheme:dark only;--ink:#edf5f6;--muted:#bad0dd;--line:#2e4854;--teal:#72e1c0;--gold:#f5c77d;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:#07151c;color:var(--muted);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+main{max-width:1040px;margin:auto;width:calc(100% - 48px)}header,footer,nav{display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;align-items:baseline}
+header,footer{padding:22px 0}header{border-bottom:1px solid var(--line)}section{border-bottom:1px solid var(--line);padding:38px 0}
+.tag,th{font-weight:650;color:var(--teal);font-size:12px;letter-spacing:.11em;text-transform:uppercase}
+nav a{font-size:.9rem}a{color:#a9d6fe;text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:var(--teal)}
+h1,h2,h3,b,strong{color:var(--ink)}h1,h2,h3{line-height:1.17;margin:1.25em 0 .52em;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,4.1vw,3.2rem);margin:12px 0 20px}#guide h1{font-size:clamp(2.6rem,6.8vw,4.5rem)}
+#guide h1+p{font-size:clamp(1.1rem,2.3vw,1.38rem);line-height:1.47;max-width:65ch}
+a:focus-visible{outline:3px solid var(--teal);outline-offset:4px}p,li{max-width:87ch;overflow-wrap:anywhere}
+li+li{margin-top:10px}ol,ul{padding-left:25px}li::marker{color:var(--teal);font-weight:600}
+p{margin:16px 0}table{border-collapse:collapse;width:100%;font-size:.97rem}td,th{text-align:left;border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top;overflow-wrap:anywhere}
+td{background:#0b1e28}th{background:#102b36}td:first-child{color:var(--ink);font-weight:550;min-width:155px}
+code,pre{font:.93em/1.6 var(--mono);background:#061016;color:#d2ecfb;white-space:pre-wrap;overflow-wrap:anywhere}code{padding:.14em .22em;border-radius:4px}pre{padding:16px 18px;border-left:3px solid var(--teal);border-radius:4px}
+pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px solid var(--gold);padding:13px 18px}.callout strong:first-child{color:var(--gold)}
+::selection{background:#295469;color:#edf5f6}
+@media(max-width:680px){main{width:calc(100% - 32px)}section{padding:22px 0}table,tbody,tr,td{display:block}thead{display:none}tr{margin:14px 0}td{padding:8px 12px}td:first-child{background:#102b36;color:var(--teal)}td:not(:first-child):before{content:attr(data-label);display:block;font-size:.82rem;color:#9fbfd4;font-weight:650}}
+@media print{html,body,main{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#07151c!important}tr{break-inside:avoid}@page{margin:0}main{padding:24px}}
+</style></head><body><main>
+<header><span class="tag">Reef / Local evidence</span><nav><a href="#guide">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a></nav></header><section id="guide"><div class="tag">01 / Project guide</div><h1>reef-context</h1>
+<p>A local evidence engine for <a href="https://github.com/cnidrs/reef">Reef</a>. Recover the original output of an engineering run, follow a search result back to exact bytes and tell which results are incomplete.</p>
+<p class="callout"><strong>Research stage.</strong> The independent suite is a proposed compatibility target for TypeScript and Rust. The current experiments use synthetic data. No live assignment or production access is enabled.</p>
+<h2>Why it exists</h2>
+<p>An agent runs formatting, tests and a final inventory. The commands exit <code>0, 7, 0</code>. A useful handoff identifies the failed test, gives a reviewer a bounded citation to its error stream and keeps the previous failure out of a search scoped to a later healthy run.</p>
+<p>Three questions need different answers.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Question">Did the required work succeed?</td>
+<td data-label="Evidence">The expected command set, outcomes and finalization</td>
+</tr>
+<tr>
+<td data-label="Question">What was captured?</td>
+<td data-label="Evidence">Original stream parts, covered byte ranges, lengths and digests</td>
+</tr>
+<tr>
+<td data-label="Question">What can I find right now?</td>
+<td data-label="Evidence">Run-scoped search results with explicit coverage and limits</td>
+</tr>
+</tbody></table>
+<h2>Project map</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Component"><a href="../conformance/">Conformance</a></td>
+<td data-label="Purpose">Shared evidence protocol, fixtures and runnable controls for independent adapters</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../conformance/handoff.html">Runner guide</a></td>
+<td data-label="Purpose">Reproduction steps, fault controls and the original TypeScript diagnostic</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../conformance/profile.json">Profile</a></td>
+<td data-label="Purpose">Wire version, operation fields, limits and error names</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../conformance/cases/">Cases</a></td>
+<td data-label="Purpose">Requests and literal expected replies for reproduction across languages</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="#architecture">Architecture</a></td>
+<td data-label="Purpose">Capture, custody, exact citations, lifecycle and responsibilities</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="#roadmap">Roadmap</a></td>
+<td data-label="Purpose">Corrective tests, storage comparison and future Rust work</td>
+</tr>
+</tbody></table>
+<h2>Run the checks</h2>
+<p>From the repository root, use Node.js 24 to run the independent test harness.</p>
+<pre><code class="language-sh">node conformance/verify.mjs
+node conformance/run.mjs --self-test
+</code></pre>
+<p>The control uses synthetic data. A successful self-test shows that the harness accepts the expected replies and detects deliberately incorrect ones. Run the same cases against a separate adapter to measure backend conformance.</p>
+<p>The frozen suite has <strong>32 scenarios</strong> and <strong>13 fault controls</strong>. The <a href="#roadmap">open decisions</a> cover differences between the proposal and the TypeScript research candidate.</p>
+<pre><code class="language-sh">node conformance/run.mjs --node ./path/to/adapter.mjs
+node conformance/run.mjs -- ./path/to/compiled-adapter
+</code></pre>
+<p>The adapter paths above are examples. The runner sends newline-delimited JSON over standard input and checks each response on standard output. Keep diagnostics on standard error.</p>
+<h2>Integration boundaries</h2>
+<p><a href="https://github.com/cnidrs/reef-polyp">Reef Polyp</a> owns the intended session, access checks and context assembly. <a href="https://github.com/cnidrs/reef-colony">Reef Colony</a> owns assignments and their authoritative outcomes. Calyx supplies identity and approved profile information. A search hit can locate a source. A current authorization decision is still required before releasing its bytes.</p>
+<p>The name <strong>reef-memory</strong> is reserved for future work. Its implementation is deferred.</p>
+<h2>Research lineage</h2>
+<p>The TypeScript research path evaluates selected <a href="https://github.com/mksglu/context-mode/tree/32e8e36b2e3e3384262e65ee8710a162f15da0bf">Context Mode 2.2.17 sources</a>. The contract suite is independently developed. A future Rust implementation should run the same cases before any performance comparison.</p>
+</section><section id="architecture"><div class="tag">02 / Design</div><h1>Architecture</h1>
+<h2>What must survive a restart</h2>
+<p>Suppose an engineering run expects three commands. The first exits successfully. A second starts writing its error stream and the process stops before reporting an exit. A fresh reader should find the captured prefix and learn that the workload outcome is unknown. It must never run the command again in an attempt to fill the gap.</p>
+<p>If the engine later receives verified command outcomes of <code>0, 7, 0</code>, the required failure takes precedence. A successful search or a successful handoff cannot change the execution result.</p>
+<h2>Who owns each decision</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Owner</th>
+<th>Required observation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Question">Who is the agent?</td>
+<td data-label="Owner">Calyx</td>
+<td data-label="Required observation">Pinned identity and approved profile</td>
+</tr>
+<tr>
+<td data-label="Question">What assignment is current?</td>
+<td data-label="Owner">Colony</td>
+<td data-label="Required observation">Current attempt, scope and authoritative operation receipts</td>
+</tr>
+<tr>
+<td data-label="Question">Which work was intended?</td>
+<td data-label="Owner">Polyp</td>
+<td data-label="Required observation">Expected commands, required slots, lifecycle and finalization</td>
+</tr>
+<tr>
+<td data-label="Question">What did a command emit?</td>
+<td data-label="Owner">reef-context</td>
+<td data-label="Required observation">Independent byte streams, coverage, ranges and digests</td>
+</tr>
+<tr>
+<td data-label="Question">What may cross this handoff?</td>
+<td data-label="Owner">Polyp</td>
+<td data-label="Required observation">Current audience, purpose, destination, policy and generation</td>
+</tr>
+<tr>
+<td data-label="Question">What should the agent remember?</td>
+<td data-label="Owner">Future reef-memory work</td>
+<td data-label="Required observation">Separate design and review, deferred</td>
+</tr>
+</tbody></table>
+<p>The boundary above is the intended integration. The local fixtures use synthetic principals and disposable stores. They cannot establish the identity of a running process or prove that an external service accepted an action.</p>
+<h2>Evidence lifecycle</h2>
+<ol>
+<li><strong>Declare intent.</strong> Establish the run identity and expected commands before work starts. Preserve the distinction between required and optional work.</li>
+<li><strong>Capture originals.</strong> Keep stdout and stderr separate. An incomplete prefix remains readable with its actual coverage. Check ordered parts, offsets and seals. Retrying an identical write must not duplicate it.</li>
+<li><strong>Record outcomes.</strong> Retain each known exit or interruption independently. Report a required failure when known. Only a confirmed complete set of required successes can justify an authoritative pass.</li>
+<li><strong>Derive a search view.</strong> Keep text normalization and tokenization outside the original stream. Use run-scoped searches, precise coverage and bounded responses. A miss in a ranked index cannot prove a byte sequence is absent.</li>
+<li><strong>Resolve citations.</strong> Resolve a stable source identity, stream digest and half-open byte range against the original. A preview is a short-lived authorization decision. Recheck it at release, including after regrant or index replacement.</li>
+<li><strong>Retire the run.</strong> Block further access. Report retirement separately from file reclamation and verified physical erasure.</li>
+</ol>
+<h2>A citation in practice</h2>
+<p>For a source containing <code>red\r\nblue</code> in UTF-8, the half-open range <code>[5,9)</code> identifies the four bytes for <code>blue</code>. A search index may turn CRLF into LF. The citation still starts at byte 5 of the original. A second run containing identical text must retain its own source identity.</p>
+<h2>Comparing implementations</h2>
+<p>A conforming adapter should be replaceable without changing the external test runner or the meaning of an observation. Test the same required outcomes, restart sequences and negative controls before comparing speed. Keep placement of memory, permission checks and process supervision independent of the database layout.</p>
+<p>The first comparison should hold the database, tokenizer, transactions, chunking, framing and query order constant. In a separate experiment, optimize storage or ranking. That separation allows a runtime effect and a schema effect to be measured independently.</p>
+</section><section id="roadmap"><div class="tag">03 / Research</div><h1>Research roadmap</h1>
+<h2>What is decided</h2>
+<p><strong>reef-context</strong> is a dedicated evidence project. It has a shared specification, a TypeScript research path and a planned Rust comparison. Polyp remains the proposed integration owner. <strong>reef-memory</strong> is the reserved name for a separate future effort. No memory implementation is part of this project.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Question</th>
+<th>Evidence required</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Stage">E0 · Original contract</td>
+<td data-label="Question">What should a local capture preserve?</td>
+<td data-label="Evidence required">Synthetic run, fault and retrieval cases</td>
+</tr>
+<tr>
+<td data-label="Stage">E1 · Upstream baseline</td>
+<td data-label="Question">Where can we reuse Context Mode?</td>
+<td data-label="Evidence required">Pinned source and a byte-for-byte comparison</td>
+</tr>
+<tr>
+<td data-label="Stage">E2 · TypeScript reference</td>
+<td data-label="Question">Can the engine retain originals and build a separate search view?</td>
+<td data-label="Evidence required">Reproducible offline build and independent checks</td>
+</tr>
+<tr>
+<td data-label="Stage">E2.3 · Corrections</td>
+<td data-label="Question">Can a restart, partial command or dense log mislead a caller?</td>
+<td data-label="Evidence required">Reproduction on the baseline, corrected behavior on a separate build</td>
+</tr>
+<tr>
+<td data-label="Stage">E2.4 · Storage</td>
+<td data-label="Question">What does repeated citation metadata cost?</td>
+<td data-label="Evidence required">Paired writes, reads and page counts with identical evidence</td>
+</tr>
+<tr>
+<td data-label="Stage">E3 · Contract review</td>
+<td data-label="Question">Can independent implementations be judged through one interface?</td>
+<td data-label="Evidence required">Portable runner, calibrated failures, explicit unsupported operations</td>
+</tr>
+<tr>
+<td data-label="Stage">E4 · Rust comparison</td>
+<td data-label="Question">Which implementation best fits a supervised local worker?</td>
+<td data-label="Evidence required">A Rust adapter, equivalent outcomes, controlled measurements</td>
+</tr>
+<tr>
+<td data-label="Stage">Later · Polyp</td>
+<td data-label="Question">Can the actual worker enforce the same guarantees?</td>
+<td data-label="Evidence required">Independently observed ownership, revocation, shutdown and recovery</td>
+</tr>
+</tbody></table>
+<h2>Baseline</h2>
+<p>The initial Windows research package used 20 synthetic captures totaling 4,623,768 bytes. Its first closed store occupied 18,051,072 bytes. The independent reviewer reproduced all 12 supplied research scenarios. All 22 returned citations were byte-exact on an independent sample, while 7 of 8 search expectations were satisfied. A skipped mixed-binary source accounted for the remaining expectation.</p>
+<p>At equal sizes of 1 MiB, the original profiling run produced closed stores of 4,571,136 bytes on repetitive text and 12,017,664 bytes on varied logs. Identifiers and citations accounted for 53.2% of the varied store. Those numbers describe synthetic workloads on one host. They motivate the storage experiment, and do not promise production costs.</p>
+<h2>Acceptance before integration</h2>
+<ul>
+<li>Interrupt a planned slot after an earlier successful exit. Reopen and distinguish missing execution evidence from missing capture bytes. Preserve known failures.</li>
+<li>Exercise 65,535, 65,536 and 65,537 identifier occurrences. Check repeated and distinct codes, exact raw recovery and an unrelated searchable stream. A known coverage limit must be observable.</li>
+<li>Prepare a result, withdraw access, regrant and attempt to use the old preview. Include concurrent handles and equal bytes in distinct runs.</li>
+<li>Put a word across a chunk boundary. Distinguish a missing ranked suggestion from a verified literal miss. Preserve offsets across CRLF and UTF-8.</li>
+<li>Keep the storage variant separate. Check every mapped citation and exact token against original bytes before comparing latency or size.</li>
+</ul>
+<h2>Open contract decisions</h2>
+<p>The independent version 1 proposal fixes the comparison rules so that two runs are directly comparable. Preserve its fixtures and expectations when testing an alternative.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Version 1 proposal</th>
+<th>TypeScript research behavior</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Topic">High identifier density</td>
+<td data-label="Version 1 proposal">Exclude a source from code search at 65,537 occurrences, with a visible reason. Keep literal search available.</td>
+<td data-label="TypeScript research behavior">The corrective experiment preserves all occurrences through that boundary.</td>
+<td data-label="Recommendation">Add a separately declared full-coverage profile and test exact counts and bounded pages. Do not penalize an engine for indexing more when the caller requested full coverage.</td>
+</tr>
+<tr>
+<td data-label="Topic">Successful execution with missing capture</td>
+<td data-label="Version 1 proposal">A closed set of successful required exits passes the workload. Evidence remains incomplete.</td>
+<td data-label="TypeScript research behavior">The corrective experiment withholds a pass until both required streams are sealed.</td>
+<td data-label="Recommendation">Keep execution and capture independent. Require both when a consumer needs a fully evidenced success.</td>
+</tr>
+<tr>
+<td data-label="Topic">Exact code boundaries</td>
+<td data-label="Version 1 proposal">A non-ASCII neighbor terminates an ASCII code.</td>
+<td data-label="TypeScript research behavior">In the independent grammar case, the engine found the standalone code but missed the one next to a Unicode letter and reported exhaustive coverage.</td>
+<td data-label="Recommendation">Agree on one grammar and test offsets before allowing an exhaustive claim.</td>
+</tr>
+<tr>
+<td data-label="Topic">Interrupted capture</td>
+<td data-label="Version 1 proposal">Report the digest of the accepted prefix alongside its open state.</td>
+<td data-label="TypeScript research behavior">The prefix was readable after reopening, with a null digest.</td>
+<td data-label="Recommendation">Expose a verified prefix digest separately from the final seal.</td>
+</tr>
+<tr>
+<td data-label="Topic">Lifetime and ownership</td>
+<td data-label="Version 1 proposal">The wire contract observes permissions through handles, leases and preview tickets.</td>
+<td data-label="TypeScript research behavior">The local experiment limits each scope to a single active handle in a cooperating JavaScript environment.</td>
+<td data-label="Recommendation">A production adapter needs an external owner for process-level exclusion and revocation.</td>
+</tr>
+</tbody></table>
+<p>These are design decisions for review. A successful control run cannot establish that either real backend implements the protocol.</p>
+<h2>Storage findings</h2>
+<p>The separate E2.4 experiment moved repeated stream names and digests from each citation into a per-source mapping. The builder and a separate replay each ran four paired trials per corpus on fresh stores. Both reproduced the same closed sizes and matching evidence for 39,670 reference spans and 26 search probes across the two corpora.</p>
+<table>
+<thead>
+<tr>
+<th>Synthetic workload</th>
+<th align="right">Original layout</th>
+<th align="right">Mapped layout</th>
+<th align="right">Closed file reduction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Synthetic workload">20 baseline captures</td>
+<td align="right">18,051,072 B</td>
+<td align="right">17,956,864 B</td>
+<td align="right">0.52%</td>
+</tr>
+<tr>
+<td data-label="Synthetic workload">1 MiB of varied logs</td>
+<td align="right">12,017,664 B</td>
+<td align="right">9,084,928 B</td>
+<td align="right">24.40%</td>
+</tr>
+</tbody></table>
+<p>The mapped layout reduced median varied-log indexing time in these trials. Warm search was slightly slower on those logs. Evaluate additional workloads and retrieval latency before considering a migration. The variant remains isolated from the corrective build.</p>
+<h2>Fair TypeScript and Rust comparison</h2>
+<ol>
+<li>Fix the contract version and seal a holdout set. Run positive cases and deliberately faulty controls. A test double validates the runner, while a real adapter must earn its own result.</li>
+<li>Use independent stores, an identical command plan, source order, clock, query schedule, part sizes and output limits. Compare exact bytes and statuses. Define any ranking tolerance in advance.</li>
+<li>Match SQLite version, tokenizer, schema, transaction boundaries, operating system and filesystem in the parity experiment. Evaluate changes to the database design separately.</li>
+<li>Alternate fresh processes and record cold start, ingestion, indexing, lookup, exact reads, reindexing and shutdown. Measure peak process memory, journal size, peak disk use and file sizes after closing and retiring a run.</li>
+<li>Keep raw trials and failed runs visible. Choose a default only after comparing correctness, operational cost and the maintenance burden.</li>
+</ol>
+</section><footer><span>reef-context · Research documentation</span><a href="#guide">Back to top</a></footer></main></body></html>

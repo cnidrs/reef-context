@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" style="background:#0b121b;color:#e2ebf3;color-scheme:only dark">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark only">
+<meta name="theme-color" content="#0b121b">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reef Context · Engineering handoff</title>
+<style>
+@page{margin:0;background:#0b121b}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0b121b;color:#e2ebf3;color-scheme:only dark}
+body{font:17px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:62rem;margin:auto;padding:3rem clamp(1rem,4vw,3.25rem) 6rem}
+header{border-top:4px solid #6fe5ca;padding-top:1rem}
+small,nav{color:#8edfcc;font-size:.82rem;letter-spacing:.08em;font-weight:650}
+nav{display:flex;gap:1rem;flex-wrap:wrap;padding:1rem 0;border-bottom:1px solid #354759}
+h1,h2,h3{line-height:1.16;color:#f0f5fb;letter-spacing:-.025em}
+h1{font-size:clamp(2rem,5vw,3.3rem);margin:.7rem 0}
+h2{margin:2.2rem 0 .8rem;font-size:1.55rem}
+h3{margin:1.5rem 0 .4rem;font-size:1.15rem;color:#a5cfff}
+a{color:#8dd3ff;text-underline-offset:.2em}
+strong{color:#a8efdc} em{color:#ffc686}
+p,li{max-width:80ch}
+code,pre{font: .92em/1.5 ui-monospace,Consolas,monospace;background:#162638;color:#cde0fa}
+code{padding:.12em .3em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #355069;padding:1rem}
+aside{border-left:3px solid #6fe5ca;background:#112331;padding:1rem;margin:1.4rem 0}
+table{border-collapse:collapse;background:#101c29;width:100%;font-size:.94rem}
+th,td{text-align:left;vertical-align:top;padding:.65rem .8rem;border-bottom:1px solid #314357}
+th{background:#1b3044;color:#b5e4ff} tr:nth-child(even){background:#142231}
+td:first-child{width:25%;color:#b5e4ff}
+@media print{html,body{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:1.2cm}h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
+</style>
+</head>
+<body style="margin:0;background:#0b121b;color:#e2ebf3"><main>
+<header><small>REEF CONTEXT &nbsp; / &nbsp; ENGINEERING HANDOFF &nbsp; / &nbsp; 13 DEC 2026</small>
+<h1>Run the evidence suite</h1>
+<p>Copy this directory unchanged to <code>conformance/</code>. Run from that directory with Node 24. The core uses only built-ins, its own fixtures and a trusted child executable. There is no installation step.</p></header>
+<nav><a href="contract.html">Normative contract</a> &nbsp; <a href="profile.json">Wire profile</a> &nbsp; <a href="#legacy">Legacy diagnostic</a> &nbsp; <a href="#integrity">Integrity</a></nav>
+<aside><strong>32 scenarios · 761 requests · 13 deliberate faults detected</strong><br>These are synthetic control results. The separate diagnostic matched the raw replay case against the pinned compiled bundle and found six differences in 20 selected comparisons.</aside>
+<h2>Reproduce the checks</h2>
+<pre>node verify.mjs
+node run.mjs --self-test
+node run.mjs --case 07-replay --emit
+node run.mjs --case 13-dense-65537 --node control.mjs
+node run.mjs --case 03-failure --node control.mjs failure</pre>
+<p>The final command deliberately returns exit 1. Its first mismatch should be <code>q4</code> at <code>$.ok.values.1</code>. All other commands above should succeed. Emit expands the full golden transcript with binary encoded in base64 and includes restart directives. Feed only the request objects to a child. Ordinary <code>node run.mjs</code> runs just the conforming control. The self-test adds the fault controls, an explicit decline of optional fold and a valid reply exactly 16,384 bytes long including LF.</p>
+<table><tr><th>Observed on Node 24.19.0</th><th>Checks</th></tr>
+<tr><td>32 scenarios</td><td>31 fully required scenarios and one with required setup and optional fold. All 761 requests matched, including 85 expected errors spanning all 16 codes. The synthetic control implements fold.</td></tr>
+<tr><td>23 byte recipes</td><td>5,002,600 bytes after expansion. Every length and SHA-256 checked before execution. 173 reads, 77 queries and 22 release attempts.</td></tr>
+<tr><td>16 restarts</td><td>11 clean exits and 5 forced kills. One accepted part with a lost acknowledgement, a conflicting replay and a subsequent paged read.</td></tr>
+<tr><td>Reply budget</td><td>11,402 bytes for the largest ordinary control reply. The runner accepted 16,384 and rejected 16,385 in the dedicated controls.</td></tr>
+<tr><td>13 fault controls</td><td>Changed byte, erased failure, premature pass, earlier-run leak, hidden exclusion, shifted offset, peer release, ticket reuse, oversized line, malformed UTF-8, duplicate member, wrong ID and extra reply. Each must fail at the specified operation for the expected reason.</td></tr></table>
+<h2>Connect another implementation</h2>
+<pre>node run.mjs --node ../your-adapter.mjs
+node run.mjs -- ../your-compiled-adapter
+node run.mjs --case 06-open -- ../your-compiled-adapter</pre>
+<p>These filenames are placeholders. The runner resolves the executable or Node entry file from the caller’s directory. Additional arguments pass through literally. Resolve any external file arguments before launching. Use an independent empty current directory supplied by the runner. Keep durable state there across restarts. The runner deletes each temporary directory after that scenario. Shell expansion is disabled. It sets private home and temp locations and passes a small environment. Use only a trusted offline adapter. The runner provides no network or filesystem sandbox.</p>
+<p>Implement the exact <a href="contract.html">wire contract</a> before comparing candidates. Keep a receipt separate from source metadata and query coverage. Source references require all scope fields. Recheck live authority on each use. Durable evidence must be committed before the reply. Each new process starts without handles or previews.</p>
+<p>The runner stops each scenario at its first divergence and continues with the others. JSON output includes the failing request ID, operation and mismatch category or member path. A nonzero exit means failure or a harness error. A 10-second per-reply and shutdown guard catches stalls. Wire digests include serialized requests, exact reply bytes and restart labels. Byte-identical reruns are comparable. Equivalent JSON from two implementations may have different wire hashes. The oracle compares parsed values and separately checks actual frame sizes.</p>
+<h2 id="legacy">Separate historical diagnostic</h2>
+<p>Optional. Supply the external compiled bundle path as the sole diagnostic argument. The helper verifies its exact SHA-256 before loading it. These PowerShell commands assume the file is available one directory above the suite. Adjust that relative path to its actual location.</p>
+<pre>$bundle = (Resolve-Path -LiteralPath ../engine.mjs).Path
+node diagnostic/legacy.mjs "$bundle"
+node run.mjs --case 07-replay --node diagnostic/raw.mjs "$bundle"</pre>
+<p>Expected bundle SHA-256</p><pre>805bdf41b0fae43d34df6c382585824f7b3a0b3d086ed6c9f276f2f61e048b45</pre>
+<p><code>legacy.mjs</code> selects inputs from the frozen cases and calls the external public API on disposable synthetic stores. It translates revision <code>rev</code> to numeric 1, uses the legacy stream naming convention and supplies empty pipes for committed command observations. It compares selected fields only. The command exits successfully when the diagnostic completes, including when differences are observed. It emits its own JSON report. The 20 comparisons include 14 agreements and these six differences.</p>
+<table><tr><th>Vector</th><th>Observed difference from the proposed v1 behavior</th></tr>
+<tr><td>02 · workload</td><td>Reopening a handle returned passed with the next required slot unfinished. The new plan expects unknown. The legacy API receives committed commands only.</td></tr>
+<tr><td>02 · open bytes</td><td>Length 14 was available. The prefix digest was null.</td></tr>
+<tr><td>13 · density</td><td>65,535 and 65,536 occurrences rebuilt. At 65,537 the build reported identifier capacity and stayed pending. The raw tail survived. V1 requires a ready generation with an explicit code exclusion.</td></tr>
+<tr><td>11 · boundary</td><td>Exploratory search missed the literal spanning [4091,4106). The bundle has no explicit literal mode. Two cross-boundary identifiers resolved correctly.</td></tr>
+<tr><td>12 · delimiter</td><td>The identifier beside a Unicode letter at [3,5) was absent. The separate match at [30,32) was present.</td></tr>
+<tr><td>17 · revoke</td><td>A second handle delivered two bytes after its peer revoked the grant. V1 requires scope-wide withdrawal.</td></tr></table>
+<p>All 133 sealed page and slice comparisons matched without restart. The committed 0, 7, 0 exits and failed verdict matched. A retired scope could not reopen. There is no direct legacy operation for the plan and authoritative close, separate outcome on an already streamed command, handle lease renewal, explicit literal queries, per-source coverage reasons, detached full-scope locators or the v1 envelope and errors.</p>
+<p><code>raw.mjs</code> is a separate narrow stdio bridge for <strong>07-replay only</strong>. It maps creation and attach to connect and grant on one stream at one fixed tick. It does not enforce plan intent or handle expiry. Unmapped operations return diagnostic-only errors and will fail normal conformance checks. All 17 exchanges matched with a real forced kill, clean reopen and eight exact 8 KiB pages. The wire digest matched the control.</p>
+<pre>e6700e192d388fa292292833d1fc936301d82f653b5c16d708142efe636d4c9c</pre>
+<p>Do not combine projections with historical acceptance scores or the new conformance result. The synthetic control uses a simple serialized state file and derives matches online. No benchmark, independent holdout, policy enforcement, multiwriter recovery or Rust implementation is claimed.</p>
+<h2 id="integrity">Verify the independent freeze</h2>
+<p>The three allowed design input digests are recorded in <code>profile.json</code>. The requirements, fixture recipes, 32 fixed request and expected-reply files, control, runner and verifier were frozen before inspection of the compiled bundle. The original 38 entries are in <a href="freeze.sha256">freeze.sha256</a>. Verify the freeze alone with <code>node verify.mjs --freeze</code> and compare the resulting manifest digest with this value.</p>
+<pre>ea09575ab5bedfaf6afb67cdf8d073922a178c0d989d91bfb5f16f0d890d9570</pre>
+<p><code>node verify.mjs</code> also checks the complete <a href="manifest.sha256">package manifest</a>, covering the frozen files, freeze list, this handoff and the three optional diagnostic files. Compare its digest with the separately supplied delivery value. The manifest excludes its own bytes. Preserve file bytes and line endings. Keep reports and temporary output outside this directory. Hash verification detects changes against a trusted pin and supplies no signature.</p>
+</main></body></html>

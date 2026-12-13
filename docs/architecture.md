@@ -1,0 +1,41 @@
+# Architecture
+
+[Project guide](../README.md) · [Research roadmap](roadmap.md) · [Dark reading copy](index.html#architecture)
+
+## What must survive a restart
+
+Suppose an engineering run expects three commands. The first exits successfully. A second starts writing its error stream and the process stops before reporting an exit. A fresh reader should find the captured prefix and learn that the workload outcome is unknown. It must never run the command again in an attempt to fill the gap.
+
+If the engine later receives verified command outcomes of `0, 7, 0`, the required failure takes precedence. A successful search or a successful handoff cannot change the execution result.
+
+## Who owns each decision
+
+| Question | Owner | Required observation |
+| --- | --- | --- |
+| Who is the agent? | Calyx | Pinned identity and approved profile |
+| What assignment is current? | Colony | Current attempt, scope and authoritative operation receipts |
+| Which work was intended? | Polyp | Expected commands, required slots, lifecycle and finalization |
+| What did a command emit? | reef-context | Independent byte streams, coverage, ranges and digests |
+| What may cross this handoff? | Polyp | Current audience, purpose, destination, policy and generation |
+| What should the agent remember? | Future reef-memory work | Separate design and review, deferred |
+
+The boundary above is the intended integration. The local fixtures use synthetic principals and disposable stores. They cannot establish the identity of a running process or prove that an external service accepted an action.
+
+## Evidence lifecycle
+
+1. **Declare intent.** Establish the run identity and expected commands before work starts. Preserve the distinction between required and optional work.
+2. **Capture originals.** Keep stdout and stderr separate. An incomplete prefix remains readable with its actual coverage. Check ordered parts, offsets and seals. Retrying an identical write must not duplicate it.
+3. **Record outcomes.** Retain each known exit or interruption independently. Report a required failure when known. Only a confirmed complete set of required successes can justify an authoritative pass.
+4. **Derive a search view.** Keep text normalization and tokenization outside the original stream. Use run-scoped searches, precise coverage and bounded responses. A miss in a ranked index cannot prove a byte sequence is absent.
+5. **Resolve citations.** Resolve a stable source identity, stream digest and half-open byte range against the original. A preview is a short-lived authorization decision. Recheck it at release, including after regrant or index replacement.
+6. **Retire the run.** Block further access. Report retirement separately from file reclamation and verified physical erasure.
+
+## A citation in practice
+
+For a source containing `red\r\nblue` in UTF-8, the half-open range `[5,9)` identifies the four bytes for `blue`. A search index may turn CRLF into LF. The citation still starts at byte 5 of the original. A second run containing identical text must retain its own source identity.
+
+## Comparing implementations
+
+A conforming adapter should be replaceable without changing the external test runner or the meaning of an observation. Test the same required outcomes, restart sequences and negative controls before comparing speed. Keep placement of memory, permission checks and process supervision independent of the database layout.
+
+The first comparison should hold the database, tokenizer, transactions, chunking, framing and query order constant. In a separate experiment, optimize storage or ranking. That separation allows a runtime effect and a schema effect to be measured independently.
