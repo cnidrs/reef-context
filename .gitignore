@@ -1,6 +1,8 @@
 # Generated builds and tool caches
 node_modules/
 dist/
+/typescript/dist-e36d/
+/out/
 target/
 __pycache__/
 *.py[cod]

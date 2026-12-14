@@ -1,0 +1,10 @@
+import {build} from 'esbuild';
+import {writeFileSync} from 'node:fs';
+const m=await build({entryPoints:['engine-e36d.ts'],bundle:true,platform:'node',format:'esm',target:'node24',outfile:'dist-e36d/engine.mjs',metafile:true,legalComments:'inline',banner:{js:'// Modified E3.6d research build: logical-time publication. Includes Context Mode 2.2.17 by Mert Koseoglu. See LICENSE and NOTICE.txt.'}});
+const sources=Object.keys(m.metafile.inputs).filter(p=>p.includes('upstream/')).sort();
+if(!sources.includes('upstream/src/core/store/fts.ts'))throw Error('Missing upstream FTS');
+writeFileSync('dist-e36d/inputs.json',JSON.stringify(m.metafile,null,2)+'\n');
+import {copyFileSync} from 'node:fs';
+copyFileSync('upstream/LICENSE','dist-e36d/LICENSE');
+copyFileSync('NOTICE.txt','dist-e36d/NOTICE.txt');
+console.log('Bundled upstream modules',sources.length);
