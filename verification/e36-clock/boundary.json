@@ -1,0 +1,20 @@
+{
+  "lastISO": 8640000000000000,
+  "outsideISO": 8640000000000001,
+  "lastLive": 9007199254740990,
+  "expires": 9007199254740991,
+  "display": "+275760-09-13T00:00:00.000Z",
+  "publications": [
+    {"at":8640000000000000,"ok":{"generation":1}},
+    {"at":8640000000000001,"ok":{"generation":2}},
+    {"at":9007199254740990,"ok":{"generation":3}}
+  ],
+  "plan": [{"name":"compile","required":true,"pipes":["out"]}],
+  "original": {"state":"sealed","length":2,"bytes":"Szc=","sha256":"da07580314824bbe11e1bf1f657970f60dd0a0495976fa1b85f4e314602d8bc8"},
+  "afterRestart": {
+    "plan":[{"name":"compile","required":true,"pipes":["out"]}],
+    "values":[null],"closed":false,"workload":"unknown",
+    "sources":[{"slot":0,"pipe":"out","state":"sealed","length":2,"sha256":"da07580314824bbe11e1bf1f657970f60dd0a0495976fa1b85f4e314602d8bc8"}],
+    "evidence":"sealed","generation":2,"index":"ready"
+  }
+}
