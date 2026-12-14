@@ -1,0 +1,17 @@
+{
+  "manifestSha256": "702b426349c47df367d69f688e99a71deb0d3c02b9770b32998fa9e25c0e47e9",
+  "verified": 49,
+  "matchedSchedules": 12,
+  "rows": 20,
+  "acknowledgedSetupReplies": 94,
+  "coldStarts": 40,
+  "controls": [
+    "worker identity",
+    "commit phase",
+    "committing run",
+    "ticket presence",
+    "metadata digest",
+    "refusal reason",
+    "restart state"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "check": "E3.4b minimum interchange",
+  "ok": false,
+  "sha256": "b34a44d6e5e01a24ca4e3e59794b012b570d760324ecc582c0e99736deec0c30",
+  "rows": 3,
+  "required": 20,
+  "matched": 0,
+  "unscoredExtraLines": [],
+  "accepted": [],
+  "issues": [
+    {
+      "line": 1,
+      "case": "init-dir",
+      "code": "barrier",
+      "field": "reached"
+    },
+    {
+      "line": 2,
+      "case": "init-dir",
+      "code": "duplicate-case",
+      "field": ""
+    },
+    {
+      "line": 3,
+      "case": null,
+      "code": "json",
+      "field": ""
+    },
+    {
+      "case": "begin-state",
+      "code": "missing-case"
+    },
+    {
+      "case": "first-open",
+      "code": "missing-case"
+    },
+    {
+      "case": "empty-open",
+      "code": "missing-case"
+    },
+    {
+      "case": "cancel-row",
+      "code": "missing-case"
+    },
+    {
+      "case": "appended",
+      "code": "missing-case"
+    },
+    {
+      "case": "rebuild-before",
+      "code": "missing-case"
+    },
+    {
+      "case": "rebuild-after",
+      "code": "missing-case"
+    },
+    {
+      "case": "flushed",
+      "code": "missing-case"
+    },
+    {
+      "case": "renamed",
+      "code": "missing-case"
+    },
+    {
+      "case": "release-before",
+      "code": "missing-case"
+    },
+    {
+      "case": "release-after",
+      "code": "missing-case"
+    },
+    {
+      "case": "retire-before",
+      "code": "missing-case"
+    },
+    {
+      "case": "retire-after",
+      "code": "missing-case"
+    },
+    {
+      "case": "sweep-A",
+      "code": "missing-case"
+    },
+    {
+      "case": "sweep-B",
+      "code": "missing-case"
+    },
+    {
+      "case": "sweep-pre",
+      "code": "missing-case"
+    },
+    {
+      "case": "sweep-post",
+      "code": "missing-case"
+    },
+    {
+      "case": "hello-A",
+      "code": "missing-case"
+    },
+    {
+      "case": "reject-A",
+      "code": "missing-case"
+    }
+  ],
+  "scope": "Reported projections only. Inspect raw barriers, worker identity, WAL snapshots, metadata, cold stderr and uninterrupted controls separately."
+}

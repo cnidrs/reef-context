@@ -1,29 +1,34 @@
-<!doctype html><html lang="en" style="background:#07151c;color:#e5f1f5;color-scheme:dark"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark only">
+<!doctype html><html lang="en" style="background:#07151c;color:#e5f1f5;color-scheme:only dark"><head>
+<meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark only">
 <title>reef-context · Project guide</title>
 <style>
 :root{color-scheme:dark only;--ink:#edf5f6;--muted:#bad0dd;--line:#2e4854;--teal:#72e1c0;--gold:#f5c77d;--mono:ui-monospace,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:#07151c;color:var(--muted);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
-main{max-width:1040px;margin:auto;width:calc(100% - 48px)}header,footer,nav{display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;align-items:baseline}
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;padding:0 24px;background:#07151c;color:#bad0dd;color:var(--muted);font:16px/1.65 "Segoe UI",Arial,sans-serif;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+main,section,header,footer,nav{display:block}main{max-width:1040px;margin:auto;width:100%}header,footer,nav{display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;align-items:baseline}
 header,footer{padding:22px 0}header{border-bottom:1px solid var(--line)}section{border-bottom:1px solid var(--line);padding:38px 0}
-.tag,th{font-weight:650;color:var(--teal);font-size:12px;letter-spacing:.11em;text-transform:uppercase}
-nav a{font-size:.9rem}a{color:#a9d6fe;text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:var(--teal)}
-h1,h2,h3,b,strong{color:var(--ink)}h1,h2,h3{line-height:1.17;margin:1.25em 0 .52em;letter-spacing:-.02em}
+.tag,th{font-weight:650;color:#72e1c0;color:var(--teal);font-size:12px;letter-spacing:.11em;text-transform:uppercase}
+nav a{display:inline-block;margin-right:14px;font-size:.9rem}@supports(gap:1px){nav a{margin-right:0}}a{color:#a9d6fe;text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:var(--teal)}
+h1,h2,h3,b,strong{color:#edf5f6;color:var(--ink)}h1,h2,h3{line-height:1.17;margin:1.25em 0 .52em;letter-spacing:-.02em}
 h1{font-size:clamp(2rem,4.1vw,3.2rem);margin:12px 0 20px}#guide h1{font-size:clamp(2.6rem,6.8vw,4.5rem)}
 #guide h1+p{font-size:clamp(1.1rem,2.3vw,1.38rem);line-height:1.47;max-width:65ch}
 a:focus-visible{outline:3px solid var(--teal);outline-offset:4px}p,li{max-width:87ch;overflow-wrap:anywhere}
 li+li{margin-top:10px}ol,ul{padding-left:25px}li::marker{color:var(--teal);font-weight:600}
-p{margin:16px 0}table{border-collapse:collapse;width:100%;font-size:.97rem}td,th{text-align:left;border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top;overflow-wrap:anywhere}
+p{margin:16px 0}table{border-collapse:collapse;width:100%;font-size:.97rem}td,th{word-wrap:break-word;text-align:left;border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top;overflow-wrap:anywhere}
 td{background:#0b1e28}th{background:#102b36}td:first-child{color:var(--ink);font-weight:550;min-width:155px}
-code,pre{font:.93em/1.6 var(--mono);background:#061016;color:#d2ecfb;white-space:pre-wrap;overflow-wrap:anywhere}code{padding:.14em .22em;border-radius:4px}pre{padding:16px 18px;border-left:3px solid var(--teal);border-radius:4px}
-pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px solid var(--gold);padding:13px 18px}.callout strong:first-child{color:var(--gold)}
+code,pre{word-wrap:break-word;font:.93em/1.6 Consolas,monospace;font:.93em/1.6 var(--mono);background:#061016;color:#d2ecfb;white-space:pre-wrap;overflow-wrap:anywhere}code{padding:.14em .22em;border-radius:4px}pre{padding:16px 18px;border-left:3px solid var(--teal);border-radius:4px}
+p code,li code,td code{display:inline-block;max-width:100%;white-space:normal;word-break:break-all;vertical-align:top}
+pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px solid var(--gold);padding:13px 18px}.callout strong:first-child{color:#f5c77d;color:var(--gold)}
 ::selection{background:#295469;color:#edf5f6}
-@media(max-width:680px){main{width:calc(100% - 32px)}section{padding:22px 0}table,tbody,tr,td{display:block}thead{display:none}tr{margin:14px 0}td{padding:8px 12px}td:first-child{background:#102b36;color:var(--teal)}td:not(:first-child):before{content:attr(data-label);display:block;font-size:.82rem;color:#9fbfd4;font-weight:650}}
-@media print{html,body,main{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#07151c!important}tr{break-inside:avoid}@page{margin:0}main{padding:24px}}
+@media(max-width:680px){body{padding:0 16px}section{padding:22px 0}table,tbody,tr,td{display:block;width:100%}td:first-child{min-width:0}thead{display:none}tr{margin:14px 0}td{padding:8px 12px}td:first-child{background:#102b36;color:var(--teal)}td:not(:first-child):before{content:attr(data-label);display:block;font-size:.82rem;color:#9fbfd4;font-weight:650}}
+@page{margin:0;background:#07151c}
+@media print{body{padding:0}html,body,main{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#07151c!important}tr{break-inside:avoid}main{padding:24px}}
 </style></head><body><main>
-<header><span class="tag">Reef / Local evidence</span><nav><a href="#guide">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a></nav></header><section id="guide"><div class="tag">01 / Project guide</div><h1>reef-context</h1>
+<header><span class="tag">Reef / Local evidence</span><nav><a href="#guide">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#e3">Baseline</a><a href="#publication">Publication</a><a href="#decision">Decision</a><a href="#recovery">Recovery</a><a href="#storage">Storage</a><a href="#catalog">Catalog</a><a href="e36c-review.html">E3.6c review</a><a href="e36c-review.html#correction">E3.6d plan</a><a href="#e37b">E3.7b hold</a></nav></header><section id="guide"><div class="tag">01 / Project guide</div><h1>reef-context</h1>
 <p>A local evidence engine for <a href="https://github.com/cnidrs/reef">Reef</a>. Recover the original output of an engineering run, follow a search result back to exact bytes and tell which results are incomplete.</p>
-<p class="callout"><strong>Research stage.</strong> The independent suite is a proposed compatibility target for TypeScript and Rust. The current experiments use synthetic data. No live assignment or production access is enabled.</p>
+<p><strong>E3.2a passed independent review for serialized, local v1 use.</strong> The TypeScript reference passed 63 scenarios across 1,304 requests. Completed streams are searchable while other streams remain open. A failed exchange can still block unrelated runs in the same directory. The <a href="#decision">E3.4 decision brief</a> explains the options. The results cover synthetic inputs. Live assignment remains disabled.</p>
+<p>The <a href="e34c-review.html">independent E3.4c review</a> accepted the <a href="#recovery">E3.4b recovery experiment</a> within its serialized synthetic scope. In 19 cases both fresh processes refused to open the directory. In the remaining case the snapshot had been renamed but the caller received no reply. Explore <a href="recovery.html">the 20 stop points</a> and <a href="#storage">the storage decision</a>. Automatic recovery remains disabled.</p>
+<p class="callout"><strong><a href="e36e-review.md">E3.6e independent review</a> · A PASS for E3.6d · B READY WITH PREREQUISITES.</strong> The corrected catalog publishes searchable evidence beyond the calendar date limit without changing logical time. The <a href="e36c-review.html">E3.6c request for changes</a> still applies to the frozen E3.6a prototype. Keep the original serialized TypeScript v1 control unchanged.</p>
+<p>The preferred research direction is a transactional directory catalog with one SQLite database per run. E3.6f consolidates the accepted research baseline. The formal architecture decision comes after integration. <a href="#e37b">E3.7b implementation remains ON HOLD</a>.</p>
 <h2>Why it exists</h2>
 <p>An agent runs formatting, tests and a final inventory. The commands exit <code>0, 7, 0</code>. A useful handoff identifies the failed test, gives a reviewer a bounded citation to its error stream and keeps the previous failure out of a search scoped to a later healthy run.</p>
 <p>Three questions need different answers.</p>
@@ -72,6 +77,118 @@ pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px sol
 <td data-label="Purpose">Requests and literal expected replies for reproduction across languages</td>
 </tr>
 <tr>
+<td data-label="Component"><a href="#e3">E3.2 baseline</a></td>
+<td data-label="Purpose">The original rebuild failure, earlier pins and E3.1 contract decisions</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="#publication">E3.2a review handoff</a></td>
+<td data-label="Purpose">Search during capture, interruption results and the next decision</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../verification/e3.3/index.html">E3.3 review kit</a></td>
+<td data-label="Purpose">Independent scenarios, verification procedure, fault controls and scope</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="e33-review.html">Independent review</a></td>
+<td data-label="Purpose">Formal E3.3 verdict, historical comparison and recovery limits</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="e34a-research.html">OmO research</a></td>
+<td data-label="Purpose">E3.4a read-only investigation of storage ownership, metadata and recovery</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="interruptions.html">Interrupted rebuilds</a></td>
+<td data-label="Purpose">Interactive comparison of the six recorded publication interruptions</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="recovery.html">Recovery explorer</a></td>
+<td data-label="Purpose">Inspect the before and after state of 20 interruptions across capture, publication, delivery and expiry</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../verification/e3.4b/index.html">Recovery tests</a></td>
+<td data-label="Purpose">Independent checks, negative controls and the raw evidence needed for a formal review</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="e34c-review.html">E3.4c review</a></td>
+<td data-label="Purpose">Independent reproduction, decisions and measurement limits</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="e35a-comparison.html">E3.5a storage comparison</a></td>
+<td data-label="Purpose">One database, a transactional catalog or explicit recovery records</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="#storage">Storage decision guide</a></td>
+<td data-label="Purpose">Availability, expiry and historical lookup choices</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="#catalog">E3.5b decision and E3.6 results</a></td>
+<td data-label="Purpose">The five adopted limits, coordinator observations and cost comparison</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="e36c-review.html">E3.6c review record</a></td>
+<td data-label="Purpose">Independent decisions, verified report identity, high-tick failure and evidence limits</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="e36c-review.html#correction">E3.6d correction</a></td>
+<td data-label="Purpose">Original scope and independent re-review criteria for I-01/V-01</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="e36e-review.md">E3.6e acceptance record</a></td>
+<td data-label="Purpose">Corrected identities, independent findings, remaining conditions and verification</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="#e37b">E3.7b assignment</a></td>
+<td data-label="Purpose">Prerequisites, owner authorization and held implementation scope</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../experiments/e3.6a/">Catalog experiment</a></td>
+<td data-label="Purpose">OmO’s isolated worker, catalog and run transactions, fault tests and interruption controls</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../verification/e3.6b/index.html">E3.6b test kit</a></td>
+<td data-label="Purpose">Frozen schedules, independent observations and portable verification commands</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../experiments/e3.4b/">Recovery experiment</a></td>
+<td data-label="Purpose">OmO’s isolated worker and interruption schedules</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../experiments/e3.4b-observer/">Stored-state observer</a></td>
+<td data-label="Purpose">Coordinator checks for acknowledged requests, raw observations and metadata cost</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="#decision">Review and design decision</a></td>
+<td data-label="Purpose">Independent verdict, ownership of stored evidence and options for recovering an interrupted operation</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../proposals/e3.1/index.html">Contract proposal</a></td>
+<td data-label="Purpose">E3.1 examples, v1 clarifications and an optional profile for dense identifiers</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../adapters/typescript/">TypeScript adapter</a></td>
+<td data-label="Purpose">E3.2a entry point and mapping between stdio and the pinned engine</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../verification/publication/observations/">Candidate observations</a></td>
+<td data-label="Purpose">Results, comparison with the <a href="../verification/e3/observations/">baseline</a> and direct store observations</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../verification/e3/spot.py">Independent spot checks</a></td>
+<td data-label="Purpose">Standard-library Python client for additional v1 examples over stdio</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../typescript/">TypeScript research candidate</a></td>
+<td data-label="Purpose">Current engine, upstream notices, fixtures and regression tests</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../experiments/e2.4/">Storage experiment</a></td>
+<td data-label="Purpose">E2.4 disposable layout comparison with paired measurements</td>
+</tr>
+<tr>
+<td data-label="Component"><a href="../experiments/observations/">Recorded observations</a></td>
+<td data-label="Purpose">Pinned results and independent checks for both stages</td>
+</tr>
+<tr>
 <td data-label="Component"><a href="#architecture">Architecture</a></td>
 <td data-label="Purpose">Capture, custody, exact citations, lifecycle and responsibilities</td>
 </tr>
@@ -86,11 +203,34 @@ pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px sol
 node conformance/run.mjs --self-test
 </code></pre>
 <p>The control uses synthetic data. A successful self-test shows that the harness accepts the expected replies and detects deliberately incorrect ones. Run the same cases against a separate adapter to measure backend conformance.</p>
-<p>The frozen suite has <strong>32 scenarios</strong> and <strong>13 fault controls</strong>. The <a href="#roadmap">open decisions</a> cover differences between the proposal and the TypeScript research candidate.</p>
+<p>The frozen suite has <strong>32 scenarios</strong> and <strong>13 fault controls</strong>. To evaluate another implementation, substitute its entry point in one of these examples.</p>
 <pre><code class="language-sh">node conformance/run.mjs --node ./path/to/adapter.mjs
 node conformance/run.mjs -- ./path/to/compiled-adapter
 </code></pre>
 <p>The adapter paths above are examples. The runner sends newline-delimited JSON over standard input and checks each response on standard output. Keep diagnostics on standard error.</p>
+<h2>Reproduce E3</h2>
+<p>Use a short checkout path, Node 24.15 or later in the 24 series, Python 3.10 or newer and a populated npm cache. The adapter checks the <a href="../verification/publication/pin.json">compiled engine digest</a> at startup. In PowerShell from the repository root, run the following commands.</p>
+<pre><code class="language-powershell">Push-Location typescript
+npm.cmd ci --offline --ignore-scripts --no-audit --no-fund
+node build.mjs
+Pop-Location
+node typescript/node_modules/typescript/bin/tsc --noEmit -p adapters/typescript
+node --test verification/e32a/engine.test.mjs verification/e32a/wire.test.mjs
+python -B verification/e3/replay.py
+node verification/e3.3/verify.mjs
+node verification/e3.3/run.mjs --calibrate --node conformance/control.mjs
+node verification/e3.3/run.mjs --node adapters/typescript/main.ts
+</code></pre>
+<p>These commands returned exit 0 on the candidate. The Python replay runs both v1 suites, controls, backend checks and six interruption trials. It prints a fresh results directory and writes <code>summary.json</code> there. The optional <code>dense-all</code> handshake returns unsupported. The last three commands check the separate E3.3 kit, calibrate its checker and run the strict challenges. The <a href="#publication">review handoff</a> explains the limits of these results.</p>
+<h2>Reproduce E2.3 and E2.4</h2>
+<p>For the historical E2.3 and E2.4 comparison, use a separate export of <code>d162ef4</code> from <code>research/e3-contract-adapter</code>. The current branch changes the engine and updates two direct engine tests. The frozen v1 suite is unchanged. The optional suite diagnostic has its own historical E2 pin.</p>
+<p>Use PowerShell 7, Node 24 with SQLite FTS5 and dbstat, Git Bash on Windows and a populated npm cache. Run these commands at the repository root. Each verification needs a fresh result directory.</p>
+<pre><code class="language-powershell">pwsh -NoProfile -File experiments/checks/verify-candidate.ps1 -Engine ./typescript -Destination ./results/e23-check
+pwsh -NoProfile -File experiments/replay.ps1
+</code></pre>
+<p>The first command also works on this branch to test the new engine. It rebuilds offline and checks 12 research scenarios, six corrective tests, 19 targeted behaviors and six density cases. The second belongs to the historic storage experiment. It stages a clean copy, generates synthetic inputs and compares the two layouts over 16 fresh stores. Large temporary databases remain in the results directory. Use a short checkout path on Windows to avoid SQLite path limits.</p>
+<p>The <a href="../experiments/observations/interface.json">two interface observations</a> cover a Unicode-adjacent identifier and a readable prefix without a seal. The <a href="../experiments/observations/receipt-first.json">command-only example</a> demonstrates a closed successful command whose streams are missing. The <a href="#roadmap">roadmap</a> separates these direct engine observations from adapter results.</p>
+<p>The research files include the <a href="../typescript/source-pin.json">source pin</a>, <a href="../typescript/upstream/LICENSE">upstream license</a> and <a href="../typescript/NOTICE.txt">modification notice</a>. Preserve the original upstream bytes and attribution.</p>
 <h2>Integration boundaries</h2>
 <p><a href="https://github.com/cnidrs/reef-polyp">Reef Polyp</a> owns the intended session, access checks and context assembly. <a href="https://github.com/cnidrs/reef-colony">Reef Colony</a> owns assignments and their authoritative outcomes. Calyx supplies identity and approved profile information. A search hit can locate a source. A current authorization decision is still required before releasing its bytes.</p>
 <p>The name <strong>reef-memory</strong> is reserved for future work. Its implementation is deferred.</p>
@@ -141,6 +281,9 @@ node conformance/run.mjs -- ./path/to/compiled-adapter
 </tr>
 </tbody></table>
 <p>The boundary above is the intended integration. The local fixtures use synthetic principals and disposable stores. They cannot establish the identity of a running process or prove that an external service accepted an action.</p>
+<h2>One run and the shared clock</h2>
+<p>The TypeScript fixture keeps one SQLite database per run. The adapter also stores the full directory of active and retired scopes, a shared clock and the parts of a command plan the engine cannot reconstruct. A single request can retire several runs before it acts on its target. This matters even on a domain rejection, because advancing fixture time can still have effects.</p>
+<p>Within one database, a publication can commit its search rows and generation together. The <a href="interruptions.html">six interrupted rebuilds</a> show that a process can exit after that commit and before the adapter records or returns its result. A fresh attachment requires new authority. Consult the <a href="#decision">decision brief</a> for the current ownership map and unapproved recovery options.</p>
 <h2>Evidence lifecycle</h2>
 <ol>
 <li><strong>Declare intent.</strong> Establish the run identity and expected commands before work starts. Preserve the distinction between required and optional work.</li>
@@ -152,6 +295,55 @@ node conformance/run.mjs -- ./path/to/compiled-adapter
 </ol>
 <h2>A citation in practice</h2>
 <p>For a source containing <code>red\r\nblue</code> in UTF-8, the half-open range <code>[5,9)</code> identifies the four bytes for <code>blue</code>. A search index may turn CRLF into LF. The citation still starts at byte 5 of the original. A second run containing identical text must retain its own source identity.</p>
+<h2>Adapter boundary</h2>
+<p>The test runner launches an executable with an isolated working directory and exchanges one JSON request and reply per line. Its fixtures define the caller’s expected observations. The adapter maps those requests to a pinned engine. The independent control calibrates the runner and stays outside the implementation.</p>
+<p>The adapter may retain protocol state such as a mapping between a caller’s slot and the engine’s stream identifier. Document which owner persists each fact and the consequences of an interruption between writes. For missing or conflicting evidence, return an explicit error or an unknown result as the protocol allows. Never replay a command to reconstruct a receipt.</p>
+<p>Compare each adapter against a named contract version. Preserve the original response transcript when requirements change. Keep a proposed amendment and its test results separate from frozen v1. See the <a href="#e3">E3 engineering handoff</a>.</p>
+<h2>Indexing a run in progress</h2>
+<p>Suppose a command has finished writing stdout and stderr is still open. Under v1 a successful rebuild publishes the sealed output. A query can return a hit from stdout and must mark the result partial with stderr skipped as open. A caller can still read the acknowledged stderr prefix and verify its digest. It cannot infer that a token is absent from the rest of stderr.</p>
+<p>The E3.2a engine reads the stream inventory inside the SQLite replacement transaction. Open streams increment the skipped count. They contribute no tokens or references. Sealed streams retain their original integrity checks. Index contents, coverage count, ready state and generation commit together. The adapter reports each missing or excluded stream in plan order. Only complete coverage with no hit establishes a miss.</p>
+<p>A new part or seal changes a ready index to pending in the same transaction as the capture change. Retrying identical content leaves readiness unchanged. Successful publication invalidates the old previews. Rollback preserves the committed state, which can itself be pending. The <a href="#publication">interruption experiment</a> distinguishes SQLite visibility from the separate adapter metadata and restart checks.</p>
+<h2>Recovery boundaries</h2>
+<p>Three events matter when a worker stops. SQLite makes a run change visible. The adapter publishes directory metadata by replacing <code>wire.json</code>. The caller receives a response. The <a href="#recovery">E3.4b experiment</a> examines each event separately.</p>
+<table>
+<thead>
+<tr>
+<th>Fact to establish</th>
+<th>What to inspect</th>
+<th>Where the inference ends</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Fact to establish">Current captured bytes</td>
+<td data-label="What to inspect">Original parts, offsets, seal and digest in a consistent run snapshot</td>
+<td data-label="Where the inference ends">A zero-byte stream could still be open.</td>
+</tr>
+<tr>
+<td data-label="Fact to establish">Identity of the expected work</td>
+<td data-label="What to inspect">Full approved command and pipe plan, associated scope and run</td>
+<td data-label="Where the inference ends">A missing stream cannot describe its intended name or position.</td>
+</tr>
+<tr>
+<td data-label="Fact to establish">Cause of an incomplete outcome</td>
+<td data-label="What to inspect">Saved cancellation metadata together with the observed command row</td>
+<td data-label="Where the inference ends">A null native exit admits multiple interpretations.</td>
+</tr>
+<tr>
+<td data-label="Fact to establish">Directory expiry</td>
+<td data-label="What to inspect">Shared clock plus the disposition of every scope due at that tick</td>
+<td data-label="Where the inference ends">One healthy run cannot prove the sweep completed.</td>
+</tr>
+<tr>
+<td data-label="Fact to establish">Delivery to a caller</td>
+<td data-label="What to inspect">An independently observed reply</td>
+<td data-label="Where the inference ends">A visible generation or consumed preview cannot prove delivery.</td>
+</tr>
+</tbody></table>
+<p>For the current adapter, maintain one cooperating writer per directory. Treat an unresolved directory as unavailable. Keep original evidence, including any marker. A new process needs fresh authority. Historical retry lookup, recovery policy and a future schema require an explicit decision.</p>
+<h2>Availability when one run fails</h2>
+<p>The directory clock is shared. A caller with a valid envelope can trigger expiration even if its target operation is denied. A later process must establish every retirement due at that clock before returning evidence.</p>
+<p>The <a href="#storage">storage comparison</a> examines three designs. In the <a href="#catalog">E3.6 catalog experiment</a>, the directory commits the clock, full scope identities and logical retirements. Each run commits its plan, command outcomes, captured bytes and publication state. A new run remains unavailable until its initialized database matches the reserved scope. A missing or uncertain catalog blocks access across runs. A missing run file cannot silently turn into an empty run.</p>
+<p>For example, if north loses its database, a new worker may attach to south after validating the catalog and south’s own binding. If the shared clock is uncertain, both stay unavailable. Every reader, including an already attached one, must respect catalog eligibility. Retirement permanently denies access even when physical cleanup is pending. The reference adapter retains the shared snapshot and conservative refusal. Neither design can reconstruct the historical result of every interrupted request.</p>
 <h2>Comparing implementations</h2>
 <p>A conforming adapter should be replaceable without changing the external test runner or the meaning of an observation. Test the same required outcomes, restart sequences and negative controls before comparing speed. Keep placement of memory, permission checks and process supervision independent of the database layout.</p>
 <p>The first comparison should hold the database, tokenizer, transactions, chunking, framing and query order constant. In a separate experiment, optimize storage or ranking. That separation allows a runtime effect and a schema effect to be measured independently.</p>
@@ -192,14 +384,104 @@ node conformance/run.mjs -- ./path/to/compiled-adapter
 <td data-label="Evidence required">Paired writes, reads and page counts with identical evidence</td>
 </tr>
 <tr>
-<td data-label="Stage">E3 · Contract review</td>
-<td data-label="Question">Can independent implementations be judged through one interface?</td>
-<td data-label="Evidence required">Portable runner, calibrated failures, explicit unsupported operations</td>
+<td data-label="Stage">E3.0 · Frozen</td>
+<td data-label="Question">Can adapters be judged through one interface?</td>
+<td data-label="Evidence required">The v1 control passed 32 scenarios and the runner detected 13 deliberate faults.</td>
 </tr>
 <tr>
-<td data-label="Stage">E4 · Rust comparison</td>
-<td data-label="Question">Which implementation best fits a supervised local worker?</td>
-<td data-label="Evidence required">A Rust adapter, equivalent outcomes, controlled measurements</td>
+<td data-label="Stage">E3.1 · Proposed</td>
+<td data-label="Question">Which differences require a contract revision?</td>
+<td data-label="Evidence required">Separate v1 clarifications and optional version 2 density rules. Both control profiles passed 17 scenarios each. Ratification is pending.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.2 · Historical baseline</td>
+<td data-label="Question">Can a thin adapter use the real TypeScript engine?</td>
+<td data-label="Evidence required">31/32 frozen scenarios and 15/17 extra v1 scenarios passed. Each first mismatch occurred on a rebuild with open evidence.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.2a · Accepted within v1</td>
+<td data-label="Question">Can the engine publish sealed sources while another stream is open?</td>
+<td data-label="Evidence required">32/32 frozen and 17/17 supplemental scenarios passed, including all 23 previously unreached requests. Six process interruptions confirmed the observed SQLite boundary.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.3 · Review complete</td>
+<td data-label="Question">Can a separate reviewer reproduce and challenge the adapter?</td>
+<td data-label="Evidence required">14/14 additional scenarios passed. The reviewer accepted the two historical test revisions and reproduced the directory-wide recovery limitation on both builds.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.4a · Investigation complete</td>
+<td data-label="Question">Which facts need to survive writer loss, and who should own them?</td>
+<td data-label="Evidence required">OmO identified duplicated metadata, facts the engine cannot reconstruct and expiry effects that cross run databases.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.4b · Reproduced</td>
+<td data-label="Question">Which facts can be recovered from committed evidence alone?</td>
+<td data-label="Evidence required">The builder and coordinator reproduced the same 20 forced stops. The <a href="#recovery">recovery report</a> also covers 1,046 stored-state comparisons and 15 paired cost trials.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.4c · Accepted within scope</td>
+<td data-label="Question">Do the observations support the stated recovery limits?</td>
+<td data-label="Evidence required">The <a href="e34c-review.html">independent review</a> reproduced 20 interruptions and 1,046 acknowledged exchanges. The report supports an architecture decision under the tested conditions.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.5a · Comparison complete</td>
+<td data-label="Question">Where should state changes commit together?</td>
+<td data-label="Evidence required"><a href="e35a-comparison.html">OmO’s comparison</a> identified when a catalog is worth testing. E3.6 supplies the first prototype measurements.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.5b · Accepted</td>
+<td data-label="Question">Which guarantee justifies a prototype?</td>
+<td data-label="Evidence required"><a href="#catalog">Five owner decisions</a> authorize an isolated catalog experiment and preserve the current control.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.6a · Changes requested</td>
+<td data-label="Question">Can a healthy run still serve evidence?</td>
+<td data-label="Evidence required"><a href="../experiments/e3.6a/">OmO’s prototype</a> matched the serialized control in the coordinator’s 63 scenarios. A separate valid-tick probe stopped both workers. See <a href="#catalog">scope and limitations</a>.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.6b · Tests frozen</td>
+<td data-label="Question">Can tests distinguish useful availability from unsafe reopening?</td>
+<td data-label="Evidence required"><a href="../verification/e3.6b/index.html">Independent Codex</a> prepared the checks blind. The coordinator replayed <a href="../verification/catalog/trial/summary.json">28 prototype schedules</a> and <a href="../verification/catalog/shared/summary.json">seven shared control schedules</a>.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.6c · Replacement review complete</td>
+<td data-label="Question">Did the independent reviewer accept E3.6a and assess readiness for E3.7b?</td>
+<td data-label="Evidence required"><a href="e36c-review.html">A REQUEST CHANGES · B READY WITH PREREQUISITES</a>. I-01/V-01 blocked the frozen E3.6a build.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.6d · Corrected candidate accepted</td>
+<td data-label="Question">Can publication preserve exact logical ticks beyond calendar range?</td>
+<td data-label="Evidence required"><a href="e36c-review.html#correction">The isolated correction</a> preserves numeric time and limits only the displayed date. The last eligible tick is one below maximum expiry.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.6e · Independent reacceptance complete</td>
+<td data-label="Question">Does the correction close the blocker?</td>
+<td data-label="Evidence required"><a href="e36e-review.md">A PASS · B READY WITH PREREQUISITES</a>. I-01 and V-01 closed on the corrected pin with the independent clock check retained.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.6f · Consolidation</td>
+<td data-label="Question">Can the reviewed baseline be reproduced from this branch?</td>
+<td data-label="Evidence required">Preserve both versions, verify the candidate inventory and regression, and review the PR before an owner-approved merge.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.7a · Direction approved</td>
+<td data-label="Question">Which storage design should research pursue?</td>
+<td data-label="Evidence required">Prefer a transactional directory catalog with one SQLite database per run. Preserve the accepted serialized TypeScript v1 reference. Production schema selection remains open.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.7b · Issued ON HOLD</td>
+<td data-label="Question">Can the engine own each compound run transaction through a typed interface?</td>
+<td data-label="Evidence required"><a href="#e37b">OmO assignment</a> preserves the isolated TypeScript scope, direct tests and separately pinned recovery harness. Formal decision pending. Implementation is unauthorized.</td>
+</tr>
+<tr>
+<td data-label="Stage">E3.8 · Deferred</td>
+<td data-label="Question">What costs and recovery obligations remain?</td>
+<td data-label="Evidence required">Qualify compact metadata, validation cost and write-ahead log (WAL) growth. Separate permanent retirement from resumable reclamation. Make recovery tests portable. Optionally compare one database on a bounded workload.</td>
+</tr>
+<tr>
+<td data-label="Stage">E4 · Deferred</td>
+<td data-label="Question">Can native Rust reproduce the same evidence and recovery behavior?</td>
+<td data-label="Evidence required">Establish parity before performance testing. Start with comparable SQLite schemas and settings on separate stores. There is no commitment to permanent writable compatibility.</td>
 </tr>
 <tr>
 <td data-label="Stage">Later · Polyp</td>
@@ -207,6 +489,7 @@ node conformance/run.mjs -- ./path/to/compiled-adapter
 <td data-label="Evidence required">Independently observed ownership, revocation, shutdown and recovery</td>
 </tr>
 </tbody></table>
+<p class="callout"><strong>Next after E3.6f:</strong> On a new branch, confirm transaction ownership, reconcile the <a href="#e37b">remaining prerequisites</a> and document the E3.7b research decision. Implementation remains <strong>ON HOLD</strong> until the owner reviews and approves the final design and explicitly authorizes implementation. Production storage, Polyp integration and memory work remain undecided or deferred.</p>
 <h2>Baseline</h2>
 <p>The initial Windows research package used 20 synthetic captures totaling 4,623,768 bytes. Its first closed store occupied 18,051,072 bytes. The independent reviewer reproduced all 12 supplied research scenarios. All 22 returned citations were byte-exact on an independent sample, while 7 of 8 search expectations were satisfied. A skipped mixed-binary source accounted for the remaining expectation.</p>
 <p>At equal sizes of 1 MiB, the original profiling run produced closed stores of 4,571,136 bytes on repetitive text and 12,017,664 bytes on varied logs. Identifiers and citations accounted for 53.2% of the varied store. Those numbers describe synthetic workloads on one host. They motivate the storage experiment, and do not promise production costs.</p>
@@ -218,8 +501,8 @@ node conformance/run.mjs -- ./path/to/compiled-adapter
 <li>Put a word across a chunk boundary. Distinguish a missing ranked suggestion from a verified literal miss. Preserve offsets across CRLF and UTF-8.</li>
 <li>Keep the storage variant separate. Check every mapped citation and exact token against original bytes before comparing latency or size.</li>
 </ul>
-<h2>Open contract decisions</h2>
-<p>The independent version 1 proposal fixes the comparison rules so that two runs are directly comparable. Preserve its fixtures and expectations when testing an alternative.</p>
+<h2>From the E2.3 API to the E3.1 proposal</h2>
+<p>These observations describe the direct E2.3 API. The E3.2 adapter translates several of them to v1 semantics. The <a href="../proposals/e3.1/index.html">independent proposal</a> keeps frozen v1 intact and asks for a separate opt-in profile for full identifier coverage. Support for that profile is still undecided.</p>
 <table>
 <thead>
 <tr>
@@ -260,7 +543,7 @@ node conformance/run.mjs -- ./path/to/compiled-adapter
 <td data-label="Recommendation">A production adapter needs an external owner for process-level exclusion and revocation.</td>
 </tr>
 </tbody></table>
-<p>These are design decisions for review. A successful control run cannot establish that either real backend implements the protocol.</p>
+<p>The adapter demonstrated separate execution and capture outcomes, byte-accurate prefix digests, Unicode delimiters and v1 density exclusions in targeted tests. It explicitly declines the proposed <code>dense-all</code> profile. Process-level ownership and cross-store crash recovery remain open.</p>
 <h2>Storage findings</h2>
 <p>The separate E2.4 experiment moved repeated stream names and digests from each citation into a per-source mapping. The builder and a separate replay each ran four paired trials per corpus on fresh stores. Both reproduced the same closed sizes and matching evidence for 39,670 reference spans and 26 search probes across the two corpora.</p>
 <table>
@@ -294,4 +577,1300 @@ node conformance/run.mjs -- ./path/to/compiled-adapter
 <li>Alternate fresh processes and record cold start, ingestion, indexing, lookup, exact reads, reindexing and shutdown. Measure peak process memory, journal size, peak disk use and file sizes after closing and retiring a run.</li>
 <li>Keep raw trials and failed runs visible. Choose a default only after comparing correctness, operational cost and the maintenance burden.</li>
 </ol>
+</section><section id="e3"><div class="tag">04 / E3 baseline</div><h1>E3.1 proposal and E3.2 baseline</h1>
+<p><strong>Historical result.</strong> This page describes the build at <code>d162ef4</code> and the original <a href="../verification/e3/observations/summary.json">verification summary</a>. Read the <a href="#publication">E3.2a handoff</a> for the correction and E3.3 tests. The E3.1 proposal remains open for review.</p>
+<h2>Scope and baseline</h2>
+<p>On 13 December 2026, two independent tracks started from commit <code>9ba1c88873f350eceb22a7ac9c6cfdf2f03aa0ba</code>. The TypeScript baseline is E2.3. The E2.4 storage variant stays separate. Both tracks use synthetic local evidence.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Input">Frozen v1 requirements and control manifest</td>
+<td data-label="SHA-256"><code>ea09575ab5bedfaf6afb67cdf8d073922a178c0d989d91bfb5f16f0d890d9570</code></td>
+</tr>
+<tr>
+<td data-label="Input">Complete v1 package manifest</td>
+<td data-label="SHA-256"><code>e01556af07c71507c9a15a52472cd82123523901059612071652a0851e8b9013</code></td>
+</tr>
+<tr>
+<td data-label="Input">E3.1 proposal manifest</td>
+<td data-label="SHA-256"><code>8f7d072acb6d92748c33c2f24ca97d3ed632303c498d4591d348eff8ed171580</code></td>
+</tr>
+<tr>
+<td data-label="Input">E2.3 compiled engine</td>
+<td data-label="SHA-256"><code>9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb</code></td>
+</tr>
+</tbody></table>
+<h2>E3.1 · Independent proposal</h2>
+<p>The <a href="../proposals/e3.1/index.html">candidate amendments and runner</a> preserve v1. The proposal is open for review. Its controls exercise two explicitly selected profiles.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Proposal</th>
+<th>Acceptance evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Question">Successful exit, missing output</td>
+<td data-label="Proposal">Compute workload from required exits and explicit closure. Report evidence separately.</td>
+<td data-label="Acceptance evidence">A known required failure wins. A closed set of zero exits can pass while output is still missing.</td>
+</tr>
+<tr>
+<td data-label="Question">Dense identifiers</td>
+<td data-label="Proposal">V1 excludes that source from code search above 65,536 occurrences. The optional version 2 profile <code>dense-all</code> covers every eligible occurrence within the source budget.</td>
+<td data-label="Acceptance evidence">Count repeats, check the last eligible match and distinguish limited output from skipped sources. Never switch profiles silently.</td>
+</tr>
+<tr>
+<td data-label="Question">Unicode beside a code</td>
+<td data-label="Proposal">Use maximal ASCII letter, digit, hyphen and underscore runs. A non-ASCII byte delimits the token.</td>
+<td data-label="Acceptance evidence">Match the exact case-sensitive code and verify both ends against original byte positions.</td>
+</tr>
+<tr>
+<td data-label="Question">Open stream integrity</td>
+<td data-label="Proposal">Hash the full acknowledged prefix, including on an empty or partial read. Preserve its open status.</td>
+<td data-label="Acceptance evidence">Reopen after writer loss and compare the length, digest and original bytes from one observation.</td>
+</tr>
+</tbody></table>
+<p>The proposal also tests a full 32-hit response versus an omitted 33rd hit. With a 2,097,152-byte source, two-byte codes and a separator between neighbors permit up to 699,051 occurrences. The dense profile uses this upper bound. It does not increase the reply budget. A control pass is evidence about the runner and its synthetic backend.</p>
+<h2>E3.2 · TypeScript adapter</h2>
+<p>The baseline adapter targeted the unchanged v1 profile. It ran on Node 24 using the pinned E2.3 bundle. The caller supplied a disposable process working directory. The <a href="../adapters/typescript/">current adapter</a> uses the E3.2a pin.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Authority in this experiment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Operation">Required slots and observations</td>
+<td data-label="Authority in this experiment">The engine persists slot numbers, outcome values and closure. The adapter maps the wire plan and reports capture separately from the execution verdict.</td>
+</tr>
+<tr>
+<td data-label="Operation">Byte and citation verification</td>
+<td data-label="Authority in this experiment">The engine stores original parts and seals. The adapter computes prefix digests from those bytes and validates wire references.</td>
+</tr>
+<tr>
+<td data-label="Operation">Search</td>
+<td data-label="Authority in this experiment">The engine supplies rebuild, code search, exact reads and literal windows. The adapter applies wire coverage, token boundaries, ordered hit limits and skips.</td>
+</tr>
+<tr>
+<td data-label="Operation">Handles</td>
+<td data-label="Authority in this experiment">The adapter multiplexes logical handles over one cooperating engine session per scope. It owns lease and one-use ticket checks. Reopening requires a new handle.</td>
+</tr>
+<tr>
+<td data-label="Operation">Restart</td>
+<td data-label="Authority in this experiment">An adapter metadata file supplements the per-scope engine store. An unfinished update marker can block reopening. These stores have no shared atomic commit.</td>
+</tr>
+</tbody></table>
+<p>This is a single-owner, serialized, synthetic experiment. Its caller supplies observations and time. Verifying messages cannot prove an actual process exit, an external grant or a power-loss guarantee.</p>
+<p>The adapter writes a checksummed <code>wire.json</code> snapshot. A surviving <code>wire.next</code> marker causes startup refusal. It cannot repair a crash between the two stores. The adapter uses the engine’s code page and overlapping literal windows for completeness. It can read a full bounded source to verify wire semantics. The E2.4 performance measurements do not describe this adapter.</p>
+<h2>Clean export results</h2>
+<p>The independent Codex session produced E3.1 while OmO built the adapter against frozen v1. The integration replay used a clean Git archive of <code>1cf637549f3f39f4f1e6eb9c77b19d6cdcb23972</code> on Windows with Node 24.19.0 and Python 3.12.14. An offline build matched the expected SHA-256. Strict TypeScript checks and both package verifiers passed. The <a href="../verification/e3/replay.py">replay command</a> returned <strong>exit 1</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Recorded result</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Check"><a href="../verification/e3/observations/v1-control.json">Frozen v1 control</a></td>
+<td data-label="Recorded result">32/32 scenarios, 761 requests, 13/13 injected faults detected</td>
+<td data-label="Interpretation">The original comparison still runs.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/e3/observations/proposal-control.json">E3.1 controls</a></td>
+<td data-label="Recorded result">Each profile passed 17/17 scenarios and 285 requests. The runner detected 21/21 faults.</td>
+<td data-label="Interpretation">These results calibrate the new tests.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/e3/observations/v1-adapter.json">Adapter on frozen v1</a></td>
+<td data-label="Recorded result">31/32 scenarios, 748 requests reached</td>
+<td data-label="Interpretation">First failure at <code>06-open</code> request <code>q7</code>. The optional <code>fold</code> operation was explicitly declined.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/e3/observations/proposal-v1-adapter.json">Adapter on additional v1 cases</a></td>
+<td data-label="Recorded result">15/17 scenarios, 275 requests reached</td>
+<td data-label="Interpretation">Both <code>03-open</code> and <code>13-exclusions</code> failed at request <code>q10</code>.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/e3/observations/proposal-dense-adapter.json">Optional dense profile</a></td>
+<td data-label="Recorded result">Unsupported at the initial handshake, exit 2</td>
+<td data-label="Interpretation">No claim about full-density support.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/e3/observations/spot-adapter.json">Second client</a></td>
+<td data-label="Recorded result">6/6 scenarios, 59 requests</td>
+<td data-label="Interpretation">Checked exact bytes, filtering and handle behavior with independent inputs.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/e3/observations/engine-probe.json">Direct engine probe</a></td>
+<td data-label="Recorded result">35 exchanges, including forced restart</td>
+<td data-label="Interpretation">Confirmed backend use and reproduced the refusal. The probe expects that refusal.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/e3/observations/stored-bytes.json">Stored evidence</a></td>
+<td data-label="Recorded result">Two parts, 4,502 bytes, exit 5, generation 1</td>
+<td data-label="Interpretation">Read-only SQLite inspection matched the original digest and the wire citation for <code>Q851</code> at bytes [4492,4496).</td>
+</tr>
+</tbody></table>
+<p>The clean export reproduced OmO’s frozen-suite and backend-probe reports. The <a href="../verification/e3/observations/proposal-manifest.json">proposal verifier</a> verified all 34 transcripts. Each failed scenario stops at its first mismatch. The remaining 13 frozen and 10 supplemental requests were unreached. Further differences could surface after the fix.</p>
+<h2>Why a partial rebuild matters</h2>
+<p>The <a href="../verification/e3/open_stream.py">two-stream check</a> seals stdout containing <code>freshwater</code>, acknowledges the stderr prefix <code>still writing</code>, interrupts the process and reopens the store. It then rebuilds and searches for <code>water</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Observation</th>
+<th><a href="../verification/e3/observations/open_stream-control.json">V1 control</a></th>
+<th><a href="../verification/e3/observations/open_stream-adapter.json">TypeScript adapter</a></th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Observation">Rebuild with open stderr</td>
+<td data-label="V1 control">Generation 1</td>
+<td data-label="TypeScript adapter">Error <code>invalid</code>, generation remains 0</td>
+</tr>
+<tr>
+<td data-label="Observation">First search</td>
+<td data-label="V1 control">Bytes [5,10) in stdout, partial coverage, stderr skipped as open</td>
+<td data-label="TypeScript adapter">Pending, no hit</td>
+</tr>
+<tr>
+<td data-label="Observation">Exact reads</td>
+<td data-label="V1 control">Both original streams and digests verified</td>
+<td data-label="TypeScript adapter">Both original streams and digests verified</td>
+</tr>
+<tr>
+<td data-label="Observation">Seal stderr and rebuild</td>
+<td data-label="V1 control">Complete coverage, generation 2</td>
+<td data-label="TypeScript adapter">Complete coverage, generation 1</td>
+</tr>
+</tbody></table>
+<p>All three scenario failures occurred at this operation. E2.3 refuses to rebuild if any stream remains open. V1 lacks a dedicated error for this gap. The adapter returns <code>invalid</code> and writes the reason on stderr. Artificially sealing stderr would misrepresent the evidence.</p>
+<h2>E3.2a correction and E3.3 test preparation</h2>
+<p>On 13 December 2026 the implementation and review tracks began in separate exports of <code>d162ef4b0e89962f361451dfd81e4a434b02aadc</code>. The original branch <code>research/e3-contract-adapter</code> retains the failing baseline. The reviewer froze its expectations before receiving the corrected source. The following criteria guided implementation.</p>
+<ol>
+<li>Keep the existing reference bundle and failing results. Build a separate engine revision with an explicit digest and a matching adapter pin.</li>
+<li>In the engine’s publication transaction, index eligible sealed streams and record the generation. Preserve every original byte and report open sources as skipped. Exercise both an all-open run and a mixed run.</li>
+<li>Check failed and interrupted publication, reopen, append, seal and rebuild. Require old previews to expire on successful replacement. Verify that a failed replacement cannot advance the generation or expose an incomplete index.</li>
+<li>Rerun all frozen and additional v1 cases, including every previously unreached request. Keep the optional profile separate. Hand the exact candidate to a fresh reviewer for E3.3.</li>
+</ol>
+<p>Ratification, the Rust comparison and live integration remain separate decisions.</p>
+<h2>Independent Python client</h2>
+<p>The <a href="../verification/e3/spot.py">spot checks</a> use Python 3.10 or newer and the standard library. Run from the repository root. Pass an absolute adapter path because each scenario has a fresh working directory.</p>
+<pre><code class="language-powershell">python verification/e3/spot.py node (Resolve-Path conformance/control.mjs).Path
+</code></pre>
+<p>The client sends 59 requests across six scenarios when all steps complete. It checks capture after command closure, a lost acknowledgement and split UTF-8, Unicode neighbors, overlapping matches across a part boundary, an unaffected pipe beside dense code and two leases. The same inputs are sent to the implementation and to the independent control. A failing scenario stops at its first mismatch, and the remaining scenarios still run.</p>
+<p>Calibration on the control detected deliberate changes to original bytes, coverage information and response IDs. The 32-scenario Node suite remains the versioned comparison. These extra examples are targeted checks for this handoff.</p>
+</section><section id="publication"><div class="tag">05 / Partial publication</div><h1>Publishing search results during capture</h1>
+<p><strong>Accepted within the local v1 scope.</strong> This page preserves the original candidate handoff. The <a href="e33-review.html">formal E3.3 review</a> independently verified the results below and accepted the historical test changes. The <a href="#decision">E3.4 decision brief</a> covers recovery limitations.</p>
+<h2>The decision under review</h2>
+<p>Can a reviewer trust the results for finished streams while another stream is still being captured? The E3.2a candidate must make a sealed source searchable, preserve the other stream’s original bytes, and state which sources are missing from the search. The E3.3 reviewer used a separate export of <code>d162ef4</code> to prepare the tests.</p>
+<p>In the <a href="../verification/publication/observations/open_stream-adapter.json">two-stream replay</a>, stdout contained <code>freshwater</code> and stderr was still open. After writer loss, generation 1 returned <code>water</code> at bytes [5,10) in stdout, identified stderr as open and reported partial coverage. Direct reads verified both streams and digests. Sealing stderr and rebuilding produced generation 2 with complete coverage.</p>
+<h2>What changed and what passed</h2>
+<p>The <a href="../typescript/engine.ts">engine</a> reads the inventory and replaces the search data within one SQLite transaction. It counts open streams as skipped and indexes the eligible sealed bytes. The <a href="../adapters/typescript/search.ts">adapter</a> reports the exact skipped sources in plan order. The <a href="../verification/publication/pin.json">pinned build</a> has the same dependency lock as the baseline. The storage comparison stays separate.</p>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Historical E3.2</th>
+<th>E3.2a replay</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Evidence"><a href="../verification/publication/observations/v1-adapter.json">Frozen v1</a></td>
+<td data-label="Historical E3.2">31/32 scenarios, 748 requests reached</td>
+<td data-label="E3.2a replay">32/32, all 761 requests</td>
+</tr>
+<tr>
+<td data-label="Evidence"><a href="../verification/publication/observations/proposal-v1-adapter.json">E3.1 supplemental v1</a></td>
+<td data-label="Historical E3.2">15/17 scenarios, 275 requests reached</td>
+<td data-label="E3.2a replay">17/17, all 285 requests</td>
+</tr>
+<tr>
+<td data-label="Evidence"><a href="../verification/publication/observations/kit-result.json">E3.3 strict challenges</a></td>
+<td data-label="Historical E3.2"><a href="../verification/publication/observations/kit-old.json">7/14, 167 requests reached</a></td>
+<td data-label="E3.2a replay">14/14, 258 replies matched, nine restarts including seven forced exits</td>
+</tr>
+<tr>
+<td data-label="Evidence"><a href="../verification/publication/observations/kit-control.json">Independent calibration</a></td>
+<td data-label="Historical E3.2">Same frozen control</td>
+<td data-label="E3.2a replay">25/25 deliberately altered replies identified</td>
+</tr>
+<tr>
+<td data-label="Evidence"><a href="../verification/publication/observations/publication-cuts.json">SQLite observations</a></td>
+<td data-label="Historical E3.2"><a href="../verification/publication/observations/calibration.json">Two sealed-only trials</a></td>
+<td data-label="E3.2a replay">Six interruptions across sealed, mixed and repeated publication</td>
+</tr>
+</tbody></table>
+<p>All 46 previously successful v1 scenario records matched their historical results. The three corrected cases reached 13, six and four additional requests respectively. The <a href="../verification/publication/observations/summary.json">replay summary</a> records the optional <code>fold</code> and version 2 <code>dense-all</code> dispositions separately. The adapter supports neither capability.</p>
+<p>The focused <a href="../verification/e32a/engine.test.mjs">engine tests</a> and <a href="../verification/e32a/wire.test.mjs">wire tests</a> passed all five cases. The engine tests include a SQLite failure after writing the replacement and before commit. Both ready and pending starting states survived rollback. The <a href="../verification/publication/observations/engine-probe.json">backend probe</a> completed 39 exchanges. The independent Python client passed six scenarios, and a <a href="../verification/publication/observations/stored-bytes.json">read-only store check</a> matched the original two parts, digest and citation.</p>
+<h2>Two historical assertions changed</h2>
+<p>OmO preserved the original native tests and reported both conflicts. The orchestrator reproduced them before changing the research branch. Both old assertions required an exception for an open source. The original build passed those checks. On the corrected engine the original scenario suite stopped at C06, and five of six E2.3 tests passed. The <a href="../verification/publication/observations/comparison.json">comparison</a> records both original expressions, source hashes, locations and reruns.</p>
+<p>The revised <a href="../typescript/verify.mjs">C06 check</a> requires a real, non-exhaustive publication with no hits, the original unsealed prefix and unchanged readiness after a rejected seal. The revised <a href="../typescript/e23.test.mjs">planned-command test</a> requires a searchable sealed sibling, exclusion of open bytes, preservation of incomplete command state, rollback of conflicting capture and a pending index after real progress. No frozen v1 or E3.1 expectations changed.</p>
+<p>The rerun passed 12 research scenarios, six corrective tests, 19 targeted checks and six density cases. The historical source and failed evidence remain available at the baseline revision and in the comparison record.</p>
+<h2>Reading a result</h2>
+<p>Consider a log with completed stdout and an unfinished stderr. A command may already have exited. A successful search does not settle the command outcome. A successful exit does not guarantee that stderr has finished arriving.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>What a v1 reader may conclude</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Event">Rebuild while stdout is sealed and stderr is open</td>
+<td data-label="What a v1 reader may conclude">The new generation is ready. It can cite stdout. A search is partial and must identify open stderr.</td>
+</tr>
+<tr>
+<td data-label="Event">Rebuild with every source open</td>
+<td data-label="What a v1 reader may conclude">The generation advances. A valid search reports partial coverage even if it returns zero hits.</td>
+</tr>
+<tr>
+<td data-label="Event">Retry an identical part or reject a conflicting write</td>
+<td data-label="What a v1 reader may conclude">The existing generation and readiness remain valid.</td>
+</tr>
+<tr>
+<td data-label="Event">Accept a new part or a new seal</td>
+<td data-label="What a v1 reader may conclude">The index is pending. The generation number stays unchanged until the next successful rebuild.</td>
+</tr>
+<tr>
+<td data-label="Event">Rebuild after the last seal</td>
+<td data-label="What a v1 reader may conclude">Eligible streams are searchable together. Earlier preview tickets cannot release bytes. A stable reference may be validated again.</td>
+</tr>
+</tbody></table>
+<h2>Interruption experiment</h2>
+<p><a href="interruptions.html">Compare the recorded states before and after commit</a> for each of the three stream configurations.</p>
+<p>The <a href="../verification/publication/cuts.py">outside observer</a> starts a real adapter in a disposable directory. A <a href="../verification/publication/pause.mjs">test-only Node preload</a> pauses the writer just before or just after the SQLite commit of generation 2. It records the proposed generation, transaction state and indexed codes. The production source has no pause switch.</p>
+<p>An independent SQLite connection checks the visible generation, code references, original parts and seals before and after forced writer exit. The observer checks that no reply was returned, then starts two fresh adapter processes without instrumentation. It verifies the exact refusal reason and rechecks both stores. Only the designated barrier counts as an interruption. A startup error or a missed pause fails the test.</p>
+<p>The original E3.2 build supports the sealed-only calibration. The outside reader saw generation 1 before commit and generation 2 after commit. In both cases the last acknowledged adapter metadata still showed generation 1 and the in-flight marker remained. Both fresh adapter processes refused service on each trial.</p>
+<p>The E3.2a trials repeated the same observation with all sources sealed, one source open and a repeated publication of an already ready partial view. Each row is a separate pair of forced exits. The first two schedules had accepted new capture since generation 1.</p>
+<table>
+<thead>
+<tr>
+<th>Schedule</th>
+<th>Interrupted before SQLite commit</th>
+<th>Interrupted after SQLite commit, before adapter acknowledgement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Schedule">Both streams sealed</td>
+<td data-label="Interrupted before SQLite commit">Generation 1 pending</td>
+<td data-label="Interrupted after SQLite commit, before adapter acknowledgement">Generation 2 ready, both sources indexed</td>
+</tr>
+<tr>
+<td data-label="Schedule">One stream open</td>
+<td data-label="Interrupted before SQLite commit">Generation 1 pending</td>
+<td data-label="Interrupted after SQLite commit, before adapter acknowledgement">Generation 2 ready, one skipped</td>
+</tr>
+<tr>
+<td data-label="Schedule">Repeat a partial publication</td>
+<td data-label="Interrupted before SQLite commit">Generation 1 ready, one skipped</td>
+<td data-label="Interrupted after SQLite commit, before adapter acknowledgement">Generation 2 ready, one skipped</td>
+</tr>
+</tbody></table>
+<p>Each of the six processes left its earlier adapter metadata and a pending marker. All 12 fresh starts refused to serve the ambiguous state. A <a href="../verification/publication/observations/kit-interrupt.json">separate timing diagnostic</a> varies when the client interrupts a request. Its timings cannot identify a specific SQLite phase.</p>
+<h2>What the result means</h2>
+<p>SQLite can retain a consistent prior or new generation after process loss. The adapter records metadata separately in <code>wire.json</code> and tracks an unfinished exchange in <code>wire.next</code>. A surviving marker can block the entire directory. Keep the evidence and investigate the interrupted operation. Deleting the marker would discard the warning without establishing which operation completed.</p>
+<p>The fixture uses an isolated, cooperating writer, explicit time, local SQLite and synthetic inputs. A forced process stop does not establish power-loss durability. Reader observations do not establish safe competing writers. Recovery across the two stores, live task admission and external permissions remain separate design questions.</p>
+<h2>Independent review handoff</h2>
+<p>Use the <a href="#guide">reproduction commands</a> and <a href="../verification/e3.3/index.html">sealed review kit</a> in a fresh short-path export. The tested source commit is <code>d67a36a3383ea8c50a960445551081da3c51ceec</code>. The next commit carries the independent kit and observations. The <a href="../verification/publication/observations/builder.sha256">builder inventory</a> covers the changed production files, two focused tests and local bundle. The <a href="../verification/publication/observations/reports.sha256">report inventory</a> pins the recorded outputs. Verification used Node 24.19.0 and Python 3.12.14 on Windows x64.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Input">Compiled engine</td>
+<td data-label="SHA-256"><code>0a9b2ab0b4e8f0ebd7d9564c370eb45fd93dda57d4a45b91f0fb648c7e7bc4d3</code></td>
+</tr>
+<tr>
+<td data-label="Input">Independent kit manifest</td>
+<td data-label="SHA-256"><code>0d792fc3337d103b421d654b942d0dd3d14f207dcdffc0327d32e58b399fe142</code></td>
+</tr>
+<tr>
+<td data-label="Input">Independent historical evidence manifest</td>
+<td data-label="SHA-256"><code>9c94cd927646bb17f6e99ddde3d085c7fb6195a650276572344fd3247f0bd7e0</code></td>
+</tr>
+</tbody></table>
+<p>The reviewer reconstructed the candidate, assessed both expectation changes, challenged publication and ticket behavior and documented the supported recovery claims. Contract ratification and the next implementation remain separate decisions.</p>
+</section><section id="decision"><div class="tag">06 / Decision brief</div><p><strong>Historical brief.</strong> This is the original research plan. Read the <a href="#recovery">E3.4b results</a> for the current status.</p>
+<h1>Evidence ownership and recovery</h1>
+<h2>Decision record · 13 December 2026</h2>
+<p><strong>Accept E3.2a as the behavioral reference for serialized, local, synthetic v1. Proceed to the E3.4 architecture decision.</strong> The <a href="e33-review.html">independent reviewer</a> and <a href="e34a-research.html">OmO</a> worked from separate exports of <code>6f8fbb692b70dd31758f560f14cf1c41d9af20f8</code>. The orchestrator verified all 295 candidate files against the Git export. The review leaves automatic recovery and competing writers unproved.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Owner</th>
+<th>Disposition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Question">Does E3.2a conform within the agreed v1 scope?</td>
+<td data-label="Owner">Independent E3.3 reviewer</td>
+<td data-label="Disposition">Accepted. Both revised native tests are justified.</td>
+</tr>
+<tr>
+<td data-label="Question">What can a new reader establish after an interruption?</td>
+<td data-label="Owner">OmO and independent reviewer</td>
+<td data-label="Disposition">The SQLite state of one run can be consistent while the entire adapter directory remains unavailable.</td>
+</tr>
+<tr>
+<td data-label="Question">Which change should come next?</td>
+<td data-label="Owner">Project owner</td>
+<td data-label="Disposition">Proposed E3.4b experiment. Keep storage, retry semantics and the Rust design open until the required guarantee is clear.</td>
+</tr>
+</tbody></table>
+<h2>Independent evidence</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th align="right">Historical build</th>
+<th align="right">Frozen E3.2a</th>
+<th align="right">Faulty controls caught</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Check">Frozen v1</td>
+<td align="right">31/32</td>
+<td align="right">32/32</td>
+<td align="right">13/13</td>
+</tr>
+<tr>
+<td data-label="Check">E3.1 supplemental v1</td>
+<td align="right">15/17</td>
+<td align="right">17/17</td>
+<td align="right">21/21</td>
+</tr>
+<tr>
+<td data-label="Check">Independent E3.3</td>
+<td align="right">7/14</td>
+<td align="right">14/14</td>
+<td align="right">25/25</td>
+</tr>
+<tr>
+<td data-label="Check">Required requests reached</td>
+<td align="right">1,190</td>
+<td align="right">1,304</td>
+<td align="right">59/59 across the checkers</td>
+</tr>
+</tbody></table>
+<p>The independent build reproduced the pinned engine, 15 byte-identical replay reports and all 46 previously passing v1 scenario records. Thirty-five acknowledged restarts included 15 forced stops. The two revised assertions were challenged in both directions against the old and new engine. The checker controls measure the tests’ ability to reject incorrect replies.</p>
+<p>Outside that count, 48 additional wire requests matched both control and candidate. Six SQLite failures restored the selected rows across nine tables, including a deferred constraint failure at commit. A held reader saw its earlier snapshot until the read transaction ended. The same process refused a second connection for the same scope. These results cover a serialized writer and an overlapping reader. Separate writing processes remain untested.</p>
+<p>The review also demonstrated the difference between a native prepared key and a wire preview. Pending search blocked native delivery. An authorized wire preview could still release a previously sealed range once. Successful publication invalidated outstanding peer previews. After restart a fresh grant could validate a citation, while the old ticket remained invalid.</p>
+<p><strong>Recovery finding.</strong> A failed insertion in the north scope left the selected rows and saved metadata unchanged. Both the north scope and the healthy south scope then refused to reopen. The historical and candidate builds behaved the same. This occurs outside v1’s acknowledged restart model. It is a prerequisite for a wider availability claim.</p>
+<p>The <a href="#publication">publication handoff</a> contains the build and test pins. The separate review packet includes the independent scripts and data. Its 36-file inventory has SHA-256 <code>0f14d40402961c88c94714fe1b0f3039ab0969943d1908b38c2739d80623a3c4</code>. The read-only OmO response has SHA-256 <code>50892ed31954d63a1d03de20646f402083609fa7464373f4cf3b52859c34b716</code>.</p>
+<h2>What can a fresh reader know?</h2>
+<p><a href="interruptions.html">Explore the six recorded interruptions</a> with both streams sealed, one stream open or a repeated partial publication. Each pair of trials started with generation 1 and reached the proposed generation 2. At the earlier stop a separate reader saw generation 1. At the later stop it saw generation 2. Both stops left a generation 1 adapter snapshot, the same unfinished marker and no reply. All 12 attempts to reopen the adapter refused service.</p>
+<p>Three questions have different witnesses.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Evidence available today</th>
+<th>Remaining limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Question">What search view is visible?</td>
+<td data-label="Evidence available today">A consistent SQLite read of one run’s generation, readiness and references.</td>
+<td data-label="Remaining limit">Pending rows may belong to an older publication.</td>
+</tr>
+<tr>
+<td data-label="Question">Did this particular request commit?</td>
+<td data-label="Evidence available today">The test observer knows where it stopped the process. A normal reader has only the saved state.</td>
+<td data-label="Remaining limit">The unfinished marker contains no operation identity. Repeating a rebuild advances the generation again.</td>
+</tr>
+<tr>
+<td data-label="Question">Did the caller receive the reply or bytes?</td>
+<td data-label="Evidence available today">The test client records a complete response.</td>
+<td data-label="Remaining limit">A local database commit cannot establish that a caller received it.</td>
+</tr>
+</tbody></table>
+<p>The <a href="../verification/publication/cuts.py">transaction observer</a> covers the two measured stops. Interruption during initialization, metadata replacement, cleanup or output requires separate evidence. There is no power-loss or multi-writer claim.</p>
+<h2>Where the facts currently live</h2>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Current owner</th>
+<th>Implication for a redesign</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Fact">Original bytes, part boundaries and seals</td>
+<td data-label="Current owner">SQLite tables in <a href="../typescript/captures.ts">Captures</a></td>
+<td data-label="Implication for a redesign">Derive the accepted part count from actual parts. Total length alone loses retry boundaries.</td>
+</tr>
+<tr>
+<td data-label="Fact">Generation, readiness, current references and native skipped count</td>
+<td data-label="Current owner"><a href="../typescript/engine.ts">Run</a>, one database per scope</td>
+<td data-label="Implication for a redesign">Read a consistent snapshot through an engine API. The wire adapter currently maintains a second generation counter.</td>
+</tr>
+<tr>
+<td data-label="Fact">Full scope identity, command names and pipe order</td>
+<td data-label="Current owner"><a href="../adapters/typescript/store.ts">Adapter mapping</a></td>
+<td data-label="Implication for a redesign">Native identity is hashed. Required and optional slot lists cannot reconstruct names or pipes that never emitted a byte.</td>
+</tr>
+<tr>
+<td data-label="Fact">Outcomes, closure and cancellation</td>
+<td data-label="Current owner"><a href="../typescript/engine.ts">Engine commands</a> and <a href="../adapters/typescript/evidence.ts">wire evidence</a></td>
+<td data-label="Implication for a redesign">A missing row, an unknown exit and cancellation have three different meanings. The native nullable exit loses the last distinction.</td>
+</tr>
+<tr>
+<td data-label="Fact">Search coverage</td>
+<td data-label="Current owner"><a href="../adapters/typescript/search.ts">Search adapter</a> plus native index</td>
+<td data-label="Implication for a redesign">The ordered plan, source states and search mode determine per-source exclusions. A skipped count cannot reconstruct them.</td>
+</tr>
+<tr>
+<td data-label="Fact">Expiry, retired scope identities and time</td>
+<td data-label="Current owner">Per-run rows plus a directory-wide tick and mapping in the adapter</td>
+<td data-label="Implication for a redesign">A well-shaped request can expire multiple runs. A transaction in one run file does not cover the directory.</td>
+</tr>
+<tr>
+<td data-label="Fact">Handles, leases, grants and preview tickets</td>
+<td data-label="Current owner"><a href="../adapters/typescript/service.ts">Session service</a> and the live engine</td>
+<td data-label="Implication for a redesign">Require fresh authority after restart. Historical outcomes must never become reusable permissions.</td>
+</tr>
+</tbody></table>
+<p>The <a href="../adapters/typescript/service.ts">service</a> checks the envelope and clock, writes <code>wire.next</code>, processes expiry, dispatches the request, then replaces <code>wire.json</code>. Only then can <a href="../adapters/typescript/main.ts">the stdio writer</a> return a frame. A normal domain rejection also saves the advanced clock. An unexpected interruption can leave one marker blocking the whole directory.</p>
+<h2>What the saved traffic tells us</h2>
+<p>The orchestrator counted requests using the frozen schedules and original <a href="../verification/publication/observations/">candidate reports</a>. These figures describe test traffic. They are unsuitable as latency estimates or production workload forecasts.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th align="right">Requests</th>
+<th align="right">Passed envelope and clock</th>
+<th align="right">Read, receipt or search</th>
+<th align="right">Of these, same tick</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Input">Frozen v1</td>
+<td align="right">761</td>
+<td align="right">757</td>
+<td align="right">276</td>
+<td align="right">274</td>
+</tr>
+<tr>
+<td data-label="Input">Independent E3.3</td>
+<td align="right">258</td>
+<td align="right">256</td>
+<td align="right">85</td>
+<td align="right">85</td>
+</tr>
+<tr>
+<td data-label="Input">Total</td>
+<td align="right">1,019</td>
+<td align="right">1,013</td>
+<td align="right">361</td>
+<td align="right">359</td>
+</tr>
+</tbody></table>
+<p>Each request past those checks enters the marker and snapshot path. The counts exclude initialization and SQLite operations. For v1 the analysis followed each fixture’s tick and envelope against the passing case lengths. For E3.3 every saved request and reply was matched to the 14 transcript hashes. These are source-based counts of expected calls, with no direct measurement of filesystem writes.</p>
+<p>Two cases show why an optimization must consider time. In <a href="../conformance/cases/18-lease.jsonl">18-lease</a>, the denied receipt at q16 still advanced the clock from 8 to 10. In <a href="../conformance/cases/20-expiry.jsonl">20-expiry</a>, search q5 advanced it from 1 to 9. A same-tick read can still open a previously detached database. Verify actual effects at every owner before considering a way to skip metadata writes.</p>
+<h2>E3.4a · Options under consideration</h2>
+<p>OmO traced the frozen source and saved evidence. I verified that all 295 files in its export were unchanged. Its recommendation was to measure the missing interruption cases before choosing a new store. The alternatives solve different problems.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it could establish</th>
+<th>Remaining risk and cost</th>
+<th>When it is worth testing</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Option">Keep the existing marker and snapshot</td>
+<td data-label="What it could establish">Preserves the measured refusal on an ambiguous restart. No migration.</td>
+<td data-label="Remaining risk and cost">One unfinished exchange can block unrelated scopes. Every admitted request rewrites the registry.</td>
+<td data-label="When it is worth testing">Keep as a control while the goal is comparison of acknowledged v1 behavior.</td>
+</tr>
+<tr>
+<td data-label="Option">Derive duplicate metadata</td>
+<td data-label="What it could establish">A consistent engine read could supply generation, accepted part count, readiness and expiry, including while the index is pending.</td>
+<td data-label="Remaining risk and cost">More native reads, possible rehashing and a downgrade problem if old fields disappear. It cannot reconstruct missing names, cancelled outcomes or global time.</td>
+<td data-label="When it is worth testing">Compare both representations before removing any field.</td>
+</tr>
+<tr>
+<td data-label="Option">Commit run-specific metadata with the native change</td>
+<td data-label="What it could establish">A single run could preserve plan details with creation, cancellation with an exit or the first part with stream creation.</td>
+<td data-label="Remaining risk and cost">Requires an explicit transaction for each complete transition. Multi-run expiry and the shared registry remain separate. Rolling back a schema change may lose information.</td>
+<td data-label="When it is worth testing">Prototype one irreducible transition when its split causes a demonstrated recovery problem.</td>
+</tr>
+<tr>
+<td data-label="Option">Record durable operation results</td>
+<td data-label="What it could establish">A caller could look up the historical decision for an exact operation after losing a reply.</td>
+<td data-label="Remaining risk and cost">Needs a stable identity, binding, retention policy and a terminal record committed with the effect it certifies. A result in a separate file recreates the same gap.</td>
+<td data-label="When it is worth testing">Use when a caller must recover a specific historical outcome across retries.</td>
+</tr>
+</tbody></table>
+<p>Combining these approaches remains possible. Moving everything into one database would only ensure a shared commit for writes actually enclosed in one transaction. It would still leave caller receipt, live authority, process-local tickets and external execution outside that commit. The implementation language does not resolve those boundaries.</p>
+<h3>Three examples that distinguish the options</h3>
+<ol>
+<li><strong>Cancellation.</strong> A recorded null exit can represent either unknown execution evidence or a cancelled command. The current adapter stores the distinction separately. An interrupted write can leave the same native row for both histories. A recovery tool must preserve the ambiguity if the distinction is unavailable.</li>
+<li><strong>Expiry across scopes.</strong> Consider A and B expiring at tick 10 while C remains active. An exchange at tick 10 can retire A, retire B, advance the clock and only then attempt C. Stopping after A can leave a partly completed sweep. C’s database alone cannot answer whether B retired. Even a greeting or a rejected request can trigger expiry. This is a source-derived schedule to test.</li>
+<li><strong>Lost reply.</strong> In <a href="../conformance/cases/07-replay.jsonl">07-replay</a>, the fixture discards the reply to q2, restarts and retries the same part as q4. In contrast, two identical rebuilds intentionally produce two generations. A request ID identifies one exchange. A payload hash cannot distinguish a retry from a legitimate repeat.</li>
+</ol>
+<h3>Language for a future recovery report</h3>
+<p>These labels describe evidence for a specific operation. They do not change the v1 response format.</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Minimum evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Outcome">Committed</td>
+<td data-label="Minimum evidence">Positive evidence links the exact operation to its saved effect and result. State the scope of that commit.</td>
+</tr>
+<tr>
+<td data-label="Outcome">Rejected</td>
+<td data-label="Minimum evidence">A correlated terminal rejection establishes that the requested change did not happen. Report any clock or expiry effects separately.</td>
+</tr>
+<tr>
+<td data-label="Outcome">Unknown</td>
+<td data-label="Minimum evidence">The evidence cannot resolve the operation. An unchanged-looking record, a marker, silence or a lost reply is insufficient.</td>
+</tr>
+<tr>
+<td data-label="Outcome">Unavailable</td>
+<td data-label="Minimum evidence">The store cannot be consulted or served safely. Preserve it and refuse service. The historical operation may still be unknown.</td>
+</tr>
+</tbody></table>
+<p>An operation result would answer a historical question only. Colony would still own assignment authority, Polyp would still enforce the current release decision and Calyx would still supply identity. A stable citation never carries a reusable grant.</p>
+<h2>Recommendation for E3.4</h2>
+<p><strong>Keep the frozen build as the comparison. First decide whether an unrelated, healthy run must continue after a failed exchange.</strong> If the goal is limited to acknowledged v1 behavior, the current conservative refusal is a viable baseline. If healthy runs must remain available, require evidence that neither the shared clock nor an incomplete expiry sweep can invalidate the apparently healthy run. Moving or deleting the marker alone cannot supply that proof.</p>
+<p>I recommend a test-only E3.4b investigation before choosing a schema. Start with the north/south failure and the three-scope expiry schedule. They distinguish a local failure from a directory-wide obligation. Compare command cancellation with unknown execution to expose information lost by deriving metadata. If recovery must also answer what happened to a specific retry, require a stable operation identity and a result committed with its effect. Avoid adding an operation ledger solely to answer current-state queries.</p>
+<p>Before an implementation decision, record four explicit choices. Define the unit of exclusive writer ownership, the authoritative commit and caller acknowledgement points, the smallest scope that must refuse service after uncertainty, and whether callers require historical operation answers. Keep v1, optional full-density coverage, E2.4 storage, Rust and memory decisions separate.</p>
+<h2>E3.4b · Proposed decision test</h2>
+<p><strong>Proposal only.</strong> Retain the current refusal behavior as the comparison. Use disposable synthetic copies, an external observer and the existing protocol. Record the exact stop point, the independently visible state, the adapter snapshot and marker, any complete reply and two cold starts. Preserve the untouched control. A missed stop point fails the experiment.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Experiment</th>
+<th>Evidence needed before proceeding</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Stage">1 · Stored facts</td>
+<td data-label="Experiment">Compare the native and adapter view after each applicable barrier in the 761 frozen and 285 supplemental requests. Add pairs differing only in command names, absent pipes, pipe order, cancellation and clock movement without a run change.</td>
+<td data-label="Evidence needed before proceeding">Zero unexplained differences in derivable facts. Identify the pairs that native observations alone cannot distinguish. Check original part boundaries, lengths, digests, readiness, generation, expiry and closure.</td>
+</tr>
+<tr>
+<td data-label="Stage">2 · Single-run interruptions</td>
+<td data-label="Experiment">Stop after native state creation before plan, stream creation before first append or empty seal, outcome insertion before cancellation metadata, and append before part count publication. Retain the six existing rebuild cuts.</td>
+<td data-label="Evidence needed before proceeding">No invented outcome or seal. Every acknowledged observation must survive. Preserve prior state on rollback and refuse uncertain service.</td>
+</tr>
+<tr>
+<td data-label="Stage">3 · Directory and delivery</td>
+<td data-label="Experiment">Stop at initial snapshot, flush before rename, rename before reply, ticket consumption and retirement. Run the A/B/C schedule above with rebuild, greeting and domain rejection variants.</td>
+<td data-label="Evidence needed before proceeding">Detect every incomplete sweep. Distinguish state committed, reply observed and fresh authority. No retired scope, old ticket or ambiguous exchange can resume work.</td>
+</tr>
+<tr>
+<td data-label="Stage">4 · Cost</td>
+<td data-label="Experiment">Across increasing scope counts measure snapshot bytes, flush and rename calls, native reads, per-operation latency and cold reopen latency.</td>
+<td data-label="Evidence needed before proceeding">Report measurements by operation and scope count. Compare with the untouched control on the same machine. Keep these results separate from E2.4 citation storage.</td>
+</tr>
+</tbody></table>
+<p>Calibrate with stale generation, incorrect part counts, omitted cancellation, swapped scopes, reordered pipes, incorrect global time, a false recovery, an incomplete sweep reported as complete and a second rebuild mistaken for a retry. Require detection for the intended reason in each case. Stop if instrumentation changes the transition, a control escapes detection, acknowledged history changes, an unavailable store serves data or the experiment requires a protocol change.</p>
+<p>Rollback means setting the disposable experiment aside and retaining its results. Preserve the baseline and every unresolved marker. No migration, automatic repair, new wire operation or deployment is authorized by this brief.</p>
+</section><section id="recovery"><div class="tag">07 / Recovery</div><h1>Recovery after an interrupted exchange</h1>
+<p><strong><a href="e34c-review.html">E3.4c accepted this experiment</a> for serialized synthetic worker loss.</strong> A run can reach generation 2 while the adapter still records generation 1. The directory can even reopen before a caller gets a reply. Preserve the original evidence and keep automatic recovery disabled.</p>
+<p>The <a href="recovery.html">interactive explorer</a> follows 20 forced stops. Start with the rebuild just before and just after commit. Then compare the flush and rename. Only the final step allowed the directory to open.</p>
+<h2>What survived the stop</h2>
+<p><a href="recovery.html">Explore all 20 interruption points</a> · <a href="../verification/recovery/cuts.jsonl">Reported cases</a> · <a href="../verification/recovery/check.json">Independent checker output</a> · <a href="../verification/recovery/audit.json">Coordinator trace checks</a></p>
+<p>OmO ran one worker per case in a fresh directory. An outside observer waited for the named boundary, examined the store, terminated the worker and compared the reopened SQLite view with the held view. Two fresh adapters then received EOF without a request. Nineteen cases refused both starts. Only the post-rename case opened twice. One interruption happened during initialization, before there was a request. None of the 19 in-flight operations returned a complete reply.</p>
+<table>
+<thead>
+<tr>
+<th>Observed boundary</th>
+<th>What was visible after exit</th>
+<th>What remains unknown</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Observed boundary">Directory creation</td>
+<td data-label="What was visible after exit">No snapshot or marker. Both starts failed on missing <code>wire.json</code>.</td>
+<td data-label="What remains unknown">An absent marker alone says nothing about initialization.</td>
+</tr>
+<tr>
+<td data-label="Observed boundary">Begin, first append, empty seal</td>
+<td data-label="What was visible after exit">Run state can predate its plan. A zero-byte stream can predate its first part or empty seal.</td>
+<td data-label="What remains unknown">Intended contents and completion.</td>
+</tr>
+<tr>
+<td data-label="Observed boundary">Outcome, second append</td>
+<td data-label="What was visible after exit">A native null exit preceded the cancellation flag. Two parts existed while the snapshot still counted one.</td>
+<td data-label="What remains unknown">Why the command ended or whether the caller saw an acknowledgement.</td>
+</tr>
+<tr>
+<td data-label="Observed boundary">Before and after the rebuild commit</td>
+<td data-label="What was visible after exit">SQLite changed from pending generation 1 to ready generation 2. Both had a pending marker and a generation 1 snapshot.</td>
+<td data-label="What remains unknown">The adapter’s earlier generation cannot decide which native transition happened.</td>
+</tr>
+<tr>
+<td data-label="Observed boundary">Flush and rename</td>
+<td data-label="What was visible after exit">A fully written <code>wire.next</code> still blocked startup. Renaming it to <code>wire.json</code> allowed startup before reply.</td>
+<td data-label="What remains unknown">Whether the original caller learned the result.</td>
+</tr>
+<tr>
+<td data-label="Observed boundary">Before and after ticket consumption</td>
+<td data-label="What was visible after exit">Identical persisted state despite opposite in-memory ticket observations.</td>
+<td data-label="What remains unknown">Whether release reached a caller. A healthy restart separately required fresh authorization and a new preview.</td>
+</tr>
+<tr>
+<td data-label="Observed boundary">Before and after retirement</td>
+<td data-label="What was visible after exit">A committed retirement removed commands and captured parts for that run. The uncommitted retirement left them in place.</td>
+<td data-label="What remains unknown">Whether the directory snapshot caught up.</td>
+</tr>
+</tbody></table>
+<p><strong>The directory is the current failure boundary.</strong> A forced uniqueness error during a north rebuild rolled back the selected rows without changing south. Both <a href="../verification/recovery/controls/north-south.json">new attach attempts</a> still failed because the shared marker remained pending.</p>
+<p>A and B both expire at tick 10. The following rows show separate interruptions at that tick. The saved directory clock was still 1 in every row.</p>
+<table>
+<thead>
+<tr>
+<th>Stop</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Stop">After A retired</td>
+<td data-label="A">Retired</td>
+<td data-label="B">Still present</td>
+<td data-label="C">Ready at generation 1</td>
+</tr>
+<tr>
+<td data-label="Stop">After B retired</td>
+<td data-label="A">Retired</td>
+<td data-label="B">Retired</td>
+<td data-label="C">Ready at generation 1</td>
+</tr>
+<tr>
+<td data-label="Stop">Before C committed</td>
+<td data-label="A">Retired</td>
+<td data-label="B">Retired</td>
+<td data-label="C">Ready at generation 1</td>
+</tr>
+<tr>
+<td data-label="Stop">After C committed</td>
+<td data-label="A">Retired</td>
+<td data-label="B">Retired</td>
+<td data-label="C">Ready at generation 2</td>
+</tr>
+</tbody></table>
+<p>Stopping after A produced identical stored observations for a greeting, a valid rebuild and a rebuild headed for a handle denial. The uninterrupted controls retired both expired scopes in all three cases. Only the valid rebuild advanced C. A reader of C alone cannot decide which work remains due.</p>
+<h2>Which metadata can be derived</h2>
+<p>Five pairs had the same observed native rows and different adapter facts. They varied command names, declarations of absent pipes, unmaterialized pipe order, cancellation versus unknown execution, and global time. A sixth pair materialized both pipes. Their stream IDs then exposed the order. That distinction matters when considering a smaller snapshot.</p>
+<p>Native rows can supply current generation, part boundaries, byte counts and seals after a known transition. Preserve the expected plan, scope mapping, cancellation distinction and directory clock as authoritative facts. The evidence does not establish a safe way to reconstruct a missing snapshot or remove an unresolved marker.</p>
+<h2><a href="#catalog">Owner decision for the catalog experiment</a></h2>
+<p>Keep a single cooperating writer and preserve directory-wide refusal for v1. If independent review confirms these observations, decide whether unrelated runs must stay available after interruption. If so, require one authority for advancing the clock and tracking every expiration due before serving a run. A change confined to one run database cannot provide that evidence.</p>
+<p>Decide separately whether callers need historical answers for a specific operation. In a healthy control two equivalent rebuilds with distinct request IDs advanced the generation twice. Reissuing an ambiguous request could change state again. Historical answers would require stable operation identity and a result persisted with its effect. Do not infer delivery from a clean startup.</p>
+<p>This experiment covers forced worker loss on Windows with synthetic data. It leaves competing writers, power loss, production recovery, automatic repair, Rust parity, memory and live assignment outside its scope. Rollback consists of setting aside the experimental directories. Keep unresolved stores and original evidence intact.</p>
+<h2>Evidence and handoff</h2>
+<p>OmO ran the experiment twice. The coordinator replayed the frozen source from a separate Git export. All three runs returned the same 20 records byte for byte. Of the 49 files in each run manifest, five were identical and the other 44 differed only in process IDs. The <a href="../verification/recovery/handoff.json">builder handoff</a> describes the two OmO runs. The <a href="../verification/recovery/replay.json">comparison</a> binds the builder and coordinator manifests. The shared SHA-256 of <code>cuts.jsonl</code> is <code>36681a74737c2bcbeeb403f0dafe0d4fd03e43835b25583ff0c262e931243f9e</code>.</p>
+<p>Each run matched 12 pairs of uninterrupted workers with and without the observer. All <a href="../verification/recovery/negative.json">14 negative checks</a> caught the intended errors. Some checks tested false interpretations of unchanged evidence. Separate controls rejected a missed stop and a stop in the wrong scope. The coordinator cross-checked 94 setup replies and 40 cold starts per matrix against the <a href="../verification/recovery/observations/">raw observations</a> and <a href="../verification/recovery/controls/">controls</a>. Seven additional alterations tested worker identity, commit phase, the committing run, ticket state, snapshot digest, refusal cause and post-restart state.</p>
+<p>The 40 cold starts tested startup only. No request was sent in those processes. The two successful opens establish neither attachment to a run nor permission to retry. A separate stop during an unknown outcome served as a comparison with cancellation. It is outside the 20 scored cases.</p>
+<p><strong>Builder environment.</strong> The OmO CLI exited successfully. It reported an unavailable Bun child reaper on Windows, an exhausted memory shutdown budget, one timer closed by Senpi and memory reflection running without its optional sandbox under the configured automatic policy. These warnings concern the builder session. The test workers had separate exit observations. This experiment makes no claim about harness isolation or general process-tree accounting.</p>
+<p>The <a href="e34c-review.html">independent review</a> used the <a href="../verification/e3.4b/index.html">frozen kit</a> and a second process controller. It confirmed distinct histories can leave identical observations. This includes cancellation versus unknown, both sides of ticket consumption and the three paths that stop after A expires. The second controller reused the original pause hook and fixture inputs. The <a href="#storage">storage guide</a> explains the decision that remains.</p>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Owner</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Evidence">Acknowledged state</td>
+<td data-label="Owner">Coordinator</td>
+<td data-label="Method">Compare the stored facts after 761 frozen and 285 supplemental v1 requests.</td>
+</tr>
+<tr>
+<td data-label="Evidence">Interrupted state</td>
+<td data-label="Owner">OmO</td>
+<td data-label="Method">Pause the adapter at named boundaries. Observe the process, the SQLite commits, the files and two fresh starts.</td>
+</tr>
+<tr>
+<td data-label="Evidence">Independent checks</td>
+<td data-label="Owner">Codex reviewer</td>
+<td data-label="Method">Develop the checker and negative controls on a separate export before seeing the experiment.</td>
+</tr>
+<tr>
+<td data-label="Evidence">Cost</td>
+<td data-label="Owner">Coordinator</td>
+<td data-label="Method">Measure bytes, flushes, renames, native reads and latency at increasing scope counts.</td>
+</tr>
+</tbody></table>
+<p>All copies start from <code>8224a24</code>, with the same executable sources as the accepted <code>6f8fbb6</code>. The <a href="#decision">experiment brief</a> defines the stop conditions. Use disposable synthetic stores only. Preserve ambiguous markers and withhold automatic recovery, migration and deployment pending a separate decision.</p>
+<h2>Independent tests</h2>
+<p>The <a href="../verification/e3.4b/index.html">test guide</a> and <a href="../verification/e3.4b/manifest.sha256">manifest</a> were frozen before the reviewer saw any implementation results. The checker accepted 20 model cases and 20 valid variations. It caught 66 malformed or contradictory sets, 13 further faults requiring a second observation and all 20 missed barriers.</p>
+<p>The reviewer’s first self-test accidentally changed both sides of one comparison. The <a href="../verification/recovery/independent/evidence/development.json">failed calibration</a> records the error. Separating those objects allowed the unchanged comparison to catch the intended one-sided fault. A coordinator replay of the frozen kit matched all four saved reports, including <a href="../verification/recovery/independent/evidence/direct.json">82 uninterrupted reference exchanges</a> and 18 cold starts. No modeled row or uninterrupted control counts as an interrupted trial.</p>
+<p>The combined seal is kept with the evidence. Its original <code>kit/</code> path corresponds to <code>verification/e3.4b/</code> in this tree. The test compares reported observations. A formal verdict also requires the raw barrier, worker, SQLite and restart evidence.</p>
+<h2>Acknowledged exchanges</h2>
+<p>The coordinator replayed the two public v1 suites with a separate state model. After each complete reply and before the next request, the observer checked the reply, the adapter snapshot and its checksum, the absence of an unfinished marker and every present run database. Each database check used a fresh read-only SQLite connection with a read transaction. The supplemental cases also matched their golden input hashes.</p>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th align="right">Requests checked</th>
+<th align="right">Expected rejections</th>
+<th align="right">Cold restarts</th>
+<th align="right">Forced stops included</th>
+<th align="right">Run databases read</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Suite">Frozen v1 · 32 cases</td>
+<td align="right">761</td>
+<td align="right">85</td>
+<td align="right">16</td>
+<td align="right">5</td>
+<td align="right">773</td>
+</tr>
+<tr>
+<td data-label="Suite">E3.1 v1 · 17 cases</td>
+<td align="right">285</td>
+<td align="right">7</td>
+<td align="right">10</td>
+<td align="right">3</td>
+<td align="right">264</td>
+</tr>
+</tbody></table>
+<p>All 1,046 observations matched. Some exchanges have no run yet. Others have multiple runs. The model checked required and optional slots, closure, outcomes, expiry, retirement, original part positions, lengths and digests, seals, readiness, skipped counts and generation. The global clock matched the envelope rules. Native clocks were monotonic and bounded by that clock. An idle run can lag it.</p>
+<p>Seven mutations of captured observations failed at the expected comparison. They changed global time, part count, part digest, pipe order, generation, cancellation or scope. The observer checks selected facts. It does not rebuild the search index or prove that a particular caller received a reply.</p>
+<p>The <a href="../verification/recovery/state.json">state summary</a> gives the first detection site and per-case counts. The <a href="../verification/recovery/barriers.jsonl">request records</a> contain a hash of each parsed reply and observed state. The six earlier <a href="#publication">publication cuts</a> also reproduced their saved observations.</p>
+<h2>Cost of a shared snapshot</h2>
+<p>Even a greeting at the same tick rewrote the whole adapter snapshot. Each additional idle scope in this workload added <strong>334 bytes</strong>. A greeting made zero measured SQLite query calls at every size. The rewrite grew with the number of scopes.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Live scopes</th>
+<th align="right">Snapshot</th>
+<th align="right">Total metadata written per greeting</th>
+<th align="right">Flush requests</th>
+<th align="right">Renames</th>
+<th align="right">Median greeting</th>
+<th align="right">Median cold attach</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td align="right">463 B</td>
+<td align="right">470 B</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">3.28 ms</td>
+<td align="right">240.35 ms</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td align="right">2,801 B</td>
+<td align="right">2,808 B</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">2.62 ms</td>
+<td align="right">223.18 ms</td>
+</tr>
+<tr>
+<td align="right">32</td>
+<td align="right">10,817 B</td>
+<td align="right">10,824 B</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">3.43 ms</td>
+<td align="right">184.40 ms</td>
+</tr>
+</tbody></table>
+<p>Five paired trials per size alternated plain and metered workers on fresh Windows stores. All 355 paired exchanges had equal replies and snapshot bytes. Each pair ended with equal selected native facts. One target stored a 17-byte sealed stream. Other scopes had the same two-pipe plan and no data. The seven extra bytes are the pending marker. A rejected rebuild, a read and a search wrote the same metadata volume as a greeting after publication.</p>
+<p>Times are medians from the plain workers, including local IPC. Cold attach starts before launching a new process against an existing directory. OS caches were warm and machine load varied. These samples establish a byte cost. They do not establish a latency trend or measure physical disk writes. The meter counts successful JavaScript flush requests, renames and SQLite statement calls through <code>get</code>, <code>all</code> and <code>iterate</code>. See <a href="../verification/recovery/cost.json">all calls and medians by operation</a>. E2.4 measured a separate citation layout.</p>
+<p>An initial setup trial used <code>READY</code> as a code query and failed the one-hit assertion because v1 codes require a digit. The recorded pairs use <code>READY7</code>. No engine or contract change was needed.</p>
+<p>The coordinator repeated the observer and cost checks on a clean export. All state and reply records matched byte for byte. The cost records matched after excluding elapsed times.</p>
+<h2>Reproduce locally</h2>
+<p>Use a fresh, short-path export and leave the output directories absent. Verification used Windows x64, Node 24.19.0, SQLite 3.53.3, Python 3.12.14 and an existing npm cache. Run from the export root in PowerShell. Check each exit before continuing. The test stores stay in that disposable export.</p>
+<pre><code class="language-powershell">Push-Location typescript
+npm.cmd ci --offline --ignore-scripts --no-audit --no-fund
+node build.mjs
+Pop-Location
+
+python -B verification/e3.4b/verify.py c4856e94bf3248ce65fe032bd3ae458af261349c16a51faa49ee671d118cca12
+python -B verification/e3.4b/baseline.py .
+python -B verification/e3.4b/trial.py . trial34
+node --no-warnings experiments/e3.4b-observer/observe.mjs state
+node --no-warnings experiments/e3.4b-observer/cost.mjs cost
+python -B verification/publication/cuts.py
+
+node experiments/e3.4b/run.mjs cuts
+python -B verification/e3.4b/check.py cuts
+node --no-warnings experiments/e3.4b-observer/audit.mjs cuts
+python -B experiments/e3.4b-observer/compare.py cuts
+Get-FileHash cuts/cuts.jsonl
+</code></pre>
+<p>To inspect the checked-in records without running workers, pass <code>verification/recovery</code> to both <code>check.py</code> and <code>audit.mjs</code>. Regenerate the <a href="recovery.html">interactive view</a> from those checked records with <code>node experiments/e3.4b-observer/report.mjs</code>. The <a href="#decision">earlier decision brief</a> stays byte-identical because the experiment verifies its digest.</p>
+</section><section id="storage"><div class="tag">08 / Storage</div><h1>What has to commit together?</h1>
+<p><strong><a href="e34c-review.html">Independent Codex accepted E3.4b</a> within its tested scope.</strong> <a href="e35a-comparison.html">OmO compared three alternatives</a> against the <a href="#recovery">recorded interruptions</a>. The <a href="#catalog">owner chose a catalog experiment</a> to test whether an unaffected run can keep serving evidence. Keep the current implementation as the control.</p>
+<h2>What was independently verified</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Outcome</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Check">Rebuild and replay</td>
+<td data-label="Outcome">All 14 formal replay steps passed. All 20 interruption records were identical to the original.</td>
+<td data-label="Limit">The forced stops involved a serialized synthetic worker on Windows.</td>
+</tr>
+<tr>
+<td data-label="Check">Separate controller</td>
+<td data-label="Outcome">A Python parent and WAL reader reached all 20 stops in fresh workers and verified the held, terminated and twice-reopened state. Eight additional altered traces were rejected.</td>
+<td data-label="Limit">The pause hook and synthetic requests were shared. Startup with no request cannot establish successful attachment.</td>
+</tr>
+<tr>
+<td data-label="Check">Acknowledged state</td>
+<td data-label="Outcome">The Python client matched all 1,046 reply and state hashes across 49 scenarios, including 92 expected rejections.</td>
+<td data-label="Limit">Selected native facts were checked. The ledger excludes the full search index and the separately bounded native clock.</td>
+</tr>
+<tr>
+<td data-label="Check">Cost</td>
+<td data-label="Outcome">All non-timing fields matched for 355 paired exchanges. Each extra idle scope added 334 bytes to the measured snapshot.</td>
+<td data-label="Limit">Five pairs per size do not establish a latency trend. JavaScript call counts cannot establish physical disk traffic.</td>
+</tr>
+</tbody></table>
+<p>The reviewer found one wording issue. The <a href="../verification/recovery/negative.json">14 negative checks</a> include incorrect interpretations of unchanged evidence. The <a href="#recovery">recovery report</a> now says so. No implementation change was required.</p>
+<h2>The choice turns on retirement</h2>
+<p>Imagine two runs expire while a third is still healthy. The experiment records the new clock and both retirements in one catalog commit. Access to both runs ends immediately. Removing their stored bytes might take longer. The owner allows the healthy run to continue during that interval when its own binding and the directory decision are trustworthy.</p>
+<p>The current contract tests permanent denial of access. The experiment counts pending cleanup separately. If every relevant deletion must finish first, a single database can put retirement and all affected rows in the same transaction. Neither approach establishes physical erasure of storage media.</p>
+<table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>What commits together</th>
+<th>What could still stop a healthy run</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Layout">Current control</td>
+<td data-label="What commits together">One run changes locally. A separate snapshot then records directory state.</td>
+<td data-label="What could still stop a healthy run">A single unfinished exchange can block the directory.</td>
+</tr>
+<tr>
+<td data-label="Layout">One database</td>
+<td data-label="What commits together">Clock, due retirements, run changes and metadata can commit together.</td>
+<td data-label="What could still stop a healthy run">An unavailable database affects everyone. A long rebuild holds the shared writer.</td>
+</tr>
+<tr>
+<td data-label="Layout">Per-run files with a catalog</td>
+<td data-label="What commits together">The catalog commits time and eligibility. Each run separately commits the complete local effect.</td>
+<td data-label="What could still stop a healthy run">An untrusted catalog or unknown expiry set blocks service. A failed run can be isolated only after those shared facts are established.</td>
+</tr>
+<tr>
+<td data-label="Layout">Per-run files with explicit recovery records</td>
+<td data-label="What commits together">Each participant commits evidence of its own effect. A coordinator records which obligations remain.</td>
+<td data-label="What could still stop a healthy run">Missing participant evidence can leave a global operation unresolved. More records need retention and reconciliation.</td>
+</tr>
+</tbody></table>
+<p>These choices can overlap. A catalog still needs explicit state for incomplete creation and cleanup. Persisting a historical answer to every operation is a separate requirement. A lost reply after a rebuild is the first example to test if callers need that capability. A receipt must bind the operation and its inputs to the local commit. It cannot establish delivery to the caller.</p>
+<h2>Decisions to keep separate</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Evidence needed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Question">Can we rely on the experiment?</td>
+<td data-label="Evidence needed">Independently reproduce the baseline, validate the stop points and challenge the observer against deliberately wrong histories.</td>
+</tr>
+<tr>
+<td data-label="Question">Should a healthy run remain available after another run fails?</td>
+<td data-label="Evidence needed">Show how to exclude an uncertain run while enforcing every expiration due at the directory clock.</td>
+</tr>
+<tr>
+<td data-label="Question">Must a caller learn the historical outcome of a lost request?</td>
+<td data-label="Evidence needed">State which operations need a durable identity and how their result is committed with their effect.</td>
+</tr>
+<tr>
+<td data-label="Question">Which storage design deserves a prototype?</td>
+<td data-label="Evidence needed">Compare correctness first, then writer contention, bytes written, restart cost, implementation effort and reversibility.</td>
+</tr>
+</tbody></table>
+<h2>Shared comparison cases</h2>
+<p>Use the current directory and snapshot as the control. Compare one SQLite database, per-run databases with a transactional catalog, and per-run databases with explicit recovery records. Hold the public v1 contract, input order and clock fixed. Keep measurements of the current implementation separate from predictions about new designs.</p>
+<ol>
+<li>Stop while A and B are expiring at tick 10. Can C serve a query before every due run is accounted for?</li>
+<li>Force a write failure in north. What positive evidence permits south to open?</li>
+<li>Stop after publishing a generation but before replying. Can a caller distinguish that operation from a later rebuild?</li>
+<li>Interrupt preview release on either side of ticket consumption. Which evidence survives and which authority must be renewed?</li>
+</ol>
+<h2>What the source rules out</h2>
+<p><strong>Sharing an existing run database by changing its path.</strong> <a href="../typescript/engine.ts">Run</a> rebuilds or retires a run by clearing whole tables. Its identifier query applies a limit within a database that currently represents one run. <a href="../typescript/captures.ts">Capture keys</a> repeat across runs. A shared file would need run-specific keys, deletion, index replacement and filtering before any result limit. Test identical pipe names and identifiers in two runs and confirm that rebuilding or expiring either leaves the other unchanged.</p>
+<p><strong>Counting a local write as a cross-file commit.</strong> The <a href="../typescript/upstream/src/core/store/schema.ts">pinned schema</a> enables write-ahead logging (WAL). SQLite documents <a href="https://www.sqlite.org/wal.html#concurrency">one writer per WAL database</a> and <a href="https://www.sqlite.org/lang_attach.html">separate atomicity for attached WAL files</a>. A catalog and a run file need an explicit rule for the interval between their commits. A shared file avoids that particular interval but introduces shared writer contention.</p>
+<p><strong>Reusing an old commit probe without checking its position.</strong> Captures use a savepoint. Its <a href="https://www.sqlite.org/lang_savepoint.html">release commits only when it closes the outermost transaction</a>. If a future prototype wraps the exchange in a larger transaction, pause at both the inner release and the outer commit. Verify visibility using another connection.</p>
+<p><strong>Rolling back all time on rejection.</strong> Under the <a href="../conformance/contract.html">v1 contract</a>, a well-shaped request can expire other runs even when its own handle is denied. Preserve the time transition in that case. A backward tick or malformed envelope does not advance the clock. The contract tests logical retirement. Physical deletion and proof of receipt are separate questions.</p>
+<h2><a href="#catalog">E3.5b decisions adopted for the isolated prototype</a></h2>
+<p>The owner adopted all five limits for a disposable availability experiment. Keep the current implementation as the serialized v1 reference. The experiment preserves the current contract.</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Adopted limit</th>
+<th>Reason to revisit it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Choice">Availability</td>
+<td data-label="Adopted limit">Permit an unaffected run only after establishing that the fault is local and the shared directory state is sound.</td>
+<td data-label="Reason to revisit it">If every run may wait for operator reconciliation, the existing control may suffice.</td>
+</tr>
+<tr>
+<td data-label="Choice">Retirement</td>
+<td data-label="Adopted limit">Commit permanent denial for the full scope before serving other runs. Track cleanup separately. Close or invalidate outstanding handles and previews, including in any already open worker.</td>
+<td data-label="Reason to revisit it">If cleanup must finish first, compare a single database before adding a catalog.</td>
+</tr>
+<tr>
+<td data-label="Choice">History</td>
+<td data-label="Adopted limit">Test current-state recovery first. Leave a lost reply unresolved. Preserve fresh grants and single-use tickets.</td>
+<td data-label="Reason to revisit it">If a caller must identify a particular rebuild or retry safely, define stable operation identity, binding and retention first.</td>
+</tr>
+<tr>
+<td data-label="Choice">Ownership</td>
+<td data-label="Adopted limit">Keep one cooperating writer per directory under an external supervisor. Verify exclusive ownership before reopening.</td>
+<td data-label="Reason to revisit it">A second writer or failed supervisor needs separate lifecycle tests. The in-process active set cannot prove exclusion across processes.</td>
+</tr>
+<tr>
+<td data-label="Choice">Failure model</td>
+<td data-label="Adopted limit">Interrupt a local worker on a synthetic Windows store.</td>
+<td data-label="Reason to revisit it">Power loss, deployment and physical erasure require different evidence.</td>
+</tr>
+</tbody></table>
+<h3>Smallest comparison that would change the decision</h3>
+<p>Pair the unchanged reference with one catalog prototype. Use the same inputs, scope count and explicit clock. Keep a single database as the alternative if the team needs synchronous cleanup. Require the following before treating the catalog as an improvement.</p>
+<ol>
+<li><strong>Prove useful availability.</strong> Roll back north and separately make its run file unreadable. Attach to south with fresh authority, read exact known bytes and verify a citation. A successful process start alone earns no credit.</li>
+<li><strong>Refuse unsafe access.</strong> Interrupt before and after advancing the catalog clock and retiring A and B. Exercise a greeting, a denied rebuild and a valid rebuild. Include an unreadable catalog, a missing run binding and an incomplete creation. No scope may reopen on an unproven identity or an incomplete global decision.</li>
+<li><strong>Keep evidence distinct from delivery.</strong> Preserve command plans, pipe order, cancellations, part boundaries and seals. Refuse a stale preview after restart. An ambiguous rebuild must never trigger an automatic second publication.</li>
+<li><strong>Measure the same work.</strong> At 1, 8 and 32 scopes compare metadata bytes, commit and flush counts, WAL size and latency through a successful attach and read. Retain all timings and compare the same v1 cases and negative controls. Include the cost of incomplete cleanup.</li>
+</ol>
+<p>Stop if a required boundary cannot be witnessed, another scope changes unexpectedly, or availability depends on deleting an unresolved marker. Keep experimental data separate. No import of live stores or production migration is proposed.</p>
+<h2>Provenance and limits</h2>
+<p>The review covers the 399 files supplied at <code>e26034d522b8574338f49c8f6ad734d01dbc1c2a</code>. The reviewer verified all 531 sealed packet entries. The coordinator separately confirmed Git ancestry and regenerated the source ZIP with the same SHA-256 as the pinned archive. All 399 files in OmO’s read-only export matched after the comparison.</p>
+<ul>
+<li>The E3.4c review manifest covers 22 files. Its SHA-256 is <code>8826e9f34d709c793abf3846b615ccafe8db5cc2595c65a2cd5403ad45ea6137</code>.</li>
+<li>The original OmO response has SHA-256 <code>9f349455ff4f6617103a4f1c15c2ff4aff47aa600c2007c21175f437efe81adb</code>. The <a href="e35a-comparison.html">reading copy</a> includes linked references with three end-of-file ranges shortened.</li>
+</ul>
+<p>OmO exited successfully. Its Windows CLI reported that memory reflection ran without sandbox support under the automatic policy, the shutdown wait reached its time limit, Senpi closed one timer and the Bun child reaper was unavailable. The file comparison checks the final export contents. It makes no claim of process isolation.</p>
+<p>The original reference keeps its schema and refusal policy. The new schema belongs to the isolated experiment. Preserve all unresolved stores.</p>
+</section><section id="catalog"><div class="tag">09 / Catalog</div><h1>E3.6a · Transactional catalog prototype</h1>
+<p class="callout"><strong>Historical result: E3.6a was not accepted.</strong> The <a href="e36c-review.html">E3.6c independent review</a> returned <strong>A · REQUEST CHANGES</strong> for the frozen prototype. <a href="e36e-review.md">E3.6e accepted the separate E3.6d correction</a>, not this build. Both reviews returned <strong>B · READY WITH PREREQUISITES</strong>. <a href="#e37b">E3.7b implementation remains on hold</a>.</p>
+<p><strong>What the owner approved.</strong> On 13 December 2026, E3.5b authorized a disposable experiment and independent test preparation. E3.7a retained the transactional directory catalog and per-run SQLite databases as the preferred research direction. The serialized TypeScript v1 adapter remains the control. The production layout is undecided.</p>
+<p><strong>What worked.</strong> When north’s database was missing, corrupt or misbound, the worker refused north and exited. A fresh worker with a new grant could read south’s exact bytes and verify a citation. This demonstrates recovery after restart, not continuous service in the original worker. A missing, corrupt or ambiguous catalog blocked even a greeting.</p>
+<h2>Why the passing suites were not enough</h2>
+<p>The reviewer tested a sealed <code>K7</code> stream outside the 63 public scenarios and 28 recovery schedules. Both layouts published generation 1 at tick <code>8,640,000,000,000,000</code>. At <code>8,640,000,000,000,001</code>, both workers exited without the required generation 2 reply. The lease and scope remained valid. The catalog kept the higher tick and the run retained ready generation 1. Fresh attachment found <code>K7</code> at <code>[0,2)</code> without another rebuild. The reference refused to reopen.</p>
+<p><strong>One blocker, two findings.</strong> The shared <a href="../typescript/engine.ts">engine</a> passes a logical tick to the <a href="../typescript/upstream/src/core/store/fts.ts">index writer</a> as a calendar timestamp. The date conversion cannot represent every <a href="../conformance/contract.html">v1 tick</a> (I-01). Comparing two implementations that share this code missed the defect (V-01). A correction must preserve logical time and pass a separate test that expects generation 2 independently of either implementation.</p>
+<h2>Five decisions</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Required behaviour</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Decision">Healthy runs may continue</td>
+<td data-label="Required behaviour">After a proven local fault, a fresh grant must permit attachment, exact reads and citation verification in an unaffected run. Withhold access whenever shared eligibility is uncertain.</td>
+</tr>
+<tr>
+<td data-label="Decision">Logical retirement comes first</td>
+<td data-label="Required behaviour">Commit permanent denial for every due full scope together with the directory clock. Invalidate handles and preview tickets. Track outstanding cleanup separately. A retained file grants no access.</td>
+</tr>
+<tr>
+<td data-label="Decision">Defer universal history</td>
+<td data-label="Required behaviour">Recover current state only. A missing reply leaves the caller’s historical outcome unknown. Never resend an ambiguous operation automatically or restore a live grant.</td>
+</tr>
+<tr>
+<td data-label="Decision">One cooperating writer</td>
+<td data-label="Required behaviour">The synthetic parent waits for actual child exit before a successor starts. Polyp is the intended supervisor. Cross-process exclusion and supervisor-loss recovery remain untested.</td>
+</tr>
+<tr>
+<td data-label="Decision">Local worker loss</td>
+<td data-label="Required behaviour">Use disposable Windows stores and synthetic input. Exclude power loss, competing writers, production migration, physical erasure, live permissions and deployment.</td>
+</tr>
+</tbody></table>
+<h2>Why a catalog</h2>
+<p>A failure in north blocked a healthy south in the <a href="#recovery">accepted recovery experiment</a>. A separate catalog could make directory eligibility decidable while one run remains unavailable. Preserving per-run storage also retains the current isolation of identifiers, indexes and deletion. A single database remains the alternative if the catalog introduces too many transitions or the availability benefit cannot be demonstrated.</p>
+<p>The catalog owns full scope identities, immutable file bindings, lifecycle, the shared clock and cleanup obligations. One catalog transaction handles time and the complete due set before dispatch, including a well-formed request that receives a domain denial. Each run owns its full plan, outcomes, original parts, seals, closure, generation and publication. A new run stays unavailable until its initialized identity and plan agree with the catalog. Treat an untrusted catalog as a directory-wide failure. Never recreate missing evidence to satisfy a lookup.</p>
+<p>Catalog and run commits are separate. A failed run transaction cannot undo committed expiry, and a committed publication cannot prove the caller received a reply. The <a href="../experiments/e3.6a/catalog.mjs">catalog schema</a> requires <code>cleanup = 1</code> for every retired scope. The prototype records pending cleanup but cannot mark it complete while retaining the tombstone. Reclamation is deferred to E3.8. See the <a href="#storage">storage comparison</a>.</p>
+<h2>Parallel work and acceptance</h2>
+<p>OmO built the <a href="../experiments/e3.6a/main.mjs">E3.6a adapter</a>. Independent Codex froze <a href="../verification/e3.6b/index.html">E3.6b</a> against the public test interface without seeing the implementation. Both worked from separate copies of commit <code>2a42052868d2ae3a39f20c356b8b4929623b82e9</code>. The coordinator assembled the two packages, checked the source bytes and ran the following checks on a fresh export. The independent reviewer subsequently reproduced these results and found a failure outside those scenarios.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Check"><a href="../verification/catalog/shared/summary.json">Seven shared schedules</a></td>
+<td data-label="Observation">The reference completed 475 exchanges in 14 workers. These are the common cases within the prototype plan.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/catalog/trial/summary.json">28 prototype schedules</a></td>
+<td data-label="Observation">All matched. The parent observed 66 starts and exits, 1,424 requests, 1,398 replies, 13 deliberate interruptions and 13 classified refusals. It captured 108 SQLite views.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/catalog/trial/missing.jsonl">Local fault</a> and <a href="../verification/catalog/trial/rollback.jsonl">rollback</a></td>
+<td data-label="Observation">The worker refused the damaged run or confirmed rollback. A fresh south grant allowed an exact read and citation verification. Old authority failed.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/catalog/trial/global-ambiguous.jsonl">Shared ambiguity</a></td>
+<td data-label="Observation">The replacement fixture closed service but could fail before the row-count check. E3.6c separately confirmed refusal with two sealed headers in a real WAL catalog. Across the three global faults, six attempts ended with the expected catalog diagnostic and no reply.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/catalog/trial/initialized.jsonl">Creation</a></td>
+<td data-label="Observation">An interrupted reservation or initialized run stayed unavailable while south remained useful. After activation, a new grant could open the run even though the caller missed the original reply.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/catalog/trial/denied-catalog-before.jsonl">Before expiry commit</a> and <a href="../verification/catalog/trial/denied-catalog-after.jsonl">after</a></td>
+<td data-label="Observation">With a greeting, a denied rebuild and a valid rebuild, the held views showed either tick 1 with both scopes live or tick 10 with both retired. C remained usable. The catalog commit alone never advanced C’s generation.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/catalog/trial/rebuild-after.jsonl">Publication</a> and <a href="../verification/catalog/trial/ticket-after.jsonl">ticket use</a></td>
+<td data-label="Observation">Reopening showed the committed generation. A missing reply stayed historically unknown. Old previews failed after reattachment. No operation was replayed automatically.</td>
+</tr>
+</tbody></table>
+<p>The independent checker’s calibration accepted 12 valid controls and rejected 55 invalid ones. Eight further checks rejected altered records or inventories. An early control run exposed a logging error and the initial reading copy needed a margin correction. The preparation packet preserves those attempts. The coordinator also reproduced OmO’s 13 interruption points, one rollback test and 17 fault tests. These overlap with the independent cases.</p>
+<p>OmO’s builder CLI exited successfully. It reported that Windows lacked the Bun child reaper and a sandbox for memory reflection. Reflection ran unsandboxed under the automatic policy. Shutdown reached its time budget and Senpi closed one remaining timer. All 403 supplied files matched their original hashes in each workspace. These checks establish file integrity and observed test worker exits within the experiment. They provide no evidence of operating system isolation for the builder.</p>
+<h3>Where the transactions meet</h3>
+<p>The <a href="../experiments/e3.6a/catalog.mjs">catalog</a> verifies the directory identity, clock and inventory on open. It selects and retires the full due set in one transaction. It commits a new run as <code>creating</code> before initialization. Only a later activation makes the run available. The directory identity file stays beside the catalog directory. Preserve it with the database.</p>
+<p>The <a href="../experiments/e3.6a/run.mjs">run adapter</a> verifies the bundle hash and modifies a copy in memory. The <a href="../typescript/upstream/src/core/store/db.ts">upstream open routine</a> can create the database and initialize its schema before the adapter starts the outer run transaction on that same connection. File existence is not activation. The transaction covers native run state, binding and the ordered plan. Later transactions keep null exits and their reasons together. Reopening validates the existing binding, plan and capture data before writable use. E3.6c verified this modification only at the reviewed build. E3.7b proposes explicit engine ownership instead.</p>
+<p>The external parent observes process exit before starting a new worker. A held test marker identifies the worker, request, operation and boundary. The test parent checks committed rows during the pause and after exit. A missed pause, unexpected diagnostic, timeout or unrelated crash fails the test.</p>
+<h2>Coordinator measurements</h2>
+<p>The unchanged control rebuilt from its offline lockfile. Its engine SHA-256 matched the accepted build. The <a href="../verification/catalog/control/v1.json">32 frozen scenarios</a>, <a href="../verification/catalog/control/supplement.json">17 supplemental v1 scenarios</a> and <a href="../verification/catalog/control/review.json">14 strict review scenarios</a> passed all 1,304 requests on both layouts. All 63 scenario records matched. The two suites reporting wire hashes matched on every one of their 46 cases. The <a href="../verification/catalog/catalog/">prototype reports</a> retain the same case order.</p>
+<p><a href="catalog-results.html">Explore the cost comparison</a> · <a href="../verification/catalog/cost/samples.jsonl">Raw trials</a> · <a href="../verification/catalog/cost/summary.json">Medians</a></p>
+<table>
+<thead>
+<tr>
+<th>Scopes</th>
+<th>Greeting bytes via Node, reference → catalog</th>
+<th>Closed directory metadata, reference → catalog</th>
+<th>Launch through exact read, reference → catalog</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Scopes">1</td>
+<td data-label="Greeting bytes via Node, reference → catalog">470 → 0</td>
+<td data-label="Closed directory metadata, reference → catalog">463 → 28,708 B</td>
+<td data-label="Launch through exact read, reference → catalog">161.2 → 174.3 ms</td>
+</tr>
+<tr>
+<td data-label="Scopes">8</td>
+<td data-label="Greeting bytes via Node, reference → catalog">2,808 → 0</td>
+<td data-label="Closed directory metadata, reference → catalog">2,801 → 28,708 B</td>
+<td data-label="Launch through exact read, reference → catalog">153.5 → 184.9 ms</td>
+</tr>
+<tr>
+<td data-label="Scopes">32</td>
+<td data-label="Greeting bytes via Node, reference → catalog">10,824 → 0</td>
+<td data-label="Closed directory metadata, reference → catalog">10,817 → 40,996 B</td>
+<td data-label="Launch through exact read, reference → catalog">168.2 → 174.6 ms</td>
+</tr>
+</tbody></table>
+<p>At 32 scopes, closed storage increased from 5,122,625 to 5,546,020 bytes (+8.27%). Of the extra 423,395 bytes, 393,216 came from run files (32 × 12,288 bytes for this fixture) and 30,179 from directory metadata including the identity file. After expiry, both layouts denied every attachment. Run file lengths stayed unchanged even though the reference removed rows and the prototype retained them with 32 pending cleanup obligations. Length alone cannot establish what remains recoverable.</p>
+<p>Five paired trials per size yielded 15 layout comparisons (30 layout records) and 385 matched request positions. These cover 770 ordinary and 770 metered exchanges, with 440 additional expiry exchanges. In the saved trials median greetings and rebuilds took less time with the prototype at all three sizes. Launch through the first exact read took longer. In the independent replay the rebuild ordering reversed at eight scopes. Five samples per size on one Windows host cannot establish a general speed advantage.</p>
+<p>The <a href="../experiments/e3.6-cost/run.mjs">paired measurement client</a> uses separate private stores for ordinary and metered workers. It alternates launch order each round, compares every parsed reply and requires a matching exact read after fresh attachment. Each size uses a fixed two-pipe plan per scope and one 17-byte target stream. A same-tick greeting and an advancing greeting are measured separately. After the timed work, a fresh worker advances to tick 100, tries every expired scope and closes. The client measures retained file lengths and checks the catalog’s pending cleanup count.</p>
+<p>The <a href="../experiments/e3.6-cost/meter.mjs">observer</a> records successful synchronous Node file writes, requested flushes, renames, explicit SQLite transaction completions and statement reads. SQLite’s own writes and flushes occur below this interface. File lengths, including write-ahead logs, describe space at observation time. They cannot establish physical write traffic or crash durability. The startup measurement runs from launch through the first exact read and includes the attachment response and one file size sample.</p>
+<p>The first control calibration stopped because the client expected a generation from a deliberately denied rebuild. The corrected check validates the denial separately. <a href="../verification/catalog/control/calibration.json">Control calibration</a> reproduced 470, 2,808 and 10,824 bytes written through the file API for same-tick greetings at 1, 8 and 32 scopes. This calibration carries no prototype credit.</p>
+<h2>Reproduce and review</h2>
+<p>Use a fresh, short-path Windows export of <code>4b76b61dafbc0bda2dfa64f9f74a6c2d18ddddeb</code>, not the working tree. Run the blocks in order from the export root in one PowerShell session. Use Node 24.19.0, <code>python</code> pointing to Python 3.12 and the pinned npm inputs available offline. Use new output directories and stop on any failed command. The <a href="../verification/catalog/inventories.json">verified inventories</a> record the independent kit, preparation evidence and builder hashes. The <a href="../verification/catalog/sources.sha256">builder inventory</a> covers the seven prototype modules and 15 supporting inputs.</p>
+<p>All nine new JavaScript modules passed Node syntax checks. An auxiliary Bun diagnostic timed out. Its TypeScript checks exclude these JavaScript modules. Lint and type checking remain unverified. The fixture assumes cooperating processes and cannot detect rollback of the whole directory to an earlier consistent state. The observed checks cover selected stored fields and queries. They do not validate every index entry.</p>
+<p><strong>Saved records only.</strong> No build or worker is needed. The <a href="../experiments/e3.6-cost/compare.py">comparison script</a> reports rather than enforces case and wire equality. Check <code>identicalScenarioRecords</code> for all three suites and confirm 32/32 frozen and 14/14 strict wire digests match. The supplement supplies none.</p>
+<pre><code class="language-powershell">$kit = &#39;verification/e3.6b&#39;
+$pin = &#39;41ae1aab06844706b499e7f205f411a403e78d338bb971b44b6d6de13ca30269&#39;
+Get-Content verification/catalog/sources.sha256 | ForEach-Object {
+    $expected, $path = $_ -split &#39;  &#39;, 2
+    if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $expected) { throw $path }
+}
+python -B &quot;$kit/verify.py&quot; $pin --results verification/catalog/trial
+python -B &quot;$kit/verify.py&quot; $pin --results verification/catalog/shared
+python -B experiments/e3.6-cost/compare.py verification/catalog
+</code></pre>
+<p><strong>Live synthetic replay.</strong> The first three public-suite commands exercise the reference. <code>suites.mjs</code> runs those suites against the prototype. The Python kit’s <code>--control</code> run covers only the seven shared recovery schedules.</p>
+<pre><code class="language-powershell">Push-Location typescript
+npm.cmd ci --offline --ignore-scripts --no-audit --no-fund
+node build.mjs
+Pop-Location
+node conformance/run.mjs --node adapters/typescript/main.ts
+node proposals/e3.1/run.mjs v1 --node adapters/typescript/main.ts
+node verification/e3.3/run.mjs --node adapters/typescript/main.ts
+node experiments/e3.6a/suites.mjs
+node --no-warnings experiments/e3.6a/cuts.mjs
+node --no-warnings experiments/e3.6a/faults.mjs
+$root = (Get-Location).Path
+python -B &quot;$kit/selftest.py&quot; &quot;$env:TEMP/e36-cal&quot;
+python -B &quot;$kit/run.py&quot; $root &quot;$env:TEMP/e36-old&quot; --control
+python -B &quot;$kit/verify.py&quot; $pin --results &quot;$env:TEMP/e36-old&quot;
+python -B &quot;$kit/run.py&quot; $root &quot;$env:TEMP/e36-new&quot;
+python -B &quot;$kit/verify.py&quot; $pin --results &quot;$env:TEMP/e36-new&quot;
+node --no-warnings experiments/e3.6-cost/run.mjs &quot;$env:TEMP/e36-cost&quot;
+</code></pre>
+<p><strong>Separate reviewer probes.</strong> Neither block exercises I-01. For the exact setup, use the <a href="e36c-review.html">E3.6c record</a> to identify the independent report ZIP. Follow <code>report/REPRODUCE.md</code> with the original input archive and compare <code>report/evidence/tick-command.json</code> with <code>report/evidence/tick.json</code>. A successful collection command can record a failed worker.</p>
+<p>The kit observes selected rows. The reviewer separately checked stored plans, cancellation reasons and changed ASCII index rows. The kit’s <code>K7界</code> case uses the Unicode fallback, so that hit alone cannot prove native index replacement. Ticket hooks bracket wire ticket deletion after result preparation, not delivery. Offline audit alone cannot establish all stored semantics.</p>
+<p><strong>Rollback.</strong> Set the disposable experiment aside. Keep unresolved stores and original evidence. No live import, deletion of pending markers, automatic replay, Rust port or memory integration is authorized.</p>
+</section><section id="e37b"><div class="tag">10 / Assignment · On hold</div>
+<h1>E3.7b · Engine-owned TypeScript transactions</h1>
+<p class="callout"><strong>To OmO · ISSUED ON HOLD · Do not start.</strong> Codex coordinates the decision. The owner approved the E3.7a research direction. This brief grants no implementation authority.</p>
+<p><a href="#roadmap">Roadmap</a> · <a href="e37b-assignment.md">Assignment source</a> · <a href="#catalog">E3.5b decisions and E3.6 observations</a> · <a href="e36c-review.html">E3.6c record</a></p>
+<p>Use <code>research/e36-catalog-pilot</code> at <code>4b76b61dafbc0bda2dfa64f9f74a6c2d18ddddeb</code> as the frozen reference. Keep the accepted serialized TypeScript v1 adapter unchanged.</p>
+<h2>E3.6c and E3.6e reconciliation</h2>
+<p>The original attempt stopped without decisions. The <a href="e36c-review.html">completed replacement review</a> fills that gap and preserves all earlier evidence. For the frozen revision above the independent reviewer issued <strong>A REQUEST CHANGES</strong> on E3.6a and <strong>B READY WITH PREREQUISITES</strong> on readiness to propose E3.7b.</p>
+<p>The approved E3.7a research direction stands. The healthy-run recovery evidence supports a transactional directory catalog and one SQLite database per run. The shared date conversion defect blocks acceptance of this implementation. Preserve the serialized v1 control even though it shares the failure. The reviewer considers the storage tradeoff worth weighing now. Under this assignment, <strong>no formal E3.7b decision may be recorded until A passes and B permits advancement</strong>. No E3.7a work resumes.</p>
+<table><thead><tr><th>Available record</th><th>Implication for the approved direction</th></tr></thead><tbody>
+<tr>
+<td data-label="Available record">The coordinator matched <a href="../verification/catalog/catalog/v1.json">32 v1</a>, <a href="../verification/catalog/catalog/supplement.json">17 supplemental</a> and <a href="../verification/catalog/catalog/review.json">14 strict</a> scenarios. Independent Codex prepared the <a href="../verification/e3.6b/index.html">blind kit</a>. The coordinator ran the <a href="../verification/catalog/trial/summary.json">28-case replay</a>.</td>
+<td data-label="Implication for the approved direction">Retain v1 as the control. A fresh worker verified evidence in a healthy run after a <a href="../verification/catalog/trial/missing.jsonl">local failure</a>. The worker refused service under <a href="../verification/catalog/trial/global-ambiguous.jsonl">shared uncertainty</a>. Keep the transactional directory catalog and per-run SQLite as the preferred research path. Production selection remains open.</td>
+</tr>
+<tr>
+<td data-label="Available record">The <a href="../experiments/e3.6a/run.mjs">prototype</a> rewrites a pinned bundle in memory to obtain the raw connection. The <a href="../experiments/e3.6a/catalog.mjs">catalog</a> commits eligibility separately from run effects.</td>
+<td data-label="Implication for the approved direction">Move run transaction ownership into an explicit engine API. Preserve the separate catalog decision and test the gap between commits.</td>
+</tr>
+<tr>
+<td data-label="Available record"><a href="catalog-results.html">Paired measurements</a> show larger closed files and longer median startup through first read at all three tested sizes. Cleanup remained pending after retirement.</td>
+<td data-label="Implication for the approved direction">Carry storage, validation and WAL questions to E3.8. Five trials per size and JavaScript file calls cannot establish general speed or physical I/O.</td>
+</tr>
+</tbody></table>
+<h2 id="prerequisites">Prerequisites and evidence</h2>
+<p><a href="e36e-review.md">E3.6e</a> returned <strong>A PASS</strong> for the pinned E3.6d correction and <strong>B READY WITH PREREQUISITES</strong>. The correction and independent verification rows below are complete for that candidate only. Retain the separate clock check. The remaining ownership and decision rows require formal reconciliation after E3.6f. V-02 through V-05, D-01 and the inherited verifier diagnostic limitation are nonblocking.</p>
+<table><thead><tr><th>Prerequisite</th><th>Responsible party</th><th>Evidence required before advancement</th></tr></thead><tbody>
+<tr>
+<td data-label="Prerequisite">Correct I-01 and expose V-01</td>
+<td data-label="Responsible party">OmO · Complete</td>
+<td data-label="Evidence required before advancement">Separate candidate and engine hashes, delta and notices. Independent expected results must fail on the frozen pin and pass across the legal tick boundaries on the correction, preserving the full clock and publication semantics.</td>
+</tr>
+<tr>
+<td data-label="Prerequisite">Verify closure independently</td>
+<td data-label="Responsible party">Separately commissioned independent reviewer</td>
+<td data-label="Evidence required before advancement">Clean rebuild, boundary and restart observations, all public suites, recovery schedules, controls and paired costs on the identified candidate. Issue fresh A and B decisions with remaining conditions and limitations.</td>
+</tr>
+<tr>
+<td data-label="Prerequisite">Commit shared eligibility first</td>
+<td data-label="Responsible party">Codex coordinator documents the rule. Independent reviewer checks evidence.</td>
+<td data-label="Evidence required before advancement">Before dispatch, one catalog transaction advances time and retires the complete due set, including creating entries. Show both sides of that commit on greeting, denial and valid dispatch. A later local failure leaves retirement intact. Shared uncertainty stops all service.</td>
+</tr>
+<tr>
+<td data-label="Prerequisite">Keep creation unavailable until verified</td>
+<td data-label="Responsible party">Codex coordinator and independent reviewer</td>
+<td data-label="Evidence required before advancement">Record reservation, atomic local binding and ordered plan, read-back verification and separate activation. Show unavailable states before activation and fresh authorized access only after agreement. No recreation or automatic activation.</td>
+</tr>
+<tr>
+<td data-label="Prerequisite">Keep compound writes local</td>
+<td data-label="Responsible party">Codex coordinator and independent reviewer</td>
+<td data-label="Evidence required before advancement">Map each run effect to its outer commit or rollback. Show no partial bytes, seal, outcome or reason, closure, changed index or generation. Distinguish savepoint release, publication and reply.</td>
+</tr>
+<tr>
+<td data-label="Prerequisite">Leave lost replies unresolved</td>
+<td data-label="Responsible party">Codex coordinator and independent reviewer</td>
+<td data-label="Evidence required before advancement">Show current state before and after interruption, including a visible effect without delivery. No historical success inference or automatic replay.</td>
+</tr>
+<tr>
+<td data-label="Prerequisite">Keep authority process-local</td>
+<td data-label="Responsible party">Codex coordinator and independent reviewer</td>
+<td data-label="Evidence required before advancement">Show observed exit, old handles and tickets rejected, fresh validation and grant, and a one-use citation in a healthy eligible sibling after local damage.</td>
+</tr>
+<tr>
+<td data-label="Prerequisite">Separate denial from cleanup</td>
+<td data-label="Responsible party">Codex coordinator and independent reviewer</td>
+<td data-label="Evidence required before advancement">Show durable full-scope retirement, withdrawn grants, permanent refusal on reopen and a separate pending cleanup count. Retention does not imply access or erasure.</td>
+</tr>
+<tr>
+<td data-label="Prerequisite">Specify the engine boundary</td>
+<td data-label="Responsible party">Codex coordinator</td>
+<td data-label="Evidence required before advancement">Written scope gives the engine explicit ownership of connection lifetime, initialization, outer transaction, savepoints and commit or rollback. Exclude generated-text edits and raw connection escape. Implementation evidence belongs to the later exit checks.</td>
+</tr>
+<tr>
+<td data-label="Prerequisite">Reconcile the result</td>
+<td data-label="Responsible party">Codex coordinator</td>
+<td data-label="Evidence required before advancement">Bind both new decisions to the corrected revision and evidence. Check every condition against the record, resolve conflicts and record resulting readiness. An open item keeps the gate closed.</td>
+</tr>
+</tbody></table>
+<h2>Conditions for lifting the hold</h2>
+<p>Codex must record both independent decisions with their reviewed revision and evidence, reconcile any conflicts with the approved direction and document closure of every prerequisite. Decision A concerns only the candidate under review. Decision B concerns readiness to propose E3.7b. Any unresolved condition keeps the hold in force.</p>
+<table><thead><tr><th>Independent outcome</th><th>Coordinator action</th></tr></thead><tbody>
+<tr>
+<td data-label="Independent outcome">A · PASS</td>
+<td data-label="Coordinator action">Record acceptance only for the reviewed pin within the tested scope. Apply B separately.</td>
+</tr>
+<tr>
+<td data-label="Independent outcome">A · REQUEST CHANGES</td>
+<td data-label="Coordinator action">Route the findings to a separate corrective assignment and require independent re-review of the correction.</td>
+</tr>
+<tr>
+<td data-label="Independent outcome">A · INCONCLUSIVE</td>
+<td data-label="Coordinator action">Identify missing proof and await an independent determination.</td>
+</tr>
+<tr>
+<td data-label="Independent outcome">B · READY</td>
+<td data-label="Coordinator action">Prepare the formal E3.7b decision if A permits.</td>
+</tr>
+<tr>
+<td data-label="Independent outcome">B · READY WITH PREREQUISITES</td>
+<td data-label="Coordinator action">List each condition, responsible party and required proof. Verify closure and record the resulting readiness before proceeding.</td>
+</tr>
+<tr>
+<td data-label="Independent outcome">B · HOLD</td>
+<td data-label="Coordinator action">Resolve the stated blockers and obtain a revised independent readiness decision.</td>
+</tr>
+<tr>
+<td data-label="Independent outcome">Either decision absent</td>
+<td data-label="Coordinator action">Leave that decision pending. Do not infer a result from test counts or the other decision.</td>
+</tr>
+</tbody></table>
+<p>Once A passes and B permits advancement, record the formal research architecture decision, its alternatives, tradeoffs and rollback path. If the review changes the design, revise this brief before seeking approval. <strong>Only separate, explicit owner authorization of the reconciled implementation scope permits OmO to start.</strong> Even PASS and READY together leave this assignment on hold until then.</p>
+<h2>Implementation scope after authorization</h2>
+<ol>
+<li><strong>Isolate the build.</strong> Work in a disposable offline TypeScript experiment with synthetic Windows stores and one cooperating worker per directory. The parent must observe exit before replacement. Keep the candidate and its build outputs separate. Preserve the <a href="../typescript/source-pin.json">vendor pin</a>, <a href="../typescript/upstream/">source and license</a>, <a href="../typescript/NOTICE.txt">notices</a>, reference build, E3.6 candidate, kits and evidence.</li>
+<li><strong>Give the engine ownership.</strong> Implement typed operations at source level. The engine owns the run connection, outer transaction, savepoints and commit or rollback. Remove bundle editing, raw run handles, arbitrary SQL and unrestricted connection callbacks from the adapter. Keep the serialized v1 wire contract.</li>
+<li><strong>Separate create and open-existing operations.</strong> Reserve the full scope as creating, initialize its immutable binding and complete ordered plan in one run transaction, verify agreement, then activate. Existing open must validate identity and state before writable use. Refuse missing, damaged, misbound or incomplete runs without creation, migration, repair or automatic activation.</li>
+<li><strong>Commit whole effects.</strong> Each compound operation must commit or roll back all its run-local changes together. Cover the ordered plan, part bytes and offsets, stream seals and digests, command outcomes and null-exit reasons, closure, index contents and generation. Stage volatile changes, including cached generation, handles and preview tickets, until the owning outer commit succeeds. Discard staged state on failure. A released savepoint cannot publish state. If commit or rollback is uncertain, discard live state, withhold success and stop the worker.</li>
+<li><strong>Preserve directory ordering.</strong> For every valid envelope, commit the shared clock and complete due set together before dispatch, including greetings and domain denials. A later run failure leaves that directory decision intact. Permanently deny retired scopes and invalidate handles and tickets. Track cleanup separately. Withhold all service on shared uncertainty. Allow a healthy run only after proving fault locality and fresh eligibility.</li>
+<li><strong>Recover current state.</strong> A confirmed local rollback proves only that transaction’s disposition. It cannot authorize restart, undo committed expiry or restore grants. Require observed exit, fresh validation and fresh authority. Keep ambiguous outcomes unknown. Never replay automatically or revive preview tickets.</li>
+</ol>
+<h2>Required exit evidence</h2>
+<table><thead><tr><th>Check</th><th>Passing evidence</th></tr></thead><tbody>
+<tr>
+<td data-label="Check">Contract</td>
+<td data-label="Passing evidence">Match all 63 scenarios and 1,304 requests across the three unchanged suites. Preserve exact expected replies, reachability, existing exclusions and rejection behavior. Retain the independent high-tick regression separately. Explain any divergence and stop on a mismatch.</td>
+</tr>
+<tr>
+<td data-label="Check">Recovery</td>
+<td data-label="Passing evidence">The <a href="../verification/e3.6b/run.py">frozen runner</a> pins the old entry and bundle. Freeze a separate harness with its own manifest and explicit candidate engine and entry hashes. Leave the original kit and its pins intact. Map every <a href="../verification/e3.6b/recipes.json">recipe</a> one-to-one and document the harness diff. Preserve all 28 schedules, including seven shared controls, 13 forced stops and 13 classified refusals. Retain the 66 worker starts and exits, 1,424 requests and 1,398 expected replies. Account for every worker, request, reply and committed view before, during and after interruption.</td>
+</tr>
+<tr>
+<td data-label="Check">Direct tests</td>
+<td data-label="Passing evidence">Correlate source locations with observed rows and live state. Prove create/open separation, complete plan persistence, post-mutation rollback, outer commit failure after savepoint release and no early memory publication. Interrupt reservation, initialization and activation. Exercise both sides of expiry, rebuild and ticket consumption. Show exact healthy-run bytes and citation verification after a local failure, plus refusal on shared damage.</td>
+</tr>
+<tr>
+<td data-label="Check">Negative controls and diagnostics</td>
+<td data-label="Passing evidence">Preserve all existing positive and negative controls. Demonstrate detection of partial expiry, leaked staged state, wrong PID, missed hooks, false refusals and altered evidence. Require the expected diagnostic, exit and output for each failure. An unrelated crash earns no credit. Run syntax, type and lint checks that cover the changed files. Capture commit, rollback and uncertain outcomes as distinct diagnostics. Report skips, timeouts and unavailable checks separately.</td>
+</tr>
+</tbody></table>
+<p>Freeze a reproducible candidate for independent review. Include source and dependency hashes, commands, tool versions, offline build instructions, transaction boundaries, test-to-requirement mapping, raw sanitized traces, failures, limitations and a SHA-256 inventory. Verify the inventory and reproduce from a clean export.</p>
+<p><strong>Stop</strong> on input drift, an unobservable boundary, unexplained ambiguity, failed checks or any need to weaken a test. Preserve affected stores and traces and report the blocker to Codex. On completion, stop at handoff. Leave optimization, reclamation, portable recovery and any single-database comparison to E3.8. Exclude Rust implementation, Polyp integration, memory, live migration, publication and deployment.</p>
 </section><footer><span>reef-context · Research documentation</span><a href="#guide">Back to top</a></footer></main></body></html>

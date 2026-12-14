@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" style="background:#09141d;color:#dee8ef;color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="dark only">
+<meta name="theme-color" content="#09141d">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reef context · E3.4c independent review</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;color-scheme:only dark;background:#09141d;color:#dee8ef}
+body{font:17px/1.5 "Segoe UI",Arial,sans-serif;word-wrap:break-word;overflow-wrap:anywhere}
+main,section,header,footer{display:block}main{width:92%;max-width:950px;margin:auto;padding:2.3em 0 3em}
+header{border-top:4px solid #72d9c5;padding-top:.95em}
+h1,h2,h3{line-height:1.2;color:#edf5fa;margin:.5em 0;letter-spacing:-.022em}h1{font-size:2.25em}h2{font-size:1.48em}h3{font-size:1.12em}
+.kicker{font-size:.8em;color:#94e0d0;letter-spacing:.12em;text-transform:uppercase;font-weight:650}
+p{margin:.55em 0 .95em}.fine,footer{font-size:.9em;color:#b4c7d5}
+.box,blockquote{background:#102b32;border-left:4px solid #6adfc5;border-radius:0 8px 8px 0;padding:.92em 1.18em;margin:1em 0}
+.box strong{color:#8ce6cd}.next{background:#13273d;border-color:#87bdfa}.next strong{color:#b2d4ff}
+section,footer{border-top:1px solid #355063;margin-top:1.55em;padding-top:1em}
+table{border-collapse:collapse;background:#122332;width:100%;font-size:.93em;margin:1em 0}
+th,td{background:#122332;text-align:left;vertical-align:top;padding:.62em .72em;border-bottom:1px solid #355064}
+th{background:#1b3345;color:#e7f2f9}td:first-child{color:#a0ddcf}
+pre,code{font:.91em/1.5 Consolas,monospace;background:#102231;color:#c6e5fa;word-break:break-all;overflow-wrap:anywhere}
+code{padding:.08em .14em}pre{white-space:pre-wrap;padding:.82em;border:1px solid #324b5d}
+.warn{color:#ffce96}.tag{font-weight:bold;color:#9bdfcc}blockquote{background:#152a37;border-color:#92c5ed;color:#e1f0f9}
+@media(max-width:610px){body{font-size:15px}main{padding-top:1.3em}h1{font-size:1.85em}td,th{padding:.48em .37em;font-size:.94em}}
+@page{margin:0;background:#09141d}
+@media print{*{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}html,body,main{background:#09141d!important;color:#dee8ef!important}main{padding:12mm;width:100%;font-size:11pt}h2,h3{break-after:avoid}tr,.box,blockquote,pre{break-inside:avoid}}
+</style>
+</head>
+<body style="background:#09141d;color:#dee8ef">
+<main>
+<header>
+<div class="kicker">Reef context &nbsp; / &nbsp; E3.4c &nbsp; / &nbsp; Independent verdict</div>
+<h1>What a restart can establish</h1>
+<p class="fine">13 December 2026 &nbsp; · &nbsp; Reviewed export <code>e26034d522b8574338f49c8f6ad734d01dbc1c2a</code><br>Windows · Serialized synthetic fixtures · Node 24.19.0 · Python 3.12.14</p>
+<div class="box"><strong>A &nbsp; Accept E3.4b within scope.</strong> All 20 reported interruptions reproduced. A separate controller witnessed the same 20 boundaries in fresh workers. All 1,046 acknowledged exchanges matched. No blocking defect or required implementation correction was found.</div>
+<div class="box next"><strong>B &nbsp; Ready for the architecture decision.</strong> The findings establish where the current stores can disagree. The owner can now decide the required availability boundary and whether callers need historical operation answers. No storage design or release is approved here.</div>
+</header>
+<section>
+<h2>What the evidence supports</h2>
+<blockquote><strong>Proposed decision wording.</strong> Accept the serialized E3.4b observations as the recovery baseline. SQLite can expose a new generation while the adapter still records the previous one. A completed rename can permit startup before the caller receives a reply. A partial expiry sweep can leave another run apparently healthy while directory-wide work remains unresolved. Keep ambiguous operation outcomes unknown.</blockquote>
+<p><strong class="warn">High impact if broader availability is required.</strong> A duplicate code insertion forced a rollback in north. South’s selected rows stayed unchanged. The pending marker persisted. Attach attempts for healthy south and then north both failed at startup. Before claiming independent availability, demonstrate that the shared clock and every due retirement can be resolved safely. The observed refusal is consistent with the current scope.</p>
+<p><strong>Historical answers need separate evidence.</strong> A healthy repeated rebuild advanced generation from 1 to 2. The earlier release ticket failed after a fresh grant. A new preview released the cited bytes once. Any future historical answer must bind a specific request to its effect and preserve the requirement for fresh authority.</p>
+</section>
+<section>
+<h2>Independent interruption checks</h2>
+<p>The unchanged checker accepted 20 projections. The fresh run matched all 49 inventoried output files after disregarding process ID values alone. Five files were byte-identical. I then drove the pinned adapter from Python with a separate parent and WAL reader. This second pass used the supplied pause hook and synthetic requests. It checked live child identity, exact event sequence, scope and transaction phase, then compared the held, exited and twice-reopened views. The two passes used distinct stores.</p>
+<table>
+<thead><tr><th>Boundary</th><th>What the outside reader established</th></tr></thead>
+<tbody>
+<tr><td>Initialization and capture</td><td>Initial directory creation preceded both files. A run state row preceded plan and capture tables. Two first opens produced empty unsealed streams. The second part survived with a saved count of one. A native null exit alone could not identify cancellation.</td></tr>
+<tr><td>Publication and metadata</td><td>Before commit the reader saw pending generation 1. After commit it saw ready generation 2 and one skipped source. A flushed generation-2 marker still blocked startup. Only rename exposed a new published snapshot and allowed both cold starts.</td></tr>
+<tr><td>Release and retirement</td><td>Ticket presence changed across deletion with identical stored observations. The two retirement edges retained or removed original rows as expected. Neither interrupted release emitted bytes.</td></tr>
+<tr><td>Mixed expiry</td><td>After A retired, B remained live. After B retired, C stayed ready at generation 1. C’s native tick reached 10 before its commit. Its generation reached 2 afterward. The saved directory tick stayed 1 in all six interrupted schedules.</td></tr>
+</tbody></table>
+<p>Per matrix, 94 setup replies matched. One stop preceded any request. None of the 19 interrupted requests returned a complete reply. Of 40 empty-input starts, two failed on missing metadata, 36 refused an unfinished exchange and two opened cleanly after rename. An EOF opening tests initialization only. It cannot establish a later attach, client receipt or successful recovery.</p>
+<p class="fine">Source anchors in experiments/e3.4b/ include preload.mjs lines 26, 66 and 109, trial.mjs lines 54–78, observe.mjs lines 17 and 128, and controls.mjs lines 26, 75 and 112. The appended case crossed the outer capture savepoint release. The other SQL stops used COMMIT.</p>
+</section>
+<section>
+<h2>Controls and acknowledged state</h2>
+<p>All 12 uninterrupted schedules agreed with and without instrumentation on stdout and selected facts. At tick 10 a greeting, a genuine denied rebuild and a valid rebuild each retired both expired runs and saved tick 10. Only the valid rebuild advanced C. The wrong-scope stop remained inconclusive despite two real refusals. The missed stop also remained inconclusive.</p>
+<p>Five paired histories matched on selected native facts while differing in names, absent pipes, unmaterialized order, unknown versus cancelled outcomes or global time. The sixth pair exposed order in materialized stream IDs. This establishes ambiguity only for the examined projections.</p>
+<table>
+<thead><tr><th>Independent Python pass</th><th>Requests</th><th>Expected rejections</th><th>DB reads</th><th>Restarts / kills</th></tr></thead>
+<tbody>
+<tr><td>Frozen v1 · 32 cases</td><td>761</td><td>85</td><td>773</td><td>16 / 5</td></tr>
+<tr><td>Supplement · 17 cases</td><td>285</td><td>7</td><td>264</td><td>10 / 3</td></tr>
+</tbody></table>
+<p>A separate client recomputed every parsed reply and state digest between requests, using the sealed supplemental fixture expander. All 49 case hashes matched. The state comparison covers mappings, command rows, closure, retirement, readiness, generations, skips, original part positions, lengths, digests and seals. Native clock bounds were checked separately. The ledger omits the native clock and full search index.</p>
+<p><span class="tag">Low severity · wording only.</span> In docs/recovery.md line 56, use “14 negative checks” in place of “14 altered observations.” Some checks assert a false interpretation of unchanged evidence, including the clock and repeat cases in negative.mjs lines 80–84. No result changes. Seven coordinator trace mutations, seven state mutations and eight additional independent trace alterations were rejected in separate checks.</p>
+</section>
+<section>
+<h2>What the cost trial measured</h2>
+<p>All 355 paired calls across 15 pairs matched on the recorded non-timing fields. I checked the final selected facts in all 30 stores and recalculated the medians. Each additional idle scope added 334 snapshot bytes for this fixture. A same-tick greeting requested two flushes and one rename with zero counted SQLite query calls.</p>
+<table>
+<thead><tr><th>Scopes</th><th>Snapshot / total written</th><th>Greeting median</th><th>Cold attach median</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>463 / 470 B</td><td>3.21 ms</td><td>165.05 ms</td></tr>
+<tr><td>8</td><td>2,801 / 2,808 B</td><td>2.90 ms</td><td>172.67 ms</td></tr>
+<tr><td>32</td><td>10,817 / 10,824 B</td><td>3.47 ms</td><td>165.48 ms</td></tr>
+</tbody></table>
+<p class="fine">Fresh plain-worker medians include local IPC. Each size had five paired rounds. Timing differed from the published run and supports no latency trend. The meter counts JavaScript calls, including get, all and iterate. It cannot measure physical disk traffic. See experiments/e3.4b-observer/cost.mjs lines 15–106, meter.mjs lines 15–32 and state.mjs lines 108–145.</p>
+</section>
+<section>
+<h2>Scope, provenance and reproduction</h2>
+<p>The packet digest and all 531 inventory entries matched. The export contains 399 files. Of 299 baseline files, five documentation or Git attribute files changed. All eight frozen kit files matched the independent seal. The engine rebuilt to its pin. The source ZIP digest and Git ancestry could not be independently reconstructed from the extracted tree. The verdict applies to the supplied bytes.</p>
+<p>The original calibration retained a shared-object test failure. The earlier cost setup used an invalid code query, READY, then corrected the fixture to READY7. Both are documented preliminary issues. All 14 formal replay steps passed. The six earlier publication cuts reproduced their saved results. Unresolved experimental stores remain isolated. This review covers forced local worker loss, selected database facts and measured calls. It leaves power loss, competing writers, automatic recovery, historical replay, live authority and deployment untested.</p>
+<p>Place the review folder beside packet.zip under a short private path. Run the following from the review folder using an existing offline npm cache and Python assertions enabled. Keep all four new directories outside the sealed review folder and retain their stores. The standalone page also works as <code>docs/e34c-review.html</code>.</p>
+<pre>python -B verify.py
+python -B replay.py ../packet.zip ../job
+python -B barriers.py ../job ../ledger
+python -B cuts.py ../job ../outside
+python -B collect.py ../job ../ledger ../outside ../results</pre>
+<p class="fine">The companion packet contains the scripts and compact evidence. The project’s own replay commands remain in docs/recovery.md. Exact trace records are under verification/recovery/observations and controls. All digests below use SHA-256.</p>
+<pre>Packet  eedc45f03ca014aa4dbab2271b8ad9f23ed0790d18917eb93d2e006b14725c8c
+Kit     c4856e94bf3248ce65fe032bd3ae458af261349c16a51faa49ee671d118cca12
+Engine  0a9b2ab0b4e8f0ebd7d9564c370eb45fd93dda57d4a45b91f0fb648c7e7bc4d3
+Cuts    36681a74737c2bcbeeb403f0dafe0d4fd03e43835b25583ff0c262e931243f9e
+Ledger  a9b5037d72922658bcfc9aeced6bd22c54859444091892ba8f233069df062137</pre>
+</section>
+<footer>Independent E3.4c handoff · Serialized synthetic scope · No design selection</footer>
+</main>
+</body>
+</html>
+

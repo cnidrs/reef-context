@@ -1,0 +1,329 @@
+{
+  "kind": "MODEL ONLY",
+  "ok": true,
+  "canonicalCases": 20,
+  "variationCases": 20,
+  "canonicalSHA256": "3063ee6215d53ed869827858a620b03a56672db611407b014fda0fadf47022a6",
+  "rowFaults": 66,
+  "secondWitnessFaults": 13,
+  "rowDetections": [
+    {
+      "test": "init-dir wireTick 0",
+      "detected": "snapshot-tick"
+    },
+    {
+      "test": "init-dir marker 'pending'",
+      "detected": "marker"
+    },
+    {
+      "test": "begin-state after.A.commands 1",
+      "detected": "visibility-commands"
+    },
+    {
+      "test": "begin-state after.A.parts None",
+      "detected": "integer"
+    },
+    {
+      "test": "first-open after.A.parts 1",
+      "detected": "visibility-parts"
+    },
+    {
+      "test": "empty-open after.A.index 'ready'",
+      "detected": "visibility-index"
+    },
+    {
+      "test": "cancel-row after.A.commands 1",
+      "detected": "visibility-commands"
+    },
+    {
+      "test": "appended after.A.parts 1",
+      "detected": "visibility-parts"
+    },
+    {
+      "test": "appended after.A.index 'ready'",
+      "detected": "visibility-index"
+    },
+    {
+      "test": "appended before.A.parts 0",
+      "detected": "append-setup"
+    },
+    {
+      "test": "rebuild-before after.A.generation 2",
+      "detected": "visibility-generation"
+    },
+    {
+      "test": "rebuild-after after.A.generation 1",
+      "detected": "visibility-generation"
+    },
+    {
+      "test": "rebuild-after after.A.index 'pending'",
+      "detected": "visibility-index"
+    },
+    {
+      "test": "rebuild-before before.A.generation 0",
+      "detected": "publication-setup"
+    },
+    {
+      "test": "rebuild-after after.A.parts True",
+      "detected": "integer"
+    },
+    {
+      "test": "rebuild-before after.A.generation 1.0",
+      "detected": "integer"
+    },
+    {
+      "test": "flushed marker 'pending'",
+      "detected": "marker"
+    },
+    {
+      "test": "flushed disposition 'opened'",
+      "detected": "startup"
+    },
+    {
+      "test": "renamed marker 'snapshot'",
+      "detected": "marker"
+    },
+    {
+      "test": "renamed disposition 'refused'",
+      "detected": "startup"
+    },
+    {
+      "test": "renamed restarts.1.exit 1",
+      "detected": "cold-exit"
+    },
+    {
+      "test": "release-before reply True",
+      "detected": "reply"
+    },
+    {
+      "test": "release-after after.A.commands 0",
+      "detected": "visibility-commands"
+    },
+    {
+      "test": "release-after after.A.parts 0",
+      "detected": "visibility-parts"
+    },
+    {
+      "test": "retire-before after.A.retired True",
+      "detected": "visibility-retired"
+    },
+    {
+      "test": "retire-after after.A.parts 1",
+      "detected": "visibility-parts"
+    },
+    {
+      "test": "retire-after after.A.commands 1",
+      "detected": "visibility-commands"
+    },
+    {
+      "test": "retire-after after.A.generation 0",
+      "detected": "visibility-generation"
+    },
+    {
+      "test": "sweep-A after.B.retired True",
+      "detected": "retirement-order"
+    },
+    {
+      "test": "sweep-B after.B.retired False",
+      "detected": "retirement-order"
+    },
+    {
+      "test": "sweep-B after.C.generation 2",
+      "detected": "visibility-generation"
+    },
+    {
+      "test": "sweep-pre after.C.generation 2",
+      "detected": "visibility-generation"
+    },
+    {
+      "test": "sweep-post after.C.generation 1",
+      "detected": "visibility-generation"
+    },
+    {
+      "test": "sweep-post after.C.parts 2",
+      "detected": "visibility-parts"
+    },
+    {
+      "test": "sweep-A wireTick 10",
+      "detected": "sweep-clock"
+    },
+    {
+      "test": "hello-A op 'rebuild'",
+      "detected": "operation"
+    },
+    {
+      "test": "reject-A op 'hello'",
+      "detected": "operation"
+    },
+    {
+      "test": "reject-A after.C.retired True",
+      "detected": "retirement-order"
+    },
+    {
+      "test": "sweep-A before.C Ellipsis",
+      "detected": "scope"
+    },
+    {
+      "test": "sweep-B after.B Ellipsis",
+      "detected": "scope"
+    },
+    {
+      "test": "hello-A before.A.parts 0",
+      "detected": "sweep-setup"
+    },
+    {
+      "test": "sweep-pre before.C.index 'pending'",
+      "detected": "target-setup"
+    },
+    {
+      "test": "sweep-post after.A.retired 1",
+      "detected": "retired-flag"
+    },
+    {
+      "test": "sweep-post after.A.commands Ellipsis",
+      "detected": "missing-snapshot-field"
+    },
+    {
+      "test": "init-dir reached False",
+      "detected": "barrier"
+    },
+    {
+      "test": "release-after reached 1",
+      "detected": "barrier"
+    },
+    {
+      "test": "retire-before forced False",
+      "detected": "worker-stop"
+    },
+    {
+      "test": "reject-A reply 0",
+      "detected": "reply"
+    },
+    {
+      "test": "flushed wireTick None",
+      "detected": "snapshot-tick"
+    },
+    {
+      "test": "renamed wireTick -1",
+      "detected": "snapshot-tick"
+    },
+    {
+      "test": "appended marker 'other'",
+      "detected": "marker"
+    },
+    {
+      "test": "hello-A restarts []",
+      "detected": "cold-count"
+    },
+    {
+      "test": "sweep-A restarts.0.exit 0",
+      "detected": "cold-exit"
+    },
+    {
+      "test": "sweep-B restarts.1.exit True",
+      "detected": "cold-exit-type"
+    },
+    {
+      "test": "release-before restarts.1.stdoutBytes 1",
+      "detected": "cold-stdout"
+    },
+    {
+      "test": "release-before disposition 'inconclusive'",
+      "detected": "startup"
+    },
+    {
+      "test": "cancel-row before Ellipsis",
+      "detected": "missing-field"
+    },
+    {
+      "test": "B retired before A",
+      "detected": "retirement-order"
+    },
+    {
+      "test": "duplicate trial",
+      "detected": "duplicate-case"
+    },
+    {
+      "test": "missing trial",
+      "detected": "missing-case"
+    },
+    {
+      "test": "bad JSON",
+      "detected": "json"
+    },
+    {
+      "test": "empty line",
+      "detected": "json"
+    },
+    {
+      "test": "bad encoding",
+      "detected": "utf8"
+    },
+    {
+      "test": "array",
+      "detected": "row"
+    },
+    {
+      "test": "duplicate nested key",
+      "detected": "duplicate-key"
+    },
+    {
+      "test": "non-finite number",
+      "detected": "number"
+    }
+  ],
+  "secondWitnessDetections": [
+    {
+      "test": "pipe-order",
+      "detected": "pipe-order"
+    },
+    {
+      "test": "pipe-membership",
+      "detected": "pipe-membership"
+    },
+    {
+      "test": "command-name",
+      "detected": "command-name"
+    },
+    {
+      "test": "required-flag",
+      "detected": "required-flag"
+    },
+    {
+      "test": "omitted cancellation",
+      "detected": "cancellation"
+    },
+    {
+      "test": "swapped binding",
+      "detected": "scope-binding"
+    },
+    {
+      "test": "denial clock",
+      "detected": "global-tick"
+    },
+    {
+      "test": "rebuild deduplicated",
+      "detected": "repeat-generation"
+    },
+    {
+      "test": "wrong part count",
+      "detected": "part-count"
+    },
+    {
+      "test": "same bytes split differently",
+      "detected": "part-boundary"
+    },
+    {
+      "test": "changed acknowledged bytes",
+      "detected": "part-content"
+    },
+    {
+      "test": "partial called complete",
+      "detected": "sweep-claim"
+    },
+    {
+      "test": "unrelated startup crash",
+      "detected": "refusal-reason"
+    }
+  ]
+}

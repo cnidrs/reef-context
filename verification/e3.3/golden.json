@@ -1,0 +1,92 @@
+{
+  "required": {
+    "01-all-open": {
+      "requests": 22,
+      "restarts": 1,
+      "kills": 1,
+      "sha256": "824430d32ef4eb4af79a399734c2367d69b7c480b4077ba8bee76e062b14b83f"
+    },
+    "02-mixed-order": {
+      "requests": 20,
+      "restarts": 1,
+      "kills": 1,
+      "sha256": "8e2ce088ce01892b5df7d1b006a35b70034aad721a00e8b771cdab9ff40eca23"
+    },
+    "03-append-cut": {
+      "requests": 37,
+      "restarts": 2,
+      "kills": 1,
+      "sha256": "f75cb741b8c04cad154008f1004a4fae35a81fb14532b0c0d46a321ff3fffb24"
+    },
+    "04-publish-first": {
+      "requests": 13,
+      "restarts": 0,
+      "kills": 0,
+      "sha256": "b34ab5c6678b2eff7524673cecb419ba7b37c29630506756cd939685df30cb75"
+    },
+    "05-capture-first": {
+      "requests": 13,
+      "restarts": 0,
+      "kills": 0,
+      "sha256": "c67e75a91448ebe5e91ee196453c889c0e2c19c8a6dda9145815930721f5bfd9"
+    },
+    "06-peer-epoch": {
+      "requests": 20,
+      "restarts": 0,
+      "kills": 0,
+      "sha256": "be9e6ef53ed1bb162b4a96b978e80c2d74d64966077eb7f1d84c7647d4f69e40"
+    },
+    "07-rejected-rebuild": {
+      "requests": 17,
+      "restarts": 1,
+      "kills": 1,
+      "sha256": "a1c4f48bfabe82191c203322ed99a39e2cceedc1f7dc17f1da2f1165b1214522"
+    },
+    "08-rejected-pending": {
+      "requests": 16,
+      "restarts": 1,
+      "kills": 1,
+      "sha256": "3366270e9954a78af96c6dcd0600f95c38445fc4984f4d69b91c369bc671fc0f"
+    },
+    "09-twins": {
+      "requests": 31,
+      "restarts": 0,
+      "kills": 0,
+      "sha256": "8fe3e2cb8d181c6451fdd9ff37384b702d5385d2a30a5014b9d4af730fbf3200"
+    },
+    "10-ack-boundaries": {
+      "requests": 20,
+      "restarts": 2,
+      "kills": 2,
+      "sha256": "4b7f04a4c74167d7526a36afdb9b171aaf926c72ffdd68089b25783fd53eb60c"
+    },
+    "11-encoding": {
+      "requests": 13,
+      "restarts": 0,
+      "kills": 0,
+      "sha256": "0c15c5e10f6ae66167ff63167e766635bcbfa23d4e4f64bd949cc4be0bab40a8"
+    },
+    "12-dense-sibling": {
+      "requests": 14,
+      "restarts": 0,
+      "kills": 0,
+      "sha256": "7af58ca7d8f97cf41fe3862990aabfec32858a4f65d089f1f09407ad6f20450a"
+    },
+    "13-no-rows": {
+      "requests": 9,
+      "restarts": 1,
+      "kills": 0,
+      "sha256": "1f934b2d335cf366e2cd19b7ab1311f745a61d895b96214f2b0fba0b8bba6f71"
+    },
+    "14-late-source": {
+      "requests": 13,
+      "restarts": 0,
+      "kills": 0,
+      "sha256": "77547a076a8a835c999658d29c6c7e82a92164618610f9856d89fd63d2a43c8f"
+    }
+  },
+  "optional": {
+    "ready": "1c86eeaebf125d7c3c8cebab0e68502a2835c878c6842364dc691fabb75373be",
+    "pending": "e99fee15ece7c9af66327290b5869e29dddc9596d80d6859c178a1494d904c84"
+  }
+}

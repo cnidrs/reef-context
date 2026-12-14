@@ -1,0 +1,10 @@
+{
+  "sha256": {
+    "receipt-first.json": "a19cf6036f036c2e2a51f3cc1bd8f2c6ff3d93204810968c07872ce43fa7a86e",
+    "interface.json": "014a6d6bd99ba5df67421521d08f9f7af17097873889c624927314c26dd7a1e9",
+    "baseline-density.json": "475ef1cff57002683c2858de6159a70245a8672975fb123f2dc6a29f62801fc6",
+    "density.json": "c79a68a5ee2e7f21e8e80dc0ddfd2b63ed9274c41d5e5e6a3f3aaaacfcedb402",
+    "e23.json": "a48f9aeb432c30270f74dda5c7701ae733a71837222c75ee7a6b07463a263ed3",
+    "gates.json": "0d0ae5b686cf7bb024c2f1f3246caba4053e0cc0de632dd9a8ff51c99ecceb3b"
+  }
+}

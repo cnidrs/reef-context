@@ -1,0 +1,10 @@
+{
+  "adapters/typescript/evidence.ts": "9823176b1036040e1e5ae616cf0043d9027cceccf72ae94529378047e8991ce9",
+  "adapters/typescript/main.ts": "7e9ec38a7e187d279bbe6b9405a642688eb014accfc422669bd2c8c6c1014fe4",
+  "adapters/typescript/search.ts": "44a4227f28e1051e6fb02b9538c2b1185508d2ef039efb1b55f5774445e52a8a",
+  "adapters/typescript/service.ts": "45cf3475ff2742947d7df9f61241f70ad00db7e19f9554f8bb35985c07450fb7",
+  "adapters/typescript/store.ts": "8bfb3e91d1ca9df739cd5b0da5c12f7b61331846e06bd1d62c2c9e1908dc85cd",
+  "adapters/typescript/tsconfig.json": "b20b9204939aa215d14d485652d48a657e3a6bf72fe3d09e62f0a875380a28d4",
+  "adapters/typescript/wire.ts": "608cb65e1e0436c6264018d361502af3b9b02481389cde6c1fb3d725297e391d",
+  "conformance/profile.json": "116cdbe2fc341d0c22efb0f46bd5b5fd8407e497c21664bc490d0d46bb7aa908"
+}

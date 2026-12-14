@@ -1,6 +1,25 @@
 * text=auto eol=lf
 # Preserve byte-for-byte pinned inputs and conformance manifests.
 conformance/** -text
+proposals/e3.1/** -text
+# Preserve captured stdout, including CRLF from the Windows Python clients.
+verification/e3/observations/** -text whitespace=cr-at-eol
+verification/publication/observations/** -text whitespace=cr-at-eol
+verification/e3.3/** -text
+# Keep the independent kit's exact terminal lines and Windows reports.
+verification/e3.4b/** -text whitespace=-blank-at-eof
+verification/recovery/** -text
+verification/recovery/independent/** -text whitespace=cr-at-eol
+# Preserve the independent E3.6b kit and the original recorded event streams.
+verification/e3.6b/** -text whitespace=cr-at-eol,-blank-at-eof
+verification/e3.6d/** -text whitespace=cr-at-eol,-blank-at-eof
+verification/e36-clock/independent/** -text whitespace=cr-at-eol,-blank-at-eof
+verification/e36-clock/EXPECTED.md -text
+verification/e36-clock/clock.py -text
+verification/e36-clock/boundary.json -text
+verification/e36-clock/*.sha256 -text
+verification/e32a/engine-e36d.test.mjs -text
+verification/catalog/** -text whitespace=cr-at-eol
 typescript/** -text
 experiments/** -text
 *.png binary

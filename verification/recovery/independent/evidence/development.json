@@ -1,0 +1,13 @@
+{
+  "phase": "blind preparation",
+  "attempt": 1,
+  "command": "python -B kit/selftest.py",
+  "exit": 1,
+  "kind": "invalid control construction",
+  "case": "first-open",
+  "diagnostic": "escaped-or-wrong-reason, first-open after.A.parts 1, no issues",
+  "expected": "visibility-parts",
+  "finding": "The in-memory model shared one object for before and after. Changing after also changed before, so this was not a one-sided fault.",
+  "change": "Copy before and after separately before mutation. Leave the comparison rule intact. Rerun the entire calibration.",
+  "candidateAccess": false
+}

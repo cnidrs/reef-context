@@ -1,0 +1,98 @@
+{
+  "firstPublication": {
+    "ok": {
+      "generation": 1
+    }
+  },
+  "partialSearch": {
+    "generation": 1,
+    "limited": false,
+    "skipped": [
+      {
+        "slot": 0,
+        "pipe": "err",
+        "reason": "open"
+      }
+    ],
+    "hits": [
+      {
+        "scope": {
+          "principal": "test-editor",
+          "project": "harbor",
+          "run": "repair",
+          "visit": "delta",
+          "revision": "n7"
+        },
+        "slot": 0,
+        "pipe": "out",
+        "start": 5,
+        "end": 10,
+        "sha256": "3b04e409684a700614122afddaf3d9348e5f63b39104b57f6ed749c7f8fac489"
+      }
+    ],
+    "status": "partial"
+  },
+  "receipt": {
+    "plan": [
+      {
+        "name": "verify",
+        "required": true,
+        "pipes": [
+          "out",
+          "err"
+        ]
+      }
+    ],
+    "values": [
+      null
+    ],
+    "closed": false,
+    "workload": "unknown",
+    "sources": [
+      {
+        "slot": 0,
+        "pipe": "out",
+        "state": "sealed",
+        "length": 10,
+        "sha256": "3b04e409684a700614122afddaf3d9348e5f63b39104b57f6ed749c7f8fac489"
+      },
+      {
+        "slot": 0,
+        "pipe": "err",
+        "state": "open",
+        "length": 13,
+        "sha256": "e5fc2cc0606b6ad241b86e9340b2a03f7ac7c0b58e3ecb4c342f28d42bbebae6"
+      }
+    ],
+    "evidence": "partial",
+    "generation": 1,
+    "index": "ready"
+  },
+  "bothStreamsVerified": true,
+  "sealedPublication": {
+    "generation": 2
+  },
+  "sealedSearch": {
+    "generation": 2,
+    "limited": false,
+    "skipped": [],
+    "hits": [
+      {
+        "scope": {
+          "principal": "test-editor",
+          "project": "harbor",
+          "run": "repair",
+          "visit": "delta",
+          "revision": "n7"
+        },
+        "slot": 0,
+        "pipe": "out",
+        "start": 5,
+        "end": 10,
+        "sha256": "3b04e409684a700614122afddaf3d9348e5f63b39104b57f6ed749c7f8fac489"
+      }
+    ],
+    "status": "complete"
+  },
+  "contractMatched": true
+}

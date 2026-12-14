@@ -1,0 +1,34 @@
+{
+  "mode": "interrupt",
+  "gating": false,
+  "observations": [
+    {
+      "label": "ready",
+      "delayMs": 0,
+      "ack": "unseen",
+      "phase": "recovery",
+      "observation": "before"
+    },
+    {
+      "label": "ready",
+      "delayMs": 5,
+      "ack": "success",
+      "phase": "recovery",
+      "observation": "after"
+    },
+    {
+      "label": "pending",
+      "delayMs": 0,
+      "ack": "unseen",
+      "phase": "recovery",
+      "observation": "before"
+    },
+    {
+      "label": "pending",
+      "delayMs": 5,
+      "ack": "success",
+      "phase": "recovery",
+      "observation": "after"
+    }
+  ]
+}

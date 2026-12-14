@@ -1,0 +1,364 @@
+{
+  "node": "v24.19.0",
+  "frozen": "805bdf41b0fae43d34df6c382585824f7b3a0b3d086ed6c9f276f2f61e048b45",
+  "bundle": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+  "engine": "917512da116b51e44ba1cd74a40cb0304fcf12da1f8b6259acb3fdb62af3f58e",
+  "replayStages": [
+    "fixtures",
+    "typecheck",
+    "build",
+    "builder-tests",
+    "baseline",
+    "candidate",
+    "search",
+    "timings"
+  ],
+  "cases": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+  ],
+  "search": {
+    "basic": 13,
+    "adapted": 18,
+    "total": 18
+  },
+  "tests": [
+    {
+      "test": "required commands need explicit closure and evidence, not index state",
+      "missing": {
+        "workload": "unknown",
+        "commands": [
+          {
+            "slot": 0,
+            "exit": 0,
+            "required": 1
+          }
+        ],
+        "plan": {
+          "required": [
+            0,
+            1
+          ],
+          "optional": [
+            2
+          ],
+          "closed": false
+        },
+        "incomplete": [
+          1
+        ],
+        "index": "ready"
+      },
+      "interrupted": {
+        "workload": "unknown",
+        "commands": [
+          {
+            "slot": 0,
+            "exit": 0,
+            "required": 1
+          }
+        ],
+        "plan": {
+          "required": [
+            0,
+            1
+          ],
+          "optional": [
+            2
+          ],
+          "closed": false
+        },
+        "incomplete": [
+          1
+        ],
+        "index": "pending"
+      },
+      "closed": {
+        "workload": "passed",
+        "commands": [
+          {
+            "slot": 0,
+            "exit": 0,
+            "required": 1
+          },
+          {
+            "slot": 1,
+            "exit": 0,
+            "required": 1
+          },
+          {
+            "slot": 2,
+            "exit": 7,
+            "required": 0
+          }
+        ],
+        "plan": {
+          "required": [
+            0,
+            1
+          ],
+          "optional": [
+            2
+          ],
+          "closed": true
+        },
+        "incomplete": [],
+        "index": "pending"
+      }
+    },
+    {
+      "test": "exit-only attachment never fabricates pipes or erases required failure",
+      "results": [
+        {
+          "workload": "unknown",
+          "commands": [
+            {
+              "slot": 0,
+              "exit": 0,
+              "required": 1
+            },
+            {
+              "slot": 1,
+              "exit": 0,
+              "required": 1
+            }
+          ],
+          "plan": {
+            "required": [
+              0,
+              1,
+              2
+            ],
+            "optional": [],
+            "closed": true
+          },
+          "incomplete": [
+            1,
+            2
+          ],
+          "index": "pending"
+        },
+        {
+          "workload": "unknown",
+          "commands": [
+            {
+              "slot": 0,
+              "exit": 0,
+              "required": 1
+            },
+            {
+              "slot": 1,
+              "exit": null,
+              "required": 1
+            }
+          ],
+          "plan": {
+            "required": [
+              0,
+              1,
+              2
+            ],
+            "optional": [],
+            "closed": true
+          },
+          "incomplete": [
+            1,
+            2
+          ],
+          "index": "pending"
+        },
+        {
+          "workload": "failed",
+          "commands": [
+            {
+              "slot": 0,
+              "exit": 0,
+              "required": 1
+            },
+            {
+              "slot": 1,
+              "exit": 7,
+              "required": 1
+            }
+          ],
+          "plan": {
+            "required": [
+              0,
+              1,
+              2
+            ],
+            "optional": [],
+            "closed": true
+          },
+          "incomplete": [
+            1,
+            2
+          ],
+          "index": "pending"
+        }
+      ],
+      "legacy": {
+        "workload": "failed",
+        "commands": [
+          {
+            "slot": 0,
+            "exit": 0,
+            "required": 1
+          },
+          {
+            "slot": 1,
+            "exit": 1,
+            "required": 1
+          }
+        ],
+        "plan": null,
+        "incomplete": [],
+        "index": "pending"
+      }
+    },
+    {
+      "test": "dense identifiers retain every occurrence and independent search after process restart",
+      "rows": [
+        {
+          "occurrences": 65535,
+          "indexMs": 401.35859999999997,
+          "index": "ready",
+          "bytes": 196611,
+          "sha256": "a05eb1ed5bf35dc7007abd75c6f4f5e560d023916340a1477019b4680ed21ed7",
+          "other": "other.log",
+          "readBackExact": true,
+          "returned": 16
+        },
+        {
+          "occurrences": 65536,
+          "indexMs": 392.38840000000005,
+          "index": "ready",
+          "bytes": 196611,
+          "sha256": "1ae138ae4435b23ad249e6c259f66b1de7684ffc6718dd93eb882ca0347cd70b",
+          "other": "other.log",
+          "readBackExact": true,
+          "returned": 16
+        },
+        {
+          "occurrences": 65537,
+          "indexMs": 366.05359999999996,
+          "index": "ready",
+          "bytes": 196611,
+          "sha256": "545e29e605d2e8fde75bdbdf60c8830b2356c670dac6c2eb93e56a0ac3e454df",
+          "other": "other.log",
+          "readBackExact": true,
+          "returned": 16
+        }
+      ]
+    },
+    {
+      "test": "a mid-rebuild SQL failure rolls back the replacement and leaves raw reads usable",
+      "originalGeneration": 1,
+      "recoveredGeneration": 2
+    },
+    {
+      "test": "one cooperating handle per scope; coordinates persist but grants do not",
+      "hit": {
+        "stream": "src",
+        "start": 0,
+        "end": 13,
+        "sha256": "db30bd9be1a7c28e239aadb67443dab474f93daf4945f4f786013ea66c28a00a",
+        "scope": {
+          "principal": "ember",
+          "project": "project",
+          "visit": "review",
+          "revision": 1,
+          "run": "first"
+        },
+        "snippet": "same evidence"
+      },
+      "otherScope": {
+        "principal": "ember",
+        "project": "project",
+        "visit": "review",
+        "revision": 1,
+        "run": "second"
+      },
+      "generation": 2
+    },
+    {
+      "test": "chunk misses are not absence; literal verification is bounded to raw bytes",
+      "miss": {
+        "v": 1,
+        "run": "boundary",
+        "generation": 1,
+        "mode": "explore",
+        "status": "ready",
+        "skipped": 0,
+        "limited": false,
+        "exhaustive": false,
+        "hits": []
+      },
+      "literal": {
+        "scope": {
+          "principal": "ember",
+          "project": "project",
+          "visit": "review",
+          "revision": 1,
+          "run": "boundary"
+        },
+        "stream": "text",
+        "length": 4110,
+        "sealed": true,
+        "sha256": "81cf6e47cb868fd314598e435d01dbdda1239c0d322a126144d68789c53a283c",
+        "window": [
+          0,
+          4110
+        ],
+        "status": "found",
+        "match": {
+          "start": 4090,
+          "end": 4102
+        }
+      },
+      "crossing": {
+        "scope": {
+          "principal": "ember",
+          "project": "project",
+          "visit": "review",
+          "revision": 1,
+          "run": "boundary"
+        },
+        "stream": "binary",
+        "length": 65544,
+        "sealed": true,
+        "sha256": "127ff1caee5c01cd5fb03c0c5d9e753558a320384a3b7191007ddf6d54be34c9",
+        "window": [
+          65530,
+          65544
+        ],
+        "status": "found",
+        "match": {
+          "start": 65532,
+          "end": 65544
+        }
+      },
+      "partial": {
+        "v": 1,
+        "run": "boundary",
+        "generation": 2,
+        "mode": "identifier",
+        "status": "text_only",
+        "skipped": 1,
+        "limited": false,
+        "exhaustive": false,
+        "hits": []
+      }
+    }
+  ]
+}

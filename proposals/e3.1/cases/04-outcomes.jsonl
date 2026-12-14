@@ -1,0 +1,8 @@
+[{"op":"begin","plan":[{"name":"compile","required":true,"pipes":["out"]},{"name":"test","required":true,"pipes":[]},{"name":"audit","required":true,"pipes":[]}],"until":90,"expires":100},{"ok":{}}]
+[{"op":"outcome","slot":0,"value":7},{"ok":{}}]
+[{"op":"receipt"},{"ok":{"plan":[{"name":"compile","required":true,"pipes":["out"]},{"name":"test","required":true,"pipes":[]},{"name":"audit","required":true,"pipes":[]}],"values":[7,null,null],"closed":false,"workload":"failed","sources":[{"slot":0,"pipe":"out","state":"absent","length":null,"sha256":null}],"evidence":"missing","generation":0,"index":"pending"}}]
+[{"op":"outcome","slot":1,"value":"cancelled"},{"ok":{}}]
+[{"op":"close"},{"ok":{}}]
+{"restart":"clean"}
+[{"op":"attach","until":90},{"ok":{}}]
+[{"op":"receipt"},{"ok":{"plan":[{"name":"compile","required":true,"pipes":["out"]},{"name":"test","required":true,"pipes":[]},{"name":"audit","required":true,"pipes":[]}],"values":[7,"cancelled",null],"closed":true,"workload":"failed","sources":[{"slot":0,"pipe":"out","state":"absent","length":null,"sha256":null}],"evidence":"missing","generation":0,"index":"pending"}}]

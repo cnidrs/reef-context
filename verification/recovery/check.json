@@ -1,0 +1,159 @@
+{
+  "check": "E3.4b minimum interchange",
+  "ok": true,
+  "sha256": "36681a74737c2bcbeeb403f0dafe0d4fd03e43835b25583ff0c262e931243f9e",
+  "rows": 20,
+  "required": 20,
+  "matched": 20,
+  "unscoredExtraLines": [],
+  "accepted": [
+    {
+      "case": "init-dir",
+      "visibility": "no-scope",
+      "marker": "absent",
+      "wireTick": null,
+      "startup": "refused"
+    },
+    {
+      "case": "begin-state",
+      "visibility": "A:pending@0",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused"
+    },
+    {
+      "case": "first-open",
+      "visibility": "A:pending@0",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused"
+    },
+    {
+      "case": "empty-open",
+      "visibility": "A:pending@0",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused"
+    },
+    {
+      "case": "cancel-row",
+      "visibility": "A:pending@0",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused"
+    },
+    {
+      "case": "appended",
+      "visibility": "A:pending@0",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused"
+    },
+    {
+      "case": "rebuild-before",
+      "visibility": "A:pending@1",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused"
+    },
+    {
+      "case": "rebuild-after",
+      "visibility": "A:ready@2",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused"
+    },
+    {
+      "case": "flushed",
+      "visibility": "A:ready@2",
+      "marker": "snapshot",
+      "wireTick": 1,
+      "startup": "refused"
+    },
+    {
+      "case": "renamed",
+      "visibility": "A:ready@2",
+      "marker": "absent",
+      "wireTick": 1,
+      "startup": "opened"
+    },
+    {
+      "case": "release-before",
+      "visibility": "A:ready@1",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused"
+    },
+    {
+      "case": "release-after",
+      "visibility": "A:ready@1",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused"
+    },
+    {
+      "case": "retire-before",
+      "visibility": "A:ready@1",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused"
+    },
+    {
+      "case": "retire-after",
+      "visibility": "A:retired@1",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused"
+    },
+    {
+      "case": "sweep-A",
+      "visibility": "A:retired@0,B:pending@0,C:ready@1",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused",
+      "retirementSweep": "partial"
+    },
+    {
+      "case": "sweep-B",
+      "visibility": "A:retired@0,B:retired@0,C:ready@1",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused",
+      "retirementSweep": "complete"
+    },
+    {
+      "case": "sweep-pre",
+      "visibility": "A:retired@0,B:retired@0,C:ready@1",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused",
+      "retirementSweep": "complete"
+    },
+    {
+      "case": "sweep-post",
+      "visibility": "A:retired@0,B:retired@0,C:ready@2",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused",
+      "retirementSweep": "complete"
+    },
+    {
+      "case": "hello-A",
+      "visibility": "A:retired@0,B:pending@0,C:ready@1",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused",
+      "retirementSweep": "partial"
+    },
+    {
+      "case": "reject-A",
+      "visibility": "A:retired@0,B:pending@0,C:ready@1",
+      "marker": "pending",
+      "wireTick": 1,
+      "startup": "refused",
+      "retirementSweep": "partial"
+    }
+  ],
+  "issues": [],
+  "scope": "Reported projections only. Inspect raw barriers, worker identity, WAL snapshots, metadata, cold stderr and uninterrupted controls separately."
+}

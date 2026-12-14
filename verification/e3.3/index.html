@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" style="background:#0b131c;color:#deebf4;color-scheme:only dark"><head>
+<meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="dark only"><meta name="theme-color" content="#0b131c">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Reef Context · E3.3 blind review kit</title>
+<style>
+@page{margin:0;background:#0b131c}
+*{box-sizing:border-box}html,body{background:#0b131c;color:#deebf4;color-scheme:only dark;margin:0}
+body{font:17px/1.57 "Segoe UI",system-ui,sans-serif;word-wrap:break-word;overflow-wrap:anywhere}
+main,header,nav,aside,section,footer{display:block}main{max-width:994px;margin:0 auto;padding:42px 46px 72px}
+header{border-top:4px solid #6bddc8;padding:19px 0 4px}small{letter-spacing:.09em;color:#83ddcc;font-weight:600}
+h1,h2,h3{font-weight:650;line-height:1.17;color:#eff6fc;letter-spacing:-.02em}h1{font-size:2.48em;margin:14px 0}
+h2{font-size:1.55em;margin:34px 0 12px}h3{font-size:1.13em;margin:21px 0 8px;color:#afe0ff}
+p{margin:9px 0 14px;max-width:82ch}li{margin:8px 0}strong{color:#9be9d9}em{color:#ffcb92}
+nav{padding:10px 0;border-top:1px solid #2d4256;border-bottom:1px solid #2d4256;margin:7px 0 20px}
+a{display:inline-block;margin-right:20px;color:#97d9ff;text-underline-offset:4px}a:focus{outline:2px solid #ffd49d}
+aside{border-left:3px solid #62c5b1;padding:14px 18px;background:#102634;margin:14px 0}
+table{table-layout:fixed;border-collapse:collapse;background:#101f2d;width:100%;font-size:.94em}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid #304558}
+th{background:#1b344b;color:#d8edff}td:first-child,th:first-child{color:#adddff;width:27%;font-weight:600}
+tr:nth-child(even){background:#152738}
+code,pre{background:#172c3f;color:#d7ebff;font:.92em/1.5 Consolas,monospace;word-wrap:break-word;overflow-wrap:anywhere}
+code{padding:1px 4px;border-radius:3px}pre{white-space:pre-wrap;padding:15px 16px;border:1px solid #35546c}
+footer{color:#a9bfd1;padding-top:15px;margin-top:32px;border-top:1px solid #314b62}
+@media(max-width:650px){main{padding:21px 13px}body{font-size:16px}h1{font-size:2em}code,pre,footer{word-break:break-all}th,td{word-wrap:break-word;padding:8px 6px}table{font-size:.88em}}
+@media print{html,body{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:1cm}h2,h3{break-after:avoid}tr,pre,aside{break-inside:avoid}}
+</style></head>
+<body style="background:#0b131c;color:#deebf4;margin:0"><main>
+<header><small>REEF CONTEXT &nbsp; / &nbsp; E3.3 &nbsp; / &nbsp; BLIND TEST PREPARATION</small>
+<h1>Can a reader trust a partial index?</h1>
+<p>A sealed source must remain searchable while its sibling is still being written. Even when every source is open, a successful rebuild must publish a ready generation and identify what it excluded. Only a complete, unlimited search with no exclusions can establish a miss.</p></header>
+<nav><a href="#launch">Launch</a><a href="#checks">Challenges</a><a href="#loss">Interruption</a><a href="#direct">Engine review</a><a href="#decision">Review gate</a></nav>
+<aside><strong>14 required challenges · 258 requests · 9 restarts</strong><br>These additional tests use the existing v1 contract. No new wire fields, fault injection commands, simultaneous clients, optional search modes or alternative density profiles are required.</aside>
+<h2 id="launch">01 &nbsp; Reproduce the review</h2>
+<p>Use a clean, short private export, Node 24 and a trusted offline child. Copy this directory to <code>verification/e3.3/</code>. Run these commands from the project root. Compare the printed manifest digest with the separately delivered freeze. Preserve exact bytes and line endings.</p>
+<pre>node verification/e3.3/verify.mjs
+node verification/e3.3/run.mjs --calibrate --node conformance/control.mjs
+node verification/e3.3/run.mjs --node adapters/typescript/main.ts</pre>
+<p>The last command assumes a separately built and pinned engine. It runs the strict challenges. For the historical export only, use the existing local npm cache and run the following build before the adapter command. A new implementation needs its own independently verified build pin.</p>
+<pre>Push-Location typescript
+npm.cmd ci --offline --ignore-scripts --no-audit --no-fund
+node build.mjs
+Pop-Location
+node typescript/node_modules/typescript/bin/tsc --noEmit -p adapters/typescript</pre>
+<p>Choose a different executable, save observations to a new sibling directory, or inspect one exact expanded transcript with the following forms. Replace the example executable name with the intended binary.</p>
+<pre>node verification/e3.3/run.mjs -- ./bin/evidence
+node verification/e3.3/run.mjs --record ../e33-observed --node adapters/typescript/main.ts
+node verification/e3.3/run.mjs --case 03-append-cut --emit
+node verification/e3.3/run.mjs --case 07-rejected-rebuild --node adapters/typescript/main.ts</pre>
+<p><code>--node FILE</code> resolves the JavaScript or TypeScript entry file, and <code>-- EXE</code> resolves the executable from the caller’s directory. Subsequent arguments are passed literally. Use a fresh short temp root. Each scenario gets its own directory and reuses it only across that scenario’s restarts. The runner deletes disposable stores on completion. It launches without a shell, limits inherited environment variables and does not provide a sandbox.</p>
+<p>The child receives exactly one UTF-8 JSON request per line, with one outstanding request. It receives no goldens or control flags. Binary is base64. Strict checks compare the full parsed envelope, array order, reply ID, exact original bytes and metadata. Actual reply length includes the LF and must be at most 16,384 bytes. Malformed UTF-8, duplicate keys, extra output and early exits fail. A 15-second guard catches stalls. Stderr is separate and discarded.</p>
+<p>Exit 0 requires all selected exchanges to match and all child shutdowns to succeed. Exit 1 indicates disagreement or a harness problem. A failure stops that scenario and records its unreached count. Other scenarios still run. A single-case pass covers only that case. <code>--record</code> saves parsed replies, request and frame SHA-256 values and restart markers. For invalid frames only metadata is saved. Keep all reports outside the kit. Transcript hashes include exact serialization and can differ across semantically equivalent implementations.</p>
+<h3>Checker calibration</h3>
+<p><code>--calibrate</code> requires the positive control to pass. It also alters copies of 25 actual good replies and sends them through the same parser and comparator. Each must fail at the prescribed request and member path. Changes include hiding skips, inventing a seal, losing a required failure, replacing scope or byte bounds, changing the last byte of a page, reviving a peer ticket and reporting the wrong generation. Protocol faults include duplicate IDs and an oversized line. These are response mutations, not persistence experiments.</p>
+<h2 id="checks">02 &nbsp; What the cases establish</h2>
+<p>The hand-authored requests and expectations are in <code>vectors.mjs</code>. Local byte recipes supply lengths, digests and slices. Expected hit sets, positions, generations and outcomes are specified explicitly. <code>golden.json</code> pins the LF-terminated expansion of each required trace and both optional experiments. The verifier also reconstructs accepted source bytes and checks every expected successful raw read, released range and hit against them.</p>
+<table><tr><th>Case</th><th>Required observation</th></tr>
+<tr><td>01 · All open</td><td>Two open streams survive publication and process loss. The failed workload remains failed. Both skip as open, including the binary prefix. Sealing that prefix changes its exclusion to format.</td></tr>
+<tr><td>02 · Mixed order</td><td>Reverse the usual pipe order. Return exact sealed hits and all open, absent and format exclusions even after the hit budget fills. Follow a citation through both read and one-use release.</td></tr>
+<tr><td>03 · Append cut</td><td>Replay a full 65,536-byte part. Reject conflict, gap and bad seal without losing readiness. Append after publication, kill after acknowledgement and verify every page. The provisional T8 becomes T84 across the boundary. Check [65534,65537) plus a literal spanning Unicode and CRLF.</td></tr>
+<tr><td>04–05 · Two serial orders</td><td>Publish before a peer writes, then run the opposite order from a fresh store. The first order ends pending at generation 1. The second ends ready with an open exclusion at generation 1. Sealing and republishing converge at generation 2.</td></tr>
+<tr><td>06 · Peer epoch</td><td>Two handles prepare against sealed bytes. A peer appends to an open sibling and republishes. Both old tickets fail. The old locator remains usable under current authority. Rebuilding unchanged bytes invalidates new outstanding tickets too.</td></tr>
+<tr><td>07–08 · Rejections</td><td>Reject unbound and malformed rebuild requests against ready and pending states. Preserve generations and bytes. A ready ticket can still be spent after rejection. Pending state cannot leak hits after restart. These are precondition failures.</td></tr>
+<tr><td>09 · Twin runs</td><td>Identical bytes and coordinates cannot cross scopes. Rebuild and revoke affect the intended peers. A fresh grant cannot revive an old ticket. The other scope’s tickets and generation survive.</td></tr>
+<tr><td>10 · Ack boundaries</td><td>Kill immediately after two successful publications. Reopen with fresh authority, reject process-local stale tickets and preserve the ready generation through repeated seals and rejected writes.</td></tr>
+<tr><td>11 · Encoding</td><td>Finish a split UTF-8 character between code tokens. Compare byte positions and an unaligned raw read. Classify sealed invalid bytes separately from open coverage.</td></tr>
+<tr><td>12 · Dense sibling</td><td>For v1 code search, report density at 65,537 repeated codes alongside an open exclusion. Preserve a third source’s hits. Literal search still includes the dense source.</td></tr>
+<tr><td>13–14 · No rows and late evidence</td><td>A plan with no declared pipes permits a complete miss. An absent declared pipe becomes a verified empty source only after seal. Check pending status, republication and stale preview denial.</td></tr></table>
+<p>The traces contain 31 expected successful rebuilds, 43 queries, 29 successful raw reads, eight successful releases and 23 expected hits. Seven restarts are forced after a completed wire reply. Two use clean EOF. Those interruptions test durability at acknowledged boundaries.</p>
+<h2 id="loss">03 &nbsp; Optional diagnostics</h2>
+<pre>node verification/e3.3/run.mjs --follow --node adapters/typescript/main.ts
+node verification/e3.3/run.mjs --interrupt --node adapters/typescript/main.ts</pre>
+<p><code>--follow</code> continues the original fixed request sequence after semantic differences. It never repairs state or rewrites expectations. Later mismatches may be consequences of the first. Framing, identity and process faults still stop a case. This diagnostic returns a nonzero exit for mismatches and supplies no additional acceptance votes.</p>
+<p><code>--interrupt</code> writes a replacement request and kills after the write callback immediately or after a requested five milliseconds. Each attempt starts independently. It records whether any complete reply reached the driver. A pipe write establishes no internal transaction phase. The delay is neither a performance measure nor a reproducible ordering mechanism.</p>
+<table><tr><th>Starting state</th><th>Before or after the unobserved commit</th></tr>
+<tr><td>Ready g1</td><td>Reopen ready g1 or ready g2. A4 is present and the absent sibling remains explicitly excluded. The next publication advances exactly once.</td></tr>
+<tr><td>Pending g1</td><td>A sibling was newly sealed. Reopen pending g1 with neither query exposing hits, or ready g2 with the exact A4 and K7 citations. Both sources must read back in full.</td></tr></table>
+<p>The checker keeps one coherent branch across the entire recovery sequence. A complete success reply restricts recovery to the after branch. A rejection restricts it to before. A missing or partial reply allows either. A refused reopen, transport problem, or result outside both branches needs investigation. In this diagnostic, exit 0 means the report was produced. Inspect each observation. A new startup marker or an incomplete dual-store commit may require separate recovery evidence. Do not delete a marker to manufacture a pass.</p>
+<h2 id="direct">04 &nbsp; Direct engine checks for a later handoff</h2>
+<p>These are proposed, unexecuted instrumentation schedules. They require a separately authorized disposable build. The serialized v1 driver cannot arrange an internal commit fault or prove how publishers synchronize. Do not add testing commands to the public protocol.</p>
+<ol>
+<li><strong>Snapshot before fault.</strong> Seed a ready generation with a unique sealed match, an open prefix and an outstanding ticket. Save a read-only snapshot of raw length and SHA-256, command closure, generation, visibility, coverage and reference rows. Repeat with an acknowledged append and a pending index.</li>
+<li><strong>Rollback.</strong> In separate trials inject a deterministic failure after discarding old derived rows, after the first new row, and immediately before the generation update or transaction commit. Observe the failure. A rejected replacement must leave the previous snapshot intact, including pending status when applicable. A live unexpired ticket remains usable on a surviving session after rejection. Retry without the fault and require one new generation and invalidation of outstanding tickets.</li>
+<li><strong>Crash barriers.</strong> Terminate a disposable writer at a confirmed precommit barrier and separately after commit but before the reply or secondary metadata completion. Reopen in a new process. Record raw byte digests, generation, exposed citations, marker state and recovery path for both stores. Precommit must leave the earlier view. A durable commit must never reveal a mixture of generations. Any startup refusal remains a separately recorded recovery gap. All process-local tickets die on restart.</li>
+<li><strong>Competing writes.</strong> If the backend supports overlapping operations, hold a publisher after it takes its source snapshot. Start a capture on another authorized session. Release in both orders. A completed append must either be represented in the newly published coverage or leave the index pending. Reject a stale ready view. For two publishers, require one increment per successful commit, no mixed rows and no advancement for an aborted attempt. If the owner serializes or rejects competitors, document that boundary. No simultaneous-writer capability is required by v1.</li>
+</ol>
+<h2 id="decision">05 &nbsp; Reviewer gate</h2>
+<p>Preserve the exact candidate digest and independent build receipt when the handoff occurs. Verify the original frozen v1 suite and E3.1 supplemental v1 separately, including previously unreached requests. Run this exact kit against the positive control and then the candidate in fresh stores. Retain the first divergence and complete request counts. Do not relabel an optional profile refusal, a diagnostic observation or a source-level assertion as a v1 pass.</p>
+<p>These checks establish only observable synthetic behavior. A passing adapter could implement coverage outside the engine. Verify underlying engine publication, rollback and recovery using independent evidence before making an engine-level acceptance claim. No performance, real authorization, power-loss, live workload or product claim follows.</p>
+<footer>Blind source export &nbsp; d162ef4b0e89962f361451dfd81e4a434b02aadc<br>Derived from the frozen v1 contract, sections 01–06. The E3 handoff and E3.1 supplements identify prior coverage. No implementation under review supplies these expectations.</footer>
+</main></body></html>

@@ -1,0 +1,109 @@
+{
+  "schema": "reef-context/research-contract/v1",
+  "status": "Pre-test protocol for an isolated local experiment",
+  "scope": "One trusted owner. Synthetic identities, runs and grants. No external assignments, production permission claim or untrusted command input.",
+  "name": "reef-context",
+  "phaseMap": {
+    "E0": "Acceptance contract",
+    "E1": "Pinned upstream measurement",
+    "E2": "Minimal derivative",
+    "E3": "Provisional decision",
+    "E4": "Rust feasibility only if justified"
+  },
+  "productMap": "The earlier Polyp F0, E1–E4 and B1 gates remain open. This study tests a subset of their behavior.",
+  "common": {
+    "clock": "explicit monotonic fixture clock",
+    "source": "capture once; streams independent; receipts separate from index and permission",
+    "ranges": "half-open original byte offsets",
+    "partMax": 65536,
+    "replyMax": 16384,
+    "scope": [
+      "principal",
+      "project",
+      "run",
+      "visit",
+      "revision"
+    ],
+    "state": [
+      "open",
+      "sealed",
+      "retired"
+    ],
+    "read": "readable prefix carries open status; missing must not be fabricated",
+    "workload": "a nonzero required command fails the run; imports without execution evidence stay unknown"
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "name": "Outcomes",
+      "check": "Run 0,7,0. Preserve all three statuses after reopen and mark workload failed. Do not infer success from transport."
+    },
+    {
+      "id": "C02",
+      "name": "Streams",
+      "check": "Store successful stderr independently of stdout and retain exact original bytes."
+    },
+    {
+      "id": "C03",
+      "name": "Round trip",
+      "check": "Reassemble the 20 pinned captures by paging; independently compare every length and SHA-256, including empty, mixed binary, split UTF-8 and over one MiB."
+    },
+    {
+      "id": "C04",
+      "name": "Isolation",
+      "check": "Same worktree and same session. Previous run contains quasar. Current healthy run returns a completed miss with no previous-run excerpt. Query the prior run separately as a positive control."
+    },
+    {
+      "id": "C05",
+      "name": "Search quality",
+      "check": "Return worker 2167 MISMATCH via lexical search; follow a hit back to original evidence without reconstructing it from excerpts."
+    },
+    {
+      "id": "C06",
+      "name": "Interrupted capture",
+      "check": "Terminate a disposable writer after one accepted part. A new process can inspect a marked incomplete prefix. No invented seal or rerun."
+    },
+    {
+      "id": "C07",
+      "name": "Recovery",
+      "check": "When indexing is pending exact retrieval still works. A search must distinguish pending from empty. Rebuild the index without changing original bytes."
+    },
+    {
+      "id": "C08",
+      "name": "Withdrawal",
+      "check": "Revoke a grant between preview and release, including revoke then regrant. Stale references remain invalid. Check a second principal and run."
+    },
+    {
+      "id": "C09",
+      "name": "Lifecycle",
+      "check": "Exercise retirement with fresh and stale handles. Reopening cannot reactivate the store. Misses do not extend the deadline."
+    },
+    {
+      "id": "C10",
+      "name": "Budget",
+      "check": "Complete search envelopes fit 16 KiB. Return whole hits and references to larger records. Never truncate original evidence to fit the reply."
+    },
+    {
+      "id": "C11",
+      "name": "Ambiguity",
+      "check": "Discard an acknowledgement after committing a part. Reopen and replay identical data. Reject conflicting data at that offset without an extra append."
+    },
+    {
+      "id": "C12",
+      "name": "Calibration",
+      "check": "A changed byte, missing failure, or older-run match must fail the oracle. Keep positive controls and unexpected failures visible."
+    }
+  ],
+  "measurements": [
+    "cold and warm timings kept separate",
+    "bytes of original input, reply and on-disk store",
+    "peak process memory as reported by runtime",
+    "returned citations verified by independent reader",
+    "preserved upstream source and package size"
+  ],
+  "decision": [
+    "Prefer reuse only when a packaged, upstream-derived path contributes measured value. Require independent correctness checks on synthetic data.",
+    "An unresolved core requirement blocks promotion. Record absent or untested behavior separately from tested failure.",
+    "Trigger a focused independent Rust comparison if Node is unacceptable, permissive licensing is required, or measurement shows the reused engine adds too little for the deployment or maintenance cost. No language translation by default."
+  ]
+}

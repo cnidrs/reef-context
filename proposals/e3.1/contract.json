@@ -1,0 +1,50 @@
+{
+  "proposal": "reef-context/E3.1-candidate-1",
+  "status": "proposed",
+  "base": {
+    "snapshot": "9ba1c88873f350eceb22a7ac9c6cfdf2f03aa0ba",
+    "manifest": "e01556af07c71507c9a15a52472cd82123523901059612071652a0851e8b9013",
+    "freeze": "ea09575ab5bedfaf6afb67cdf8d073922a178c0d989d91bfb5f16f0d890d9570"
+  },
+  "profiles": {
+    "v1": {
+      "version": 1,
+      "hello": {},
+      "expected": {
+        "contract": "reef-context/evidence/1",
+        "limits": {
+          "request": 98304, "reply": 16384, "part": 65536, "read": 8192,
+          "source": 2097152, "run": 3145728, "partsPerSource": 128, "slots": 16,
+          "name": 32, "query": 96, "occurrences": 65536, "hits": 32
+        }
+      },
+      "density": "exclude-whole-source-above-65536"
+    },
+    "dense-all": {
+      "version": 2,
+      "hello": {"profile":"dense-all"},
+      "expected": {
+        "contract": "reef-context/evidence/2",
+        "profile": "dense-all",
+        "limits": {
+          "request": 98304, "reply": 16384, "part": 65536, "read": 8192,
+          "source": 2097152, "run": 3145728, "partsPerSource": 128, "slots": 16,
+          "name": 32, "query": 96, "occurrences": 699051, "hits": 32
+        }
+      },
+      "density": "all-eligible-occurrences-within-source-byte-limit",
+      "addedError": "profile"
+    }
+  },
+  "defaults": {
+    "scope": {"principal":"tester","project":"reef","run":"sample","visit":"v","revision":"r1"},
+    "at": 1,
+    "handle": "a"
+  },
+  "decisions": {
+    "execution": "A recorded required nonzero exit wins. Otherwise passed iff closed and every required outcome is exit zero. Capture and index are independent.",
+    "coverage": "Count all eligible code occurrences per source including repeats. Keep format, open and absent exclusions in both profiles. Report limiting separately.",
+    "grammar": "Maximal ASCII [A-Za-z0-9_-]+ of 2..96 bytes containing a digit and a letter. Match exactly, case-sensitive, without normalization. Non-ASCII delimits.",
+    "digest": "SHA-256 covers the entire acknowledged prefix from the same observation as state and length, including on subrange and zero-length reads."
+  }
+}

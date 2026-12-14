@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" style="background:#0a121c;color:#e0e9f1;color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="dark only">
+<meta name="theme-color" content="#0a121c">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reef context · E3.3 independent verdict</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#0a121c;color:#e0e9f1;color-scheme:only dark}
+body{font:17px/1.55 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere;word-wrap:break-word}
+main,section,header,footer,nav{display:block}main{width:92%;max-width:970px;margin:0 auto;padding:2.5em 0 4em}
+header{border-top:4px solid #64d9c1;padding-top:1em}h1,h2,h3{margin:.4em 0;line-height:1.2;letter-spacing:-.025em;color:#edf4fa}h1{font-size:2.4em}h2{font-size:1.65em}h3{font-size:1.14em;margin-top:1.25em}p{margin:.6em 0 1em}
+.kicker{font-size:.8em;font-weight:bold;letter-spacing:.13em;text-transform:uppercase;color:#85dfcd}
+.decision{background:#102831;border-left:4px solid #61d7ba;padding:1em 1.25em;margin:.85em 0;border-radius:0 8px 8px 0}
+.decision h2{font-size:1.26em;margin:0 0 .35em;color:#8be7ce}.decision p{margin:0}.next{background:#14243a;border-color:#86bafa}.next h2{color:#a6caff}
+nav{margin:1.2em 0;font-size:.91em}a{display:inline-block;color:#9ad5ff;margin:0 1.4em .4em 0;text-underline-offset:.24em}a:focus{outline:2px solid #d4aa60}
+section,footer{padding-top:1.5em;margin-top:1.65em;border-top:1px solid #32495f}
+b,strong{color:#e4eff7}.fine,footer{color:#b0c2d2;font-size:.9em}.ok{color:#82e5c9;font-weight:600}.risk{color:#ffd092;font-weight:600}.red{color:#ffaaa2}
+table{width:100%;border-collapse:collapse;font-size:.93em;margin:1.15em 0;background:#111f30}
+th,td{padding:.65em .8em;border-bottom:1px solid #34485b;text-align:left;vertical-align:top}
+th{background:#1c3145;color:#deebf7}td{background:#111f30}
+ul,ol{padding-left:1.35em}li{margin:.5em 0}li::marker{color:#80c9f4}
+code,pre{font: .91em/1.5 Consolas,monospace;background:#0f2030;color:#bfe1fc;word-break:break-all;overflow-wrap:anywhere}
+code{padding:.08em .18em}pre{border:1px solid #31475e;padding:1em;white-space:pre-wrap}
+.note{background:#2b2220;color:#f0dbca;border-left:3px solid #eab376;padding:.85em 1em}
+@media(max-width:630px){body{font-size:15px}main{padding-top:1.3em}h1{font-size:1.9em}th,td{font-size:.91em;padding:.48em .38em}.decision{padding:.85em}}
+@page{margin:0;background:#0a121c}
+@media print{*{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}html,body,main{background:#0a121c!important;color:#e0e9f1!important}main{width:100%;padding:12mm;font-size:11pt}nav{display:none}h2,h3{break-after:avoid}tr,.decision,pre,.note{break-inside:avoid}}
+</style>
+</head>
+<body style="background:#0a121c;color:#e0e9f1">
+<main>
+<header>
+<div class="kicker">Reef context &nbsp; / &nbsp; E3.3 independent review &nbsp; / &nbsp; 13 Dec 2026</div>
+<h1>Publishing during capture</h1>
+<p class="fine">Candidate <code>6f8fbb69</code> &nbsp; · &nbsp; Historical export <code>d162ef4b</code> &nbsp; · &nbsp; Offline synthetic evidence</p>
+<div class="decision">
+<h2>A &nbsp; Accept E3.2a within frozen v1</h2>
+<p>All 63 scenarios passed across 1,304 requests. A ready generation can expose sealed evidence while identifying unfinished sources. Actual changes return search to pending. Identical retries and rejected requests preserve the published state. No required correction remains for this serialized local scope.</p>
+</div>
+<div class="decision next">
+<h2>B &nbsp; Proceed to the E3.4 architecture decision</h2>
+<p>Use the pinned build as a behavioral reference. Require an explicit decision on who owns publication, durable acknowledgement and recovery before implementation. A failed exchange can still prevent every scope in the directory from reopening.</p>
+</div>
+<nav><a href="#score">Replay</a><a href="#assertions">Historical failures</a><a href="#native">Native and wire</a><a href="#loss">Interruption</a><a href="#gates">Decision gates</a><a href="#replay">Reproduction</a></nav>
+</header>
+<section id="score">
+<h2>01 &nbsp; Independent replay</h2>
+<table>
+<thead><tr><th>Unchanged checks</th><th>Historical pass</th><th>Candidate pass</th><th>Requests reached, old → new</th><th>Faults caught</th></tr></thead>
+<tbody>
+<tr><td>Frozen v1</td><td>31 / 32</td><td class="ok">32 / 32</td><td>748 → 761</td><td>13 / 13</td></tr>
+<tr><td>E3.1 v1 supplements</td><td>15 / 17</td><td class="ok">17 / 17</td><td>275 → 285</td><td>21 / 21</td></tr>
+<tr><td>E3.3 strict</td><td>7 / 14</td><td class="ok">14 / 14</td><td>167 → 258</td><td>25 / 25</td></tr>
+</tbody></table>
+<p>The three suites exercised 35 acknowledged restarts, including 15 forced stops. The strict run matched all 258 replies with nine restarts and seven kills. I separately reconstructed the recorded request and reply bytes, checked their hashes and compared each result with the sealed expansion. All 14 transcript digests agreed. The mutation scores apply to the checkers.</p>
+<p>All 46 previously passing v1 scenario records matched. The repaired cases reached 13 more requests in <code>06-open</code>, six in <code>03-open</code> and four in <code>13-exclusions</code>. The old strict run matched 160 replies, disagreed on seven and left 91 unreached. The historical failures remain in the packet.</p>
+<p>Five focused publication tests, 19 native checks, six density trials, six independent Python scenarios, a 39-request backend probe and a two-part byte check passed. The byte check recovered a citation at [4492,4496) in 4,502 original bytes. These checks sit outside the 1,304 total.</p>
+<p><strong>Compatibility boundary.</strong> Native density tests retained indexed codes through 65,537 occurrences. The v1 adapter skips the entire dense source for code search above 65,536, while literal search remains available. Optional <code>fold</code> and the separate <code>dense-all</code> profile remain unsupported. The latter returned exit 2 on its version probe. No new contract was ratified.</p>
+<p class="fine">Evidence in data/ includes summary.json, old-*.json, strict.json, trace-audit.json, calibration.json, comparison.json, gates.json and density.json.</p>
+</section>
+<section id="assertions">
+<h2>02 &nbsp; Why two historical checks changed</h2>
+<p>Both old checks required <code>rebuild</code> to throw <code>incomplete</code> for an open stream. Frozen v1 §04 requires successful publication with exclusions. I crossed each unedited driver set with each pinned bundle using the same generated fixtures. Each off-diagonal run retained its original failure.</p>
+<table>
+<thead><tr><th>Driver / bundle</th><th>Research C01–C12</th><th>Planned commands</th><th>Observed reason</th></tr></thead>
+<tbody>
+<tr><td>Old / old</td><td>12 passed</td><td>6 passed</td><td>Original expectations held</td></tr>
+<tr><td>Old / candidate</td><td class="red">Stopped at C06</td><td class="red">5 passed, 1 failed</td><td>Missing expected exception</td></tr>
+<tr><td>Revised / old</td><td class="red">Stopped at C06</td><td class="red">5 passed, 1 failed</td><td>Engine threw incomplete</td></tr>
+<tr><td>Revised / candidate</td><td class="ok">12 passed</td><td class="ok">6 passed</td><td>Revised checks held</td></tr>
+</tbody></table>
+<p><strong>Accept both revisions.</strong> C06 verifies writer loss, the original prefix, generation 1, one skipped source and readiness after a rejected seal. Its binary prefix and absent query alone cannot establish exclusion by openness. My separate all-open test used two valid text streams each containing the queried <code>U7</code>. Both were withheld until individually sealed.</p>
+<p>The planned-command test requires searchable sealed stderr, hidden open stdout, unchanged incomplete command state, rollback on two conflicting resumes and pending after actual progress. Native planned commands still require sealed command evidence for success. The wire separately evaluates required outcomes and closure. A closed zero exit can pass with partial evidence and incomplete search coverage.</p>
+<p class="fine">See matrix.py, data/assertions.json and data/provenance.json. In each interrupted research run C01–C05 completed. C07–C12 were unreached.</p>
+</section>
+<section id="native">
+<h2>03 &nbsp; What changed at publication</h2>
+<p><strong>Native engine.</strong> In <code>typescript/engine.ts</code>, <code>Run.rebuild</code> reads inventory inside the write transaction, removes derived rows, excludes open sources, rebuilds eligible rows and advances generation. A new part or seal from ready invalidates the index in the same write. The engine checks readiness on delivery and clears prepared keys after successful replacement. The adapter drops its old translation of the incomplete error and checks the new bundle pin.</p>
+<h3>Six failures in an isolated SQLite fixture</h3>
+<table><thead><tr><th>Fault point</th><th>Starting state</th><th>Observed result</th></tr></thead><tbody>
+<tr><td>Last old source removed, then a separate first new code insertion</td><td>Ready, generation 2</td><td>Prior rows restored after each abort</td></tr>
+<tr><td>Append during invalidation</td><td>Ready, generation 2</td><td>Length unchanged, prior preview usable exactly once</td></tr>
+<tr><td>First replacement code insertion</td><td>Pending, generation 3</td><td>Reopen retained the appended bytes and pending status</td></tr>
+<tr><td>Seal during invalidation</td><td>Ready, generation 4</td><td>Source remained open, prior preview usable once</td></tr>
+<tr><td>Deferred foreign key at commit</td><td>Pending, generation 4</td><td>Stayed pending, successful retry published generation 5 once</td></tr>
+</tbody></table>
+<p>The test injected triggers and a deferred constraint into its own disposable store. Rows in all nine selected tables compared equal across each failure. SQLite quick checks passed. Repeated publication invalidated an existing key. A successful append blocked native delivery while pending. An old citation revalidated after reopen with a new grant. The snapshot comparison covers the listed tables and excludes internal full-text shadow tables.</p>
+<h3>48 additional wire requests per implementation</h3>
+<p>The candidate and the synthetic control each matched the same independently specified expectations. Out-of-order capture, reversed pipe order, 18 repeated codes in one stream and a Unicode boundary forced continuation beyond the native page. At take 19 of 20, <code>limited</code> was true. At 20 it was false. Both still listed the late open and absent sources. A zero-hit query became a complete miss only after full publication.</p>
+<p>A peer used a citation into <code>界R7界</code> at bytes [3,5). An incorrect handle could not spend it. An identical part, repeated seal, conflict and bad digest preserved readiness. After a real append, search was pending and the previously authorized sealed range remained releasable once. Publication invalidated both handles’ outstanding tickets. Following an acknowledged kill, a fresh grant redeemed the old locator and refused the previous ticket.</p>
+<p><strong>Native and wire duties differ.</strong> A native prepared key requires ready indexed content. Wire previews validate arbitrary sealed ranges. The wire computes prefix hashes, plan order and exact coverage. Its ASCII matching includes Unicode-delimited codes. The native index held 19 exact R7 rows and one separate -R7 row before replacement, then 21 and one afterward. The wire returned 20 and 22 exact R7 hits.</p>
+<p class="fine">Probe correction recorded during review. My initial count of native rows omitted the separate -R7 token. I corrected the diagnostic to verify both token counts explicitly. The independent wire expectations and all frozen tests stayed unchanged. See native.mjs, probes.py, data/native.json and data/wire.json.</p>
+</section>
+<section id="loss">
+<h2>04 &nbsp; Where recovery stops</h2>
+<p>A held read-only WAL transaction continued to see pending generation 1 after the writer acknowledged generation 2. A new connection saw ready generation 2. Ending the original read transaction exposed that same view. This exercises one overlapping reader with one serialized writer.</p>
+<p>I reran the supplied SQLite commit barriers. Each stop required a witnessed transaction state, an outside reader and a forced exit with no reply. The observer rechecked original parts, seals, generation, code spans and the metadata marker. Each table row below represents separate precommit and postcommit stops.</p>
+<table><thead><tr><th>Schedule</th><th>Before commit</th><th>After commit, before wire reply</th></tr></thead><tbody>
+<tr><td>Sealed pair</td><td>Generation 1 pending</td><td>Generation 2 ready, both codes</td></tr>
+<tr><td>Mixed pair</td><td>Generation 1 pending</td><td>Generation 2 ready, one code, one skip</td></tr>
+<tr><td>Repeated partial build</td><td>Generation 1 ready, one skip</td><td>Generation 2 ready, one code, one skip</td></tr>
+</tbody></table>
+<p class="note"><strong class="risk">Inherited recovery gap.</strong> In all six candidate stops, the last acknowledged wire metadata stayed at generation 1 and <code>wire.next</code> remained pending. All 12 fresh starts refused service. Both sealed-only historical stops gave the same refusal pattern. These are consistent SQLite observations and an unavailable adapter.</p>
+<p>In my two-scope check a trigger aborted an insertion in the north scope. The process exited 1 without replying. The selected database observations in both scopes and the metadata digest were unchanged. Fresh attempts to attach the healthy south scope and then north both exited 1 with an inconsistent-state diagnostic. Both engine versions behaved identically. The marker guards the whole directory, including unrelated scopes. Do not delete it to infer a successful recovery.</p>
+<p>The optional timing probe observed the prior branch at 0 ms and the new branch at 5 ms for ready and pending starts. Pipe timing cannot identify a transaction boundary. Only the instrumented cuts locate commit. They cover selected rows, one process loss at a time, and no power interruption. The metadata file and SQLite have separate commit points.</p>
+<p class="fine">Evidence in data/ includes publication-cuts.json, old-cuts.json, timing.json and the two failure records in wire.json.</p>
+</section>
+<section id="gates">
+<h2>05 &nbsp; Conditions for the next decision</h2>
+<ol>
+<li><strong>Pin the observable contract.</strong> Retain the v1 fixtures, both historical failures and the strict transcript hashes. Keep execution, capture and search separate. Version any new semantics and replay equivalent byte and citation checks independently.</li>
+<li><strong>Assign a writer.</strong> The single-flight adapter shares a native session among wire grants. My same-process second connection was rejected. Pending state is checked before the native fast write path. A second publisher between that check and a write remains an untested schedule. Require enforced single ownership or demonstrate conflicting publisher and capture schedules in both orders before allowing multiple writers.</li>
+<li><strong>Define recovery.</strong> Specify the authoritative record, acknowledgement point, retry identity and scope of quarantine. Before relying on unattended recovery, require deterministic reconciliation on both sides of commit, including the metadata rename window, without stale generations or revived tickets. Recheck a healthy second scope after the first fails.</li>
+<li><strong>Keep a separate implementation gate.</strong> Require independent adapter replay and durable failure evidence for any selected design. This review authorizes no migration, live service, deployment, permission model, performance conclusion or Rust implementation.</li>
+</ol>
+<p>A new failure in a required serialized trace, false complete miss, incorrect citation, stale release or generation advance after a rejected operation would reopen A. The demonstrated mid-exchange refusal is outside v1’s acknowledged restart model. It must be addressed before any broader recovery guarantee.</p>
+</section>
+<section id="replay">
+<h2>06 &nbsp; Verify and reproduce</h2>
+<p>Use Windows with a short local temporary path, Python 3.12.14, Node 24.19.0 with SQLite and npm 11.17.0 with the locked packages cached. Run from this packet directory. Compare the manifest digest with the independent handoff or pass that digest as the sole argument to verify.py.</p>
+<pre>python -B verify.py
+python -B reproduce.py ../inputs ../fresh-evidence</pre>
+<p>Use a new empty destination name that does not yet exist. The script validates all three ZIPs, extracts fresh copies, runs offline npm ci with scripts disabled, builds and type-checks both engines and adapters, then replays the tests. Each child has a local synthetic fixture. The historical cuts use the two observer files copied into the disposable historical extraction. Timing results may vary. Historical and deliberate negative runs are checked for their expected exits.</p>
+<p><strong>Reconstruction.</strong> All 256 baseline files matched the blind inventory. The candidate included the same nine kit files. All 44 conformance files and 28 proposal files matched the base. The builder inventory covered six files and the report inventory covered 23. The earlier recorded source revision was <code>d67a36a3</code>. This decision applies to the supplied export identified below. ZIP comments and byte digests establish the reviewed artifacts, without a separate Git ancestry check.</p>
+<pre>Candidate   6f8fbb692b70dd31758f560f14cf1c41d9af20f8
+Engine      0a9b2ab0b4e8f0ebd7d9564c370eb45fd93dda57d4a45b91f0fb648c7e7bc4d3
+v1 freeze   ea09575ab5bedfaf6afb67cdf8d073922a178c0d989d91bfb5f16f0d890d9570
+v1 files    e01556af07c71507c9a15a52472cd82123523901059612071652a0851e8b9013
+Strict kit  0d792fc3337d103b421d654b942d0dd3d14f207dcdffc0327d32e58b399fe142</pre>
+<p class="fine">Full archive pins, versions, source digests and changed paths are in data/provenance.json. The 15 replay reports matched the supplied reports byte for byte. Data files contain machine-readable evidence. This page contains the complete reading copy.</p>
+</section>
+<footer>Independent E3.3 verdict &nbsp; · &nbsp; Local synthetic scope only &nbsp; · &nbsp; Decision record and handoff</footer>
+</main>
+</body>
+</html>

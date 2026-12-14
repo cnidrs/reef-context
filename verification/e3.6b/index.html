@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" style="background:#0a111b;color:#deebf3;color-scheme:dark">
+<head>
+<meta charset="utf-8"><meta name="color-scheme" content="dark only">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E3.6b • Independent recovery checks</title>
+<style>
+html,body{margin:0;padding:0;background:#0a111b;color:#deebf3;color-scheme:only dark}
+body{font:17px/1.53 "Segoe UI",Arial,sans-serif}
+.page{display:block;max-width:910px;margin:0 auto;padding:34px 5% 60px;background:#0a111b}
+h1,h2{color:#eff6fb;line-height:1.15;margin:.42em 0}
+h1{font-size:2.1em}h2{font-size:1.36em;margin-top:1.65em;border-top:1px solid #30465c;padding-top:.86em}
+p{margin:.65em 0}strong,.label{color:#8de2ce}.label{font-weight:bold;letter-spacing:1.7px;font-size:.8em}
+.note,pre,table{background:#101e2e;border:1px solid #30465c;color:#deebf3}
+.note{padding:12px 16px;border-left:4px solid #dba666}
+code,pre{font: .9em/1.54 Consolas,monospace;overflow-wrap:anywhere;word-wrap:break-word;color:#b9dcff;background:#101e2e}
+pre{padding:13px;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.96em}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border:1px solid #30465c;background:#101e2e;word-wrap:break-word;overflow-wrap:anywhere}
+th{background:#15293b;color:#a4dcff}th:first-child{width:25%}
+li{margin-bottom:.5em}ol,ul{padding-left:1.4em}
+@media(max-width:560px){body{font-size:15px}.page{padding:23px 4%}h1{font-size:1.77em}th,td{padding:6px}th:first-child{width:31%}}
+@page{margin:0;background:#0a111b}
+@media print{html,body,.page{background:#0a111b!important;color:#deebf3!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.page{padding:7%}h2,tr{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body style="background:#0a111b;color:#deebf3"><div class=page>
+<div class="label">REEF CONTEXT &nbsp; / &nbsp; E3.6b &nbsp; / &nbsp; BLIND PREPARATION</div>
+<h1>Can south still serve evidence?</h1>
+<p>A failed north operation can leave south intact. The decisive test is whether a fresh worker can grant access to south, return its exact bytes and verify a citation while the shared clock and every retirement remain trustworthy.</p>
+<p class="note"><strong>Independent test plan only.</strong> No prototype was opened or scored during preparation. The full schedule predicts 28 cases, 66 workers, 1,424 requests, 1,398 replies, 13 held stops and 13 classified exits. The preparation control covers seven uninterrupted schedules with clean restarts.</p>
+
+<h2>Run from a clean disposable export</h2>
+<p>Use Windows x64, Node 24.19.0, Python 3.12 and a populated offline npm cache. Place this directory at <code>verification/e3.6b</code>. Keep LF bytes intact. Use short, new output directories outside the export. Run each command only after its predecessor succeeds. Substitute the independently supplied manifest hash for <code>PIN</code>.</p>
+<pre>$root = (Get-Location).Path
+$kit = "verification/e3.6b"
+$pin = "PIN"
+python -B "$kit/verify.py" $pin
+python -B "$kit/selftest.py" "$env:TEMP/e36-cal"
+Push-Location typescript
+npm.cmd ci --offline --ignore-scripts --no-audit --no-fund
+node build.mjs
+Get-FileHash dist/engine.mjs
+Pop-Location
+python -B "$kit/run.py" $root "$env:TEMP/e36-old" --control
+python -B "$kit/verify.py" $pin --results "$env:TEMP/e36-old"</pre>
+<p>Use the following commands only in a separately authorized review with a frozen candidate. The direct launch is <code>node &lt;root&gt;/experiments/e3.6a/main.mjs</code>. The control uses <code>adapters/typescript/main.ts</code>. Both run in private fixture directories.</p>
+<pre>python -B "$kit/run.py" $root "$env:TEMP/e36-new"
+python -B "$kit/verify.py" $pin --results "$env:TEMP/e36-new"</pre>
+<p>Baseline <code>2a42052868d2ae3a39f20c356b8b4929623b82e9</code>. Engine SHA-256 <code>0a9b2ab0b4e8f0ebd7d9564c370eb45fd93dda57d4a45b91f0fb648c7e7bc4d3</code>. The runner verifies the bundle, original adapter files and v1 profile. The reviewer must separately pin the full candidate export and confirm which engine it loads.</p>
+
+<h2>What each schedule requires</h2>
+<table><thead><tr><th>Group</th><th>Required observation</th></tr></thead><tbody>
+<tr><td>7 shared controls</td><td>Authority, pending publication, repeated ready rebuild, one-shot release and three tick-10 routes. Compare exact responses and native rows, then reopen cleanly. The control has no catalog and removes retired captures.</td></tr>
+<tr><td>1 rollback</td><td>After generation 1, append an unsealed binary stderr sibling. A forced north rebuild error must exit 1 with <code>E36_ROLLBACK</code>, no held file and zero reply bytes. Compare the pending generation and both runs before and after. Reattach to south first. Verify north’s prefix and previously sealed citation.</td></tr>
+<tr><td>4 publication and ticket stops</td><td>A repeated rebuild exposes ready generation 1 before commit and 2 afterward. Reopen without another rebuild. The two release stops have the same selected durable state. Reject old authority and stale tickets. Require a new preview and a single successful release.</td></tr>
+<tr><td>3 creation stops</td><td><code>reserved</code> shows creating with no run database. <code>initialized</code> adds a pending generation-0 run. Both must reject a fresh north attach with <code>E36_RUN</code>. <code>activated</code> permits fresh attachment and the exact initial receipt. South must work throughout on a fresh grant.</td></tr>
+<tr><td>4 local faults</td><td>With the writer closed, preserve north and its SQLite companions. Leave the file missing, supply damaged bytes or copy south into north’s location. A working hello must precede a failed target attach. Require <code>E36_RUN</code>, preserved evidence and actual fresh south use. The fourth case expires both runs with north missing. Permanent denial still applies.</td></tr>
+<tr><td>3 shared faults</td><td>Preserve the catalog and companions. Test absence, corrupt bytes and a valid SQLite file with two directory ticks. Separate process starts for hello and south attach must both exit 1 with <code>E36_CATALOG</code>, zero response bytes and no catalog replacement. A startup refusal can precede input handling.</td></tr>
+<tr><td>6 catalog stops</td><td>At tick 1 create A, B and C in order. A and B expire at 10. Interrupt a greeting, a wrong-handle rebuild and a valid C rebuild on each side of catalog commit. Before commit all three are active at tick 1. Afterward both tombstones and cleanup flags appear together at tick 10. C remains generation 1 at both cuts. In uninterrupted controls only valid dispatch advances C to 2.</td></tr>
+</tbody></table>
+<p>After the earlier catalog stop a new attach at 10 advances the sweep. No interrupted operation is automatically retried. Check backward time, denied access to A and B including new begin attempts, and fresh C evidence. Logical denial is authoritative even when original files remain. This fixture tracks outstanding cleanup permanently.</p>
+
+<h2>Evidence and authority</h2>
+<p>Every scope shares the same principal, project, run, visit and command names. Only the revision varies. Required success coexists with optional cancellation, closure and incomplete capture. A code <code>K7</code> crosses a part boundary immediately before a non-ASCII delimiter. Compare CRLF, offsets, whole-source digests, ordered omissions, the two citation bytes and the complete original read. Reject a foreign scope even with every other reference field unchanged.</p>
+<p>Check peer ownership, invalid and valid renewal, rebuild invalidation, revocation, reused handle spelling after restart, clean regrant, explicit retirement and stale tickets. One valid search result alone cannot establish that a worker can serve the corresponding evidence.</p>
+<p><code>driver.py</code> launches exactly one direct child at a time. Only a selected worker receives <code>REEF_E36_HOOK</code> for request <code>interrupt</code>. A new held file must match the worker PID, ID, operation and edge. The parent samples committed views before the request, while held and after actual kill and exit. It checks residual stdout including partial frames and retains the original marker. Each read uses a separate read-only SQLite transaction with WAL visibility. There is no cross-file snapshot assertion outside a quiescent boundary.</p>
+<p>Guard times are 12 seconds for the held marker, 8 seconds for refusal, 2 seconds for a SQLite lock and 50 seconds for a worker. A missed hook, timeout, unrelated crash, mismatched diagnostic or missing observation fails the trial. Such a run gives no positive evidence of safe refusal. Keep every failed directory. Never resume from it.</p>
+
+<h2>Review the receipts</h2>
+<ol>
+<li>First verify the SHA-256 inventory and run the separate calibration. Expect 12 positive checks and 55 rejected mutations or failed observations. Its tiny trigger process exercises a real PID, kill and WAL visibility. It implements no v1 service. Physical fixture checks and comparator mutations are separate from adapter behavior.</li>
+<li>Check <code>summary.json</code>, each sibling case transcript and the retained stores. Raw reply frames, output tails and stderr are base64. These private outputs may contain process and machine details. Keep them out of the portable kit.</li>
+<li><code>recipes.json</code> binds the ordered starts, requests, expected replies, named cuts and refusal codes for each case. Hash the compact, sorted-key JSON array of event and value pairs selected by <code>FIELDS</code> in <code>run.py</code>. <code>verify.py --results</code> checks this sequence, transcript digests, frame contents, process ordering and held versus exited views. Preserve an external hash of the report. The offline audit cannot authenticate a forged log or rerun the SQLite oracle.</li>
+<li>Inspect implementation evidence separately. Confirm true post-mutation rollback, initialized plan storage, exact positions of hooks and ticket consumption, actual transaction boundaries, full scope binding, cleanup accounting and withdrawal of live authority. Twin ticket projections cannot identify a historical release. The two-tick substitution may also fail private schema validation. It proves refusal for that file only.</li>
+</ol>
+<p><strong>Decision boundary.</strong> The adopted E3.5b policy covers current state after serialized local worker loss. Missing replies leave historical outcomes unknown. There is no claim about external delivery, power loss, concurrent writers, supervisor loss, erasure, performance or production readiness. Keep the full public conformance replay and architecture review separate.</p>
+</div></body></html>
+

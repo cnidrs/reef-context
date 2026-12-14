@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "profile": "dense-all",
+    "result": "unsupported",
+    "scenarios": 1,
+    "failed": 0,
+    "requests": 1,
+    "restarts": 0,
+    "kills": 0,
+    "peakReply": 36
+  },
+  "cases": [
+    {
+      "profile": "dense-all",
+      "name": "01-profile",
+      "requests": 1,
+      "restarts": 0,
+      "kills": 0,
+      "peak": 36,
+      "result": "unsupported"
+    }
+  ]
+}

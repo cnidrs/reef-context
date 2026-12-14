@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" style="background:#07151c;color:#edf5f6;color-scheme:dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark only">
+<title>Where the exchange stopped · reef-context</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07151c;color:#edf5f6;font:17px/1.52 system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:2.4rem clamp(16px,4vw,50px)}
+a{color:#82e7ce;text-underline-offset:4px}header,footer,.row,.tabs{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+header,footer{justify-content:space-between;border-bottom:1px solid #2e4854;padding-bottom:1.3rem;color:#bad0dd}
+h1,h2,p{margin:0}h1{font-size:clamp(2rem,4.7vw,3.3rem);line-height:1.13;letter-spacing:-.04em;margin:1.8rem 0 .8rem}
+h2{font-size:1.6rem;line-height:1.3;letter-spacing:-.02em}p{color:#c3d6de;max-width:73ch}
+button{cursor:pointer;background:#102630;color:#d2e5eb;border:1px solid #32505c;font:inherit;font-size:.95rem;border-radius:9px;padding:11px 15px;text-align:left}
+button:hover{background:#17343e}button[aria-pressed=true]{background:#113938;border-color:#73dcc1;color:#a2ffdf}
+:focus-visible{outline:3px solid #ffcc7e;outline-offset:4px}
+.tabs{margin:1.8rem 0 1rem}.grid{display:grid;grid-template-columns:245px minmax(0,1fr);gap:1rem}
+#steps{display:grid;align-content:start;gap:.55rem}
+.card{background:#0d212b;padding:clamp(16px,3vw,28px);border:1px solid #294653;border-radius:14px}
+.tag{font:600 .8rem/1.3 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.1em;color:#82e7ce}
+.card .tag{display:block;margin-bottom:.6rem}.note{margin-top:.6rem;min-height:3em}
+.scope{border-top:1px solid #2e4854;padding:.8rem 0;margin-top:.65rem}
+.row{margin-top:.5rem;flex-wrap:nowrap}.cell{flex:1;line-height:1.45;min-width:0;font-size:.93rem;overflow-wrap:anywhere}
+.val{color:#a2ffdf}.muted{color:#adc7d2}.warn{color:#ffd497}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1.2rem}
+.fact{border-radius:8px;background:#091923;padding:12px;color:#bcd4de;font-size:.89rem}
+strong{display:block;font-size:1.07rem;color:#edf5f6}
+aside{margin:1.6rem 0;color:#bcd4de;font-size:1rem}footer{border-top:1px solid #2e4854;border-bottom:0;padding-top:1.3rem;font-size:.95rem}
+@media(max-width:705px){main{padding-top:1.3rem}.grid{display:block}#steps,.tabs{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-bottom:1rem}
+button{padding:9px 10px;font-size:.89rem}.facts{grid-template-columns:1fr 1fr}.fact:last-child{grid-column:1/-1}
+.row{gap:.35rem}.cell{font-size:.89rem}.note{min-height:0}}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{margin:0}}
+</style>
+</head>
+<body><main>
+<header><a href="index.html#recovery">← Recovery report</a><span class="tag">reef-context / E3.4b</span></header>
+<h1>Where the exchange stopped</h1>
+<p>Explore 20 forced stops. Each used a fresh store. One stopped during startup. The other 19 stopped before the caller received a reply. Two new processes then tried to open the same directory without sending a request.</p>
+<nav aria-label="Experiment group" id="groups" class="tabs"></nav>
+<div class="grid">
+<nav aria-label="Stop point" id="steps"></nav>
+<section id="details" class="card" aria-live="polite"></section>
+</div>
+<aside>Each run shows its committed SQLite state. A ready index can still omit open streams. The snapshot tick belongs to <code>wire.json</code>. A startup result describes whether the directory opened. It grants no permission to retry the interrupted operation.</aside>
+<footer><a href="../verification/recovery/cuts.jsonl">Trial records</a><a href="../verification/recovery/check.json">Checker result</a><a href="../verification/e3.4b/index.html">Test guide</a></footer>
+</main>
+<script>
+const dataset=/* DATA */null;
+const {groups,rows}=dataset;
+const el=id=>document.getElementById(id);
+function add(parent,tag,value,cls=''){
+ const element=document.createElement(tag);
+ element.className=cls;element.textContent=value;parent.append(element);return element;
+}
+function button(parent,title,fn){
+ const item=add(parent,'button',title);item.type='button';item.onclick=fn;return item;
+}
+function mark(parent,i){
+ Array.from(parent.children).forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+}
+function state(s){
+ if(!s)return 'No run';
+ if(s.retired)return 'Retired · '+s.parts+' parts';
+ return 'Generation '+s.generation+' · '+s.index+'\n'+s.parts+' part'+(s.parts===1?'':'s')+' · '+s.commands+' outcome'+(s.commands===1?'':'s');
+}
+function show(group,i){
+ mark(el('steps'),i);
+ const [id,title,desc]=groups[group][1][i], r=rows.find(row=>row.id===id),p=el('details');
+ p.replaceChildren();
+ add(p,'span',r.op+' / '+id,'tag');add(p,'h2',title);add(p,'p',desc,'note');
+ for(const key of Object.keys(r.after)){
+   const run=add(p,'div','','scope');
+   add(run,'b','Run '+key);
+   const row=add(run,'div','','row');
+   for(const [name,s] of [['Before',r.before[key]],['After exit',r.after[key]]]){
+    if(name==='After exit')add(row,'span','→','muted');
+    const cell=add(row,'div','','cell');
+    add(cell,'div',name,'muted');
+    const line=add(cell,'div',state(s),name==='After exit'?'val':'');
+    line.style.whiteSpace='pre-line';
+   }
+ }
+ const facts=add(p,'div','','facts');
+ for(const [label,value] of [['Snapshot tick',r.wireTick??'No snapshot'],['wire.next',r.marker],['Cold starts',r.disposition+' × '+r.restarts.length]]){
+   const fact=add(facts,'div',label,'fact');add(fact,'strong',value,label==='Cold starts'?(r.disposition==='opened'?'val':'warn'):'');
+ }
+}
+function group(g){
+ mark(el('groups'),g);el('steps').replaceChildren();
+ groups[g][1].forEach(([,title],i)=>button(el('steps'),title,()=>show(g,i)));
+ show(g,0);
+}
+groups.forEach(([name],g)=>button(el('groups'),name,()=>group(g)));
+group(0);
+</script></body></html>

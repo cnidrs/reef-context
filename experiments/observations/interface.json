@@ -1,0 +1,27 @@
+{
+  "bundle": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+  "grammar": {
+    "expected": [
+      [
+        3,
+        5
+      ],
+      [
+        30,
+        32
+      ]
+    ],
+    "actual": [
+      [
+        30,
+        32
+      ]
+    ],
+    "reportedExhaustive": true
+  },
+  "prefix": {
+    "expected": "fc590bb414f38a91f28f89773a31a0c3a2804702ee5a96c172aa040f8448f659",
+    "api": null,
+    "bytesEqual": true
+  }
+}

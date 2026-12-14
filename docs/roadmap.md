@@ -13,9 +13,29 @@
 | E2 · TypeScript reference | Can the engine retain originals and build a separate search view? | Reproducible offline build and independent checks |
 | E2.3 · Corrections | Can a restart, partial command or dense log mislead a caller? | Reproduction on the baseline, corrected behavior on a separate build |
 | E2.4 · Storage | What does repeated citation metadata cost? | Paired writes, reads and page counts with identical evidence |
-| E3 · Contract review | Can independent implementations be judged through one interface? | Portable runner, calibrated failures, explicit unsupported operations |
-| E4 · Rust comparison | Which implementation best fits a supervised local worker? | A Rust adapter, equivalent outcomes, controlled measurements |
+| E3.0 · Frozen | Can adapters be judged through one interface? | The v1 control passed 32 scenarios and the runner detected 13 deliberate faults. |
+| E3.1 · Proposed | Which differences require a contract revision? | Separate v1 clarifications and optional version 2 density rules. Both control profiles passed 17 scenarios each. Ratification is pending. |
+| E3.2 · Historical baseline | Can a thin adapter use the real TypeScript engine? | 31/32 frozen scenarios and 15/17 extra v1 scenarios passed. Each first mismatch occurred on a rebuild with open evidence. |
+| E3.2a · Accepted within v1 | Can the engine publish sealed sources while another stream is open? | 32/32 frozen and 17/17 supplemental scenarios passed, including all 23 previously unreached requests. Six process interruptions confirmed the observed SQLite boundary. |
+| E3.3 · Review complete | Can a separate reviewer reproduce and challenge the adapter? | 14/14 additional scenarios passed. The reviewer accepted the two historical test revisions and reproduced the directory-wide recovery limitation on both builds. |
+| E3.4a · Investigation complete | Which facts need to survive writer loss, and who should own them? | OmO identified duplicated metadata, facts the engine cannot reconstruct and expiry effects that cross run databases. |
+| E3.4b · Reproduced | Which facts can be recovered from committed evidence alone? | The builder and coordinator reproduced the same 20 forced stops. The [recovery report](recovery.md) also covers 1,046 stored-state comparisons and 15 paired cost trials. |
+| E3.4c · Accepted within scope | Do the observations support the stated recovery limits? | The [independent review](e34c-review.html) reproduced 20 interruptions and 1,046 acknowledged exchanges. The report supports an architecture decision under the tested conditions. |
+| E3.5a · Comparison complete | Where should state changes commit together? | [OmO’s comparison](e35a-comparison.html) identified when a catalog is worth testing. E3.6 supplies the first prototype measurements. |
+| E3.5b · Accepted | Which guarantee justifies a prototype? | [Five owner decisions](catalog.md) authorize an isolated catalog experiment and preserve the current control. |
+| E3.6a · Changes requested | Can a healthy run still serve evidence? | [OmO’s prototype](../experiments/e3.6a/) matched the serialized control in the coordinator’s 63 scenarios. A separate valid-tick probe stopped both workers. See [scope and limitations](catalog.md). |
+| E3.6b · Tests frozen | Can tests distinguish useful availability from unsafe reopening? | [Independent Codex](../verification/e3.6b/index.html) prepared the checks blind. The coordinator replayed [28 prototype schedules](../verification/catalog/trial/summary.json) and [seven shared control schedules](../verification/catalog/shared/summary.json). |
+| E3.6c · Replacement review complete | Did the independent reviewer accept E3.6a and assess readiness for E3.7b? | [A REQUEST CHANGES · B READY WITH PREREQUISITES](e36c-review.html). I-01/V-01 blocked the frozen E3.6a build. |
+| E3.6d · Corrected candidate accepted | Can publication preserve exact logical ticks beyond calendar range? | [The isolated correction](e36d-assignment.md) preserves numeric time and limits only the displayed date. The last eligible tick is one below maximum expiry. |
+| E3.6e · Independent reacceptance complete | Does the correction close the blocker? | [A PASS · B READY WITH PREREQUISITES](e36e-review.md). I-01 and V-01 closed on the corrected pin with the independent clock check retained. |
+| E3.6f · Consolidation | Can the reviewed baseline be reproduced from this branch? | Preserve both versions, verify the candidate inventory and regression, and review the PR before an owner-approved merge. |
+| E3.7a · Direction approved | Which storage design should research pursue? | Prefer a transactional directory catalog with one SQLite database per run. Preserve the accepted serialized TypeScript v1 reference. Production schema selection remains open. |
+| E3.7b · Issued ON HOLD | Can the engine own each compound run transaction through a typed interface? | [OmO assignment](e37b-assignment.md) preserves the isolated TypeScript scope, direct tests and separately pinned recovery harness. Formal decision pending. Implementation is unauthorized. |
+| E3.8 · Deferred | What costs and recovery obligations remain? | Qualify compact metadata, validation cost and write-ahead log (WAL) growth. Separate permanent retirement from resumable reclamation. Make recovery tests portable. Optionally compare one database on a bounded workload. |
+| E4 · Deferred | Can native Rust reproduce the same evidence and recovery behavior? | Establish parity before performance testing. Start with comparable SQLite schemas and settings on separate stores. There is no commitment to permanent writable compatibility. |
 | Later · Polyp | Can the actual worker enforce the same guarantees? | Independently observed ownership, revocation, shutdown and recovery |
+
+**Next after E3.6f:** On a new branch, confirm transaction ownership, reconcile the [remaining prerequisites](e37b-assignment.md) and document the E3.7b research decision. Implementation remains **ON HOLD** until the owner reviews and approves the final design and explicitly authorizes implementation. Production storage, Polyp integration and memory work remain undecided or deferred.
 
 ## Baseline
 
@@ -31,9 +51,9 @@ At equal sizes of 1 MiB, the original profiling run produced closed stores of 4,
 - Put a word across a chunk boundary. Distinguish a missing ranked suggestion from a verified literal miss. Preserve offsets across CRLF and UTF-8.
 - Keep the storage variant separate. Check every mapped citation and exact token against original bytes before comparing latency or size.
 
-## Open contract decisions
+## From the E2.3 API to the E3.1 proposal
 
-The independent version 1 proposal fixes the comparison rules so that two runs are directly comparable. Preserve its fixtures and expectations when testing an alternative.
+These observations describe the direct E2.3 API. The E3.2 adapter translates several of them to v1 semantics. The [independent proposal](../proposals/e3.1/index.html) keeps frozen v1 intact and asks for a separate opt-in profile for full identifier coverage. Support for that profile is still undecided.
 
 | Topic | Version 1 proposal | TypeScript research behavior | Recommendation |
 | --- | --- | --- | --- |
@@ -43,7 +63,7 @@ The independent version 1 proposal fixes the comparison rules so that two runs a
 | Interrupted capture | Report the digest of the accepted prefix alongside its open state. | The prefix was readable after reopening, with a null digest. | Expose a verified prefix digest separately from the final seal. |
 | Lifetime and ownership | The wire contract observes permissions through handles, leases and preview tickets. | The local experiment limits each scope to a single active handle in a cooperating JavaScript environment. | A production adapter needs an external owner for process-level exclusion and revocation. |
 
-These are design decisions for review. A successful control run cannot establish that either real backend implements the protocol.
+The adapter demonstrated separate execution and capture outcomes, byte-accurate prefix digests, Unicode delimiters and v1 density exclusions in targeted tests. It explicitly declines the proposed `dense-all` profile. Process-level ownership and cross-store crash recovery remain open.
 
 ## Storage findings
 

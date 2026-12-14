@@ -1,0 +1,492 @@
+{
+  "summary": {
+    "ok": true,
+    "scenarios": 32,
+    "failed": 0,
+    "requests": 761,
+    "restarts": 16,
+    "kills": 5,
+    "discarded": 1,
+    "peakReply": 11402,
+    "optionalUnsupported": 0,
+    "detected": 13
+  },
+  "cases": [
+    {
+      "name": "01-wire",
+      "requests": 13,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 267,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "bfc9cf846b8145ce0c268e4dea9887b9cfe4f378d4382c3973826cc6b10ce77e"
+    },
+    {
+      "name": "02-planned",
+      "requests": 13,
+      "restarts": 2,
+      "kills": 1,
+      "discarded": 0,
+      "peakReply": 420,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "f03bd39f0b596249dd23321cc5f839daf37a0aa2a6b9c2f014c4bcfd64f18218"
+    },
+    {
+      "name": "03-failure",
+      "requests": 8,
+      "restarts": 1,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 285,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "26efbded43362ce5a2ed8c91535cc745ed9584bb2ab1c7954392eee858988413"
+    },
+    {
+      "name": "04-success",
+      "requests": 15,
+      "restarts": 1,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 507,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "40e33a930b13de55c94b49caeed0722df8f1bb14d466bdc49959c24023306fea"
+    },
+    {
+      "name": "05-unknown",
+      "requests": 5,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 259,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "ea1f1f0d1e1fe8992539af3304622ab81b399f76abc45e63be14465960f90bec"
+    },
+    {
+      "name": "06-open",
+      "requests": 20,
+      "restarts": 1,
+      "kills": 1,
+      "discarded": 0,
+      "peakReply": 327,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "0025230856aa768706681b7f80fb974fde822187b64edfd7354e8cc3391e7e34"
+    },
+    {
+      "name": "07-replay",
+      "requests": 17,
+      "restarts": 2,
+      "kills": 1,
+      "discarded": 1,
+      "peakReply": 11069,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "e6700e192d388fa292292833d1fc936301d82f653b5c16d708142efe636d4c9c"
+    },
+    {
+      "name": "08-pages",
+      "requests": 158,
+      "restarts": 1,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 11072,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "72f184a862ab1070121fb6db78083e95e6b8e98fd760281f9fa493f007b7e827"
+    },
+    {
+      "name": "09-bounds",
+      "requests": 15,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 11069,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "5faf7ab6589ff77e10b6b9a4f74d4fefb26f0399ab871a3a45f1c287b34f17a5"
+    },
+    {
+      "name": "10-coverage",
+      "requests": 17,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 571,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "63a43e97cac7fd4921d7785c992efabf7ab5c248d03cb4142120582be62cd60a"
+    },
+    {
+      "name": "11-cuts",
+      "requests": 16,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 316,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "d418fa6e97a500a789741ba5080fc05014a16f38c2911020df5b223f111d84ac"
+    },
+    {
+      "name": "12-grammar",
+      "requests": 23,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 518,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "e62b35ec5e02f8b2d41bf65708dc217d6acf848c7e5c7372fc02cc716f82d6e1"
+    },
+    {
+      "name": "13-dense-65535",
+      "requests": 20,
+      "restarts": 1,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 515,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "920a38dc6663db22bb4ee052fbfa29ec6286b54eade2cf2cbfdfde9aa1fdd0b1"
+    },
+    {
+      "name": "13-dense-65536",
+      "requests": 20,
+      "restarts": 1,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 515,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "d991426f257d777e5639ff199faa967d067bf3981055bc42aed45d3725e02cc3"
+    },
+    {
+      "name": "13-dense-65537",
+      "requests": 21,
+      "restarts": 1,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 515,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "e3f41d3130b4fef90f339f6a3dc966b8a091f5b9a7bab65a475dd4d7ea90ea13"
+    },
+    {
+      "name": "14-budget",
+      "requests": 7,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 11402,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "75f4280c98ca688928a7b371a54990dcd930ade965e8710bdbbf4337ec327dcf"
+    },
+    {
+      "name": "15-isolation",
+      "requests": 13,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 308,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "380ac47f7a558c9182eacdc11a3032a7049f726462e982291bcb1d79c295d205"
+    },
+    {
+      "name": "16-reference",
+      "requests": 23,
+      "restarts": 1,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 312,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "f897e9eda9fcf6db1230486acea2e4058ce6bfe6971cb988cb2ff974353d22df"
+    },
+    {
+      "name": "17-withdrawal",
+      "requests": 20,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 146,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "25671c3fd9896d751ff9ef661731fdeae88168024f8f1163ea693b3909103cfa"
+    },
+    {
+      "name": "18-lease",
+      "requests": 16,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 146,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "93a8c8af57b1ba3dfbcf0a644db9d3629d64b9820c4a8620665dd19327883066"
+    },
+    {
+      "name": "19-retire",
+      "requests": 12,
+      "restarts": 1,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 40,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "d8b1f6e43890d183fe56fe704a30622bb2d5902d9e878e36cb1be6b12a95eedc"
+    },
+    {
+      "name": "20-expiry",
+      "requests": 10,
+      "restarts": 1,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 99,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "e16e67f5f9579de6fe942e2ab68f4b7f228ceb44fba19a855e6663317871de37"
+    },
+    {
+      "name": "21-scope",
+      "requests": 15,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 162,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "81fbd8d7eaeb0b67e533da93f8f07b529318bbf0c47a5d3df8dbcb7ed88eed80"
+    },
+    {
+      "name": "22-capacity",
+      "requests": 56,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 591,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "04aa901fe396d39e74941be2302b449d1a1a6a6d4b7f18a9c33a5d6587d2d5b5"
+    },
+    {
+      "name": "23-parts",
+      "requests": 133,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 316,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "804d7c2560eed663c16cd5755c5e9f55915f3cee0f2a9d2b6574276a1353229b"
+    },
+    {
+      "name": "24-plan",
+      "requests": 12,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 265,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "d2a78483a9dad6362f9bde5bc310591510cbad1457e1e1451c5f9f51f4dbd26b"
+    },
+    {
+      "name": "25-open-ref",
+      "requests": 10,
+      "restarts": 1,
+      "kills": 1,
+      "discarded": 0,
+      "peakReply": 146,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "f144c668a41de9db7d9f578e388040a3050d4edbacdb1abf2aca64e241917a58"
+    },
+    {
+      "name": "26-optional-fold",
+      "requests": 5,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 307,
+      "optional": "implemented",
+      "ok": true,
+      "wireSHA256": "09ad1cddf20956ce601887f85677c43e60172d80c822b01c10b8afef62e32ab8"
+    },
+    {
+      "name": "27-peer",
+      "requests": 15,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 146,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "d9bcb4b46522dabfb753a14c13f2ca9d2d0198451f92b9f358df2eb2a86c1b12"
+    },
+    {
+      "name": "28-order",
+      "requests": 12,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 1352,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "1c429ce781cacd77cb2057ba294b581973f6103586f2d1359dcb9d3d7b262108"
+    },
+    {
+      "name": "29-limit-ref",
+      "requests": 7,
+      "restarts": 0,
+      "kills": 0,
+      "discarded": 0,
+      "peakReply": 11068,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "1e8b5b4f82b3b0066dcb99db3f33d85f44a35eadef220c00089e3478945f99ea"
+    },
+    {
+      "name": "30-late",
+      "requests": 14,
+      "restarts": 1,
+      "kills": 1,
+      "discarded": 0,
+      "peakReply": 322,
+      "optional": "none",
+      "ok": true,
+      "wireSHA256": "a4dc9d4399627da8c71567c91499a59a5ae54d15819fec29cd1356f553926f04"
+    }
+  ],
+  "controls": [
+    {
+      "fault": "byte",
+      "detected": true,
+      "name": "07-replay",
+      "op": "read",
+      "id": "q10",
+      "kind": "mismatch",
+      "detail": "$.ok.bytes"
+    },
+    {
+      "fault": "failure",
+      "detected": true,
+      "name": "03-failure",
+      "op": "receipt",
+      "id": "q4",
+      "kind": "mismatch",
+      "detail": "$.ok.values.1"
+    },
+    {
+      "fault": "premature",
+      "detected": true,
+      "name": "02-planned",
+      "op": "receipt",
+      "id": "q8",
+      "kind": "mismatch",
+      "detail": "$.ok.workload"
+    },
+    {
+      "fault": "leak",
+      "detected": true,
+      "name": "15-isolation",
+      "op": "search",
+      "id": "q10",
+      "kind": "mismatch",
+      "detail": "$.ok.hits"
+    },
+    {
+      "fault": "coverage",
+      "detected": true,
+      "name": "10-coverage",
+      "op": "search",
+      "id": "q13",
+      "kind": "mismatch",
+      "detail": "$.ok.status"
+    },
+    {
+      "fault": "offset",
+      "detected": true,
+      "name": "11-cuts",
+      "op": "search",
+      "id": "q6",
+      "kind": "mismatch",
+      "detail": "$.ok.hits.0.start"
+    },
+    {
+      "fault": "peer",
+      "detected": true,
+      "name": "17-withdrawal",
+      "op": "release",
+      "id": "q11",
+      "kind": "mismatch",
+      "detail": "$.error"
+    },
+    {
+      "fault": "reuse",
+      "detected": true,
+      "name": "16-reference",
+      "op": "release",
+      "id": "q8",
+      "kind": "mismatch",
+      "detail": "$.error"
+    },
+    {
+      "fault": "oversize",
+      "detected": true,
+      "name": "14-budget",
+      "op": "search",
+      "id": "q5",
+      "kind": "oversize"
+    },
+    {
+      "fault": "utf8",
+      "detected": true,
+      "name": "01-wire",
+      "op": "hello",
+      "id": "q1",
+      "kind": "utf8"
+    },
+    {
+      "fault": "duplicate",
+      "detected": true,
+      "name": "01-wire",
+      "op": "hello",
+      "id": "q1",
+      "kind": "duplicate"
+    },
+    {
+      "fault": "id",
+      "detected": true,
+      "name": "01-wire",
+      "op": "hello",
+      "id": "q1",
+      "kind": "id"
+    },
+    {
+      "fault": "extra",
+      "detected": true,
+      "name": "01-wire",
+      "op": "hello",
+      "id": "q1",
+      "kind": "extra"
+    },
+    {
+      "fault": "optional-decline",
+      "detected": true,
+      "accepted": true
+    },
+    {
+      "fault": "exact-budget",
+      "detected": true,
+      "accepted": true
+    }
+  ]
+}

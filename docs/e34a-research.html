@@ -1,0 +1,160 @@
+<!doctype html><html lang="en" style="background:#08151d;color:#e6f1f7;color-scheme:dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark only"><title>OmO · E3.4a research</title><style>
+:root{color-scheme:dark only;background:#08151d;color:#e6f1f7;font:17px/1.64 "Segoe UI",system-ui,sans-serif;scroll-padding-block:18px}
+body{background:#08151d;margin:0}
+main{max-width:900px;width:calc(100% - 40px);margin:0 auto;padding:32px 0 56px}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:26px 0 16px;letter-spacing:-.02em;color:#f0f7ff}
+h1{font-size:clamp(2.1rem,5vw,3.1rem)}h2{font-size:1.62rem;margin:44px 0 18px;padding-top:24px;border-top:1px solid #325161}
+h3{color:#87e3d0;font-size:1.19rem}p{color:#ccdee9;margin:15px 0}
+b,strong{color:#f2fbff}main>*{overflow-wrap:anywhere}
+nav{padding:15px 20px;background:#0f2733;border:1px solid #2d505f;border-radius:12px;display:grid;gap:8px 22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,336px),1fr))}
+a{color:#ace0ff;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd285}
+.label,small{font:600 .8rem/1.55 ui-monospace,Consolas,monospace;letter-spacing:.05em;color:#8ee7cd;text-transform:uppercase}
+.bullet{padding-left:24px;text-indent:-16px}.note{border-left:3px solid #fad293;padding:13px 15px;background:#152935}
+.ref{color:#a9c1d0;font: .86rem/1.6 ui-monospace,Consolas,monospace}
+footer{margin-top:42px;padding-top:18px;border-top:1px solid #365565}
+@media(max-width:660px){:root{font-size:16px}main{width:calc(100% - 32px);padding:22px 0 36px}}
+@media print{html,body,main{background:#08151d!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{margin:0}main{padding:24px;box-sizing:border-box}}
+</style></head><body><main id="top"><div class="label">reef-context / OmO / 13 December 2026</div><h1>E3.4a — Persistence ownership and interruption boundaries</h1>
+<p class="note">Source record of the read-only investigation. OmO reviewed the frozen export and previously saved observations. Its recommendations are proposals. The independent reviewer issued a separate report.</p>
+<nav><a href="#s5">1. Principal finding</a><a href="#s13">2. Current ownership — source findings</a><a href="#s79">3. Actual transition order and crash windows</a><a href="#s107">4. What is actually established</a><a href="#s119">5. Outcome vocabulary</a><a href="#s138">6. Alternatives under the same criteria</a><a href="#s180">7. What a single store would prove</a><a href="#s188">8. Preferred next experiment — bounded ownership and crash discrimination</a><a href="#s211">9. Owner boundaries and deferrals</a></nav>
+<p>Scope: frozen E3.2a candidate 6f8fbb692b70dd31758f560f14cf1c41d9af20f8. Read-only source and saved synthetic evidence review. No execution, changes, independent E3.3 verdict or architecture decision.</p>
+<h2 id="s5">1. Principal finding</h2>
+<p>SQLite owns the original evidence and the committed search generation. The adapter owns additional facts necessary to interpret that evidence under v1. Neither store owns a durable account of an entire wire exchange.</p>
+<p>The present design can refuse an ambiguous restart. It cannot generally explain or resolve that ambiguity. Removing redundant metadata would reduce disagreement opportunities, but would not remove the underlying transaction boundary.</p>
+<p>The most consequential distinction is between one run and one fixture. A single request can retire multiple runs, advance a fixture-wide clock, change another run and produce a reply. One run’s SQLite transaction cannot encompass all of that.</p>
+<h2 id="s13">2. Current ownership — source findings</h2>
+<p>References below use A = adapters/typescript/, T = typescript/, U = typescript/upstream/src/core/store/.</p>
+<h3>Identity and names</h3>
+<p class="bullet">• The driver supplies five exact scope strings. The adapter keys its registry by their ordered JSON tuple. It translates visit and revision into visit.revision, with native revision fixed to numeric 1. The separator is outside the wire alphabet, so this translation is unambiguous for valid v1 inputs.</p>
+<p class="bullet">• The engine hashes its native identity tuple into a directory name and state_b.id. The digest supports checking a supplied identity, not reconstructing its original components. The native projectKey is only a shortened derivative, not an independent identity authority.</p>
+<p class="bullet">• Full scope registry membership and the original names are therefore not recoverable from the database directory alone. The duplicated scope inside a live mapping is derivable from its canonical registry key.</p>
+<p class="ref">A/store.ts:15–38,76–95; A/wire.ts:36–49; T/engine.ts:25–34,65–87.</p>
+<h3>Clock, expiration and tombstones</h3>
+<p class="bullet">• wire.json persists the fixture-wide tick and registry. A null registry value is a permanent tombstone.</p>
+<p class="bullet">• Each native state_b persists expires, last_tick and retired. The adapter converts its immutable expiry into a TTL on creation; the engine reconstructs the absolute expiry.</p>
+<p class="bullet">• Native expiry is recoverable from a trustworthy database, but not exposed through the current receipt. The adapter needs an expiry inventory even for disconnected runs.</p>
+<p class="bullet">• Native last_tick is a per-run access watermark, sometimes updated by a standalone statement before the requested mutation. It is not the fixture clock. Hello, rejected requests and operations on other scopes can advance the fixture without advancing that run.</p>
+<p class="bullet">• Retirement removes native evidence, commands, plan and indexes but retains the state row with retired=1. The adapter retains the scope key with null metadata. Missing, retired and unavailable are not interchangeable.</p>
+<p class="ref">A/store.ts:41–75; A/service.ts:17–37,53–60,108–121; T/engine.ts:77–101,318–330.</p>
+<h3>Plan, pipes and command outcomes</h3>
+<p class="bullet">• Native reef.workload metadata persists required and optional slot numbers and closure. Given the adapter’s contiguous slot convention, slot positions and required flags are recoverable.</p>
+<p class="bullet">• Command names, declared pipe membership and declared pipe order require additional information. Existing stream IDs encode slot, pipe ordinal and name, but cannot establish absent declarations or distinguish a no-pipe plan from uncaptured pipes.</p>
+<p class="bullet">• The adapter deliberately uses pipe:NN:ordinal:pipe rather than native cmd: streams. Consequently capture can continue after workload closure.</p>
+<p class="bullet">• No commands_b row means missing observation. An integer means a recorded exit. A row with null exit means either unknown or cancelled; only the adapter’s cancelled list preserves that distinction.</p>
+<p class="bullet">• Wire workload is derived from required exits and closure. Native workload additionally considers sealed cmd: streams. Substituting the native verdict would change v1. Evidence completeness is a separate derivation.</p>
+<p class="ref">A/store.ts:87–95; A/evidence.ts:8–55,150–164; T/engine.ts:113–142,183–220; conformance/contract.html:55–59.</p>
+<h3>Original bytes, prefixes and capacity</h3>
+<p class="bullet">• capture_streams owns stream existence, length and final seal. capture_parts owns original bytes, offsets and accepted part boundaries.</p>
+<p class="bullet">• Exact part counts are derivable by counting stored parts per stream. They are not derivable from length or digest, and are not exposed by Run.info. The adapter currently persists its own count to enforce 128 parts.</p>
+<p class="bullet">• An open prefix digest is derived by reading and hashing the complete acknowledged prefix. A sealed digest is stored after verification of contiguous original parts. Aggregate usage is derived from source lengths.</p>
+<p class="bullet">• Replay equivalence depends on an entire original part at its original offset, not just matching bytes within a larger part. A storage representation discarding boundaries would lose this fact.</p>
+<p class="ref">A/evidence.ts:38–126; T/captures.ts:39–65,88–146; conformance/profile.json:4–17.</p>
+<h3>Publication and search coverage</h3>
+<p class="bullet">• Native state_b owns generation, readiness and the aggregate skipped count. Index rows, references and the replacement state commit together.</p>
+<p class="bullet">• The adapter separately increments its generation after native rebuild returns. Native receipt exposes readiness but not generation. Native identifier search exposes generation only when ready; the adapter checks agreement there. Receipt, pending, unsupported and literal paths use the adapter copy.</p>
+<p class="bullet">• Generation is therefore physically redundant but not reliably obtainable through the existing public engine surface in every state. Exposing the committed value would be preferable to reconstructing it from index contents or counting successful-looking requests.</p>
+<p class="bullet">• Native skipped counts open and unsuitable captured streams. It cannot describe absent declarations or v1’s mode-specific density exclusion. While pending, old index rows and the old skipped aggregate may remain.</p>
+<p class="bullet">• Wire skipped reasons, source order, full versus limited coverage and hits are derived from the plan, original bytes, eligibility rules and query. The adapter supplements native pages with literal verification, including Unicode boundary differences. Only a complete empty result establishes a miss.</p>
+<p class="ref">T/engine.ts:209–220,224–302; A/search.ts:10–28,34–107; conformance/contract.html:64–72.</p>
+<h3>Leases, tickets and references</h3>
+<p class="bullet">• Scope sessions, native grant objects, epochs, native previews, adapter handle names, lease deadlines and wire tickets are process-local. One native grant is shared by multiple independently checked wire leases.</p>
+<p class="bullet">• Expired or withdrawn handle names remain reserved within that process. Renew invalidates only its own previews; rebuild invalidates every preview of that scope; revoke withdraws that scope’s handles. Restart discards all grants and previews.</p>
+<p class="bullet">• Wire preview uses the request ID as a deterministic token and stores a reference. Release revalidates it, reads bytes, optionally cross-checks native indexed delivery, then removes the wire ticket. Native prepare/deliver is not the general wire authorization mechanism.</p>
+<p class="bullet">• Stable references are locators, not permission. Persisting tickets to improve apparent recovery would contradict v1.</p>
+<p class="ref">A/service.ts:8–29,38–103; A/search.ts:109–126; T/engine.ts:56–59,103–109,303–317; conformance/contract.html:73–77.</p>
+<h3>Driver-owned facts</h3>
+<p>The driver supplies scenario isolation, request identity, explicit time, synthetic outcomes, grants and restart schedules. It observes reply barriers. The implementation does not maintain a durable request-ID/result ledger. The driver’s knowledge cannot be silently assumed available to a future backend.</p>
+<p class="ref">conformance/run.mjs:30–42,131–160; docs/e3.md:35–45.</p>
+<h2 id="s79">3. Actual transition order and crash windows</h2>
+<p>Startup: A/store.ts:46–75.</p>
+<p>A new directory is created before the initial empty snapshot is published. An interruption can leave an existing directory without valid state, or wire.next containing an incomplete or complete replacement. Existing-directory startup requires no marker and a valid checksummed snapshot. It does not reconcile all native databases. Live mappings are connected lazily, with required/optional slot checks rather than comprehensive cross-store validation.</p>
+<p>Normal exchange: A/service.ts:108–121; A/main.ts:8–23.</p>
+<p>1. Validate envelope and reject backward time.</p>
+<p>2. Exclusively create and flush wire.next containing pending.</p>
+<p>3. Visit all expiring scopes using the old injected clock; retire each separately. Then advance the in-memory fixture tick.</p>
+<p>4. Dispatch the requested operation.</p>
+<p>5. On success or a recognized domain rejection, serialize the entire registry and tick, overwrite and flush wire.next, then rename it to wire.json.</p>
+<p>6. Construct, bound and write the reply.</p>
+<p>Unexpected failures escape without a normal reply. The marker is intentionally left behind when publication has not completed. A crash after rename but before the observed reply can instead leave no marker and committed state.</p>
+<h3>Important intermediate states:</h3>
+<p class="bullet">• Begin: directory creation, upstream database publication, native state creation, capture-table initialization, grant, native plan, registry insertion and wire lease binding are distinct steps. A database can exist without a complete wire begin. Upstream atomic file creation does not make the whole operation atomic. T/engine.ts:65–92,117–127; T/captures.ts:39–53; U/db.ts:105–144.</p>
+<p class="bullet">• Mutation: first put and absent empty seal separately open the stream before append or seal. A cut can leave an empty open stream and pending index. A committed cancelled outcome can exist as a native null exit before the adapter records cancellation. A committed append can precede its sidecar count. A/evidence.ts:21–34,58–85,109–126; T/engine.ts:143–170.</p>
+<p class="bullet">• Publication: inventory, replacement index, generation and skipped aggregate share the native transaction. Native preview clearing, adapter generation advancement, peer ticket clearing and sidecar publication follow it. T/engine.ts:224–263; A/search.ts:10–14; A/service.ts:84–88.</p>
+<p class="bullet">• Release: validation, native read or delivery, wire ticket consumption, snapshot replacement and stdout delivery are separate. A restart destroys the ticket regardless of whether the caller received bytes. Neither database can prove delivery.</p>
+<p class="bullet">• Expiry: a single hello or domain-rejected request can retire A and B before dispatching against C. A cut after A leaves a partially applied sweep. The old wire snapshot may still list A as live.</p>
+<p class="bullet">• Explicit retirement: native revoke precedes transactional deletion; adapter withdrawal, disconnect and tombstoning follow. A cut after deletion can leave a live sidecar entry pointing to a retired database. Reconstructing deleted evidence is not recovery.</p>
+<p>The transaction helper joins an existing transaction on the same handle; otherwise it begins and commits its own. Capture operations use savepoints. Nested index inserts therefore join publication, but independent engine calls need not share a commit. U/db.ts:194–212,233–250; U/fts.ts:104–130,150–195; T/captures.ts:68–81.</p>
+<h2 id="s107">4. What is actually established</h2>
+<p>Saved observations, not results produced by this investigation:</p>
+<p class="bullet">• Frozen v1: 32 scenarios, 761 exchanges. Supplemental v1: 17 scenarios, 285 exchanges. The optional dense profile was declined. verification/publication/observations/summary.json:48–94.</p>
+<p class="bullet">• The saved mixed-stream example shows ready generation 1, partial coverage, an open stderr prefix and independently unknown workload; generation 2 becomes complete after sealing. verification/publication/observations/open_stream-adapter.json:1–98.</p>
+<p class="bullet">• Six instrumented publication interruptions cover sealed, mixed and repeated partial publications. Before commit the outside reader saw generation 1; after commit it saw generation 2. All six retained generation-1 adapter metadata, produced no reply and refused two subsequent starts each. verification/publication/observations/publication-cuts.json:4–228.</p>
+<p class="bullet">• The observer explicitly checks transaction phase, original bytes, references, marker contents, refusal reason and unchanged state. This is stronger than timing-based interruption. verification/publication/cuts.py:19–42,62–110; verification/publication/pause.mjs:9–23.</p>
+<p class="bullet">• The focused rollback checks distinguish native rollback from adapter availability: even a failed replacement preserving native state can leave the adapter refusing restart. verification/e32a/engine.test.mjs:104–141; verification/e32a/wire.test.mjs:129–150; docs/publication.md:25–27.</p>
+<p>These findings do not demonstrate automatic recovery, power-loss durability, competing-writer safety, or the untested creation, first-part, release and multi-scope interruption schedules. They do not constitute the separate E3.3 review.</p>
+<h2 id="s119">5. Outcome vocabulary</h2>
+<p>For investigation and any future diagnostic, distinguish:</p>
+<p>COMMITTED — Positive authoritative evidence binds a specific operation to its historical result. A generation-2 database in the controlled after-commit experiment establishes native publication, not an acknowledged wire exchange or continuing authorization.</p>
+<p>REJECTED — A known, correlated rejection establishes that the requested domain transition did not take effect. Clock advancement and expiration may nevertheless have committed. A native rollback alone is not a delivered wire rejection.</p>
+<p>UNKNOWN — Available evidence cannot establish that operation’s disposition. No reply, a pending marker, an intent without a result or an unchanged-looking state are insufficient to infer rejection.</p>
+<p>UNAVAILABLE — The authority cannot safely be consulted or served. Preserve the evidence and refuse; do not translate this into missing, retired, unknown workload or a new v1 error.</p>
+<p>These are analytical categories, not proposed changes to the frozen response vocabulary.</p>
+<h3>Two false assumptions matter:</h3>
+<p class="bullet">• A request ID is not a retry-stable operation ID. Scenario 07 sends q2, verifies and discards its reply, restarts and replays as q4. Identical rebuilds intentionally advance generation twice. Neither request text nor a payload hash distinguishes all legitimate repeats from retries. conformance/cases/07-replay.jsonl:2–5; conformance/contract.html:49,65,89.</p>
+<p class="bullet">• A committed historical result does not imply current permission, present evidence availability or successful external execution. Retirement and later grants can change what may be returned.</p>
+<h2 id="s138">6. Alternatives under the same criteria</h2>
+<h3>A. Retain the fail-closed sidecar</h3>
+<p>Correctness: preserves conservative refusal; no resolution of interrupted operations.</p>
+<p>Atomic domain: separate snapshot and native transactions.</p>
+<p>Multi-scope: one marker blocks the entire fixture, including unaffected scopes.</p>
+<p>Rust portability: wire observations transfer well; filesystem choreography need not.</p>
+<p>Migration/rollback: none; strongest baseline.</p>
+<p>Performance: two flushed sidecar writes and a full registry rewrite even for reads, hello and domain errors.</p>
+<p>Testing: lowest implementation burden, but still needs interruption and corruption controls.</p>
+<h3>B. Minimize and derive metadata</h3>
+<p>Correctness: derive generation, accepted part counts, lengths, required flags and other duplicates from committed native facts. Retain canonical identity inventory, names, pipe declarations, cancellation distinctions and fixture clock. Do not infer absent declarations or historical outcomes.</p>
+<p>Atomic domain: unchanged unless the writes themselves move.</p>
+<p>Multi-scope: still requires authoritative inventory, time and retirement.</p>
+<p>Rust portability: good if expressed as semantic snapshot capabilities rather than SQL table dependencies or TypeScript exception strings.</p>
+<p>Migration/rollback: compare old and derived values first; fail on disagreement. Removing fields prevents straightforward downgrade unless the old snapshot remains available.</p>
+<p>Performance: smaller snapshots versus additional native queries, inventory reads and possible hashing.</p>
+<p>Testing: differential replay, disagreement injection, capacity boundaries and interruption tests.</p>
+<h3>C. Engine-local transactional metadata</h3>
+<p>Correctness: a complete native operation could atomically bind command distinctions, plan metadata, first-stream creation and mutation to their effects. Merely adding a metadata table does not accomplish this.</p>
+<p>Atomic domain: one handle and one transaction, including all relevant writes.</p>
+<p>Multi-scope: per-run databases still cannot own fixture-wide clock and retirement sweeps. A genuinely fixture-wide database would require scoped keys, scoped deletes and isolation throughout. Existing rebuild and retirement use whole-database deletion. T/engine.ts:228–230,318–324; U/fts.ts:182–188.</p>
+<p>Rust portability: strong if the transaction semantics are specified independently of schema; poor if Rust must reproduce private TS internals.</p>
+<p>Migration/rollback: substantial. Native-only historical data cannot reconstruct missing wire names or cancellation. Use disposable exports, not in-place conversion.</p>
+<p>Performance: potentially fewer flushes; larger transactions, shared contention and changed indexing costs require measurement.</p>
+<p>Testing: high, including nested rollback, create, scope isolation, expiration and migration failures.</p>
+<h3>D. Durable operation intent and result lookup</h3>
+<p>Correctness: potentially answers historical disposition if a stable operation identity, immutable request binding and authoritative committed result exist. Intent alone proves no effect. A separately written success record recreates the original gap.</p>
+<p>Atomic domain: result must commit with the effect it certifies. Independent authority requires an explicit reconciliation contract.</p>
+<p>Multi-scope: one local result cannot certify all affected databases. Per-scope receipts require separate semantics for incomplete aggregate effects.</p>
+<p>Rust portability: good for a versioned semantic evidence format; poor if based on generated process handles, SQLite row IDs or implicit retry conventions.</p>
+<p>Migration/rollback: new identity, retention and lookup obligations. No invented receipts for pre-existing history.</p>
+<p>Performance: additional durable writes, lookup indexes and retention costs.</p>
+<p>Testing: highest. Lost acknowledgements, genuine repeats, mismatched identities, partial sweeps, stale authority, missing records and retention boundaries all need independent controls.</p>
+<h2 id="s180">7. What a single store would prove</h2>
+<p>A single database can remove a particular split only when every fact participating in that transition is committed within the same transaction. It could demonstrate old-or-new visibility for that defined domain.</p>
+<p>It would not establish operation identity, response delivery, exactly-once external execution, historical lookup, durable grants, multi-writer correctness, power-loss behavior or physical erasure. It would not justify changing v1’s independent workload, evidence and search meanings.</p>
+<p>Even one database is insufficient if first open and append remain separate transactions, or if grants and stdout are misrepresented as transactional effects.</p>
+<h2 id="s188">8. Preferred next experiment — bounded ownership and crash discrimination</h2>
+<p>Proposal only: retain the frozen production behavior and build a separate, disposable evidence experiment around it. Before choosing another store, establish which facts can be independently verified and which interruption histories are observationally indistinguishable.</p>
+<p>Use a test-only observer, following the existing publication-cut method. No automatic reconciliation or additional v1 operations.</p>
+<h3>Proposed measurements:</h3>
+<p class="bullet">• At successful barriers, compare all applicable native generation, readiness, expiry, slot flags, closure, part counts, lengths, seals and original-byte digests against the adapter’s interpretation. Require zero discrepancies across the 761 frozen and 285 supplemental exchanges.</p>
+<p class="bullet">• Run paired fixtures differing only in command names, absent pipe declarations, cancelled versus unknown, and a clock advance affecting no native run. Demonstrate exactly which native observations cannot distinguish each pair.</p>
+<p class="bullet">• Exercise cuts at initial snapshot creation; native state before plan; first open before append or empty seal; command insertion before cancellation metadata; append before count update; publication before and after commit; snapshot flush before rename; rename before reply; release before and after consumption; retirement before and after native commit.</p>
+<p class="bullet">• Include a three-scope schedule: A and B expire together while C receives a rebuild. Cut after each retirement and around C’s publication. Repeat with hello and a genuine domain rejection as controls.</p>
+<p class="bullet">• Record exact barrier, old and new state, marker content, reply visibility, and two fresh-start outcomes. A missed barrier is a failed experiment, not a successful refusal.</p>
+<p class="bullet">• Measure snapshot bytes, number of durable writes, native query work, reopen latency and per-operation latency at increasing scope counts. Report separately from E2.4 storage results.</p>
+<p>Deliberate negative controls: stale generation, wrong part count, omitted cancellation, swapped scope, reversed pipe order, incorrect global watermark, false successful recovery, incomplete sweep reported complete, and a repeated rebuild mistaken for a retry. Require every injected fault to be detected for its intended reason.</p>
+<p>Stop if the observer cannot distinguish its own injected faults, the instrumentation changes the transition being measured, any acknowledged history changes, an unavailable state is served, or the experiment requires new wire semantics or real authority.</p>
+<p>Cost: a bounded observer and synthetic interruption matrix, additional disposable storage and repeated process starts. No production migration. Rollback consists of retaining the untouched baseline and setting aside the experimental evidence.</p>
+<p>Simpler viable choice: retain the current fail-closed design, document the whole-directory availability cost and add only the missing interruption evidence. This is reasonable if the research objective remains comparison of acknowledged v1 behavior rather than recovery of unacknowledged exchanges.</p>
+<h2 id="s211">9. Owner boundaries and deferrals</h2>
+<p>Calyx owns identity; Colony owns assignment, attempt and authoritative operation receipts; Polyp owns intended commands, lifecycle, finalization and release policy. Reef-context owns original evidence, scoped indexing, coverage and citation verification. The synthetic adapter models these decisions; it does not acquire their authority by persisting them. docs/architecture.md:11–22,37–43.</p>
+<p>Defer retry identity integration, durable external receipt lookup, live supervision, distributed authorization, automatic repair, physical erasure guarantees, memory design and Rust implementation selection.</p>
+<p>The candidate remains frozen. The recommended experiment is a way to obtain discriminating evidence before choosing an architecture, not a decision to replace either store.</p>
+<footer><a href="#top">Contents</a><p class="ref">Source SHA-256 · 50892ed31954d63a1d03de20646f402083609fa7464373f4cf3b52859c34b716</p></footer></main></body></html>

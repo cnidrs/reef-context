@@ -1,0 +1,13 @@
+{
+  "manifest": "0d792fc3337d103b421d654b942d0dd3d14f207dcdffc0327d32e58b399fe142",
+  "files": 8,
+  "scenarios": 14,
+  "requests": 258,
+  "restarts": 9,
+  "kills": 7,
+  "readChecks": 29,
+  "releasedRanges": 8,
+  "hits": 23,
+  "rebuilds": 31,
+  "queries": 43
+}

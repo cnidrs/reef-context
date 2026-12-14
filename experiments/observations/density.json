@@ -1,0 +1,89 @@
+{
+  "pin": "9effaf2d0a1615c472b479ba6653c12db49a6ffab703f723b198cca2679492eb",
+  "samples": [
+    {
+      "variant": "repeated",
+      "count": 65535,
+      "length": 458759,
+      "sha256": "37b550ddbfb64966389029c110d050907410afc57a7bf31823c253bf10c7ed59",
+      "rawRecovered": true,
+      "rebuild": "ok",
+      "receipt": "ready",
+      "otherStream": "prior.log",
+      "hitCount": 16,
+      "limited": true,
+      "encodedLength": 3808,
+      "nextCode": 0
+    },
+    {
+      "variant": "repeated",
+      "count": 65536,
+      "length": 458759,
+      "sha256": "db45077cc59e462be1838f65f2c3df5eaf3edbdb8e27f1b6410e53cec0e433a1",
+      "rawRecovered": true,
+      "rebuild": "ok",
+      "receipt": "ready",
+      "otherStream": "prior.log",
+      "hitCount": 16,
+      "limited": true,
+      "encodedLength": 3808,
+      "nextCode": 0
+    },
+    {
+      "variant": "repeated",
+      "count": 65537,
+      "length": 458759,
+      "sha256": "fe6016fdd6e8117a5f9549c73d13e7598536e49cd9f3e18d621a70200e1455be",
+      "rawRecovered": true,
+      "rebuild": "ok",
+      "receipt": "ready",
+      "otherStream": "prior.log",
+      "hitCount": 16,
+      "limited": true,
+      "encodedLength": 3808,
+      "nextCode": 0
+    },
+    {
+      "variant": "distinct",
+      "count": 65535,
+      "length": 458759,
+      "sha256": "ec36e529bdb16280a6a06ec9f455ddb3355361f973ad0d5c3599e634f4d9ddd1",
+      "rawRecovered": true,
+      "rebuild": "ok",
+      "receipt": "ready",
+      "otherStream": "prior.log",
+      "hitCount": 1,
+      "limited": false,
+      "encodedLength": 366,
+      "nextCode": 0
+    },
+    {
+      "variant": "distinct",
+      "count": 65536,
+      "length": 458759,
+      "sha256": "9585304798f76eaf570b429a071880a4f72bb547ec037a63e9b16adb2c781d2d",
+      "rawRecovered": true,
+      "rebuild": "ok",
+      "receipt": "ready",
+      "otherStream": "prior.log",
+      "hitCount": 1,
+      "limited": false,
+      "encodedLength": 366,
+      "nextCode": 0
+    },
+    {
+      "variant": "distinct",
+      "count": 65537,
+      "length": 458759,
+      "sha256": "137cf5e0abffed2e91f0e3821885bb40bb43e6a0c8c590ca8a9d54354aac77da",
+      "rawRecovered": true,
+      "rebuild": "ok",
+      "receipt": "ready",
+      "otherStream": "prior.log",
+      "hitCount": 1,
+      "limited": false,
+      "encodedLength": 366,
+      "nextCode": 0
+    }
+  ]
+}

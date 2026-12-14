@@ -1,0 +1,167 @@
+{
+  "summary": {
+    "profile": "v1",
+    "result": "pass",
+    "scenarios": 17,
+    "failed": 0,
+    "requests": 285,
+    "restarts": 10,
+    "kills": 3,
+    "peakReply": 6843
+  },
+  "cases": [
+    {
+      "profile": "v1",
+      "name": "01-profile",
+      "requests": 9,
+      "restarts": 0,
+      "kills": 0,
+      "peak": 267,
+      "result": "pass"
+    },
+    {
+      "profile": "v1",
+      "name": "02-absent",
+      "requests": 20,
+      "restarts": 1,
+      "kills": 0,
+      "peak": 460,
+      "result": "pass"
+    },
+    {
+      "profile": "v1",
+      "name": "03-open",
+      "requests": 18,
+      "restarts": 1,
+      "kills": 1,
+      "peak": 583,
+      "result": "pass"
+    },
+    {
+      "profile": "v1",
+      "name": "04-outcomes",
+      "requests": 9,
+      "restarts": 1,
+      "kills": 0,
+      "peak": 371,
+      "result": "pass"
+    },
+    {
+      "profile": "v1",
+      "name": "05-unknown",
+      "requests": 10,
+      "restarts": 0,
+      "kills": 0,
+      "peak": 427,
+      "result": "pass"
+    },
+    {
+      "profile": "v1",
+      "name": "06-no-pipes",
+      "requests": 5,
+      "restarts": 0,
+      "kills": 0,
+      "peak": 242,
+      "result": "pass"
+    },
+    {
+      "profile": "v1",
+      "name": "07-prefix",
+      "requests": 22,
+      "restarts": 2,
+      "kills": 1,
+      "peak": 334,
+      "result": "pass"
+    },
+    {
+      "profile": "v1",
+      "name": "08-unicode",
+      "requests": 16,
+      "restarts": 0,
+      "kills": 0,
+      "peak": 2839,
+      "result": "pass"
+    },
+    {
+      "profile": "v1",
+      "name": "09-cuts",
+      "requests": 14,
+      "restarts": 1,
+      "kills": 0,
+      "peak": 532,
+      "result": "pass"
+    },
+    {
+      "profile": "v1",
+      "name": "10-repeated-65535",
+      "requests": 20,
+      "restarts": 1,
+      "kills": 0,
+      "peak": 724,
+      "result": "pass"
+    },
+    {
+      "profile": "v1",
+      "name": "10-repeated-65536",
+      "requests": 21,
+      "restarts": 1,
+      "kills": 0,
+      "peak": 6838,
+      "result": "pass"
+    },
+    {
+      "profile": "v1",
+      "name": "10-repeated-65537",
+      "requests": 22,
+      "restarts": 1,
+      "kills": 0,
+      "peak": 724,
+      "result": "pass"
+    },
+    {
+      "profile": "v1",
+      "name": "11-distinct",
+      "requests": 21,
+      "restarts": 0,
+      "kills": 0,
+      "peak": 349,
+      "result": "pass"
+    },
+    {
+      "profile": "v1",
+      "name": "12-max",
+      "requests": 43,
+      "restarts": 1,
+      "kills": 1,
+      "peak": 320,
+      "result": "pass"
+    },
+    {
+      "profile": "v1",
+      "name": "13-exclusions",
+      "requests": 15,
+      "restarts": 0,
+      "kills": 0,
+      "peak": 387,
+      "result": "pass"
+    },
+    {
+      "profile": "v1",
+      "name": "14-per-source",
+      "requests": 13,
+      "restarts": 0,
+      "kills": 0,
+      "peak": 515,
+      "result": "pass"
+    },
+    {
+      "profile": "v1",
+      "name": "15-exact-take",
+      "requests": 7,
+      "restarts": 0,
+      "kills": 0,
+      "peak": 6843,
+      "result": "pass"
+    }
+  ]
+}
