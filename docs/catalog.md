@@ -1,10 +1,18 @@
-# E3.5b decision and E3.6 catalog results
+# E3.6a · Transactional catalog prototype
 
 [Dark reading copy](index.html#catalog)
 
-**Accepted by the owner on 13 December 2026 for the E3.6 experiment.** Test a transactional SQLite catalog alongside separate run databases. Keep the accepted TypeScript v1 adapter as the unchanged control. This decision authorizes a disposable prototype and independent test preparation. A production layout remains undecided.
+**Historical result: E3.6a was not accepted.** The [E3.6c independent review](e36c-review.html) returned **A · REQUEST CHANGES** for the frozen prototype. [E3.6e accepted the separate E3.6d correction](e36e-review.md), not this build. Both reviews returned **B · READY WITH PREREQUISITES**. [E3.7b implementation remains on hold](e37b-assignment.md).
 
-**Coordinator result · ready for E3.6c review.** A fresh worker could still read and verify south’s evidence when north was missing, corrupt or bound to the wrong file. When the shared catalog was missing, corrupt or ambiguous, even a greeting failed. The catalog also adds storage and a second commit boundary. [Compare the measurements](catalog-results.html) or [inspect the independent test design](../verification/e3.6b/index.html).
+**What the owner approved.** On 13 December 2026, E3.5b authorized a disposable experiment and independent test preparation. E3.7a retained the transactional directory catalog and per-run SQLite databases as the preferred research direction. The serialized TypeScript v1 adapter remains the control. The production layout is undecided.
+
+**What worked.** When north’s database was missing, corrupt or misbound, the worker refused north and exited. A fresh worker with a new grant could read south’s exact bytes and verify a citation. This demonstrates recovery after restart, not continuous service in the original worker. A missing, corrupt or ambiguous catalog blocked even a greeting.
+
+## Why the passing suites were not enough
+
+The reviewer tested a sealed `K7` stream outside the 63 public scenarios and 28 recovery schedules. Both layouts published generation 1 at tick `8,640,000,000,000,000`. At `8,640,000,000,000,001`, both workers exited without the required generation 2 reply. The lease and scope remained valid. The catalog kept the higher tick and the run retained ready generation 1. Fresh attachment found `K7` at `[0,2)` without another rebuild. The reference refused to reopen.
+
+**One blocker, two findings.** The shared [engine](../typescript/engine.ts) passes a logical tick to the [index writer](../typescript/upstream/src/core/store/fts.ts) as a calendar timestamp. The date conversion cannot represent every [v1 tick](../conformance/contract.html) (I-01). Comparing two implementations that share this code missed the defect (V-01). A correction must preserve logical time and pass a separate test that expects generation 2 independently of either implementation.
 
 ## Five decisions
 
@@ -13,7 +21,7 @@
 | Healthy runs may continue | After a proven local fault, a fresh grant must permit attachment, exact reads and citation verification in an unaffected run. Withhold access whenever shared eligibility is uncertain. |
 | Logical retirement comes first | Commit permanent denial for every due full scope together with the directory clock. Invalidate handles and preview tickets. Track outstanding cleanup separately. A retained file grants no access. |
 | Defer universal history | Recover current state only. A missing reply leaves the caller’s historical outcome unknown. Never resend an ambiguous operation automatically or restore a live grant. |
-| Polyp owns writer supervision | One cooperating writer per directory. The synthetic parent serializes launch and waits for actual child exit before a successor starts. Cross-process exclusion and supervisor-loss recovery in Polyp require later work. |
+| One cooperating writer | The synthetic parent waits for actual child exit before a successor starts. Polyp is the intended supervisor. Cross-process exclusion and supervisor-loss recovery remain untested. |
 | Local worker loss | Use disposable Windows stores and synthetic input. Exclude power loss, competing writers, production migration, physical erasure, live permissions and deployment. |
 
 ## Why a catalog
@@ -22,18 +30,18 @@ A failure in north blocked a healthy south in the [accepted recovery experiment]
 
 The catalog owns full scope identities, immutable file bindings, lifecycle, the shared clock and cleanup obligations. One catalog transaction handles time and the complete due set before dispatch, including a well-formed request that receives a domain denial. Each run owns its full plan, outcomes, original parts, seals, closure, generation and publication. A new run stays unavailable until its initialized identity and plan agree with the catalog. Treat an untrusted catalog as a directory-wide failure. Never recreate missing evidence to satisfy a lookup.
 
-Catalog and run commits are separate. Test the gaps. The [storage comparison](storage.md) explains the transaction constraints. An operation result and delivery of a reply are distinct observations.
+Catalog and run commits are separate. A failed run transaction cannot undo committed expiry, and a committed publication cannot prove the caller received a reply. The [catalog schema](../experiments/e3.6a/catalog.mjs) requires `cleanup = 1` for every retired scope. The prototype records pending cleanup but cannot mark it complete while retaining the tombstone. Reclamation is deferred to E3.8. See the [storage comparison](storage.md).
 
 ## Parallel work and acceptance
 
-OmO built the [E3.6a adapter](../experiments/e3.6a/main.mjs). Independent Codex froze [E3.6b](../verification/e3.6b/index.html) against the public test interface without seeing the implementation. Both worked from separate copies of commit `2a42052868d2ae3a39f20c356b8b4929623b82e9`. The coordinator assembled the two packages, checked the source bytes and ran the following checks on a fresh export. E3.6c remains a separate independent review.
+OmO built the [E3.6a adapter](../experiments/e3.6a/main.mjs). Independent Codex froze [E3.6b](../verification/e3.6b/index.html) against the public test interface without seeing the implementation. Both worked from separate copies of commit `2a42052868d2ae3a39f20c356b8b4929623b82e9`. The coordinator assembled the two packages, checked the source bytes and ran the following checks on a fresh export. The independent reviewer subsequently reproduced these results and found a failure outside those scenarios.
 
 | Check | Observation |
 | --- | --- |
 | [Seven shared schedules](../verification/catalog/shared/summary.json) | The reference completed 475 exchanges in 14 workers. These are the common cases within the prototype plan. |
 | [28 prototype schedules](../verification/catalog/trial/summary.json) | All matched. The parent observed 66 starts and exits, 1,424 requests, 1,398 replies, 13 deliberate interruptions and 13 classified refusals. It captured 108 SQLite views. |
 | [Local fault](../verification/catalog/trial/missing.jsonl) and [rollback](../verification/catalog/trial/rollback.jsonl) | The worker refused the damaged run or confirmed rollback. A fresh south grant allowed an exact read and citation verification. Old authority failed. |
-| [Shared ambiguity](../verification/catalog/trial/global-ambiguous.jsonl) | A second directory row closed service. Across the three global faults, six attempts ended with the expected catalog diagnostic and no reply. |
+| [Shared ambiguity](../verification/catalog/trial/global-ambiguous.jsonl) | The replacement fixture closed service but could fail before the row-count check. E3.6c separately confirmed refusal with two sealed headers in a real WAL catalog. Across the three global faults, six attempts ended with the expected catalog diagnostic and no reply. |
 | [Creation](../verification/catalog/trial/initialized.jsonl) | An interrupted reservation or initialized run stayed unavailable while south remained useful. After activation, a new grant could open the run even though the caller missed the original reply. |
 | [Before expiry commit](../verification/catalog/trial/denied-catalog-before.jsonl) and [after](../verification/catalog/trial/denied-catalog-after.jsonl) | With a greeting, a denied rebuild and a valid rebuild, the held views showed either tick 1 with both scopes live or tick 10 with both retired. C remained usable. The catalog commit alone never advanced C’s generation. |
 | [Publication](../verification/catalog/trial/rebuild-after.jsonl) and [ticket use](../verification/catalog/trial/ticket-after.jsonl) | Reopening showed the committed generation. A missing reply stayed historically unknown. Old previews failed after reattachment. No operation was replayed automatically. |
@@ -46,7 +54,7 @@ OmO’s builder CLI exited successfully. It reported that Windows lacked the Bun
 
 The [catalog](../experiments/e3.6a/catalog.mjs) verifies the directory identity, clock and inventory on open. It selects and retires the full due set in one transaction. It commits a new run as `creating` before initialization. Only a later activation makes the run available. The directory identity file stays beside the catalog directory. Preserve it with the database.
 
-The [run adapter](../experiments/e3.6a/run.mjs) checks the pinned bundle hash, then modifies the loaded code in memory to obtain the same SQLite connection before initialization. It records the full plan and distinguishes cancellation from an unknown exit. It verifies existing bindings, plan and capture data before writable open. The original engine file stays unchanged. The in-memory modification depends on this particular build and needs independent review before reuse.
+The [run adapter](../experiments/e3.6a/run.mjs) verifies the bundle hash and modifies a copy in memory. The [upstream open routine](../typescript/upstream/src/core/store/db.ts) can create the database and initialize its schema before the adapter starts the outer run transaction on that same connection. File existence is not activation. The transaction covers native run state, binding and the ordered plan. Later transactions keep null exits and their reasons together. Reopening validates the existing binding, plan and capture data before writable use. E3.6c verified this modification only at the reviewed build. E3.7b proposes explicit engine ownership instead.
 
 The external parent observes process exit before starting a new worker. A held test marker identifies the worker, request, operation and boundary. The test parent checks committed rows during the pause and after exit. A missed pause, unexpected diagnostic, timeout or unrelated crash fails the test.
 
@@ -62,9 +70,9 @@ The unchanged control rebuilt from its offline lockfile. Its engine SHA-256 matc
 | 8 | 2,808 → 0 | 2,801 → 28,708 B | 153.5 → 184.9 ms |
 | 32 | 10,824 → 0 | 10,817 → 40,996 B | 168.2 → 174.6 ms |
 
-The same-tick greeting replaced two requested flushes and one rename with a catalog transaction. The catalog used an additional 12,288 bytes per run in these closed databases. At 32 scopes the directory metadata and run databases together measured 5,122,625 bytes for the reference and 5,546,020 bytes for the catalog. After expiry, both refused every attachment. All 32 catalog cleanup obligations remained pending. Run database lengths stayed unchanged. This demonstrates the cost of deferred cleanup for this input.
+At 32 scopes, closed storage increased from 5,122,625 to 5,546,020 bytes (+8.27%). Of the extra 423,395 bytes, 393,216 came from run files (32 × 12,288 bytes for this fixture) and 30,179 from directory metadata including the identity file. After expiry, both layouts denied every attachment. Run file lengths stayed unchanged even though the reference removed rows and the prototype retained them with 32 pending cleanup obligations. Length alone cannot establish what remains recoverable.
 
-Five paired trials per size covered 385 matched request positions, 1,540 ordinary and instrumented exchanges and 440 additional expiry exchanges. The median greeting and rebuild took less time with the prototype at all three sizes. Launch through the first exact read took longer. Five samples on one Windows host cannot establish a general speed advantage.
+Five paired trials per size yielded 15 layout comparisons (30 layout records) and 385 matched request positions. These cover 770 ordinary and 770 metered exchanges, with 440 additional expiry exchanges. In the saved trials median greetings and rebuilds took less time with the prototype at all three sizes. Launch through the first exact read took longer. In the independent replay the rebuild ordering reversed at eight scopes. Five samples per size on one Windows host cannot establish a general speed advantage.
 
 The [paired measurement client](../experiments/e3.6-cost/run.mjs) uses separate private stores for ordinary and metered workers. It alternates launch order each round, compares every parsed reply and requires a matching exact read after fresh attachment. Each size uses a fixed two-pipe plan per scope and one 17-byte target stream. A same-tick greeting and an advancing greeting are measured separately. After the timed work, a fresh worker advances to tick 100, tries every expired scope and closes. The client measures retained file lengths and checks the catalog’s pending cleanup count.
 
@@ -74,9 +82,11 @@ The first control calibration stopped because the client expected a generation f
 
 ## Reproduce and review
 
-Use a fresh, short-path Windows export with Node 24.19.0, Python 3.12 and the pinned npm inputs available offline. Use fresh output directories. The saved-record checks work without the build. The [verified inventories](../verification/catalog/inventories.json) record the independent kit, preparation evidence and builder hashes. The [builder inventory](../verification/catalog/sources.sha256) covers the seven prototype modules and 15 supporting inputs.
+Use a fresh, short-path Windows export of `4b76b61dafbc0bda2dfa64f9f74a6c2d18ddddeb`, not the working tree. Run the blocks in order from the export root in one PowerShell session. Use Node 24.19.0, `python` pointing to Python 3.12 and the pinned npm inputs available offline. Use new output directories and stop on any failed command. The [verified inventories](../verification/catalog/inventories.json) record the independent kit, preparation evidence and builder hashes. The [builder inventory](../verification/catalog/sources.sha256) covers the seven prototype modules and 15 supporting inputs.
 
 All nine new JavaScript modules passed Node syntax checks. An auxiliary Bun diagnostic timed out. Its TypeScript checks exclude these JavaScript modules. Lint and type checking remain unverified. The fixture assumes cooperating processes and cannot detect rollback of the whole directory to an earlier consistent state. The observed checks cover selected stored fields and queries. They do not validate every index entry.
+
+**Saved records only.** No build or worker is needed. The [comparison script](../experiments/e3.6-cost/compare.py) reports rather than enforces case and wire equality. Check `identicalScenarioRecords` for all three suites and confirm 32/32 frozen and 14/14 strict wire digests match. The supplement supplies none.
 
 ```powershell
 $kit = 'verification/e3.6b'
@@ -90,13 +100,16 @@ python -B "$kit/verify.py" $pin --results verification/catalog/shared
 python -B experiments/e3.6-cost/compare.py verification/catalog
 ```
 
-For a live replay of the synthetic fixture, start in the same clean export.
+**Live synthetic replay.** The first three public-suite commands exercise the reference. `suites.mjs` runs those suites against the prototype. The Python kit’s `--control` run covers only the seven shared recovery schedules.
 
 ```powershell
 Push-Location typescript
 npm.cmd ci --offline --ignore-scripts --no-audit --no-fund
 node build.mjs
 Pop-Location
+node conformance/run.mjs --node adapters/typescript/main.ts
+node proposals/e3.1/run.mjs v1 --node adapters/typescript/main.ts
+node verification/e3.3/run.mjs --node adapters/typescript/main.ts
 node experiments/e3.6a/suites.mjs
 node --no-warnings experiments/e3.6a/cuts.mjs
 node --no-warnings experiments/e3.6a/faults.mjs
@@ -109,6 +122,8 @@ python -B "$kit/verify.py" $pin --results "$env:TEMP/e36-new"
 node --no-warnings experiments/e3.6-cost/run.mjs "$env:TEMP/e36-cost"
 ```
 
-**E3.6c handoff.** Verify the source and independent kit inventories before rebuilding. Corroborate the exact location of each pause, the actual mutation and rollback, the complete persisted plan before activation and the in-memory ticket consumption. Challenge directory-wide refusal, isolation of local damage and eligibility after retirement. Independently recompute the cost comparison. Decide on the experiment and any subsequent design work separately.
+**Separate reviewer probes.** Neither block exercises I-01. For the exact setup, use the [E3.6c record](e36c-review.md) to identify the independent report ZIP. Follow `report/REPRODUCE.md` with the original input archive and compare `report/evidence/tick-command.json` with `report/evidence/tick.json`. A successful collection command can record a failed worker.
+
+The kit observes selected rows. The reviewer separately checked stored plans, cancellation reasons and changed ASCII index rows. The kit’s `K7界` case uses the Unicode fallback, so that hit alone cannot prove native index replacement. Ticket hooks bracket wire ticket deletion after result preparation, not delivery. Offline audit alone cannot establish all stored semantics.
 
 **Rollback.** Set the disposable experiment aside. Keep unresolved stores and original evidence. No live import, deletion of pending markers, automatic replay, Rust port or memory integration is authorized.

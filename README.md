@@ -8,7 +8,9 @@ A local evidence engine for [Reef](https://github.com/cnidrs/reef). Recover the 
 
 The [independent E3.4c review](docs/e34c-review.html) accepted the [E3.4b recovery experiment](docs/recovery.md) within its serialized synthetic scope. In 19 cases both fresh processes refused to open the directory. In the remaining case the snapshot had been renamed but the caller received no reply. Explore [the 20 stop points](docs/recovery.html) and [the storage decision](docs/storage.md). Automatic recovery remains disabled.
 
-**[E3.6 is ready for independent review](docs/catalog.md).** OmO built a catalog prototype under the five E3.5b decisions. Independent Codex prepared its tests without seeing the implementation. The coordinator’s replay passed all 28 cases. When one run lost its database, a fresh worker could still attach to a healthy run, read its bytes and verify a citation. Losing the shared catalog closed access to both. The existing adapter stays the default research reference.
+**[E3.6e independent review](docs/e36e-review.md) · A PASS for E3.6d · B READY WITH PREREQUISITES.** The corrected catalog publishes searchable evidence beyond the calendar date limit without changing logical time. The [E3.6c request for changes](docs/e36c-review.html) still applies to the frozen E3.6a prototype. Keep the original serialized TypeScript v1 control unchanged.
+
+The preferred research direction is a transactional directory catalog with one SQLite database per run. E3.6f consolidates the accepted research baseline. The formal architecture decision comes after integration. [E3.7b implementation remains ON HOLD](docs/e37b-assignment.md).
 
 ## Why it exists
 
@@ -41,7 +43,11 @@ Three questions need different answers.
 | [E3.4c review](docs/e34c-review.html) | Independent reproduction, decisions and measurement limits |
 | [E3.5a storage comparison](docs/e35a-comparison.html) | One database, a transactional catalog or explicit recovery records |
 | [Storage decision guide](docs/storage.md) | Availability, expiry and historical lookup choices |
-| [E3.5b decision and E3.6 results](docs/catalog.md) | The five adopted limits, evidence, cost comparison and independent review handoff |
+| [E3.5b decision and E3.6 results](docs/catalog.md) | The five adopted limits, coordinator observations and cost comparison |
+| [E3.6c review record](docs/e36c-review.html) | Independent decisions, verified report identity, high-tick failure and evidence limits |
+| [E3.6d correction](docs/e36d-assignment.md) | Original scope and independent re-review criteria for I-01/V-01 |
+| [E3.6e acceptance record](docs/e36e-review.md) | Corrected identities, independent findings, remaining conditions and verification |
+| [E3.7b assignment](docs/e37b-assignment.md) | Prerequisites, owner authorization and held implementation scope |
 | [Catalog experiment](experiments/e3.6a/) | OmO’s isolated worker, catalog and run transactions, fault tests and interruption controls |
 | [E3.6b test kit](verification/e3.6b/index.html) | Frozen schedules, independent observations and portable verification commands |
 | [Recovery experiment](experiments/e3.4b/) | OmO’s isolated worker and interruption schedules |

@@ -1,0 +1,179 @@
+<!doctype html><html lang="en" style="background:#07151c;color:#e5f1f5;color-scheme:only dark"><head>
+<meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark only">
+<title>reef-context · E3.6c review and proposed correction</title>
+<style>
+:root{color-scheme:dark only;--ink:#edf5f6;--muted:#bad0dd;--line:#2e4854;--teal:#72e1c0;--gold:#f5c77d;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;padding:0 24px;background:#07151c;color:#bad0dd;color:var(--muted);font:16px/1.65 "Segoe UI",Arial,sans-serif;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+main,section,header,footer,nav{display:block}main{max-width:1040px;margin:auto;width:100%}header,footer,nav{display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;align-items:baseline}
+header,footer{padding:22px 0}header{border-bottom:1px solid var(--line)}section{border-bottom:1px solid var(--line);padding:38px 0}
+.tag,th{font-weight:650;color:#72e1c0;color:var(--teal);font-size:12px;letter-spacing:.11em;text-transform:uppercase}
+nav a{display:inline-block;margin-right:14px;font-size:.9rem}@supports(gap:1px){nav a{margin-right:0}}a{color:#a9d6fe;text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:var(--teal)}
+h1,h2,h3,b,strong{color:#edf5f6;color:var(--ink)}h1,h2,h3{line-height:1.17;margin:1.25em 0 .52em;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,4.1vw,3.2rem);margin:12px 0 20px}#guide h1{font-size:clamp(2.6rem,6.8vw,4.5rem)}
+#guide h1+p{font-size:clamp(1.1rem,2.3vw,1.38rem);line-height:1.47;max-width:65ch}
+a:focus-visible{outline:3px solid var(--teal);outline-offset:4px}p,li{max-width:87ch;overflow-wrap:anywhere}
+li+li{margin-top:10px}ol,ul{padding-left:25px}li::marker{color:var(--teal);font-weight:600}
+p{margin:16px 0}table{border-collapse:collapse;width:100%;font-size:.97rem}td,th{word-wrap:break-word;text-align:left;border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top;overflow-wrap:anywhere}
+td{background:#0b1e28}th{background:#102b36}td:first-child{color:var(--ink);font-weight:550;min-width:155px}
+code,pre{word-wrap:break-word;font:.93em/1.6 Consolas,monospace;font:.93em/1.6 var(--mono);background:#061016;color:#d2ecfb;white-space:pre-wrap;overflow-wrap:anywhere}code{padding:.14em .22em;border-radius:4px}pre{padding:16px 18px;border-left:3px solid var(--teal);border-radius:4px}
+p code,li code,td code{display:inline-block;max-width:100%;white-space:normal;word-break:break-all;vertical-align:top}
+pre code{padding:0;font-size:1em}.callout{background:#11232e;border-left:3px solid var(--gold);padding:13px 18px}.callout strong:first-child{color:#f5c77d;color:var(--gold)}
+::selection{background:#295469;color:#edf5f6}
+@media(max-width:680px){body{padding:0 16px}section{padding:22px 0}table,tbody,tr,td{display:block;width:100%}td:first-child{min-width:0}thead{display:none}tr{margin:14px 0}td{padding:8px 12px}td:first-child{background:#102b36;color:var(--teal)}td:not(:first-child):before{content:attr(data-label);display:block;font-size:.82rem;color:#9fbfd4;font-weight:650}}
+@page{margin:0;background:#07151c}
+@media print{body{padding:0}html,body,main{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#07151c!important}tr{break-inside:avoid}main{padding:24px}}
+section{scroll-margin-top:12px}h2[id]{scroll-margin-top:18px}#review table:last-of-type{table-layout:fixed}#review table:last-of-type th:first-child{width:34%}h2,h3{break-after:avoid}
+</style></head><body><main>
+<header><span class="tag">Reef / Research record</span><nav><a href="index.html">Project guide</a><a href="#correction">E3.6d plan</a><a href="#rereview">Re-review criteria</a><a href="index.html#prerequisites">E3.7b hold</a></nav></header>
+<section id="review"><div class="tag">13 December 2026 · Coordinator record</div>
+<h1>E3.6c · Independent review record</h1>
+<p><a href="index.html#catalog">Catalog experiment</a> · <a href="index.html#roadmap">Roadmap</a> · <a href="index.html#e37b">E3.7b prerequisites</a></p>
+<p class="callout"><strong>Decision A: REQUEST CHANGES</strong></p>
+<p class="callout"><strong>Decision B: READY WITH PREREQUISITES</strong></p>
+<p>On 13 December 2026 the replacement independent reviewer found that a legal clock value can stop publication. E3.6a remains unaccepted. The catalog still allowed useful recovery in a healthy run after a local failure. That supports the owner’s E3.7a research direction. The <a href="index.html#e37b">E3.7b assignment</a> remains <strong>ON HOLD</strong>.</p>
+<p>The original attempt stopped without either decision. It issued no <code>INCONCLUSIVE</code> verdict. The completed review fills that gap only. All prior evidence, including failed attempts, remains in place. This is the coordinator’s record of the reviewer’s determinations. No new review, acceptance or implementation authorization is implied.</p>
+<p><strong>Later disposition:</strong> <a href="e36e-review.md">E3.6e accepted E3.6d</a>. The findings below describe E3.6a only.</p>
+<h2>One blocker · I-01 and V-01</h2>
+<p><strong>I-01 · High.</strong> The <a href="../conformance/contract.html">v1 contract</a> allows nonnegative logical ticks through 9,007,199,254,740,991. The reviewer sealed the two ASCII bytes <code>K7</code> at tick 1 with lease and expiry at that maximum. Both workers published generation 1 at 8,640,000,000,000,000. At <strong>8,640,000,000,000,001</strong>, the next authorized rebuild owed one reply for generation 2. Neither worker was interrupted.</p>
+<table><thead><tr><th>Reviewer observation</th><th>Catalog prototype</th><th>Serialized reference</th></tr></thead><tbody>
+<tr>
+<td data-label="Reviewer observation">Second rebuild</td>
+<td data-label="Catalog prototype">Exit 1, <code>E36_INTERNAL</code>, no reply</td>
+<td data-label="Serialized reference">Exit 1, <code>RangeError: Invalid time value</code>, no reply</td>
+</tr>
+<tr>
+<td data-label="Reviewer observation">Fresh attach at the higher tick, no retry</td>
+<td data-label="Catalog prototype">Ready generation 1, exact <code>K7</code> hit at <code>[0,2)</code></td>
+<td data-label="Serialized reference">Exit 1, inconsistent state, evidence unavailable through the adapter</td>
+</tr>
+</tbody></table>
+<p>The <a href="../typescript/engine.ts">engine</a> passes the logical tick as the source creation timestamp. The <a href="../typescript/upstream/src/core/store/fts.ts">index writer</a> converts it to an ISO date whose range is smaller. The catalog had already committed the higher clock. The run rolled back and retained its previous publication. Time cannot move backward, so subsequent nonempty text rebuilds still face the conversion. The failure is a lost required operation. The reviewer found no false success or loss of the prior catalog publication.</p>
+<p><strong>V-01 · High, linked to I-01.</strong> Both layouts share the engine. Their agreement and the existing suites miss the same legal input. The single blocking correction needs a total deterministic display timestamp mapping and an independent expected result that distinguishes the frozen failure from a corrected build. Preserve the serialized control and every original pin. See the <a href="#correction">E3.6d correction and re-review criteria</a>.</p>
+<h2>Evidence the reviewer reproduced</h2>
+<table><thead><tr><th>Check</th><th>Independent observations</th><th>Limit</th></tr></thead><tbody>
+<tr>
+<td data-label="Check">Public suites per layout</td>
+<td data-label="Independent observations">32 frozen, 17 supplemental and 14 strict scenarios. All 1,304 requests reached, 35 restarts including 15 forced stops. All 46 available wire digests matched.</td>
+<td data-label="Limit">No supplemental wire digests. The high-tick probe was separate.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/catalog/shared/summary.json">Shared recovery</a></td>
+<td data-label="Independent observations">7/7 schedules, 14 starts and exits, 475 replies to 475 requests, 20 views.</td>
+<td data-label="Limit">These seven overlap the prototype schedules.</td>
+</tr>
+<tr>
+<td data-label="Check"><a href="../verification/catalog/trial/summary.json">Prototype recovery</a></td>
+<td data-label="Independent observations">28/28 schedules, 66 starts and exits, 1,424 requests, 1,398 replies, 108 selected views. The gap covers 13 held kills and 13 classified exits (6 run, 6 catalog, 1 rollback).</td>
+<td data-label="Limit">A view observes selected committed state. It cannot establish atomicity across files.</td>
+</tr>
+<tr>
+<td data-label="Check">Controls</td>
+<td data-label="Independent observations">Builder’s 13 interruptions, one rollback and 17 fault controls reproduced. Calibration accepted 12, rejected 55 and caught eight additional rejection classes.</td>
+<td data-label="Limit">Builder checks overlap the schedules. Calibration includes simulated mutations and real process checks. A missed hook is a harness failure.</td>
+</tr>
+</tbody></table>
+<p>After local damage a freshly authorized worker read south’s complete stream and released the exact citation bytes. Missing, corrupt or ambiguous shared state closed the directory. Successful startup alone would be insufficient. The reviewer checked 59 catalog entries and 54 available run files and saw pending generation 1 before publication and after rollback, then ready generation 2 with both <code>K7</code> and <code>READY7</code> after commit in a separate ASCII probe.</p>
+<p>The catalog commits the clock and all retirements due before dispatch. A later run failure leaves that decision intact. Creation passes through reservation, local initialization and verified activation. A completed local publication may precede a missing reply. The ticket hooks bracket deletion from the wire map after result preparation. They cannot establish native delivery or receipt. The <a href="index.html#e37b">hold conditions</a> spell out the ownership rules still to be confirmed.</p>
+<h2>Cost and other findings</h2>
+<p>At 1, 8 and 32 scopes, combined closed logical lengths increased by 25.30%, 9.70% and 8.27%. At 32 scopes that is 5,122,625 → 5,546,020 bytes, including the catalog identity file. All 32 cleanup obligations remained after denial. Same-tick greetings avoided the measured synchronous JavaScript writes. File lengths and WAL snapshots cannot establish physical traffic or erasure.</p>
+<p>The reviewer recomputed 78 summary rows per dataset. All 30 fresh layout records matched the saved ones apart from timing fields. Launch through first exact read includes attach and a size sample. At 32 scopes the difference of medians was +6.410 ms in the <a href="catalog-results.html">saved measurements</a> and +31.069 ms in the fresh run. Rebuild timing reversed order at eight scopes. Five rounds per size on one Windows host with one 17-byte target cannot rank implementations.</p>
+<table><thead><tr><th>Nonblocking item</th><th>What to retain for qualification</th></tr></thead><tbody>
+<tr>
+<td data-label="Nonblocking item">V-02 · Medium</td>
+<td data-label="What to retain for qualification">Selected views and sorted payloads miss some bindings and native rows. Check exact pipe identity, ordered plans, closure, reasons and changed ASCII index rows alongside the wire and Unicode probes.</td>
+</tr>
+<tr>
+<td data-label="Nonblocking item">V-03 · Medium</td>
+<td data-label="What to retain for qualification">A recomputed transcript digest let an altered generation of 77 pass offline audit. Bind the report to an external digest and replay the live oracle.</td>
+</tr>
+<tr>
+<td data-label="Nonblocking item">V-04 · Low</td>
+<td data-label="What to retain for qualification">A malformed replacement can fail early. Retain the real WAL fixture with two individually sealed headers and check the specific failure, exit and output.</td>
+</tr>
+<tr>
+<td data-label="Nonblocking item">V-05 · Low</td>
+<td data-label="What to retain for qualification">Require case and available wire hash equality explicitly. Recompute closed and post-expiry totals and verify observed zero writes from raw records.</td>
+</tr>
+<tr>
+<td data-label="Nonblocking item">D-01 · Low</td>
+<td data-label="What to retain for qualification">Count 30 layout records as 15 comparisons. The 385 matched positions cover 770 ordinary and 770 metered exchanges, plus 440 separate expiry exchanges. The saved storage totals stand.</td>
+</tr>
+</tbody></table>
+<h2>Provenance and scope</h2>
+<table><thead><tr><th>Identity</th><th>Value</th></tr></thead><tbody>
+<tr>
+<td data-label="Identity">Branch</td>
+<td data-label="Value"><code>research/e36-catalog-pilot</code></td>
+</tr>
+<tr>
+<td data-label="Identity">Reviewed revision</td>
+<td data-label="Value"><code>4b76b61dafbc0bda2dfa64f9f74a6c2d18ddddeb</code></td>
+</tr>
+<tr>
+<td data-label="Identity">Shared base</td>
+<td data-label="Value"><code>2a42052868d2ae3a39f20c356b8b4929623b82e9</code></td>
+</tr>
+<tr>
+<td data-label="Identity">Replacement report ZIP · SHA-256 verified by coordinator</td>
+<td data-label="Value"><code>reef-context-E36c-review.zip</code> · <code>c6dea443247743c5a9e5badcb4121ad6662e52a2ab16abf855c7eb35e0ca6562</code></td>
+</tr>
+<tr>
+<td data-label="Identity">Report manifest · SHA-256 computed by coordinator</td>
+<td data-label="Value"><code>report/SHA256SUMS</code> · <code>4da048247a75233d4094970fc4841b6776d8fb621d9b832a1ae3470abaca8397</code></td>
+</tr>
+<tr>
+<td data-label="Identity">Original input packet · SHA-256 reported by reviewer</td>
+<td data-label="Value"><code>reef-context-E36-review.zip</code> · <code>89352418179b415e82e2b0eea6dd38dcd838e2fb1a3dc6bc778d19fb771e6a02</code></td>
+</tr>
+<tr>
+<td data-label="Identity"><a href="../verification/e3.6b/manifest.sha256">Frozen kit manifest</a> · SHA-256 reported by reviewer</td>
+<td data-label="Value"><code>41ae1aab06844706b499e7f205f411a403e78d338bb971b44b6d6de13ca30269</code></td>
+</tr>
+</tbody></table>
+<p><strong>Coordinator verification.</strong> The replacement ZIP matched the owner-supplied digest. All 24 listed members matched their SHA-256 values directly in the archive. The manifest itself accounts for the 25th member. The authoritative package remains separate. Under <code>report/</code>, see <code>REVIEW.md</code> for decisions, <code>OMO-HANDOFF.md</code> for closure criteria and <code>REPRODUCE.md</code> for methods. The key observations are in <code>evidence/tick.json</code>, with the original invocation in <code>evidence/tick-command.json</code>. Integrity checks did not execute the package.</p>
+<p><strong>Reviewer verification.</strong> The reviewer used the frozen packet, excluding working-tree documentation and later research from acceptance evidence. The reviewer reports 532 verified inventory entries, 533 matching extracted members, 473 exported candidate files and 403 base files matched to Git, unchanged TypeScript, adapter and conformance trees, matching engine and private module pins, and an offline Windows replay with Node 24.19.0 and Python 3.12.14. Successful parent commands include collection of failing workers. Hashes establish byte identity only. The experimental JavaScript had syntax checks without type or lint certification.</p>
+<p><strong>Limits.</strong> The <a href="index.html#catalog">five adopted limits</a> cover one cooperating writer per synthetic Windows directory, observed local worker loss, logical denial before cleanup and recovery of current state. They leave real supervision and permissions, competing writers, power loss, migration, erasure, coherent historical rollback, exhaustive index and interruption checks, universal operation history and external delivery unproved. Production selection remains open.</p>
+</section>
+<section id="correction"><div class="tag">E3.6d / Completed</div>
+<h1>E3.6d · Correct logical-time publication</h1>
+<p class="callout"><strong>Completed · Accepted within scope.</strong> <a href="e36e-review.md">E3.6e</a> closed I-01/V-01 on the isolated E3.6d candidate. The following is the original assignment, not an instruction to repeat it. E3.7b remains <strong>ON HOLD</strong>.</p>
+<p><a href="#review">E3.6c record</a> · <a href="index.html#e37b">E3.7b gate</a> · <a href="index.html#roadmap">Roadmap</a></p>
+<h2>Approved builder scope</h2>
+<p>If authorized, use the verified E3.6c handoff and a separate offline candidate based on <code>4b76b61dafbc0bda2dfa64f9f74a6c2d18ddddeb</code>. Keep the frozen source, serialized reference, upstream bytes and attribution, original packets, test expectations, harnesses, manifests, pins and prior results intact. Use fresh private synthetic Windows directories per layout with one cooperating writer and observed exit before replacement.</p>
+<ol>
+<li><strong>Establish the failure.</strong> Follow <code>report/REPRODUCE.md</code> and compare with <code>evidence/tick-command.json</code> and <code>evidence/tick.json</code> under that report. At tick 1 begin one required <code>compile</code> slot with pipe <code>out</code>. Set lease and expiry to 9,007,199,254,740,991. Put <code>Szc=</code> at offset zero and seal the two bytes <code>K7</code> with their SHA-256. Rebuild at 8,640,000,000,000,000 and then 8,640,000,000,000,001. On the frozen prototype expect generation 1 then exit 1 without reply. Reattach at the second tick without retry and observe ready generation 1.</li>
+<li><strong>Constrain the change.</strong> Define and document a deterministic mapping over the full legal domain for any required display timestamp. Preserve the exact authoritative tick, ordering, expiry, lease and generation semantics. Do not clamp fixture time, reject valid ticks, use wall time, disguise an exception as success, replay silently or change the historical control. Exclude the transaction API redesign.</li>
+<li><strong>Freeze a separate candidate.</strong> Supply source and dependency identities, exact delta and notices, candidate entry and engine SHA-256 values, tool versions, offline build and replay instructions and an inventory. If a pin requires a verifier variant, version and hash it separately, map the original cases one-to-one and disclose the full difference. Never repin in place.</li>
+<li><strong>Stop at handoff.</strong> Provide raw synthetic observations separately, including failed attempts, diagnostics, exit and request accounting, costs and limitations. Stop on drift, missing permission or inputs, unexpected failures, unobservable boundaries or any need to weaken expectations. Preserve affected stores and traces privately. No acceptance or follow-on work belongs to the builder.</li>
+</ol>
+<h2 id="rereview">E3.6e · Independent re-review criteria</h2>
+<p class="callout"><strong>Independent review completed.</strong> The reviewer verified the inventories, rebuilt from clean exports and checked the source and verifier differences. The criteria below require literal contract expectations independent of either engine. Additional probes stay outside the frozen suite totals.</p>
+<table><thead><tr><th>Check</th><th>Required evidence</th></tr></thead><tbody>
+<tr>
+<td data-label="Check">Discriminating regression</td>
+<td data-label="Required evidence">A separately pinned expected-result vector fails on the frozen candidate for I-01 and passes on the new pin. Exercise nonempty sealed searchable text with valid leases at 8,640,000,000,000,000, 8,640,000,000,000,001 and 9,007,199,254,740,990.</td>
+</tr>
+<tr>
+<td data-label="Check">Replies and recovery</td>
+<td data-label="Required evidence">Each authorized rebuild returns exactly one correlated reply and advances once. Require generations 1 and 2 in the original sequence. Reopen before any further rebuild, reject old authority, reattach and confirm ready generation 2, exact bytes, SHA-256, code hit at <code>[0,2)</code> and one-shot citation release with reuse denied.</td>
+</tr>
+<tr>
+<td data-label="Check">Logical time and eligibility</td>
+<td data-label="Required evidence">Inspect the full committed clock, reject backward time and verify the complete due set. Show useful access to a healthy sibling at a high tick below expiry. At 9,007,199,254,740,991 verify permanent denial, including after restart, with cleanup accounted for separately.</td>
+</tr>
+<tr>
+<td data-label="Check">Interrupted publication</td>
+<td data-label="Required evidence">Change indexed ASCII content. Observe before and after the outer commit and after forced post-mutation rollback, including reopened rows, spans, generation and readiness. Preserve the prior publication on rollback and the committed catalog decision throughout. Leave missing replies unknown and never replay automatically.</td>
+</tr>
+<tr>
+<td data-label="Check">Unchanged gates</td>
+<td data-label="Required evidence">Rerun both layouts on all 63 public scenarios and 1,304 requests each, with exact case arrays and all 46 available wire hashes. Reproduce the seven shared and 28 prototype schedules, builder interruptions, rollback, fault controls, checker calibration and negative controls. Reconcile replies, held views and exits against the <a href="#review">recorded counts</a>.</td>
+</tr>
+<tr>
+<td data-label="Check">Cost and audit</td>
+<td data-label="Required evidence">Repeat the paired protocol at 1, 8 and 32 scopes, five rounds per size, ordinary and metered. Recompute costs from raw records, disclose differences and distinguish timing from logical lengths and observed calls. Carry V-02 through V-05 and D-01 forward as nonblocking qualifications.</td>
+</tr>
+</tbody></table>
+<p>The independent report must identify the reviewed revision and digests, supply reproducible evidence and limitations, address I-01/V-01 together and return separate decisions on A (acceptance) and B (readiness and any remaining conditions). Preserve E3.6c as the verdict on its own pin. Return to the <a href="index.html#e37b">coordinator’s outcome rules</a> and stop. Neither the correction nor a favorable re-review authorizes E3.7b, production changes, Rust, Polyp or memory work.</p>
+</section>
+<footer><span>reef-context · Research documentation</span><a href="#review">Back to review</a></footer></main></body></html>
