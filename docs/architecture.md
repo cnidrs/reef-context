@@ -2,6 +2,12 @@
 
 [Project guide](../README.md) · [Research roadmap](roadmap.md) · [Dark reading copy](index.html#architecture)
 
+## What the model should receive
+
+The product goal is to **protect the orchestrator’s context window for reasoning and decisions**. Keep the active objective, latest confirmed decisions, constraints, unresolved commitments and necessary evidence in view. Handle bulky work outside that conversation using local code or a separate helper session. Return only what changes the next decision, including failures, uncertainty and a way to retrieve more. A small, permitted answer may need no reduction.
+
+The engine below supplies the evidence for that workflow. It does not yet intercept OmO tool results. Polyp and the host must prove that the compact result replaces, rather than accompanies, the raw output or helper transcript. The [handoff and decision retention tests](tool-output.md) are separate from the frozen evidence contract. A brief reminds an agent of an approval requirement; the system accepting the action must still enforce it.
+
 ## What must survive a restart
 
 Suppose an engineering run expects three commands. The first exits successfully. A second starts writing its error stream and the process stops before reporting an exit. A fresh reader should find the captured prefix and learn that the workload outcome is unknown. It must never run the command again in an attempt to fill the gap.

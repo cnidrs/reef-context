@@ -4,7 +4,15 @@
 
 ## What is decided
 
-**reef-context** is a dedicated evidence project. It has a shared specification, a TypeScript research path and a planned Rust comparison. Polyp remains the proposed integration owner. **reef-memory** is the reserved name for a separate future effort. No memory implementation is part of this project.
+**Reef Context aims to keep the orchestrator’s working context lean without losing important decisions.** Separate tool work and detailed investigation from the main session. Return the evidence needed for the next decision and let the orchestrator request more without repeating the work. The shared specification, TypeScript research and planned Rust comparison support that goal. Polyp remains the proposed integration owner. **reef-memory** is reserved for future work.
+
+## What would prove the benefit?
+
+The [tool-output comparison](tool-output.md) proposes three checks. First, replay recorded output and verify that compact answers retain required facts. Next, verify exactly what reaches the main OmO session. Finally, test whether the orchestrator still applies the latest decisions after many tool calls, follow-ups and a context reset. Compare space remaining at those decision points, not the sum of tokens across calls. Higher helper usage alone is not a failure.
+
+These are proposed evaluation gates, not a change to the E3.7b hold or permission for live integration.
+
+## Evidence engine milestones
 
 | Stage | Question | Evidence required |
 | --- | --- | --- |

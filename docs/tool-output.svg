@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="304" viewBox="0 0 520 304"
+     role="img" aria-labelledby="title" aria-describedby="description" lang="en">
+  <title id="title">Synthetic link reports: tokens including one follow-up</title>
+  <desc id="description">For 1,000 links, the full report used 7,043 tokens and the summary with lookup used 113, or 6,930 fewer. For two links, the full report used 55 and the summary with lookup used 112, or 57 more. These are offline text counts, not live Reef measurements.</desc>
+  <style>
+    text { font-family: "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+    .label { fill: #b2cad8; font-size: 22px; }
+    .count { font-size: 28px; font-weight: 600; }
+    .delta { font-size: 22px; font-weight: 600; }
+  </style>
+
+  <rect width="520" height="304" rx="12" fill="#08151d"/>
+  <g fill="#edf5fa">
+    <text x="24" y="44" font-size="30" font-weight="700">Synthetic link reports</text>
+    <text class="label" x="24" y="76">Tokens including one follow-up</text>
+
+    <path d="M24 136H496 M24 248H496" stroke="#27414d" stroke-width="2"/>
+    <g class="label">
+      <text x="300" y="120" text-anchor="middle" font-weight="600">1,000 links</text>
+      <text x="444" y="120" text-anchor="middle" font-weight="600">2 links</text>
+      <text x="24" y="176">Full report</text>
+      <text x="24" y="224">Summary + lookup</text>
+      <text x="24" y="284">Difference</text>
+    </g>
+    <g class="count" text-anchor="middle">
+      <text x="300" y="176">7,043</text>
+      <text x="444" y="176">55</text>
+      <text x="300" y="224" fill="#78e2cd">113</text>
+      <text x="444" y="224" fill="#ffd188">112</text>
+    </g>
+    <g class="delta" text-anchor="middle">
+      <text x="300" y="284" fill="#78e2cd">6,930 fewer</text>
+      <text x="444" y="284" fill="#ffd188">57 more</text>
+    </g>
+  </g>
+</svg>
