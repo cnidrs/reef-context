@@ -1,8 +1,63 @@
-# reef-context
+# Reef Context
 
-A local evidence engine for [Reef](https://github.com/cnidrs/reef). Recover the original output of an engineering run, follow a search result back to exact bytes and tell which results are incomplete.
+**Design goal:** Reef Context reduces the information that large tool outputs consume in your AI agent's active context window, while keeping the original evidence available for precise follow-up questions.
 
-[Dark reading copy](docs/index.html) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [Evidence contract](conformance/contract.html)
+Your lead agent, the *orchestrator*, can only work with so much information at once. That space is called its **context window**. A long test report can crowd out an important instruction you gave earlier. Reef’s plan is to handle the report in a separate session and bring back only what matters for the next decision.
+
+**Can I use it today?** It’s a [Reef](https://github.com/cnidrs/reef) research prototype. The local engine can store, search and retrieve captured output. We haven’t yet demonstrated that the main OmO session stays focused through a long task.
+
+[Example](#did-everything-pass) · [How it works](#how-it-works) · [Sample checks](#try-the-sample-checks) · [Technical guides](#technical-guides)
+
+## Did everything pass?
+
+Imagine you tell your agent, **“Check the website, but don’t publish it until I approve.”** The link checker prints a line for each of 1,000 links. The last line says “Report saved.”
+
+Here’s what we want the agent to receive instead of the whole report:
+
+> **One broken link.** The home page loaded. Of 1,000 links checked, 999 worked and `/menu` returned “Page not found.” The report was saved.
+
+Now you can ask **“Which page links to `/menu`?”** With permission, the agent should be able to look up one line in the saved report and answer **“`/about` links to `/menu`.”** There’s no need to check the website again. Even after the link is fixed, the main conversation should still have room for the instruction that matters: **wait for your approval before publishing.**
+
+If the checker stopped after 600 links, the answer should say **“400 links weren’t checked.”** A short answer that hides a failure or a gap is a bad result.
+
+### When does a summary help?
+
+We counted tokens in **synthetic reports**, not in a running Reef product. Both paths include the original instructions and the follow-up question. The summary path also includes the lookup request and the exact line it returned.
+
+![After the follow-up, the summary used fewer tokens for 1,000 links but more for two links.](docs/tool-output.svg)
+
+- **1,000 links:** 7,043 tokens with the full report versus 113 with the summary and lookup.
+- **2 links:** 55 tokens with the full report versus 112 with the summary and lookup. Sending the short report directly saved 57 tokens.
+
+These are text counts, not measurements of a live context window, decision recall or billing. [Reproduce the counts in Reef’s research branch](https://github.com/cnidrs/reef/blob/docs/desktop-first-vision/docs/research/evidence/log-payload-20261215/README.md).
+
+## How it works
+
+The proposed workflow keeps one conversation and separates the tool work from it:
+
+1. **Do the detailed work separately.** Local code can count failures. A helper agent can investigate a tricky one in its own session.
+2. **Bring back what matters.** Give the lead agent the result, what changed, any uncertainty and a way to check the source. Leave the long log and the helper’s conversation behind.
+3. **Keep the details within reach.** With permission, retrieve the exact lines from that run when someone asks. Don’t fill the conversation with the rest.
+
+Local extraction can also reduce total model input if it avoids sending the log to any model. A second model reading the log can increase total usage. Measure the raw result versus the returned evidence, the complete lead input at the same decision point and the total across all sessions separately. A reduction above 90% on long repetitive output is a target to test, not a guarantee for a whole conversation. [How we’ll test that](docs/tool-output.md).
+
+## Try the sample checks
+
+If you have a copy of this project and Node.js 24, open a terminal in the project folder and run:
+
+```sh
+node conformance/verify.mjs
+node conformance/run.mjs --self-test
+```
+
+The first command checks the sample files. The second checks the test system itself. It should accept the expected answers **and catch deliberately wrong ones**. These checks don’t run a website test, call a model or measure what stays in a live conversation.
+
+## Technical guides
+
+[Context Mode comparison and decision retention test](docs/tool-output.md) · [How Reef stores records](docs/architecture.md) · [What’s next](docs/roadmap.md) · [Latest verification steps](verification/e36-clock/README.md) · [Offline reading guide](docs/index.html)
+
+<details>
+<summary>Research results and open questions</summary>
 
 **E3.2a passed independent review for serialized, local v1 use.** The TypeScript reference passed 63 scenarios across 1,304 requests. Completed streams are searchable while other streams remain open. A failed exchange can still block unrelated runs in the same directory. The [E3.4 decision brief](docs/decision.md) explains the options. The results cover synthetic inputs. Live assignment remains disabled.
 
@@ -12,7 +67,7 @@ The [independent E3.4c review](docs/e34c-review.html) accepted the [E3.4b recove
 
 The preferred research direction is a transactional directory catalog with one SQLite database per run. E3.6f consolidates the accepted research baseline. The formal architecture decision comes after integration. [E3.7b implementation remains ON HOLD](docs/e37b-assignment.md).
 
-## Why it exists
+### How the example maps to a test
 
 An agent runs formatting, tests and a final inventory. The commands exit `0, 7, 0`. A useful handoff identifies the failed test, gives a reviewer a bounded citation to its error stream and keeps the previous failure out of a search scoped to a later healthy run.
 
@@ -24,7 +79,12 @@ Three questions need different answers.
 | What was captured? | Original stream parts, covered byte ranges, lengths and digests |
 | What can I find right now? | Run-scoped search results with explicit coverage and limits |
 
-## Project map
+</details>
+
+<details>
+<summary>Project map, experiments and independent reviews</summary>
+
+### Project map
 
 | Component | Purpose |
 | --- | --- |
@@ -63,16 +123,14 @@ Three questions need different answers.
 | [Architecture](docs/architecture.md) | Capture, custody, exact citations, lifecycle and responsibilities |
 | [Roadmap](docs/roadmap.md) | Corrective tests, storage comparison and future Rust work |
 
-## Run the checks
+</details>
 
-From the repository root, use Node.js 24 to run the independent test harness.
+<details>
+<summary>Test an adapter or reproduce earlier experiments</summary>
 
-```sh
-node conformance/verify.mjs
-node conformance/run.mjs --self-test
-```
+### Run the checks
 
-The control uses synthetic data. A successful self-test shows that the harness accepts the expected replies and detects deliberately incorrect ones. Run the same cases against a separate adapter to measure backend conformance.
+After the [sample checks](#try-the-sample-checks), run the same cases against a separate adapter to measure backend conformance. See the [evidence contract](conformance/contract.html) for the expected behavior.
 
 The frozen suite has **32 scenarios** and **13 fault controls**. To evaluate another implementation, substitute its entry point in one of these examples.
 
@@ -83,7 +141,7 @@ node conformance/run.mjs -- ./path/to/compiled-adapter
 
 The adapter paths above are examples. The runner sends newline-delimited JSON over standard input and checks each response on standard output. Keep diagnostics on standard error.
 
-## Reproduce E3
+### Reproduce E3
 
 Use a short checkout path, Node 24.15 or later in the 24 series, Python 3.10 or newer and a populated npm cache. The adapter checks the [compiled engine digest](verification/publication/pin.json) at startup. In PowerShell from the repository root, run the following commands.
 
@@ -102,7 +160,7 @@ node verification/e3.3/run.mjs --node adapters/typescript/main.ts
 
 These commands returned exit 0 on the candidate. The Python replay runs both v1 suites, controls, backend checks and six interruption trials. It prints a fresh results directory and writes `summary.json` there. The optional `dense-all` handshake returns unsupported. The last three commands check the separate E3.3 kit, calibrate its checker and run the strict challenges. The [review handoff](docs/publication.md) explains the limits of these results.
 
-## Reproduce E2.3 and E2.4
+### Reproduce E2.3 and E2.4
 
 For the historical E2.3 and E2.4 comparison, use a separate export of `d162ef4` from `research/e3-contract-adapter`. The current branch changes the engine and updates two direct engine tests. The frozen v1 suite is unchanged. The optional suite diagnostic has its own historical E2 pin.
 
@@ -119,12 +177,19 @@ The [two interface observations](experiments/observations/interface.json) cover 
 
 The research files include the [source pin](typescript/source-pin.json), [upstream license](typescript/upstream/LICENSE) and [modification notice](typescript/NOTICE.txt). Preserve the original upstream bytes and attribution.
 
-## Integration boundaries
+</details>
+
+<details>
+<summary>How Reef shares records and where the code comes from</summary>
+
+### Integration boundaries
 
 [Reef Polyp](https://github.com/cnidrs/reef-polyp) owns the intended session, access checks and context assembly. [Reef Colony](https://github.com/cnidrs/reef-colony) owns assignments and their authoritative outcomes. Calyx supplies identity and approved profile information. A search hit can locate a source. A current authorization decision is still required before releasing its bytes.
 
 The name **reef-memory** is reserved for future work. Its implementation is deferred.
 
-## Research lineage
+### Research lineage
 
 The TypeScript research path evaluates selected [Context Mode 2.2.17 sources](https://github.com/mksglu/context-mode/tree/32e8e36b2e3e3384262e65ee8710a162f15da0bf). The contract suite is independently developed. A future Rust implementation should run the same cases before any performance comparison.
+
+</details>
