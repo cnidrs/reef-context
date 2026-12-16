@@ -8,6 +8,8 @@ Your lead agent, the *orchestrator*, can only work with so much information at o
 
 [Example](#did-everything-pass) · [How it works](#how-it-works) · [Sample checks](#try-the-sample-checks) · [Technical guides](#technical-guides)
 
+**Where this fits in [Reef](https://github.com/cnidrs/reef/blob/main/README.md#where-each-part-lives):** Context keeps the original output. Atlas could help locate a relevant run, and Wisdom studies how to shorten it. [Polyp’s proposed bridge](https://github.com/cnidrs/reef-polyp/blob/main/docs/reef-context.md) would check access and prepare the right excerpts for one session. The [TypeScript prototype](typescript/) runs independently. A Rust comparison is planned, not a Cargo package you can build today.
+
 ## Did everything pass?
 
 Imagine you tell your agent, **“Check the website, but don’t publish it until I approve.”** The link checker prints a line for each of 1,000 links. The last line says “Report saved.”
@@ -29,7 +31,7 @@ We counted tokens in **synthetic reports**, not in a running Reef product. Both 
 - **1,000 links:** 7,043 tokens with the full report versus 113 with the summary and lookup.
 - **2 links:** 55 tokens with the full report versus 112 with the summary and lookup. Sending the short report directly saved 57 tokens.
 
-These are text counts, not measurements of a live context window, decision recall or billing. [Reproduce the counts in Reef’s research branch](https://github.com/cnidrs/reef/blob/docs/desktop-first-vision/docs/research/evidence/log-payload-20261215/README.md).
+These are text counts, not measurements of a live context window, decision recall or billing. [Reproduce the counts in Reef’s research archive](https://github.com/cnidrs/reef/blob/main/docs/research/evidence/log-payload-20261215/README.md).
 
 ## How it works
 
@@ -186,7 +188,7 @@ The research files include the [source pin](typescript/source-pin.json), [upstre
 
 [Reef Polyp](https://github.com/cnidrs/reef-polyp) owns the intended session, access checks and context assembly. [Reef Colony](https://github.com/cnidrs/reef-colony) owns assignments and their authoritative outcomes. Calyx supplies identity and approved profile information. A search hit can locate a source. A current authorization decision is still required before releasing its bytes.
 
-The name **reef-memory** is reserved for future work. Its implementation is deferred.
+**Private memory** is an independent design responsibility. Context retains run evidence; memory retains permitted experience with correction and deletion rules of its own. Capturing a tool result does not create a memory. The [architecture review](https://github.com/cnidrs/reef/blob/main/docs/architecture/README.md) will examine storage and recovery. No `reef-memory` service is required here.
 
 ### Research lineage
 
